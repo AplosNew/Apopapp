@@ -10,7 +10,7 @@ namespace EssentialUIKit.Models
 
         public string Date { get; set; }
 
-        public string Shift { get; set; }
+        public string Shift { get; set; } 
 
         public string InspectionMaster { get; set; }
 
