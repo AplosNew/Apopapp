@@ -1,0 +1,349 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="EssentialUIKit.Views.Production2ndForm"
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:ListCollection="clr-namespace:System.Collections.Generic;assembly=netstandard"
+    xmlns:border="clr-namespace:Syncfusion.XForms.Border;assembly=Syncfusion.Core.XForms"
+    xmlns:buttons="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"
+    xmlns:combobox="clr-namespace:Syncfusion.XForms.ComboBox;assembly=Syncfusion.SfComboBox.XForms"
+    xmlns:autocomplete="clr-namespace:Syncfusion.SfAutoComplete.XForms;assembly=Syncfusion.SfAutoComplete.XForms"
+    xmlns:controls="clr-namespace:EssentialUIKit.Controls"
+    xmlns:converter="clr-namespace:EssentialUIKit.Converters"
+    xmlns:viewModel="clr-namespace:EssentialUIKit.ViewModels"
+    xmlns:behaviours="clr-namespace:EssentialUIKit.Behaviors"
+    BackgroundColor="{DynamicResource Gray-100}"
+    NavigationPage.HasNavigationBar="True">
+
+    <ContentPage.BindingContext>
+        <viewModel:ProductionBookingFormViewModel />
+    </ContentPage.BindingContext>
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converter:BooleanToColorConverter x:Key="ColorConverter" />
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
+
+                <!-- Work Center -->
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="Work Center *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference WorkCenterPicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                    <combobox:SfComboBox
+                                x:Name="WorkCenterPicker"
+                                SelectedValue="{Binding WorkCenter, Mode=TwoWay}"
+                                Style="{StaticResource ComboBoxStyle}"
+                                Watermark="Choose Work Center"
+                                VerticalOptions="CenterAndExpand">
+                        <combobox:SfComboBox.ComboBoxSource>
+                        </combobox:SfComboBox.ComboBoxSource>
+                        <combobox:SfComboBox.DropDownButtonSettings>
+                            <combobox:DropDownButtonSettings>
+                                <combobox:DropDownButtonSettings.View>
+                                    <Label
+                                                    FontFamily="{StaticResource FontIcons}"
+                                                    FontSize="25"
+                                                    HorizontalTextAlignment="Center"
+                                                    Text="{StaticResource DropDownButtonIcon}"
+                                                    TextColor="{DynamicResource Gray-600}"
+                                                    VerticalTextAlignment="Center" />
+                                </combobox:DropDownButtonSettings.View>
+                            </combobox:DropDownButtonSettings>
+                        </combobox:SfComboBox.DropDownButtonSettings>
+                    </combobox:SfComboBox>
+                </border:SfBorder>
+
+                <!-- Sales Order -->
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="Sales Order *"
+                        x:Name="OrderLabel"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference OrderPicker}, Path=IsFocused,
+                    Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+
+                    <autocomplete:SfAutoComplete x:Name="OrderPicker"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Enter Order" MaximumSuggestion="3"                                 
+                                     VerticalOptions="CenterAndExpand"/>
+
+
+                </border:SfBorder>
+
+                <Label 
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18" HorizontalOptions="Start"
+                        FontSize="12"  x:Name="ArticleLbl" Text="Article"                         
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder BorderColor="{Binding Source={x:Reference ArticleEntry}, 
+                    Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                    <controls:BorderlessEntry
+                            x:Name="ArticleEntry"
+                            Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            IsReadOnly="True"/>
+
+                </border:SfBorder>
+               
+                <!-- Material-->
+                    <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12" Text="Material"
+                        x:Name="MaterialLbl"
+                        TextColor="{DynamicResource Gray-800}" />
+              
+                <border:SfBorder BorderColor="{Binding Source={x:Reference MatEntry}, 
+                    Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                    <controls:BorderlessEntry
+                            x:Name="MatEntry"
+                            Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            IsReadOnly="True"/>
+
+                </border:SfBorder>
+              
+                <!-- BuyerReference-->
+                    <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12" Text="BuyerReferenceNo"
+                        x:Name="BrefLbl"  HorizontalOptions="Start"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder BorderColor="{Binding Source={x:Reference BrefEntry}, 
+                    Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                    <controls:BorderlessEntry
+                            x:Name="BrefEntry"
+                            Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            IsReadOnly="True"/>
+
+                </border:SfBorder>
+
+                <!-- Customer -->
+                <Label 
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18" HorizontalOptions="Start"
+                        FontSize="12"
+                        Text="Customer "                       
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder BorderColor="{Binding Source={x:Reference CustomerEntry}, 
+                    Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                    <controls:BorderlessEntry
+                            x:Name="CustomerEntry"
+                            Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Customer}" IsReadOnly="True"/>
+
+                </border:SfBorder>
+                
+                <!--Produced Quantity -->
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="Produced Quantity *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder BorderColor="{Binding Source={x:Reference ProducedQuantityEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                    <controls:BorderlessEntry
+                            x:Name="ProducedQuantityEntry"
+                            Keyboard="Numeric"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding ProducedQuantity}"/>
+
+                </border:SfBorder>
+
+                <!--Grade-->
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="Grade *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference GradePicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                    <combobox:SfComboBox
+                                x:Name="GradePicker"
+                                SelectedValue="{Binding Grade, Mode=TwoWay}"
+                                Style="{StaticResource ComboBoxStyle}"
+                                Watermark="Choose Grade"
+                                VerticalOptions="CenterAndExpand">
+                        <combobox:SfComboBox.ComboBoxSource>
+                            <ListCollection:List x:TypeArguments="x:String">
+                                <x:String>A</x:String>
+                                <x:String>B</x:String>
+                                <x:String>C</x:String>
+                                <x:String>D</x:String>
+                            </ListCollection:List>
+                        </combobox:SfComboBox.ComboBoxSource>
+                        <combobox:SfComboBox.DropDownButtonSettings>
+                            <combobox:DropDownButtonSettings>
+                                <combobox:DropDownButtonSettings.View>
+                                    <Label
+                                                    FontFamily="{StaticResource FontIcons}"
+                                                    FontSize="25"
+                                                    HorizontalTextAlignment="Center"
+                                                    Text="{StaticResource DropDownButtonIcon}"
+                                                    TextColor="{DynamicResource Gray-600}"
+                                                    VerticalTextAlignment="Center" />
+                                </combobox:DropDownButtonSettings.View>
+                            </combobox:DropDownButtonSettings>
+                        </combobox:SfComboBox.DropDownButtonSettings>
+                    </combobox:SfComboBox>
+                </border:SfBorder>             
+
+                <!-- Mentor-->
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="Mentor"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference Mentor}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+
+                    <autocomplete:SfAutoComplete x:Name="Mentor" Style="{StaticResource ComboBoxStyle}"
+                     Watermark="Select Mentor" MaximumSuggestion="3"  VerticalOptions="CenterAndExpand"  />
+
+                </border:SfBorder>
+
+                <!-- Responsible Person -->
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="Responsible Person"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference ResPerson}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+
+                    <autocomplete:SfAutoComplete x:Name="ResPerson"
+                     Style="{StaticResource ComboBoxStyle}" MaximumSuggestion="3"
+                    Watermark="Responsible Person" VerticalOptions="CenterAndExpand" />
+                </border:SfBorder>
+
+                <!-- Checked By -->
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="Checked By"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference CheckedBy}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+
+                    <autocomplete:SfAutoComplete x:Name="CheckedBy"                               
+                     Style="{StaticResource ComboBoxStyle}"
+                     Watermark="Checked By" MaximumSuggestion="3"                              
+                     VerticalOptions="CenterAndExpand"/>
+
+
+                </border:SfBorder>
+
+                <!--LotNo/BatchNo-->
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="Lot/Batch No. if Any"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder BorderColor="{Binding Source={x:Reference BatchEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                    <controls:BorderlessEntry
+                            x:Name="BatchEntry"
+                            Placeholder="- (a-z) (A-Z) (0-9) /" 
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Batch}"/>
+
+                </border:SfBorder>
+
+                <!--Remarks -->
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="Remarks"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder BorderColor="{Binding Source={x:Reference RemarksEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                    <controls:BorderlessEntry
+                            x:Name="RemarksEntry"
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+
+                </border:SfBorder>
+
+                <!-- Submit Button -->
+                <buttons:SfButton
+                        HorizontalOptions="Center"
+                        Margin="0,24,0,0"
+                        Style="{StaticResource SfButtonStyle}"
+                        Text="SUBMIT" 
+                    Clicked="SfButton_Clicked"
+                        WidthRequest="200"/>
+
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+    <NavigationPage.TitleView>
+
+        <Label
+                            FontFamily="{StaticResource Montserrat-Bold}"
+                            FontSize="14"
+                            Style="{StaticResource HeaderLabelStyle}"
+                            x:Name="ProcessLbl" HorizontalOptions="Start"/>
+
+    </NavigationPage.TitleView>
+</ContentPage>

@@ -1,0 +1,132 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="EssentialUIKit.Views.ApplyAttendanceForm"
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:maps="clr-namespace:Xamarin.Forms.Maps;assembly=Xamarin.Forms.Maps"
+    xmlns:border="clr-namespace:Syncfusion.XForms.Border;assembly=Syncfusion.Core.XForms"
+    xmlns:buttons="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"
+    xmlns:combobox="clr-namespace:Syncfusion.XForms.ComboBox;assembly=Syncfusion.SfComboBox.XForms"
+    xmlns:autocomplete="clr-namespace:Syncfusion.SfAutoComplete.XForms;assembly=Syncfusion.SfAutoComplete.XForms"
+    xmlns:controls="clr-namespace:EssentialUIKit.Controls" 
+    xmlns:ListCollection="clr-namespace:System.Collections.Generic;assembly=netstandard"    
+    xmlns:converter="clr-namespace:EssentialUIKit.Converters"
+    xmlns:viewModel="clr-namespace:EssentialUIKit.ViewModels"
+    xmlns:Model="clr-namespace:EssentialUIKit.Models"
+    xmlns:behaviours="clr-namespace:EssentialUIKit.Behaviors"
+    Title="Attendance Form"
+    BackgroundColor="{DynamicResource Gray-100}"
+    NavigationPage.HasNavigationBar="True">
+
+    <ContentPage.BindingContext>
+        <Model:Value/>
+    </ContentPage.BindingContext>
+
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converter:BooleanToColorConverter x:Key="ColorConverter" />
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
+
+                <maps:Map x:Name="mapx" IsShowingUser="True" MoveToLastRegionOnLayoutChange="False"  MapType="Hybrid" />
+
+                <Grid>
+           
+                <border:SfBorder Grid.Row="0" BorderColor="{Binding Source={x:Reference LocationEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                    <controls:BorderlessEntry
+                            x:Name="LocationEntry"
+                            Keyboard="Text" 
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Location}" IsReadOnly="True"/>
+
+                </border:SfBorder>
+
+                    <!--Type-->
+                    <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="Type *" Grid.Row="1"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder Grid.Row="2"
+                        BorderColor="{Binding Source={x:Reference TypePicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                        <combobox:SfComboBox
+                                x:Name="TypePicker"
+                                SelectedValue="{Binding Type, Mode=TwoWay}"
+                                Style="{StaticResource ComboBoxStyle}"
+                                Watermark="Choose Type"
+                                VerticalOptions="CenterAndExpand">
+                            <combobox:SfComboBox.ComboBoxSource>
+                                <ListCollection:List x:TypeArguments="x:String">
+                                    <x:String>OnDuty</x:String>
+                                    <x:String>WorkFromHome</x:String>                                   
+                                </ListCollection:List>
+                            </combobox:SfComboBox.ComboBoxSource>
+                            <combobox:SfComboBox.DropDownButtonSettings>
+                                <combobox:DropDownButtonSettings>
+                                    <combobox:DropDownButtonSettings.View>
+                                        <Label
+                                                    FontFamily="{StaticResource FontIcons}"
+                                                    FontSize="25"
+                                                    HorizontalTextAlignment="Center"
+                                                    Text="{StaticResource DropDownButtonIcon}"
+                                                    TextColor="{DynamicResource Gray-600}"
+                                                    VerticalTextAlignment="Center" />
+                                    </combobox:DropDownButtonSettings.View>
+                                </combobox:DropDownButtonSettings>
+                            </combobox:SfComboBox.DropDownButtonSettings>
+                        </combobox:SfComboBox>
+                    </border:SfBorder>
+
+
+                    <Label Grid.Row="3"
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="Comment "
+                        TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder Grid.Row="4" BorderColor="{Binding Source={x:Reference CommentEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                        <controls:BorderlessEntry
+                            x:Name="CommentEntry"
+                            Keyboard="Text" 
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Comment}" />
+
+                    </border:SfBorder>
+
+                    <!-- Submit Button -->
+                    <buttons:SfButton Grid.Row="5"
+                        HorizontalOptions="Start"
+                        Margin="0,24,0,0"
+                        Style="{StaticResource SfButtonStyle}"
+                        Text="IN" 
+                        Clicked="InClick"
+                        WidthRequest="150"/>
+
+                    <buttons:SfButton Grid.Row="5"
+                        HorizontalOptions="End"
+                        Margin="0,24,0,0"
+                        Style="{StaticResource SfButtonStyle}"
+                        Text="OUT" 
+                        Clicked="OutClick"
+                        WidthRequest="150"/>
+                </Grid>
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

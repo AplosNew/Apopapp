@@ -1,0 +1,353 @@
+﻿using EssentialUIKit.Models;
+using Flurl.Http;
+using Newtonsoft.Json;
+using Plugin.Connectivity;
+using SQLite;
+using Syncfusion.SfAutoComplete.XForms;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Text;
+using System.Threading.Tasks;
+using Xamarin.Essentials;
+using Xamarin.Forms;
+using Xamarin.Forms.Xaml;
+
+namespace EssentialUIKit.Views
+{
+    [XamlCompilation(XamlCompilationOptions.Compile)]
+    public partial class BudgetCodeForm : ContentPage
+    {
+        string BaseLink, GpId, EmpCode, CId, PlntId, Desgn, Dep, Name, BCode, NewBcode, EmpType;
+        string PrevDesgId,PrevLegalId,NewDesg,Posn,DepId, NewDep,PrevBudgetId,NewBudgetId, EmpId;
+        string SubDivisionId, SubSectionId, PosnId, DivisionId, SectionId,UnitId, DesgnSysId, DesgGpId;
+        string EmpGpId, LineId;
+        List<EmployeeInformationViewModel> DataToSave = new List<EmployeeInformationViewModel>();
+
+        public SQLiteConnection conn;
+        public BudgetCodeForm()
+        {
+            InitializeComponent();
+            conn = DependencyService.Get<Isqlite>().GetConnection();
+            var seconds = TimeSpan.FromSeconds(1);
+            Device.StartTimer(seconds, () =>
+            {
+                CheckConnection();
+                return false;
+            });
+            var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
+            BaseLink = value.SingleOrDefault();
+            var ID = (from y in conn.Table<AuthModel>() select y.GroupId).ToList();
+            GpId = ID.SingleOrDefault(); 
+            var IDx = (from y in conn.Table<EmpUtilityModel>() select y.CompanyId).ToList();
+            CId = IDx.SingleOrDefault();
+            var IDy = (from y in conn.Table<EmpUtilityModel>() select y.PlantId).ToList();
+            PlntId = IDy.SingleOrDefault();
+            var IDz = (from y in conn.Table<EmpUtilityModel>() select y.PlantName).ToList();
+            Lbl.Text = IDz.SingleOrDefault();
+            callEmpCode(); 
+        }
+        async void callEmpCode()
+        {
+            try
+            {
+                string url = BaseLink + "/api/EmpUtility/GetEmpCode?GpId=" + GpId + "&CompId=" + CId + "&PlantId=" + PlntId;
+                var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<TestClass>>();
+                EmployeePicker.DataSource = data;
+                EmployeePicker.DisplayMemberPath = "Code";
+                EmployeePicker.Margin = new Thickness(8, 3, 0, -3);
+                EmployeePicker.SelectionChanged += Emp_select;
+                EmployeePicker.HeightRequest = 40;
+                EmployeePicker.TextSize = 16;
+                EmployeePicker.ShowBorder = true;
+                EmployeePicker.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
+
+        private void Emp_select(object sender, EventArgs e)
+        {
+            var selected = (TestClass)EmployeePicker.SelectedItem;
+            var x = selected.Code;
+            var y = selected.Value;
+            EmpCode = x;
+            EmpId = y;
+            calldata(EmpCode);
+        }
+        async void calldata(string Emp)
+        {
+            try
+            {
+                string urlx = BaseLink + "/api/EmpUtility/GetEmpInfo?Code=" + Emp;
+                var datax = await urlx.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
+                if (datax != null)
+                {
+                    foreach (MyClass emp in datax)
+                    {
+                        Desgn = emp.Designation;
+                        Dep = emp.Department;
+                        Name = emp.Name;
+                        PrevDesgId = emp.DesignationId;
+                        PrevLegalId = emp.LegalDesignationId;
+                        BCode = emp.BudgetCode;
+                        PrevBudgetId = emp.BudgetCodeId;
+                        EmpType = emp.EmploymentType;
+                        EmpGpId = emp.EmployeeGroupSystemID;
+                    }
+                    if (Desgn != null)
+                    {
+                        DesgPicker.Text = Desgn;
+                    }
+                    if (Dep != null)
+                    {
+                        DepPicker.Text = Dep;
+                    }
+                    if (Name != null)
+                    {
+                        NameEntry.Text = Name;
+                    }
+                    if (BCode != null)
+                    {
+                        BudgetEntry.Text = BCode;
+                    }
+                    newcode.IsVisible = true;
+                    bd1.IsVisible = true;
+                    lbl1.IsVisible = true;
+                    bd2.IsVisible = true;
+                    bd3.IsVisible = true;
+                    bd4.IsVisible = true;
+                    lbl2.IsVisible = true;
+                    lbl3.IsVisible = true;
+                    NewCode();
+                }
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
+        async void NewCode()
+        {
+            try
+            {
+                string url = BaseLink + "/api/EmpUtility/GetBudgetCode?GpId=" + GpId + "&CompId=" + CId + "&PlntId=" + PlntId;
+                var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<TestClass>>();
+                NewCodePicker.DataSource = data;
+                NewCodePicker.DisplayMemberPath = "Code";
+                NewCodePicker.Margin = new Thickness(8, 3, 0, -3);
+                NewCodePicker.SelectionChanged += Code_select;
+                NewCodePicker.HeightRequest = 40;
+                NewCodePicker.TextSize = 16;
+                NewCodePicker.ShowBorder = true;
+                NewCodePicker.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
+        private void Code_select(object sender, EventArgs e)
+        {
+            var selected = (TestClass)NewCodePicker.SelectedItem;
+            var x = selected.Code;
+            NewBcode = x;
+            Getdata(NewBcode);
+        }
+
+        async void Getdata(string Code)
+        {
+            try
+            {
+                string url = BaseLink + "/api/EmpUtility/GetBudgetData?GpId=" + GpId + "&CompId=" + CId + "&PlantId=" + PlntId + "&Code=" + Code;
+                var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<EmployeeInformationViewModel>>();
+                if (data != null)
+                {
+                    foreach (EmployeeInformationViewModel emp in data)
+                    {
+                        NewDesg = emp.Designation;
+                        Posn = emp.PositionName;
+                        NewDep = emp.Department;
+                        DepId = emp.DepartmentId;
+                        NewBudgetId = emp.BudgetId;
+                        SubSectionId = emp.SubSectionId;
+                        SubDivisionId = emp.SubDivisionId;
+                        PosnId = emp.PositionID;
+                        DivisionId = emp.DivisionId;
+                        SectionId = emp.SectionId;
+                        UnitId = emp.UnitId;
+                        DesgnSysId = emp.DesignationId;
+                        LineId = emp.LineId;
+                    }
+                    if (NewDesg != null)
+                    {
+                        NewDesgPicker.Text = NewDesg;
+                    }
+
+                    if (NewDep != null)
+                    {
+                        NewDepPicker.Text = NewDep;
+                    }
+
+                    if (Posn != null)
+                    {
+                        NewPosnPicker.Text = Posn;
+                    }
+
+                    if (DesgnSysId != null)
+                    {
+                        CallDesgGp(DesgnSysId);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
+        async void CallDesgGp(string DesgnSysId)
+        {
+            try
+            {
+                string urlx = BaseLink + "/api/EmpUtility/GetDesgGp?DesgId=" + DesgnSysId;
+                var datax = await urlx.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<EmployeeInformationViewModel>>();
+                if (datax != null)
+                {
+                    foreach (EmployeeInformationViewModel emp in datax)
+                    {
+                        DesgGpId = emp.DesignationGroupId;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
+        private void CheckConnection()
+        {
+            if (!CrossConnectivity.Current.IsConnected)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
+                });
+
+            }
+            else
+                return;
+        }
+
+        void LoadData()
+        {
+            var Ip = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
+            if (Ip != null)
+            {
+                Ip.ToString();
+            }
+            var IDy = (from y in conn.Table<EmpUserInfo>() select y.UserId).ToList();
+            string UserId = IDy.SingleOrDefault();
+            var emp = new EmployeeInformationViewModel();
+            emp.AddedFromIP = Ip.ToString();
+            emp.AddedBy = UserId;
+            emp.UpdatedBy = UserId;
+            emp.SystemId = EmpId;
+            emp.BudgetCode = NewBudgetId;
+            emp.prevbudgetCode = PrevBudgetId;
+            emp.DepartmentId = DepId;
+            emp.UnitId = UnitId;
+            emp.DivisionId = DivisionId;
+            emp.SectionId = SectionId;
+            emp.SubDivisionId = SubDivisionId;
+            emp.SubSectionId = SubSectionId;
+            emp.LegalDesignationId = PrevLegalId;
+            emp.prevdesgnId = PrevDesgId;
+            emp.PositionID = PosnId;
+            emp.DesignationSystemID = DesgnSysId;
+            emp.DesignationGroupId = DesgGpId;
+            if(EmpType !=null)
+            {
+                emp.EmploymentType = EmpType;
+            }
+            if(EmpGpId !=null)
+            {
+                emp.EmployeeGroupSystemID = EmpGpId;
+            }
+            if (LineId != null)
+            {
+                emp.LineId = LineId;
+            }
+            DataToSave.Add(emp);
+        }
+        private async void SfButton_Clicked(object sender, EventArgs e)
+        {
+            var current = Connectivity.NetworkAccess;
+            if (current == NetworkAccess.Internet)
+            {
+                if (NewBcode != null && EmpId != null)
+                {
+                    LoadData();
+                    try
+                    {
+                        string url = BaseLink + "/api/EmpUtility/UpdateBudgetCode";
+
+                        var client = new HttpClient();
+                        client.BaseAddress = new Uri(url);
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
+                        StringContent content = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
+                        HttpResponseMessage response = await client.PostAsync(url, content);
+                        var result = await response.Content.ReadAsStringAsync();
+                        var MasterId = JsonConvert.DeserializeObject(result);
+
+                        if (MasterId != null)
+                        {
+                            DataToSave.Clear();
+                            await Navigation.PushAsync(new BudgetCodeSummaryPage(EmpCode));
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Device.BeginInvokeOnMainThread(() =>
+                        {
+                            DisplayAlert("Alert", ex.Message, "OK");
+                        });
+                    }
+                }
+                else
+                {
+                    Device.BeginInvokeOnMainThread(() =>
+                    {
+                        DisplayAlert("Alert", "You have to choose required fields", "OK");
+                    });
+                }
+            }
+            else
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
+                });
+            }
+        }
+    }
+}

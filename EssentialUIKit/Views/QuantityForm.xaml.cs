@@ -1,0 +1,256 @@
+﻿using EssentialUIKit.Models;
+using SQLite;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Flurl.Http;
+using Xamarin.Forms;
+using Xamarin.Forms.Xaml;
+using Syncfusion.SfAutoComplete.XForms;
+using System.Net.Http;
+using Newtonsoft.Json;
+using Syncfusion.XForms.Buttons;
+using Xamarin.Essentials;
+using Plugin.Connectivity;
+using System.Net.Http.Headers;
+
+namespace EssentialUIKit.Views
+{
+    [XamlCompilation(XamlCompilationOptions.Compile)]
+    public partial class QuantityForm : ContentPage
+    {
+        string EmpID, CompanyGpId, PrtVal="", chrg, Qnty,Service,BaseLink, Ecode, CompanyId;
+        public SQLiteConnection conn;
+        List<EmployeeData> DataToSave = new List<EmployeeData>();
+
+        public QuantityForm(List<EmployeeData> models,string Ser)
+        {
+            InitializeComponent();
+            conn = DependencyService.Get<Isqlite>().GetConnection();
+            conn.CreateTable<AuthModel>();
+         
+            var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
+            BaseLink = value.SingleOrDefault();
+
+            var valx = (from y in conn.Table<EmpUtilityModel>() select y.CompanyId).ToList();
+            CompanyId = valx.SingleOrDefault();
+
+            DataToSave = models;
+            Service = Ser;
+
+            var ID = (from y in conn.Table<AuthModel>() select y.GroupId).ToList();
+            CompanyGpId = ID.SingleOrDefault();
+            chrg = "true";
+
+            var seconds = TimeSpan.FromSeconds(2);
+            Device.StartTimer(seconds, () =>
+            {
+                CheckConnection();
+                return false;
+            });
+            callFuncn();
+        }
+        private void CheckConnection()
+        {
+            if (!CrossConnectivity.Current.IsConnected)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
+                });
+
+            }
+            else
+                return;
+        }
+        public void callFuncn()
+        {
+            callEmpId();
+            CallUOM();
+            ParticularsEntry.TextChanged += part_change;
+            QntyEntry.TextChanged += qty_change;
+        }
+            
+        void qty_change(object sender, TextChangedEventArgs e)
+        {
+            string oldText = e.OldTextValue;
+            string newText = e.NewTextValue;
+            Qnty = newText;
+        }
+        void part_change(object sender, TextChangedEventArgs e)
+        {
+            string oldText = e.OldTextValue;
+            string newText = e.NewTextValue;
+            PrtVal = newText;
+        }
+
+        async void callEmpId()
+        {
+            try
+            {
+                string url = BaseLink + "/api/EmpUtility/EmpCompCode?CGId=" + CompanyGpId + "&CId=" + CompanyId;
+                var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<TestClass>>();
+                EmployeePicker.DataSource = data;
+                EmployeePicker.DisplayMemberPath = "Code";
+                EmployeePicker.Margin = new Thickness(8, 3, 0, -3);
+                EmployeePicker.SelectionChanged += Emp_select;
+                EmployeePicker.HeightRequest = 40;
+                EmployeePicker.TextSize = 16;
+                EmployeePicker.ShowBorder = true;
+                EmployeePicker.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
+
+        private void Emp_select(object sender, EventArgs e)
+        {
+            var selected = (TestClass)EmployeePicker.SelectedItem;
+            var x = selected.Code;
+            Ecode = x;
+            var y = selected.Value;
+            EmpID = y;
+            NameEntry.Text = "";
+            callName();
+        }
+
+        private async void callName()
+        {
+            try
+            {
+                string url = BaseLink + "/api/ServiceTypeAndCategory/GetEmpName?EmpCode=" + Ecode;
+                var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
+                var x = data.ToArray();
+                var y = x[0].Text;
+                NameEntry.Text = y;
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
+
+        async void CallUOM()
+        {
+            try
+            {
+                string Url = BaseLink + "/api/ServiceTypeAndCategory/GetList?Service=" + Service;
+                var data = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<EmployeeServices>>();
+                string valx = "";
+                foreach (EmployeeServices emp in data)
+                {
+                    valx = emp.UOM;
+                }
+                UOMPicker.Text = valx.ToString();
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
+
+   
+        private void CheckBox_StateChanged(object sender, StateChangedEventArgs e)
+        {
+            if (e.IsChecked.HasValue && e.IsChecked.Value)
+            {
+                chrg = "true";
+            }
+            else if (e.IsChecked.HasValue && !e.IsChecked.Value)
+            {
+                chrg = "false";
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", "It is required to add Particulars now !", "OK");
+                });
+            }
+        }
+
+        private async void BtnClick(object sender, EventArgs e)
+        {
+            if (EmpID != null && Qnty != null && chrg != null)
+            {
+                DataToSave[0].EmployeeId = EmpID;
+                DataToSave[0].Particulars = PrtVal;
+                DataToSave[0].Chargeable = chrg;
+                DataToSave[0].IsProcessed = "true";
+                DataToSave[0].From = "0";
+                DataToSave[0].To = "0";
+                DataToSave[0].Quantity = Qnty.ToString();
+                DataToSave[0].Amount = "0";
+
+                if (chrg.Equals("false") && PrtVal.Equals(""))
+                {
+                    Device.BeginInvokeOnMainThread(() =>
+                    {
+                        DisplayAlert("Alert", "You have to add Particulars !", "OK");
+                    });
+                }
+
+                else
+                {
+                    try
+                    {
+                        var current = Connectivity.NetworkAccess;
+
+                        if (current == NetworkAccess.Internet)
+                        {
+
+                            string url = BaseLink + "/api/EmployeeData/Create";
+                            var client = new HttpClient();
+                            client.BaseAddress = new Uri(url);
+                            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
+
+                            StringContent content = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
+                            HttpResponseMessage response = await client.PostAsync(url, content);
+
+                            var result = await response.Content.ReadAsStringAsync();
+                            var MasterId = JsonConvert.DeserializeObject(result);
+                            if (MasterId != null)
+                            {
+                                await Navigation.PushAsync(new ServicesDetailForm());
+                            }
+                            else
+                            {
+                                await DisplayAlert("Alert", "Something Wrong has Happened", "Ok");
+                            }
+                        }
+                        else
+                        {
+                            Device.BeginInvokeOnMainThread(() =>
+                            {
+                                DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
+                            });
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        await DisplayAlert("Alert", ex.Message, "Ok");
+                       
+                    }
+                }
+            }
+
+            else
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", "You have to choose required fields!", "OK");
+                });
+            }
+        }
+    }
+}

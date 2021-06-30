@@ -1,0 +1,223 @@
+﻿using EssentialUIKit.Models;
+using Newtonsoft.Json;
+using Plugin.Connectivity;
+using SQLite;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Text;
+using System.Threading.Tasks;
+using Xamarin.Essentials;
+using Xamarin.Forms;
+using Xamarin.Forms.Xaml;
+using ZXing.Mobile;
+
+namespace EssentialUIKit.Views
+{
+    [XamlCompilation(XamlCompilationOptions.Compile)]
+    public partial class DespatchDataForm : ContentPage
+    {
+        List<ItemScanChildData> DataToSave = new List<ItemScanChildData>();
+        public SQLiteConnection conn;
+        string User,PackingId, LotNo, PO,AvailQty, ProdCode, BaseLink; decimal TotalQty=0,count=0;
+
+        private ObservableCollection<ScanInfo> scanInfo;
+        public ObservableCollection<ScanInfo> ScanInfoCollection
+        {
+            get { return scanInfo; }
+            set { this.scanInfo = value; }
+        }
+
+        private void CheckConnection()
+        {
+            if (!CrossConnectivity.Current.IsConnected)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
+                });
+            }
+            else
+                return;
+        }
+
+        public DespatchDataForm(string PId,string Ln,string P,string Pc,string aqty)
+        {
+            InitializeComponent();
+            conn = DependencyService.Get<Isqlite>().GetConnection();
+
+            var seconds = TimeSpan.FromSeconds(1);
+            Device.StartTimer(seconds, () =>
+            {
+                CheckConnection();
+                return false;
+            });
+            LotNo = Ln;ProdCode = Pc;
+            PackingId = PId;PO = P; AvailQty = aqty;
+            scanInfo = new ObservableCollection<ScanInfo>();
+
+            var valuex = (from y in conn.Table<UserInfo>() select y.UserId).ToList();
+            User = valuex.SingleOrDefault();
+
+            var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
+            BaseLink = value.SingleOrDefault();
+
+        }
+        private async void Button_Clicked(object sender, EventArgs e)
+        {
+            try
+            {
+                var scanner = new MobileBarcodeScanner();
+
+                scanner.TopText = "Hold the camera up to the barcode\nAbout 6 inches away";
+                scanner.BottomText = "Wait for the barcode to automatically scan!";
+
+                //This will start scanning
+                ZXing.Result result = await scanner.Scan();
+
+                //Show the result returned.
+                HandleResult(result);
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
+
+
+        void HandleResult(ZXing.Result result)
+        {
+            if (result != null)
+            {
+                string data = result.Text;
+                LoadData(data);
+            }
+            else
+            {
+                DisplayAlert("", "No Barcode !!", "Ok");
+            }
+
+        }
+
+        void LoadData(string data)
+        {
+            sub.IsVisible = true;
+            dataGrid.IsVisible = true;
+            string PCode = data.Split('#')[0].ToString();
+            string Po = data.Split('#')[1].ToString();
+            string LNo = data.Split('#')[2].ToString();
+            string Refnumber = data.Split('#')[3].ToString();
+            string Netweight= data.Split('#')[5].ToString();
+
+            if(PO == Po && LotNo == LNo && ProdCode == PCode)
+            {
+                if (count == 1 || Convert.ToDecimal(AvailQty) <=0)
+                {
+                    Device.BeginInvokeOnMainThread(() =>
+                    {
+                        DisplayAlert("Alert", "Weight has exceeded PlannedQty.Now you can't scan more !!", "OK");
+                    });
+                }
+                else
+                {
+                    TotalQty += Convert.ToDecimal(Netweight);
+                    scanInfo.Add(new ScanInfo(PCode, Po, LNo, Refnumber));
+
+                    var scan = new ItemScanChildData();
+                    scan.ProductCode = PCode;
+                    scan.POId = Po;
+                    scan.RefNo = Refnumber;
+                    scan.NetWeight = Netweight;
+                    scan.GWeight = data.Split('#')[6].ToString();
+                    scan.PackedBy = data.Split('#')[7].ToString();
+                    scan.UpdatedBy = User;
+                    scan.PackingId = PackingId;
+                    DataToSave.Add(scan);
+                    if (TotalQty > Convert.ToDecimal(AvailQty))
+                    {
+                        count = 1;
+                    }
+                    dataGrid.ItemsSource = ScanInfoCollection;
+                }
+            }
+            else
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", "Please validate PO,LOT and ProductCode !!", "OK");
+                });
+            }
+          
+        }
+
+        private async void SfButton_Clicked(object sender, EventArgs e)
+        {
+            var current = Connectivity.NetworkAccess;
+
+            if (current == NetworkAccess.Internet)
+            {
+                try
+                {
+                    if (DataToSave.Count() > 0)
+                    {
+                        string urlx =BaseLink+ "/api/ItemScan/CreateDispatch";
+                        var clientx = new HttpClient();
+                        clientx.BaseAddress = new Uri(urlx);
+                        clientx.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
+                        StringContent contentx = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
+                        HttpResponseMessage responsex = await clientx.PostAsync(urlx, contentx);
+                        var resultx = await responsex.Content.ReadAsStringAsync();
+                        var Md = JsonConvert.DeserializeObject(resultx);
+                        if (Md.ToString() == "true")
+                        {
+                            DataToSave.Clear();
+                            scanInfo.Clear();
+                            dataGrid.IsVisible = false;
+                            sub.IsVisible = false;
+                            Device.BeginInvokeOnMainThread(() =>
+                            {
+                                DisplayAlert("Alert", "Saved Successfully !!", "OK");
+                            });
+                        }
+                        else
+                        {
+                            Device.BeginInvokeOnMainThread(() =>
+                            {
+                                DisplayAlert("Alert", Md.ToString(), "OK");
+                            });
+                        }
+                    }
+                    else
+                    {
+                        Device.BeginInvokeOnMainThread(() =>
+                        {
+                            DisplayAlert("Alert", "Please Add Data !! ", "OK");
+                        });
+                    }
+
+                }
+                catch (Exception ex)
+                {
+                    Device.BeginInvokeOnMainThread(() =>
+                    {
+                        DisplayAlert("Alert", ex.Message, "OK");
+                    });
+                }
+
+            }
+            else
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
+                });
+            }
+        }
+    }
+}

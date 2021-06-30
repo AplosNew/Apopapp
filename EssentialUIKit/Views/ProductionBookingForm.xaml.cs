@@ -1,0 +1,271 @@
+﻿using EssentialUIKit.Models;
+using Flurl.Http;
+using Plugin.Connectivity;
+using SQLite;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Text;
+using System.Threading.Tasks;
+using Xamarin.Essentials;
+
+using Xamarin.Forms;
+using Xamarin.Forms.Xaml;
+
+[assembly: Dependency(typeof(SQliteDroid))]
+namespace EssentialUIKit.Views
+{
+    [XamlCompilation(XamlCompilationOptions.Compile)]
+    public partial class ProductionBookingForm : ContentPage
+    {
+        public SQLiteConnection conn;
+        string PlantId, ProcessId, EntityId, ShiftId, productionLevel, UserInfo;
+        string BaseLink,produrl,Userid,sysadmin, ProcessName,shiftname,EntityName,Date;
+        public ProductionBookingForm()
+        {
+            InitializeComponent();
+            conn = DependencyService.Get<Isqlite>().GetConnection();
+            conn.CreateTable<EntityModel>();
+            conn.CreateTable<ProdLevelModel>();
+
+            var ID = (from y in conn.Table<ButtonHiderCounter>() select y.PlantId).ToList();
+            PlantId = ID.SingleOrDefault();
+
+            Date = DateTime.Now.ToString("yyyy-MM-dd");
+
+            var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
+            BaseLink = value.SingleOrDefault();
+
+            var valuex = (from y in conn.Table<UserInfo>() select y.UserId).ToList();
+            Userid = valuex.SingleOrDefault();
+
+            var valuey = (from y in conn.Table<UserInfo>() select y.IsSysAdmin).ToList();
+            sysadmin = valuey.SingleOrDefault();
+
+            var valuez = (from y in conn.Table<ButtonHiderCounter>() select y.PlantName).ToList();
+            string Pname = valuez.SingleOrDefault();
+
+            PlantLbl.Text = "Plant:- "+Pname;
+            produrl = "/api/ProductionSummary/";
+
+            var seconds = TimeSpan.FromSeconds(2);
+            Device.StartTimer(seconds, () =>
+            {
+                CheckConnection();
+                return false;
+            });
+            CallUserInfo();
+            Callshift();
+
+        }
+
+        async void CallUserInfo()
+        {
+            try
+            {
+                string Url = BaseLink + "/api/EmpUtility/GetUserId?UserId=" + Userid;
+                var data = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
+                var x = data.ToArray();
+                var y = x[0].Value;
+                UserInfo = y;
+                CallEntity(UserInfo);
+            }
+            catch (Exception e)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", e.Message, "OK");
+                });
+            }
+        }
+
+        private void CheckConnection()
+        {
+            if (!CrossConnectivity.Current.IsConnected)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
+                });
+
+            }
+            else
+                return;
+        }
+       
+        async void Callprocess()
+        {
+            try
+            {
+                string Url = BaseLink + produrl + "GetProcess?IsSysAdmin=" + sysadmin + "&userId=" + UserInfo + "&EntityId=" + EntityId;
+                var data = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
+                ProcessPicker.DataSource = data;
+                ProcessPicker.DisplayMemberPath = "Text";
+                ProcessPicker.SelectionChanged += Process_item_select;
+            }
+            catch(Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
+
+        async void Callshift()
+        {
+            try
+            {
+
+                string Url = BaseLink + produrl + "GetShiftGroupCbo?plantId=" + PlantId;
+                var data = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
+                ShiftPicker.DataSource = data;
+                ShiftPicker.DisplayMemberPath = "Text";
+                ShiftPicker.SelectionChanged += Shift_item_select;
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
+
+        async void CallEntity(string user)
+        {
+            try
+            {
+                string Url = BaseLink + produrl + "GetEntity?PlantId=" + PlantId + "&&userId=" + user + "&&IsSysAdmin=" + sysadmin;
+                var data = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
+                EntityPicker.DataSource = data;
+                EntityPicker.DisplayMemberPath = "UserName";
+                EntityPicker.SelectionChanged += Entity_item_select;
+            }
+            catch (Exception e)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", e.Message, "OK");
+                });
+            }
+        }
+
+        private void Entity_item_select(object sender, Syncfusion.XForms.ComboBox.SelectionChangedEventArgs e)
+        {
+            var selected = (MyClass)EntityPicker.SelectedItem;
+            EntityId = selected.Id;
+            EntityName = selected.UserName;
+            ProcessPicker.Text = "";
+            Callprocess();
+        }
+
+        private void Process_item_select(object sender, Syncfusion.XForms.ComboBox.SelectionChangedEventArgs e)
+        {
+            var selected = (MyClass)ProcessPicker.SelectedItem;
+            ProcessId = selected.Value;
+            ProcessName = selected.Text;
+            productionLevel = selected.ProductionBookingLevel;
+
+        }
+
+        private void Shift_item_select(object sender, Syncfusion.XForms.ComboBox.SelectionChangedEventArgs e)
+        {
+            var selected = (MyClass)ShiftPicker.SelectedItem;
+            ShiftId = selected.Value;
+            shiftname = selected.Text;
+
+        }
+
+        private void DateEntry_DateSelected(object sender, DateChangedEventArgs e)
+        {
+            Date = e.OldDate.ToString("yyyy-MM-dd");
+            Date = e.NewDate.ToString("yyyy-MM-dd");
+        }
+
+        private void InsertInDb()
+        {
+            EntityModel ent = new EntityModel();
+            EntityModel entx = new EntityModel();
+            ProdLevelModel pro = new ProdLevelModel();
+            ProdLevelModel prox = new ProdLevelModel();
+
+            var ID = (from y in conn.Table<EntityModel>() select y.Id).ToList();
+            var x = ID.Count();
+            var IDx = (from y in conn.Table<ProdLevelModel>() select y.Id).ToList();
+            var z = IDx.Count();
+            if (x == 1)
+            {
+                var val = ID.FirstOrDefault();
+                ent.entityid = EntityId;
+                ent.EntName = EntityName;
+                ent.Id = val;
+                ent.ProcessId = ProcessId;
+                ent.ProcessName = ProcessName;
+                ent.ShiftId = ShiftId;
+                ent.ProductionDate = Date;
+                ent.Shiftname = shiftname;
+                conn.Update(ent);
+            }
+
+            else
+            {
+                entx.entityid = EntityId;
+                entx.ShiftId = ShiftId;
+                entx.ProcessId = ProcessId;
+                entx.ProcessName = ProcessName;
+                entx.Shiftname = shiftname;
+                entx.ProductionDate = Date;
+                entx.EntName = EntityName;
+                conn.Insert(entx);
+            }
+
+            if (z == 1)
+            {
+                var val = IDx.FirstOrDefault();
+                pro.prodlevel = productionLevel;
+                pro.Id = val;
+                conn.Update(pro);
+            }
+            else
+            {
+                pro.prodlevel = productionLevel;
+                conn.Insert(pro);
+            }
+        }
+   
+        private async void Button_Click(object sender, EventArgs e)
+        {
+            var current = Connectivity.NetworkAccess;
+
+            if (current == NetworkAccess.Internet)
+            {
+
+                if (ProcessPicker.SelectedValue != null && EntityPicker.SelectedValue != null && ShiftPicker.SelectedValue != null)
+                {                            
+                    InsertInDb();
+                    await Navigation.PushAsync(new ProductionDetailsForm());
+                }
+
+                else
+                {
+                    Device.BeginInvokeOnMainThread(() =>
+                    {
+                        DisplayAlert("Alert", "You have to choose required fields", "OK");
+                    });
+                }
+
+            }
+
+            else
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
+                });
+            }
+        }
+    
+    }
+}

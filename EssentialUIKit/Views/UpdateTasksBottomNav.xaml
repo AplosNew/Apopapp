@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<TabbedPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:EssentialUIKit.Views"
+             x:Class="EssentialUIKit.Views.UpdateTasksBottomNav"
+             xmlns:android="clr-namespace:Xamarin.Forms.PlatformConfiguration.AndroidSpecific;assembly=Xamarin.Forms.Core"
+             android:TabbedPage.ToolbarPlacement="Bottom"
+             android:TabbedPage.BarSelectedItemColor="{DynamicResource PrimaryColor}"
+             android:TabbedPage.BarItemColor="{DynamicResource Gray-600}"
+             BarBackgroundColor="White"
+             NavigationPage.HasNavigationBar="False">
+    <TabbedPage.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles7.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </TabbedPage.Resources>
+   
+    <local:UpdateTasksPage Title="Task">
+        <local:UpdateTasksPage.IconImageSource>
+            <FontImageSource FontFamily="{StaticResource FontIcons}"
+                                 Glyph="{StaticResource PhotosIcon}"
+                                 Size="16"/>
+        </local:UpdateTasksPage.IconImageSource>
+    </local:UpdateTasksPage>
+    <local:TaskCommentsPage Title="Comments">
+        <local:TaskCommentsPage.IconImageSource>
+            <FontImageSource FontFamily="{StaticResource FontIcons}"
+                                 Glyph="{StaticResource PhotosIcon}"
+                                 Size="16"/>
+        </local:TaskCommentsPage.IconImageSource>
+    </local:TaskCommentsPage>
+    <local:SubTasksPage Title="SubTasks">
+        <local:SubTasksPage.IconImageSource>
+            <FontImageSource FontFamily="{StaticResource FontIcons}"
+                                 Glyph="{StaticResource PhotosIcon}"
+                                 Size="16"/>
+        </local:SubTasksPage.IconImageSource>
+    </local:SubTasksPage>
+   
+</TabbedPage>

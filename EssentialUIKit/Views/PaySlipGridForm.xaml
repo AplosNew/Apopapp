@@ -1,0 +1,157 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="EssentialUIKit.Views.PaySlipGridForm"
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:ListCollection="clr-namespace:System.Collections.Generic;assembly=netstandard"
+    xmlns:border="clr-namespace:Syncfusion.XForms.Border;assembly=Syncfusion.Core.XForms"
+    xmlns:buttons="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"
+    xmlns:combobox="clr-namespace:Syncfusion.XForms.ComboBox;assembly=Syncfusion.SfComboBox.XForms"
+    xmlns:controls="clr-namespace:EssentialUIKit.Controls"
+    xmlns:converter="clr-namespace:EssentialUIKit.Converters"
+    xmlns:model="clr-namespace:EssentialUIKit.Models"
+    xmlns:syncfusion="clr-namespace:Syncfusion.SfDataGrid.XForms;assembly=Syncfusion.SfDataGrid.XForms" 
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    BackgroundColor="{DynamicResource Gray-100}"
+    NavigationPage.HasNavigationBar="True">
+
+    <ContentPage.BindingContext>
+        <model:ItemScanData />
+    </ContentPage.BindingContext>
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converter:BooleanToColorConverter x:Key="ColorConverter" />
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
+
+                <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Auto" x:Name="dataGrid3" IsVisible="false" 
+                                 AutoGenerateColumns="False" ScrollingMode="Pixel" >
+
+                    <syncfusion:SfDataGrid.GridStyle>
+                        <syncfusion:DefaultStyle AlternatingRowColor="LightBlue"/>
+                    </syncfusion:SfDataGrid.GridStyle>
+
+                    <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
+                      
+                        <syncfusion:GridTextColumn HeaderText="Profile" 
+                                   MappingName="Info" />
+                        <syncfusion:GridTextColumn HeaderText="Value" 
+                              ColumnSizer="Star"   MappingName="Value" />
+                        <syncfusion:GridTextColumn HeaderText="Total Pay" 
+                                   MappingName="Salary" />
+                        <syncfusion:GridTextColumn HeaderText="Value" 
+                                   MappingName="Val" />
+                        
+                    </syncfusion:SfDataGrid.Columns>
+
+                </syncfusion:SfDataGrid>
+
+                <Label x:Name="Label3" IsVisible="false" Text="- - - - - - - - - - - - - - - - - - - - - -" FontSize="25"/>
+
+
+                <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Star" x:Name="dataGrid2" 
+                                       IsVisible="false" 
+                                 AutoGenerateColumns="False" ScrollingMode="Pixel" >
+
+                    <syncfusion:SfDataGrid.GridStyle>
+                        <syncfusion:DefaultStyle AlternatingRowColor="LightBlue"/>
+                    </syncfusion:SfDataGrid.GridStyle>
+
+                    <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
+                      
+                        <syncfusion:GridTextColumn HeaderText="WorkDays" 
+                                   MappingName="WorkDays" />
+                        <syncfusion:GridTextColumn HeaderText="Value" 
+                                   MappingName="WorkValue" />
+
+                    </syncfusion:SfDataGrid.Columns>
+
+                </syncfusion:SfDataGrid>
+
+                <Label x:Name="Label2" IsVisible="false" Text="- - - - - - - - - - - - - - - - - - - - - -" FontSize="25"/>
+
+                <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Star" x:Name="dataGrid4" 
+                                       IsVisible="false" 
+                                 AutoGenerateColumns="False" ScrollingMode="Pixel" >
+
+                    <syncfusion:SfDataGrid.GridStyle>
+                        <syncfusion:DefaultStyle AlternatingRowColor="LightBlue"/>
+                    </syncfusion:SfDataGrid.GridStyle>
+
+                    <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
+
+                        <syncfusion:GridTextColumn HeaderText="Leave Info" 
+                                   MappingName="Leave" />
+                        <syncfusion:GridTextColumn HeaderText="Value" 
+                                   MappingName="Value" />
+
+                    </syncfusion:SfDataGrid.Columns>
+
+                </syncfusion:SfDataGrid>
+               
+                <Label x:Name="Label4" IsVisible="false" Text="- - - - - - - - - - - - - - - - - - - - - -" FontSize="25"/>
+
+
+                <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Star" x:Name="dataGrid" IsVisible="false" 
+                                 AutoGenerateColumns="False" ScrollingMode="Pixel" >
+
+                        <syncfusion:SfDataGrid.GridStyle>
+                        <syncfusion:DefaultStyle AlternatingRowColor="LightBlue"/>
+                        </syncfusion:SfDataGrid.GridStyle>
+
+                        <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
+                        <syncfusion:GridTextColumn ColumnSizer="Auto" HeaderText="Earned Heads" 
+                                   MappingName="EarnedHead" />
+                        <syncfusion:GridTextColumn HeaderText="Act Value" 
+                                   MappingName="ActualValue" />
+                            <syncfusion:GridTextColumn HeaderText="Pay Value" MappingName="PayValue" />
+
+                        </syncfusion:SfDataGrid.Columns>
+
+                    </syncfusion:SfDataGrid>
+                
+                <Label x:Name="Label1" IsVisible="false" Text="- - - - - - - - - - - - - - - - - - - - - -" FontSize="25"/>
+
+                
+                <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Star" x:Name="dataGrid1" IsVisible="false" 
+                                 AutoGenerateColumns="False" ScrollingMode="Pixel" >
+
+                    <syncfusion:SfDataGrid.GridStyle>
+                        <syncfusion:DefaultStyle AlternatingRowColor="LightBlue"/>
+                    </syncfusion:SfDataGrid.GridStyle>
+
+                    <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
+                        <syncfusion:GridTextColumn ColumnSizer="Auto" HeaderText="Deduction Heads" 
+                                   MappingName="DeductedHead" />
+                        <syncfusion:GridTextColumn HeaderText="Act Value" 
+                                   MappingName="ActualValue" />
+                        <syncfusion:GridTextColumn HeaderText="Pay Value" MappingName="PayValue" />
+
+                    </syncfusion:SfDataGrid.Columns>
+
+                </syncfusion:SfDataGrid>
+
+                
+
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+
+    <NavigationPage.TitleView>
+
+        <Label
+                            FontFamily="{StaticResource Montserrat-Bold}"
+                            FontSize="16"
+                            Style="{StaticResource HeaderLabelStyle}"
+                            Text="Pay Slip" HorizontalOptions="Start"/>
+
+    </NavigationPage.TitleView>
+</ContentPage>

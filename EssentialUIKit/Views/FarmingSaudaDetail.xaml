@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:cards="clr-namespace:Syncfusion.XForms.Cards;assembly=Syncfusion.Cards.XForms"
+             xmlns:controls="clr-namespace:EssentialUIKit.Controls"
+             xmlns:buttons="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"
+             xmlns:ListView="clr-namespace:Syncfusion.ListView.XForms;assembly=Syncfusion.SfListView.XForms"
+             xmlns:ViewModel="clr-namespace:EssentialUIKit.ViewModels"
+             xmlns:gradient="clr-namespace:Syncfusion.XForms.Graphics;assembly=Syncfusion.Core.XForms"
+             x:Class="EssentialUIKit.Views.FarmingSaudaDetail"
+             BackgroundColor="{DynamicResource Gray-100} "
+             NavigationPage.HasNavigationBar="true">
+
+    <ContentPage.BindingContext>
+        <ViewModel:SaudaBookingDetailViewmodel/>
+    </ContentPage.BindingContext>
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles4.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+        <Grid RowSpacing="0" ColumnSpacing="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!--  ListView displaying saved cards  -->
+            <ListView:SfListView x:Name="myCards" AutoFitMode="Height" IsScrollBarVisible="False" ItemSpacing="16,24,16,0" 
+                                 SelectionGesture="Tap" SelectionBackgroundColor="Transparent" 
+                                 SelectionMode="Single" AllowSwiping="True" TapCommandParameter="{Binding SaudaDetails}"
+                               ItemTapped="MyCards_tapped" ItemsSource="{Binding SaudaDetails}">
+                <ListView:SfListView.ItemTemplate>
+                    <DataTemplate>
+                        <cards:SfCardView CornerRadius="4" HasShadow="True" HeightRequest="182" WidthRequest="325" 
+                                              HorizontalOptions="CenterAndExpand">
+                            <cards:SfCardView.Content>
+                                <Grid>
+                                    <gradient:SfGradientView>
+                                        <gradient:SfGradientView.BackgroundBrush>
+                                            <gradient:SfLinearGradientBrush>
+                                                <gradient:SfLinearGradientBrush.GradientStops>
+                                                    <gradient:SfGradientStop Color="{Binding BackgroundGradientStart}" 
+                                                       Offset="0.0"/>
+                                                    <gradient:SfGradientStop Color="{Binding BackgroundGradientEnd}" 
+                                                       Offset="1.0"/>
+                                                </gradient:SfLinearGradientBrush.GradientStops>
+                                            </gradient:SfLinearGradientBrush>
+                                        </gradient:SfGradientView.BackgroundBrush>
+                                    </gradient:SfGradientView>
+
+                                    <Grid RowSpacing="11" Margin="16,20" >
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+
+                                        <Grid Grid.Row="0" Grid.ColumnSpan="4">
+
+
+                                            <StackLayout Grid.Column="0" Spacing="0" >
+                                                <Label Text="{Binding Crop}" Style="{StaticResource CardLabel}" HorizontalOptions="StartAndExpand" />
+                                            </StackLayout>
+                                        </Grid>
+                                        <Grid Grid.Row="1" Grid.ColumnSpan="4">
+
+                                            <StackLayout Grid.Column="0" Spacing="0" >
+                                                <Label Text="{Binding CropType}" Style="{StaticResource CardLabel}" HorizontalOptions="StartAndExpand" />
+                                            </StackLayout>
+                                        </Grid>
+                                        <Grid Grid.Row="2" Grid.ColumnSpan="4">
+
+                                            <StackLayout Grid.Column="0" Spacing="0" >
+                                                <Label Text="{Binding TargetRate}" Style="{StaticResource CardLabel}" HorizontalOptions="StartAndExpand" />
+                                            </StackLayout>
+                                        </Grid>
+
+                                        <Grid Grid.Row="3" Grid.ColumnSpan="4">
+
+                                            <StackLayout Grid.Column="0" Spacing="0" >
+                                                <Label Text="{Binding BalanceBook}" Style="{StaticResource CardLabel}" HorizontalOptions="StartAndExpand" />
+                                            </StackLayout>
+                                        </Grid>
+                                        <Grid Grid.Row="4" Grid.ColumnSpan="4">
+
+                                            <StackLayout Grid.Column="0" Spacing="0" >
+                                                <Label Text="{Binding BalancePurchase}" Style="{StaticResource CardLabel}" HorizontalOptions="StartAndExpand" />
+                                            </StackLayout>
+                                        </Grid>
+
+                                    </Grid>
+                                </Grid>
+                            </cards:SfCardView.Content>
+                        </cards:SfCardView>
+                    </DataTemplate>
+                </ListView:SfListView.ItemTemplate>
+            </ListView:SfListView>
+           
+        </Grid>
+    </ContentPage.Content>
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Name="iconexample" Icon="home.png" Priority="0" Order="Primary" 
+                     Activated="Iconexample_Activated" />
+    </ContentPage.ToolbarItems>
+    <NavigationPage.TitleView >
+
+        <Label 
+                            FontFamily="{StaticResource Montserrat-Bold}"
+                            FontSize="17" Text="Sauda Details"
+                            Style="{StaticResource HeaderLabelStyle}"
+                            x:Name="lbl" HorizontalOptions="Start"/>
+
+    </NavigationPage.TitleView>
+</ContentPage>
+    

@@ -1,0 +1,125 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:border="clr-namespace:Syncfusion.XForms.Border;assembly=Syncfusion.Core.XForms"
+             xmlns:cards="clr-namespace:Syncfusion.XForms.Cards;assembly=Syncfusion.Cards.XForms"
+             xmlns:controls="clr-namespace:EssentialUIKit.Controls"
+             xmlns:combobox="clr-namespace:Syncfusion.XForms.ComboBox;assembly=Syncfusion.SfComboBox.XForms"
+             xmlns:buttons="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"
+             xmlns:ListView="clr-namespace:Syncfusion.ListView.XForms;assembly=Syncfusion.SfListView.XForms"
+             xmlns:ViewModel="clr-namespace:EssentialUIKit.ViewModels"
+             xmlns:gradient="clr-namespace:Syncfusion.XForms.Graphics;assembly=Syncfusion.Core.XForms"
+             x:Class="EssentialUIKit.Views.TasksDetailPage"
+             BackgroundColor="{DynamicResource Gray-100} "
+             NavigationPage.HasNavigationBar="true">
+
+    <ContentPage.BindingContext>
+        <ViewModel:TaskDetailsViewModel/>
+    </ContentPage.BindingContext>
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles4.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+        <Grid RowSpacing="0" ColumnSpacing="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!--  ListView displaying saved cards  -->
+            <ListView:SfListView x:Name="myCards" AutoFitMode="Height" IsScrollBarVisible="False" ItemSpacing="16,24,16,0" 
+                                 SelectionGesture="Tap" SelectionBackgroundColor="Transparent" 
+                                 SelectionMode="Single" AllowSwiping="True" ItemTapped="MyCards_tapped"
+                                 ItemsSource="{Binding TskDetails}" TapCommandParameter="{Binding TskDetails}">
+                <ListView:SfListView.ItemTemplate>
+                    <DataTemplate>
+                        <cards:SfCardView CornerRadius="4" HasShadow="True" HeightRequest="160" WidthRequest="350" 
+                                              HorizontalOptions="CenterAndExpand">
+                            <cards:SfCardView.Content>
+                                <Grid>
+                                    <gradient:SfGradientView>
+                                        <gradient:SfGradientView.BackgroundBrush>
+                                            <gradient:SfLinearGradientBrush>
+                                                <gradient:SfLinearGradientBrush.GradientStops>
+                                                    <gradient:SfGradientStop Color="{Binding BackgroundGradientStart}" 
+                                                       Offset="0.0"/>
+                                                    <gradient:SfGradientStop Color="{Binding BackgroundGradientEnd}" 
+                                                       Offset="1.0"/>
+                                                </gradient:SfLinearGradientBrush.GradientStops>
+                                            </gradient:SfLinearGradientBrush>
+                                        </gradient:SfGradientView.BackgroundBrush>
+                                    </gradient:SfGradientView>
+
+                                    <Grid RowSpacing="12" Margin="12,16" >
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+
+                                        </Grid.RowDefinitions>
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+
+                                        </Grid.ColumnDefinitions>
+
+
+                                        <Grid Grid.Row="0" Grid.ColumnSpan="4">
+
+                                            <StackLayout Grid.Column="0" Spacing="0" Grid.ColumnSpan="4" >
+                                                <Label Text="{Binding TaskType}" HorizontalOptions="Start" Style="{StaticResource CardLabel}" />
+                                            </StackLayout>
+                                        </Grid>
+
+                                        <Grid Grid.Row="3" Grid.ColumnSpan="5">
+
+                                            <StackLayout Grid.Column="0" Spacing="0" Grid.ColumnSpan="5">
+                                                <Label Text="{Binding  TaskDescription}" HorizontalOptions="Start" Style="{StaticResource CardLabel}" />
+                                            </StackLayout>
+                                        </Grid>
+
+                                        <Grid Grid.Row="1" Grid.ColumnSpan="5">
+
+                                            <StackLayout Grid.Column="0" Spacing="0" Grid.ColumnSpan="4" >
+                                                <Label Text="{Binding CurrentStatus}" HorizontalOptions="Start" Style="{StaticResource CardLabel}" />
+                                            </StackLayout >
+                                           
+                                        </Grid>
+
+                                        <Grid Grid.Row="2" Grid.ColumnSpan="4">
+
+                                            <StackLayout Grid.Column="0" Spacing="0" Grid.ColumnSpan="4">
+                                                <Label Text="{Binding  DueDate}" HorizontalOptions="Start" Style="{StaticResource CardLabel}" />
+                                            </StackLayout>
+                                        </Grid>
+                                    
+                                    </Grid>
+                                </Grid>
+                            </cards:SfCardView.Content>
+                        </cards:SfCardView>
+                    </DataTemplate>
+                </ListView:SfListView.ItemTemplate>
+            </ListView:SfListView>
+
+        </Grid>
+    </ContentPage.Content>
+
+    <NavigationPage.TitleView >
+
+        <Label 
+                            FontFamily="{StaticResource Montserrat-Bold}"
+                            FontSize="16" Style="{StaticResource HeaderLabelStyle}"
+                            x:Name="lbl" HorizontalOptions="StartAndExpand"/>
+
+    </NavigationPage.TitleView>
+</ContentPage>

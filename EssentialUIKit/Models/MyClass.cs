@@ -1,0 +1,78 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace EssentialUIKit.Models
+{
+    public class MyClass
+    {
+        public string Value { get; set; }
+        public string LotNo { get; set; }
+        public string Date { get; set; }
+        public string IsLocked { get; set; }
+        public string AvailQty { get; set; }
+        public string EmpId { get; set; }
+        public string PackingLineItemId { get; set; }
+        public string SOId { get; set; }
+        public string Ecode { get; set; }
+        public string Status { get; set; }
+        public string Category { get; set; }
+        public string IsOTEntitled { get; set; }
+        public decimal OTHour { get; set; }
+        public string Timings { get; set; }
+        public string PlantName { get; set; }
+        public string ShiftId { get; set; }
+        public string EmploymentType { get; set; }
+        public string color { get; set; }
+        public string EmpType { get; set; }
+        public string OutTime { get; set; }
+        public string SystemId { get; set; }
+        public string PlanQty { get; set; }
+        public string EmployeeGroupSystemID { get; set; }
+        public string Name { get; set; }
+        public string BudgetCodeId { get; set; }
+        public string PlantId { get; set; }
+        public string Id { get; set; }
+        public string Department { get; set; }
+        public string BudgetCode { get; set; }
+        public string EmployeeCode { get; set; }
+        public string EmpName { get; set; }
+        public string Designation { get; set; }
+        public string DesignationId { get; set; }
+        public string LegalDesignationId { get; set; }
+        public string Text { get; set; }
+        public string InTime { get; set; }
+        public bool IsReceived { get; set; }
+        public string Shift { get; set; }
+        public string DayStatus { get; set; }
+        public string UserName { get; set; }
+        public string CommentText { get; set; }
+        public string CreatedTime { get; set; }
+        public string ProductionBookingLevel { get; set; }
+        public string MaterialMasterId { get; set; }
+        public string ArticleId { get; set; }
+        public string SalesOrderId { get; set; }
+        public string Buyer { get; set; }
+        public string Time { get; set; }
+        public string Message { get; set; }
+        public string BuyerOrder { get; set; }
+        public string OwnOrder { get; set; }
+        public string SkillId { get; set; }
+        public string EmployeeName { get; set; }
+        public string OperationMasterId { get; set; }
+        public string ProductionOrderId { get; set; }
+        public string Code { get; set; }
+        public string EmployeeId { get; set; }
+        public string TaskType { get; set; }
+        public string NoOfTasks { get; set; }
+        public string In { get; set; }
+        public string Out { get; set; }
+    }
+    public class TestClass
+    {
+        public string Code { get; set; }
+        public string Value { get; set; }
+        public string Text { get; set; }
+    }
+
+}

@@ -1,0 +1,145 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="EssentialUIKit.Views.EmpWiseProdDescpForm"
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:border="clr-namespace:Syncfusion.XForms.Border;assembly=Syncfusion.Core.XForms"
+    xmlns:control="clr-namespace:EssentialUIKit.Controls"
+    xmlns:converter="clr-namespace:EssentialUIKit.Converters"
+    xmlns:helper="clr-namespace:EssentialUIKit.Helpers"
+    xmlns:viewModel="clr-namespace:EssentialUIKit.ViewModels"
+    BackgroundColor="{DynamicResource Gray-100}"
+    NavigationPage.HasNavigationBar="True">
+
+    <ContentPage.BindingContext>
+        <viewModel:EmpWiseDescpViewModel/>
+    </ContentPage.BindingContext>
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converter:BooleanToColorConverter x:Key="BooleanToColorConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+
+        <ScrollView>
+
+            <StackLayout
+                x:Name="EmpDescp"
+                Padding="16"
+                BindableLayout.ItemsSource="{Binding EmpDescp}"
+                Spacing="16">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <control:CustomShadowFrame 
+                            Margin="0"
+                            Padding="0"
+                            BackgroundColor="{DynamicResource Gray-White}"
+                            BorderColor="{DynamicResource Gray-White}"
+                            CornerRadius="4"
+                            HasShadow="True"
+                            HeightRequest="140">
+                            <control:CustomShadowFrame.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Path=BindingContext.MyCommand, Source={x:Reference EmpDescp}}" CommandParameter="{Binding .}" />
+                            </control:CustomShadowFrame.GestureRecognizers>
+
+                            <Grid ColumnSpacing="0" RowSpacing="0">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+
+                                <StackLayout
+                                    Grid.Row="0"
+                                    Grid.Column="1"
+                                    Padding="4"
+                                    helper:RTLHelper.Margin="0,16,16,4"
+                                    Orientation="Horizontal"
+                                    Spacing="0">
+                                    <Label
+                                        FontFamily="{StaticResource Montserrat-SemiBold}"
+                                        FontSize="13.5"
+                                        HorizontalOptions="StartAndExpand"
+                                        Text="{Binding Buyer}"
+                                        TextColor="{DynamicResource Gray-900}" />
+
+                                    <Label
+                                        FontFamily="{StaticResource Montserrat-SemiBold}"
+                                        FontSize="13.5"
+                                        HorizontalOptions="End"
+                                        HorizontalTextAlignment="End"
+                                        Text="{Binding Quantity}"
+                                        TextColor="{DynamicResource Gray-900}" />
+                                </StackLayout>
+
+                                <StackLayout
+                                    Grid.Row="1"
+                                    Grid.Column="1"
+                                    Padding="4"
+                                    helper:RTLHelper.Margin="0,0,16,0"
+                                    Orientation="Horizontal"
+                                    Spacing="0">
+                                    <Label
+                                        FontFamily="{StaticResource Montserrat-SemiBold}"
+                                        FontSize="13.5"
+                                        HorizontalOptions="StartAndExpand"
+                                        Text="{Binding Employee}"
+                                        TextColor="{DynamicResource Gray-900}" 
+                                        />
+
+                                    <Label
+                                        FontFamily="{StaticResource Montserrat-SemiBold}"
+                                        FontSize="13.5"
+                                        HorizontalOptions="EndAndExpand"
+                                        HorizontalTextAlignment="End"
+                                        Text="{Binding Time}"
+                                        TextColor="{DynamicResource Gray-900}" />
+                                </StackLayout>
+
+                                <StackLayout
+                                    Grid.Row="2"
+                                    Grid.Column="1"
+                                    Padding="4"
+                                    helper:RTLHelper.Margin="0,0,16,0"
+                                    Orientation="Horizontal"
+                                    Spacing="0">
+                                    <Label
+                                        FontFamily="{StaticResource Montserrat-SemiBold}"
+                                        FontSize="13.5"
+                                        HorizontalOptions="StartAndExpand"
+                                        Text="{Binding  POId}"
+                                        TextColor="{DynamicResource Gray-900}" />
+
+
+                                    <!--<Label
+                                        FontFamily="{StaticResource Montserrat-SemiBold}"
+                                        FontSize="13.5"
+                                        HorizontalOptions="End"
+                                        HorizontalTextAlignment="End"
+                                        Text="{Binding SOId}"
+                                        TextColor="{DynamicResource Gray-900}" />-->
+                                </StackLayout>
+                            </Grid>
+                        </control:CustomShadowFrame>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </StackLayout>
+        </ScrollView>
+
+    </ContentPage.Content>
+    <NavigationPage.TitleView>
+
+        <Label                         
+                            FontSize="17" IsVisible="false"
+                            TextColor="{DynamicResource Gray-Black}"
+                            x:Name="lbl" HorizontalOptions="Start"/>
+
+    </NavigationPage.TitleView>
+
+</ContentPage>
