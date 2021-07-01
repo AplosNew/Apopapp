@@ -152,19 +152,19 @@ namespace EssentialUIKit.Views
             var x = e.ItemData as HomePageModel;
             if (PlantId != null)
             {
-                switch (x.EmployeeName)
+                switch (x.EmployeeName) 
                 {
                     case "Production Form":
                         await Navigation.PushAsync(new ProductionBookingForm());
                         break;
 
-                    case "Inspection Form":
-                        await Navigation.PushAsync(new InspectionDetailsForm());
-                        break;
+                    //case "Inspection Form":
+                    //    await Navigation.PushAsync(new InspectionDetailsForm());
+                    //    break;
 
-                    case "Rejection Form":
-                        await Navigation.PushAsync(new RejectionDetailsForm());
-                        break;
+                    //case "Rejection Form":
+                    //    await Navigation.PushAsync(new RejectionDetailsForm());
+                    //    break;
                   
                     case "Order Control Status":
                        await Navigation.PushAsync(new OrderControlStatusPage());
