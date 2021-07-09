@@ -1,5 +1,4 @@
 ﻿using EssentialUIKit.Models;
-using Honeywell.AIDC.CrossPlatform;
 using Newtonsoft.Json;
 using Plugin.Connectivity;
 using SQLite;

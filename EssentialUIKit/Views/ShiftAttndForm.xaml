@@ -142,11 +142,11 @@
                         FontFamily="{StaticResource Montserrat-Medium}"
                         Margin="0,24,0,4"
                         HeightRequest="18"
-                        FontSize="12" 
-                        Text="Status *"
+                        FontSize="12" x:Name="statuslbl"
+                        Text="Status" IsVisible="false"
                         TextColor="{DynamicResource Gray-800}" />
 
-                <border:SfBorder
+                <border:SfBorder x:Name="statusborder" IsVisible="false"
                         BorderColor="{Binding Source={x:Reference StatusPicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
                         Style="{StaticResource BusinessFormBorderStyle}">
                     <combobox:SfComboBox
@@ -186,10 +186,10 @@
                         Margin="0,24,0,4"
                         HeightRequest="18" Grid.Row="0"
                         FontSize="12" x:Name="intimelbl"
-                        Text="InTime "
+                        Text="InTime " IsVisible="false"
                         TextColor="{DynamicResource Gray-800}" />
 
-                    <border:SfBorder x:Name="border1"  Grid.Row="1" BorderColor="{Binding Source={x:Reference InDateEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                    <border:SfBorder x:Name="border1" IsVisible="false" Grid.Row="1" BorderColor="{Binding Source={x:Reference InDateEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
                                  Style="{StaticResource BusinessFormBorderStyle}">
 
                         <DatePicker x:Name="InDateEntry" 
@@ -197,7 +197,7 @@
                                DateSelected="InDateEntry_DateSelected" />
                     </border:SfBorder>
 
-                    <border:SfBorder x:Name="border2" Grid.Row="2" BorderColor="{Binding Source={x:Reference InTimeEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                    <border:SfBorder x:Name="border2" IsVisible="false" Grid.Row="2" BorderColor="{Binding Source={x:Reference InTimeEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
                                  Style="{StaticResource BusinessFormBorderStyle}">
 
                         <TimePicker x:Name="InTimeEntry" 
@@ -206,7 +206,7 @@
                     </border:SfBorder>
                
                 <!-- OutTime -->
-                <Label Grid.Row="3"
+                    <Label Grid.Row="3" IsVisible="false"
                         FontFamily="{StaticResource Montserrat-Medium}"
                         Margin="0,24,0,4"
                         HeightRequest="18" 
@@ -214,18 +214,18 @@
                         Text="OutTime "
                         TextColor="{DynamicResource Gray-800}" />
 
-                    <border:SfBorder x:Name="border3"  Grid.Row="4" BorderColor="{Binding Source={x:Reference OutDateEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                    <border:SfBorder x:Name="border3" IsVisible="false" Grid.Row="4" BorderColor="{Binding Source={x:Reference OutDateEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
                                  Style="{StaticResource BusinessFormBorderStyle}">
 
                         <DatePicker x:Name="OutDateEntry" 
                                  Format="yyyy-MMM-dd" FontSize="16"                                 
                                DateSelected="OutDateEntry_DateSelected" />
                     </border:SfBorder>
-                    
-                    <border:SfBorder x:Name="border4" Grid.Row="5"  BorderColor="{Binding Source={x:Reference OutTimeEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+
+                    <border:SfBorder x:Name="border4" Grid.Row="5" IsVisible="false"  BorderColor="{Binding Source={x:Reference OutTimeEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
                                  Style="{StaticResource BusinessFormBorderStyle}">
 
-                    <TimePicker x:Name="OutTimeEntry" 
+                        <TimePicker x:Name="OutTimeEntry" 
                                 FontSize="16" Format="hh:mm" />
 
                 </border:SfBorder>

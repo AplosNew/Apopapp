@@ -6,6 +6,7 @@ using Android.Runtime;
 using Android.Support.Design.Widget;
 using Android.Util;
 using Android.Views;
+using Com.Honeywell.Aidc;
 using System;
 using Xamarin.Forms;
 using Xamarin.Forms.PlatformConfiguration.AndroidSpecific;
@@ -19,7 +20,12 @@ namespace EssentialUIKit.Droid
     {
         const int RequestLocationId = 0;
         const int RequestCamera = 101;
-       
+
+		private BarcodeReader mSelectedReader { get; set; }
+		public string scannedData { get; set; }
+		private bool mSoftOneShotScanStarted = false;
+
+
         readonly string[] LocationPermissions =
         {
             Manifest.Permission.AccessCoarseLocation,

@@ -40,15 +40,9 @@ namespace EssentialUIKit.Views
                 return false;
             });
 
-            DateEntry.MinimumDate = DateTime.Now.AddHours(24);
-            OutDateEntry.MinimumDate = DateTime.Now.AddHours(24);
-            InDateEntry.MinimumDate = DateTime.Now.AddHours(24);
-            
-            Date = DateTime.Now.AddHours(24).ToString("yyyy-MM-dd");
-            OutDate = DateTime.Now.AddHours(24).ToString("yyyy-MM-dd");
-            InDate = DateTime.Now.AddHours(24).ToString("yyyy-MM-dd");
-            
-            
+            DateEntry.MinimumDate = DateTime.Now;           
+            Date = DateTime.Now.ToString("yyyy-MM-dd");
+                       
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = value.SingleOrDefault();
             var valuex = (from y in conn.Table<EmpUserInfo>() select y.UserId).ToList();
@@ -79,8 +73,7 @@ namespace EssentialUIKit.Views
         }
 
         void Function()
-        {
-            //CompareDates();
+        {            
             callEmpId();
             Callshift();
             StatusPicker.SelectionChanged += status_select;
@@ -90,37 +83,45 @@ namespace EssentialUIKit.Views
         {
             Date = e.OldDate.ToString("yyyy-MM-dd");
             Date = e.NewDate.ToString("yyyy-MM-dd");
-            //CompareDates();
+            CompareDates();
         }
 
-        //void CompareDates()
-        //{
-        //    int result = DateTime.Compare(Convert.ToDateTime(Date), Convert.ToDateTime(DateTime.Now.ToShortDateString()));
-        //    if(result>0)
-        //    {
-        //        intimelbl.IsVisible = false;
-        //        border1.IsVisible = false;
-        //        border2.IsVisible = false;
-        //        border3.IsVisible = false;
-        //        border4.IsVisible = false;
-        //        Outlbl.IsVisible = false;
-               
-               
-        //        visible = 1;
-        //    }
-        //    else
-        //    {
-        //        intimelbl.IsVisible = true;
-        //        border1.IsVisible = true;
-        //        border2.IsVisible = true;
-        //        border3.IsVisible = true;
-        //        border4.IsVisible = true;
-        //        Outlbl.IsVisible = true;
-               
-        //        visible = 0;
-        //    }
-        //}
-        
+
+        void CompareDates()
+        {
+            int result = DateTime.Compare(Convert.ToDateTime(Date), Convert.ToDateTime(DateTime.Now.ToShortDateString()));
+            if (result > 0)
+            {
+                intimelbl.IsVisible = true;
+                border1.IsVisible = true;
+                border2.IsVisible = true;
+                border3.IsVisible = true;
+                border4.IsVisible = true;
+                Outlbl.IsVisible = true;
+
+                OutDate = Date;
+                InDate = Date;
+
+                OutDateEntry.Date = Convert.ToDateTime(Convert.ToDateTime(Date).ToString("yyyy-MM-dd"));
+                InDateEntry.Date = Convert.ToDateTime(Convert.ToDateTime(Date).ToString("yyyy-MM-dd"));
+
+                statusborder.IsVisible = true;
+                statuslbl.IsVisible = true;
+
+            }
+            else
+            {
+                intimelbl.IsVisible = false;
+                border1.IsVisible = false;
+                border2.IsVisible = false;
+                border3.IsVisible = false;
+                border4.IsVisible = false;
+                Outlbl.IsVisible = false;
+                statusborder.IsVisible = false;
+                statuslbl.IsVisible = false;
+            }
+        }
+
         private void InDateEntry_DateSelected(object sender, Xamarin.Forms.DateChangedEventArgs e)
         {
             InDate = e.OldDate.ToString("yyyy-MM-dd");
@@ -170,141 +171,10 @@ namespace EssentialUIKit.Views
                 namebd.IsVisible = true;
                 NameEntry.Text = EmpName;
             }
-            //  GetData();
+            
         }
 
-        async void GetData()
-        {
-            try
-            {
-                //string url = BaseLink + "/api/EmpUtility/GetShiftAttnd?EmpId=" + EmpId + "&Date=" + Date;
-                //var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
-                //if (data.Count() > 0)
-                //{
-                //    foreach (MyClass emp in data)
-                //    {
-                //        ShiftName = emp.Shift;
-                //        ShiftId = emp.ShiftId;
-                //        Status = emp.DayStatus;
-                //        OverStay = emp.OTHour;
-                //        InTime = emp.InTime;
-                //        OutTime = emp.OutTime;
-                //        Category = emp.Category;
-                //    }
-                //    if(Status !=null)
-                //    {
-                //        StatusFilter();
-                //    }
-                //    if (ShiftId != null && ShiftName != null)
-                //    {
-                //        ShiftPicker.Text = ShiftName;                      
-                //        CallDefault(ShiftId);
-                //    }
-                //    StatusPicker.Text = Status;
-                //    if (InTime != null)
-                //    {
-                //        string intx = InTime.Split(' ')[1].ToString() + " " + InTime.Split(' ')[2].ToString();
-                //        DateTime d = DateTime.Parse(intx);
-                //        string x = d.ToString("HH:mm");
-                //        TimeSpan ts = TimeSpan.Parse(x);
-                //        InTimeEntry.Time = ts;
-                //        string y = InTime.Split(' ')[0];
-                //        string m=y.Split('/')[2] + "-" + y.Split('/')[0] + "-" + y.Split('/')[1];
-                //        InDateEntry.Date = Convert.ToDateTime(m);
-                //        InDate = m;
-                //    }
-                //    else
-                //    {
-                //        InTimeEntry.Time = new TimeSpan(12, 0, 0);
-                //        InDateEntry.Date = DateTime.Now;
-                //    }
-                //    if (OutTime != null)
-                //    {
-                //        string outx = OutTime.Split(' ')[1].ToString() + " " + OutTime.Split(' ')[2].ToString();
-                //        DateTime d = DateTime.Parse(outx);
-                //        string x = d.ToString("HH:mm");
-                //        TimeSpan tso = TimeSpan.Parse(x);
-                //        OutTimeEntry.Time = tso;
-                //        string y = OutTime.Split(' ')[0];
-                //        string m = y.Split('/')[2] + "-" + y.Split('/')[0] + "-" + y.Split('/')[1];
-                //        OutDateEntry.Date = Convert.ToDateTime(m);
-                //        OutDate = m;
-                //    }
-                //    else
-                //    {
-                //        OutTimeEntry.Time = new TimeSpan(12, 0, 0);
-                //        OutDateEntry.Date = DateTime.Now;
-                //    }
-
-                //    if (Status == "OD" || Status == "RST" || Category == "Leave")
-                //    {
-                //        Device.BeginInvokeOnMainThread(() =>
-                //        {
-                //            DisplayAlert("Alert", "You cann't modify it,Pls rectify your Status First !!", "OK");
-                //        });
-                //        checkcount = 1;
-                //    }
-                //    else
-                //    {
-                //        checkcount = 0;
-                //    }
-                //}
-               
-                string urlx = BaseLink + "/api/EmpUtility/CheckOTEligible?EmpId=" + EmpId;
-                var datax = await urlx.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
-                if (datax.Count() > 0)
-                {
-                    foreach (MyClass emp in datax)
-                    {
-                        OtEligible = emp.IsOTEntitled;
-                    }
-                    if (OtEligible == "true")
-                    {
-                       // count = 1;
-                        intimelbl.Text = "InTime *";
-                        Outlbl.Text = "OutTime *";
-                    }
-                    else
-                    {
-                        //count = 0;
-                    }
-                    
-                }
-            }
-            catch (Exception ex)
-            {
-                Device.BeginInvokeOnMainThread(() =>
-                {
-                    DisplayAlert("Alert", ex.Message, "OK");
-                });
-            }
-        }
-
-        async void CallDefault(string Id)
-        {
-            try
-            {
-                string urlx = BaseLink + "/api/EmpUtility/GetPartShift?PlantId=" + PlntId + "&Id=" + Id;
-                var datax = await urlx.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
-                if (datax.Count() > 0)
-                {
-                    foreach (MyClass emp in datax)
-                    {
-                        Timings = emp.Timings;
-                    }
-                    Shftdes.Text = Timings; Shftdes.IsVisible = true;
-                }
-            }
-            catch (Exception ex)
-            {
-                Device.BeginInvokeOnMainThread(() =>
-                {
-                    DisplayAlert("Alert", ex.Message, "OK");
-                });
-            }
-
-        }
-      
+       
         private void status_select(object sender, Syncfusion.XForms.ComboBox.SelectionChangedEventArgs e)
         {
             var selected = StatusPicker.SelectedItem;
@@ -373,9 +243,10 @@ namespace EssentialUIKit.Views
 
         void LoadData()
         {
-         
-             if (Status == "A")
-             {
+            if (string.IsNullOrEmpty(Status) == false)
+            {
+                if (Status == "A")
+                {
                     var ad = new AttdnManualData();
                     ad.AddedBy = UserId;
                     ad.GroupID = GpId;
@@ -386,28 +257,28 @@ namespace EssentialUIKit.Views
                     ad.DayStatus = Status;
                     ad.WorkDate = Date;
                     DataToSave.Add(ad);
-             }
-             else
-             {
-                 InTime = InDate + " " + InTimeEntry.Time.ToString(@"hh\:mm");
-                 OutTime = OutDate + " " + OutTimeEntry.Time.ToString(@"hh\:mm");
-                 DateTime d1 = Convert.ToDateTime(OutTime);
-                 DateTime d2 = Convert.ToDateTime(InTime);
-                 decimal diff = (d1.Hour - d2.Hour) * 60 + (d1.Minute - d2.Minute) + (d1.Day - d2.Day) * 24 * 60;
-                      
-                 if (diff < 0 || diff == 0)
-                 {
+                }
+                else
+                {
+                    InTime = InDate + " " + InTimeEntry.Time.ToString(@"hh\:mm");
+                    OutTime = OutDate + " " + OutTimeEntry.Time.ToString(@"hh\:mm");
+                    DateTime d1 = Convert.ToDateTime(OutTime);
+                    DateTime d2 = Convert.ToDateTime(InTime);
+                    decimal diff = (d1.Hour - d2.Hour) * 60 + (d1.Minute - d2.Minute) + (d1.Day - d2.Day) * 24 * 60;
+
+                    if (diff < 0 || diff == 0)
+                    {
                         m = 1;
                         Device.BeginInvokeOnMainThread(() =>
                         {
                             DisplayAlert("Alert", "Please Enter valid OutTime !!", "OK");
-                         });
-                        
-                 }
-                 else
-                 {
-                            m = 0;
-                 }
+                        });
+
+                    }
+                    else
+                    {
+                        m = 0;
+                    }
                     var ad = new AttdnManualData();
                     ad.AddedBy = UserId;
                     ad.GroupID = GpId;
@@ -418,8 +289,22 @@ namespace EssentialUIKit.Views
                     ad.DayStatus = Status;
                     ad.WorkDate = Date;
                     DataToSave.Add(ad);
-               
-             }                
+
+                }
+            }
+            else
+            {
+                var ad = new AttdnManualData();
+                ad.AddedBy = UserId;
+                ad.GroupID = GpId;
+                ad.EmpSystemID = EmpId;
+                ad.OutTime = DBNull.Value.ToString();
+                ad.InTime = DBNull.Value.ToString();
+                ad.ShiftSystemId = ShiftId;
+                ad.DayStatus = DBNull.Value.ToString();
+                ad.WorkDate = Date;
+                DataToSave.Add(ad);
+            }
                        
         }
 
@@ -430,7 +315,7 @@ namespace EssentialUIKit.Views
             {
                 try
                 {
-                    if (Status != null && EmpId != null && Date != null && ShiftId != null)
+                    if (string.IsNullOrEmpty(EmpId)== false && string.IsNullOrEmpty(Date)==false && string.IsNullOrEmpty(ShiftId)==false)
                     {
                         LoadData();
                         if (m != 1)
