@@ -23,10 +23,10 @@ namespace EssentialUIKit.Views
     {
         public SQLiteConnection conn;
         string BaseLink, GpId, PlntId, Date, ShiftId, EmpId, CompId;
-        decimal m=0;
+        decimal m=0,apd=1;
         string Status, InTime, OutTime, UserId, EmpName;
         string InDate, OutDate;              
-        string ShiftName, Timings, OtEligible;
+        string ShiftName, Timings;
         List<AttdnManualData> DataToSave = new List<AttdnManualData>();
        
         public ShiftAttndForm()
@@ -107,10 +107,11 @@ namespace EssentialUIKit.Views
 
                 statusborder.IsVisible = true;
                 statuslbl.IsVisible = true;
-
+                apd = 0;
             }
             else
             {
+                apd = 1;
                 intimelbl.IsVisible = false;
                 border1.IsVisible = false;
                 border2.IsVisible = false;
@@ -243,7 +244,7 @@ namespace EssentialUIKit.Views
 
         void LoadData()
         {
-            if (string.IsNullOrEmpty(Status) == false)
+            if (apd==0)
             {
                 if (Status == "A")
                 {
@@ -264,27 +265,27 @@ namespace EssentialUIKit.Views
                     OutTime = OutDate + " " + OutTimeEntry.Time.ToString(@"hh\:mm");
                     DateTime d1 = Convert.ToDateTime(OutTime);
                     DateTime d2 = Convert.ToDateTime(InTime);
-                    decimal diff = (d1.Hour - d2.Hour) * 60 + (d1.Minute - d2.Minute) + (d1.Day - d2.Day) * 24 * 60;
+                   // decimal diff = (d1.Hour - d2.Hour) * 60 + (d1.Minute - d2.Minute) + (d1.Day - d2.Day) * 24 * 60;
 
-                    if (diff < 0 || diff == 0)
-                    {
-                        m = 1;
-                        Device.BeginInvokeOnMainThread(() =>
-                        {
-                            DisplayAlert("Alert", "Please Enter valid OutTime !!", "OK");
-                        });
+                    //if (diff < 0 || diff == 0)
+                    //{
+                    //    m = 1;
+                    //    Device.BeginInvokeOnMainThread(() =>
+                    //    {
+                    //        DisplayAlert("Alert", "Please Enter valid OutTime !!", "OK");
+                    //    });
 
-                    }
-                    else
-                    {
-                        m = 0;
-                    }
+                    //}
+                    //else
+                    //{
+                    //    m = 0;
+                    //}
                     var ad = new AttdnManualData();
                     ad.AddedBy = UserId;
                     ad.GroupID = GpId;
                     ad.EmpSystemID = EmpId;
-                    ad.OutTime = OutTime;
-                    ad.InTime = InTime;
+                    ad.OutTime = d1.ToString();
+                    ad.InTime = d2.ToString();
                     ad.ShiftSystemId = ShiftId;
                     ad.DayStatus = Status;
                     ad.WorkDate = Date;
@@ -294,16 +295,7 @@ namespace EssentialUIKit.Views
             }
             else
             {
-                var ad = new AttdnManualData();
-                ad.AddedBy = UserId;
-                ad.GroupID = GpId;
-                ad.EmpSystemID = EmpId;
-                ad.OutTime = DBNull.Value.ToString();
-                ad.InTime = DBNull.Value.ToString();
-                ad.ShiftSystemId = ShiftId;
-                ad.DayStatus = DBNull.Value.ToString();
-                ad.WorkDate = Date;
-                DataToSave.Add(ad);
+                apd = 1;
             }
                        
         }
@@ -315,47 +307,63 @@ namespace EssentialUIKit.Views
             {
                 try
                 {
-                    if (string.IsNullOrEmpty(EmpId)== false && string.IsNullOrEmpty(Date)==false && string.IsNullOrEmpty(ShiftId)==false)
+                    if (string.IsNullOrEmpty(EmpId) == false && string.IsNullOrEmpty(Date) == false && string.IsNullOrEmpty(ShiftId) == false)
                     {
                         LoadData();
-                        if (m != 1)
+                        if (apd == 0)
                         {
-                            string url = BaseLink + "/api/EmpUtility/SaveData";
+                                string url = BaseLink + "/api/EmpUtility/SaveData";
 
-                            var client = new HttpClient();
-                            client.BaseAddress = new Uri(url);
-                            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
-                            StringContent content = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
-                            HttpResponseMessage response = await client.PostAsync(url, content);
-                            var result = await response.Content.ReadAsStringAsync();
-                            var MasterId = JsonConvert.DeserializeObject(result);
+                                var client = new HttpClient();
+                                client.BaseAddress = new Uri(url);
+                                client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
+                                StringContent content = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
+                                HttpResponseMessage response = await client.PostAsync(url, content);
+                                var result = await response.Content.ReadAsStringAsync();
+                                var MasterId = JsonConvert.DeserializeObject(result);
 
-                            if (MasterId.ToString() == "true")
+                                if (MasterId.ToString() == "true")
+                                {
+                                    DataToSave.Clear();
+                                    Device.BeginInvokeOnMainThread(() =>
+                                    {
+                                        DisplayAlert("Alert", "Saved Successfully !!", "OK");
+                                    });
+                                    await Navigation.PushAsync(new EmpUtilityHomePage());
+
+                                }
+                                else
+                                {
+                                    Device.BeginInvokeOnMainThread(() =>
+                                    {
+                                        DisplayAlert("Alert", MasterId.ToString(), "OK");
+                                    });
+                                }                        
+
+                        }
+                        else if (apd==1)
+                        {
+                            string Url = BaseLink + "/api/EmpUtility/UpdateInFinal?EmpId=" + EmpId+ "&WKdate="+Date+ "&Shift="+ShiftId;
+                            var data = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetStringAsync();
+                            var MasterIdx = JsonConvert.DeserializeObject(data);
+
+                            if (MasterIdx.ToString()=="FromApp")
                             {
-                                DataToSave.Clear();
                                 Device.BeginInvokeOnMainThread(() =>
                                 {
                                     DisplayAlert("Alert", "Saved Successfully !!", "OK");
                                 });
                                 await Navigation.PushAsync(new EmpUtilityHomePage());
-                     
+
                             }
                             else
                             {
                                 Device.BeginInvokeOnMainThread(() =>
                                 {
-                                    DisplayAlert("Alert", MasterId.ToString(), "OK");
+                                    DisplayAlert("Alert", data.ToString(), "OK");
                                 });
                             }
                         }
-                        else
-                        {
-                            Device.BeginInvokeOnMainThread(() =>
-                            {
-                                DisplayAlert("Alert", "Please Enter valid OutTime !!", "OK");
-                            });
-                        }
-
                     }
                     else
                     {
