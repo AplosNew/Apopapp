@@ -134,22 +134,23 @@ namespace EssentialUIKit.Views
 
             scanInfo.Add(new ScanInfo(PCode, Po, LNo, Refnumber));
             dataGrid.ItemsSource = ScanInfoCollection;
-
-            var scan = new ItemScanChildData();
-            scan.ProductCode = PCode;
-            scan.POId = Po;
-            scan.LotNo = LNo;
-            scan.RefNo = Refnumber;
-            scan.Cones = data.Split('#')[4].ToString();
-            scan.NetWeight = data.Split('#')[5].ToString();
-            scan.GWeight = data.Split('#')[6].ToString();
-            scan.PackedBy = data.Split('#')[7].ToString();
-            scan.Shade = data.Split('#')[8].ToString();
-            scan.AddedBy = User;
-            scan.UpdatedBy = User;
-            scan.LocMasterId = MoveLocId;
-            DataToSave.Add(scan);
-         
+            
+            
+                var scan = new ItemScanChildData();
+                scan.ProductCode = PCode;
+                scan.POId = Po;
+                scan.LotNo = LNo;
+                scan.RefNo = Refnumber;
+                scan.Cones = data.Split('#')[4].ToString();
+                scan.NetWeight = data.Split('#')[5].ToString();
+                scan.GWeight = data.Split('#')[6].ToString();
+                scan.PackedBy = data.Split('#')[7].ToString();
+                scan.Shade = data.Split('#')[8].ToString();
+                scan.AddedBy = User;
+                scan.UpdatedBy = User;
+                scan.LocMasterId = MoveLocId;
+                DataToSave.Add(scan);
+            
         }
       
         private async void SfButton_Clicked(object sender, EventArgs e)

@@ -126,23 +126,25 @@ namespace EssentialUIKit.Views
                 }
                 else
                 {
-                    TotalQty += Convert.ToDecimal(Netweight);
                     scanInfo.Add(new ScanInfo(PCode, Po, LNo, Refnumber));
+                        TotalQty += Convert.ToDecimal(Netweight);
 
-                    var scan = new ItemScanChildData();
-                    scan.ProductCode = PCode;
-                    scan.POId = Po;
-                    scan.RefNo = Refnumber;
-                    scan.NetWeight = Netweight;
-                    scan.GWeight = data.Split('#')[6].ToString();
-                    scan.PackedBy = data.Split('#')[7].ToString();
-                    scan.UpdatedBy = User;
-                    scan.PackingId = PackingId;
-                    DataToSave.Add(scan);
-                    if (TotalQty > Convert.ToDecimal(AvailQty))
-                    {
-                        count = 1;
-                    }
+                        var scan = new ItemScanChildData();
+                        scan.ProductCode = PCode;
+                        scan.POId = Po;
+                        scan.LotNo = LNo;
+                        scan.RefNo = Refnumber;
+                        scan.NetWeight = Netweight;
+                        scan.GWeight = data.Split('#')[6].ToString();
+                        scan.PackedBy = data.Split('#')[7].ToString();
+                        scan.UpdatedBy = User;
+                        scan.PackingId = PackingId;
+                        DataToSave.Add(scan);
+                        if (TotalQty > Convert.ToDecimal(AvailQty))
+                        {
+                            count = 1;
+                        }
+                   
                     dataGrid.ItemsSource = ScanInfoCollection;
                 }
             }
