@@ -41,8 +41,8 @@ namespace EssentialUIKit.Views
           { 
                 switch (x.EmployeeName)
             {
-                case "Shift & Attendance":
-                    await Navigation.PushAsync(new ShiftAttndForm());
+                case "Shift Change":
+                    await Navigation.PushAsync(new ShiftChangeForm());
                     break;
 
                 case "Good Work Entry ":

@@ -75,4 +75,37 @@ namespace EssentialUIKit.Models
         public string Text { get; set; }
     }
 
+    public class AttendanceProcessNewProcess 
+    {
+        public string RowId { get; set; } 
+        public string AddedBy { get; set; }
+        public string EmployeeCode { get; set; }
+        public string EmployeeName { get; set; }
+        public string Section { get; set; }
+        public string SubSection { get; set; } 
+        public string Department { get; set; } 
+        public string Designation { get; set; } 
+        public string Entity { get; set; } 
+        public string DayName { get; set; } 
+        public string DayStatusCode { get; set; } 
+        public string WorkDate { get; set; } 
+        public string ShiftSystemID { get; set; } 
+        public string ShiftSystemIDOriginal { get; set; } 
+        public string ShiftName { get; set; } 
+        public string ShiftInTime { get; set; } 
+        public string ShiftOutTime { get; set; } 
+        public string ShiftDuration { get; set; }
+        public string ShiftHalfDayDuration { get; set; }
+        public string ShiftFullDayDuration { get; set; }
+        public string ShiftHoursWithoutOT { get; set; }
+        public string ShiftShortDuration { get; set; }
+        public string EmployeeCategoryId { get; set; }
+        public bool IsManualInTime { get; set; } 
+        public bool IsManualOutTime { get; set; } 
+        public string OTHr { get; set; } = "";
+        public bool IsOTComfirm { get; set; } = false;
+        public bool IsOTEntitled { get; set; } = false;
+    }
+
+
 }

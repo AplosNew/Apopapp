@@ -30,7 +30,7 @@ namespace EssentialUIKit.ViewModels
             {
                 new HomePageModel
                 {
-                    EmployeeName = "Shift & Attendance",
+                    EmployeeName = "Shift Change",
                     Image ="attend.png",
                 },
                 new HomePageModel
