@@ -23,7 +23,7 @@ namespace EssentialUIKit.Views
         string BaseLink, GpId, PlntId, Date, ShiftId, EmpId, CompId;
         decimal apd=1;
         string UserId, EmpName;                    
-        string ShiftName;
+        string ShiftName, ShiftDuration;
         List<AttdnManualData> DataToSave = new List<AttdnManualData>();
        
         public ShiftChangeForm()
@@ -75,7 +75,7 @@ namespace EssentialUIKit.Views
             Callshift();           
         }
         
-        private void DateEntry_DateSelected(object sender, Xamarin.Forms.DateChangedEventArgs e)
+        private void DateEntry_DateSelected(object sender, DateChangedEventArgs e)
         {
             Date = e.OldDate.ToString("yyyy-MM-dd");
             Date = e.NewDate.ToString("yyyy-MM-dd");
@@ -84,6 +84,9 @@ namespace EssentialUIKit.Views
 
         void CompareDates()
         {
+            ShiftEntry.Text = string.Empty;
+            EmployeePicker.Text = "";
+            NameEntry.Text = string.Empty;
             int result = DateTime.Compare(Convert.ToDateTime(Date), Convert.ToDateTime(DateTime.Now.ToShortDateString()));
             if (result > 0)
             {
@@ -182,10 +185,10 @@ namespace EssentialUIKit.Views
 
         private void Shift_item_select(object sender, Syncfusion.XForms.ComboBox.SelectionChangedEventArgs e)
         {
-            var selected = (MyClass)ShiftPicker.SelectedItem;
-            ShiftId = selected.Value; 
-            ShiftName = selected.Text;
-            
+            var selected = (AttendanceProcessNewProcess)ShiftPicker.SelectedItem;
+            ShiftId = selected.SystemID; 
+            ShiftName = selected.ShiftName;
+            ShiftDuration = selected.ShiftDuration;
             ShiftTimings(ShiftName);
         }
     

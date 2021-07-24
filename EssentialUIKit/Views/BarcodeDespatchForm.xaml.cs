@@ -242,7 +242,7 @@ namespace EssentialUIKit.Views
         {
             try
             {
-                string Url = BaseLink + path + "GetBookQty?Lot=" + LotNo + "&Prod=" + ProdCode + "&PO=" + PO+ "&Pqty="+PlanQty;
+                string Url = BaseLink + path + "GetBookQty?Lot=" + LotNo + "&Prod=" + ProdCode + "&PO=" + PO+ "&Pqty="+PlanQty+ "&PoLotRefernceId="+PackingId;
                 var data = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
                 if (data.Count > 0)
                 {
