@@ -7,6 +7,7 @@ namespace EssentialUIKit.Models
     public class MyClass
     {
         public string Value { get; set; }
+        public string RowId { get; set; }
         public string LotNo { get; set; }
         public string Date { get; set; }
         public string IsLocked { get; set; }
@@ -83,16 +84,10 @@ namespace EssentialUIKit.Models
         public string AddedBy { get; set; }
         public string EmployeeCode { get; set; }
         public string EmployeeName { get; set; }
-        public string Section { get; set; }
-        public string SubSection { get; set; } 
-        public string Department { get; set; } 
-        public string Designation { get; set; } 
-        public string Entity { get; set; } 
-        public string DayName { get; set; } 
         public string DayStatusCode { get; set; } 
         public string WorkDate { get; set; } 
         public string ShiftSystemID { get; set; } 
-        public string ShiftSystemIDOriginal { get; set; } 
+        public string ManualShiftId { get; set; } 
         public string ShiftInTime { get; set; } 
         public string ShiftOutTime { get; set; } 
         public string ShiftDuration { get; set; }

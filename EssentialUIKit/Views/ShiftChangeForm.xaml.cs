@@ -20,12 +20,13 @@ namespace EssentialUIKit.Views
     public partial class ShiftChangeForm : ContentPage
     {
         public SQLiteConnection conn;
-        string BaseLink, GpId, PlntId, Date, ShiftId, EmpId, CompId;
+        string BaseLink, GpId, PlntId, Date, ShiftId, EmpId, CompId, ShiftInTime, RowId;
         decimal apd=1;
-        string UserId, EmpName;                    
-        string ShiftName, ShiftDuration;
+        string UserId, EmpName, ShiftHoursWithoutOT, ShiftFullDayDuration, ShiftSystemID;
+        string ShiftDuration, ShiftHalfDayDuration, ShiftShortDuration, ShiftOutTime;
         List<AttdnManualData> DataToSave = new List<AttdnManualData>();
-       
+        List<AttendanceProcessNewProcess> data = new List<AttendanceProcessNewProcess>();
+
         public ShiftChangeForm()
         {
             InitializeComponent();
@@ -129,8 +130,6 @@ namespace EssentialUIKit.Views
             EmpName = selected.Text;
             if (EmpName != null)
             {
-                Namelbl.IsVisible = true;
-                namebd.IsVisible = true;
                 NameEntry.Text = EmpName;
             }
             if(apd==1)
@@ -149,6 +148,7 @@ namespace EssentialUIKit.Views
                 {
                     var x = datax.ToArray();
                     var ExistingShift = x[0].Shift;
+                    RowId = x[0].RowId;
                     ExistingShiftlbl.IsVisible = true;
                     existingbd.IsVisible = true;
                     ShiftEntry.Text = ExistingShift;
@@ -170,7 +170,7 @@ namespace EssentialUIKit.Views
                 string Url = "http://43.242.212.120/dhruvpop/api/" + "ManualAttndFromApp/GetShiftData?Plant=" + PlntId+ "&Date="+Date;
                 var data = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<AttendanceProcessNewProcess>>();
                 ShiftPicker.DataSource = data;
-                ShiftPicker.DisplayMemberPath = "Text";
+                ShiftPicker.DisplayMemberPath = "ShiftName";
                 ShiftPicker.SelectionChanged += Shift_item_select;
             }
             catch (Exception ex)
@@ -186,18 +186,18 @@ namespace EssentialUIKit.Views
         private void Shift_item_select(object sender, Syncfusion.XForms.ComboBox.SelectionChangedEventArgs e)
         {
             var selected = (AttendanceProcessNewProcess)ShiftPicker.SelectedItem;
-            ShiftId = selected.SystemID; 
-            ShiftName = selected.ShiftName;
+            ShiftId = selected.SystemID;             
             ShiftDuration = selected.ShiftDuration;
-            ShiftTimings(ShiftName);
+            ShiftFullDayDuration = selected.ShiftFullDayDuration;
+            ShiftHalfDayDuration = selected.ShiftHalfDayDuration;
+            ShiftHoursWithoutOT = selected.ShiftHoursWithoutOT;
+            ShiftShortDuration = selected.ShiftShortDuration;
+            ShiftInTime=selected.ShiftInTime;
+            ShiftOutTime = selected.ShiftOutTime;           
+           
         }
     
-        void ShiftTimings(string Name)
-        {
-            Shftdes.IsVisible = true;
-            Shftdes.Text = Name;
-        }
-               
+      
 
         void LoadData()
         {
@@ -216,7 +216,19 @@ namespace EssentialUIKit.Views
             }
             else
             {
-
+                var ad = new AttendanceProcessNewProcess();
+                ad.AddedBy = UserId;
+                ad.ShiftOutTime = ShiftOutTime;
+                ad.ShiftInTime = ShiftInTime;
+                ad.ShiftSystemID = ShiftId;
+                ad.ManualShiftId = ShiftId;
+                ad.ShiftDuration = ShiftDuration;
+                ad.ShiftHoursWithoutOT = ShiftHoursWithoutOT;
+                ad.ShiftHalfDayDuration = ShiftHalfDayDuration;
+                ad.ShiftShortDuration = ShiftShortDuration;
+                ad.ShiftFullDayDuration = ShiftFullDayDuration;
+                ad.RowId = RowId;               
+                data.Add(ad);
             }
                   
                      
@@ -234,43 +246,19 @@ namespace EssentialUIKit.Views
                         LoadData();
                         if (apd == 0)
                         {
-                                string url = BaseLink + "/api/EmpUtility/SaveData";
+                            string url = "http://43.242.212.120/dhruvpop/" + "api/ManualAttndFromApp/SaveData";
 
-                                var client = new HttpClient();
-                                client.BaseAddress = new Uri(url);
-                                client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
-                                StringContent content = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
-                                HttpResponseMessage response = await client.PostAsync(url, content);
-                                var result = await response.Content.ReadAsStringAsync();
-                                var MasterId = JsonConvert.DeserializeObject(result);
+                            var client = new HttpClient();
+                            client.BaseAddress = new Uri(url);
+                            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
+                            StringContent content = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
+                            HttpResponseMessage response = await client.PostAsync(url, content);
+                            var result = await response.Content.ReadAsStringAsync();
+                            var MasterId = JsonConvert.DeserializeObject(result);
 
-                                if (MasterId.ToString() == "true")
-                                {
-                                    DataToSave.Clear();
-                                    Device.BeginInvokeOnMainThread(() =>
-                                    {
-                                        DisplayAlert("Alert", "Saved Successfully !!", "OK");
-                                    });
-                                    await Navigation.PushAsync(new EmpUtilityHomePage());
-
-                                }
-                                else
-                                {
-                                    Device.BeginInvokeOnMainThread(() =>
-                                    {
-                                        DisplayAlert("Alert", MasterId.ToString(), "OK");
-                                    });
-                                }                        
-
-                        }
-                        else if (apd==1)
-                        {
-                            string Url = BaseLink + "/api/EmpUtility/UpdateInFinal?EmpId=" + EmpId+ "&WKdate="+Date+ "&Shift="+ShiftId;
-                            var data = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetStringAsync();
-                            var MasterIdx = JsonConvert.DeserializeObject(data);
-
-                            if (MasterIdx.ToString()=="FromApp")
+                            if (MasterId.ToString() == "true")
                             {
+                                DataToSave.Clear();
                                 Device.BeginInvokeOnMainThread(() =>
                                 {
                                     DisplayAlert("Alert", "Saved Successfully !!", "OK");
@@ -282,9 +270,40 @@ namespace EssentialUIKit.Views
                             {
                                 Device.BeginInvokeOnMainThread(() =>
                                 {
-                                    DisplayAlert("Alert", data.ToString(), "OK");
+                                    DisplayAlert("Alert", "Not Saved !!", "OK");
                                 });
                             }
+
+                        }
+                        else if (apd == 1)
+                        {
+                            string Url = "http://43.242.212.120/dhruvpop/" + "api/ManualAttndFromApp/Save";
+                            var client = new HttpClient();
+                            client.BaseAddress = new Uri(Url);
+                            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
+                            StringContent content = new StringContent(JsonConvert.SerializeObject(data), Encoding.UTF8, "application/json");
+                            HttpResponseMessage responsex = await client.PostAsync(Url, content);
+                            var result = await responsex.Content.ReadAsStringAsync();
+                            var MasterId = JsonConvert.DeserializeObject(result);
+
+                            if (MasterId.ToString() == "true")
+                            {
+                                DataToSave.Clear();
+                                Device.BeginInvokeOnMainThread(() =>
+                                {
+                                    DisplayAlert("Alert", "Saved Successfully !!", "OK");
+                                });
+                                await Navigation.PushAsync(new EmpUtilityHomePage());
+
+                            }
+                            else
+                            {
+                                Device.BeginInvokeOnMainThread(() =>
+                                {
+                                    DisplayAlert("Alert", "Not Saved", "OK");
+                                });
+                            }
+
                         }
                     }
                     else
