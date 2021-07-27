@@ -22,7 +22,7 @@ namespace EssentialUIKit.Views
         public SQLiteConnection conn;
         string BaseLink, GpId, PlntId, Date, ShiftId, EmpId, CompId, ShiftInTime, RowId;
         decimal apd=1;
-        string UserId, EmpName, ShiftHoursWithoutOT, ShiftFullDayDuration, ShiftSystemID;
+        string UserId, EmpName, ShiftHoursWithoutOT, ShiftFullDayDuration, ShiftSystemID, IsLock;
         string ShiftDuration, ShiftHalfDayDuration, ShiftShortDuration, ShiftOutTime;
         List<AttdnManualData> DataToSave = new List<AttdnManualData>();
         List<AttendanceProcessNewProcess> data = new List<AttendanceProcessNewProcess>();
@@ -149,6 +149,7 @@ namespace EssentialUIKit.Views
                     var x = datax.ToArray();
                     var ExistingShift = x[0].Shift;
                     RowId = x[0].RowId;
+                    IsLock = x[0].IsLock;
                     ExistingShiftlbl.IsVisible = true;
                     existingbd.IsVisible = true;
                     ShiftEntry.Text = ExistingShift;
@@ -277,30 +278,40 @@ namespace EssentialUIKit.Views
                         }
                         else if (apd == 1)
                         {
-                            string Url = "http://43.242.212.120/dhruvpop/" + "api/ManualAttndFromApp/Save";
-                            var client = new HttpClient();
-                            client.BaseAddress = new Uri(Url);
-                            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
-                            StringContent content = new StringContent(JsonConvert.SerializeObject(data), Encoding.UTF8, "application/json");
-                            HttpResponseMessage responsex = await client.PostAsync(Url, content);
-                            var result = await responsex.Content.ReadAsStringAsync();
-                            var MasterId = JsonConvert.DeserializeObject(result);
-
-                            if (MasterId.ToString() == "true")
+                            if (IsLock == "false")
                             {
-                                DataToSave.Clear();
-                                Device.BeginInvokeOnMainThread(() =>
-                                {
-                                    DisplayAlert("Alert", "Saved Successfully !!", "OK");
-                                });
-                                await Navigation.PushAsync(new EmpUtilityHomePage());
+                                string Url = "http://43.242.212.120/dhruvpop/" + "api/ManualAttndFromApp/Save";
+                                var client = new HttpClient();
+                                client.BaseAddress = new Uri(Url);
+                                client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
+                                StringContent content = new StringContent(JsonConvert.SerializeObject(data), Encoding.UTF8, "application/json");
+                                HttpResponseMessage responsex = await client.PostAsync(Url, content);
+                                var result = await responsex.Content.ReadAsStringAsync();
+                                var MasterId = JsonConvert.DeserializeObject(result);
 
+                                if (MasterId.ToString() == "true")
+                                {
+                                    DataToSave.Clear();
+                                    Device.BeginInvokeOnMainThread(() =>
+                                    {
+                                        DisplayAlert("Alert", "Saved Successfully !!", "OK");
+                                    });
+                                    await Navigation.PushAsync(new EmpUtilityHomePage());
+
+                                }
+                                else
+                                {
+                                    Device.BeginInvokeOnMainThread(() =>
+                                    {
+                                        DisplayAlert("Alert", "Not Saved", "OK");
+                                    });
+                                }
                             }
                             else
                             {
                                 Device.BeginInvokeOnMainThread(() =>
                                 {
-                                    DisplayAlert("Alert", "Not Saved", "OK");
+                                    DisplayAlert("Alert", "Attendance is Locked !!", "OK");
                                 });
                             }
 

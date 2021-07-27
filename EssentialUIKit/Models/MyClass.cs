@@ -7,6 +7,7 @@ namespace EssentialUIKit.Models
     public class MyClass
     {
         public string Value { get; set; }
+        public string IsLock { get; set; }
         public string RowId { get; set; }
         public string LotNo { get; set; }
         public string Date { get; set; }
