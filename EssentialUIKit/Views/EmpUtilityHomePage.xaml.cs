@@ -60,7 +60,15 @@ namespace EssentialUIKit.Views
                 case "Daily Attendance":
                         await Navigation.PushAsync(new StatusCheckForm());
                         break;
+                case "Shift Change New":
+                        await Navigation.PushAsync(new ShiftChangeForm());
+                        break;
+
+                case "Good Work Entry":
+                        await Navigation.PushAsync(new GoodWorkEntry());
+                        break;
                 }
+
 
           }
           catch (Exception)
