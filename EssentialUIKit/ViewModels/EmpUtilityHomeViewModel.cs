@@ -48,6 +48,11 @@ namespace EssentialUIKit.ViewModels
                     EmployeeName = "Employee Services",
                     Image= "billemp",
                 },
+                 new HomePageModel
+                {
+                    EmployeeName = "Daily Attendance",
+                    Image= "attend.png",
+                },
             };
 
             this.ItemSelectedCommand = new Command(this.ItemSelected);

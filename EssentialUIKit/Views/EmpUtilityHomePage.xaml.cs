@@ -56,7 +56,11 @@ namespace EssentialUIKit.Views
                 case "Employee Services":
                     await Navigation.PushAsync(new ServicesDetailForm());
                     break;
-            }
+
+                case "Daily Attendance":
+                        await Navigation.PushAsync(new StatusCheckForm());
+                        break;
+                }
 
           }
           catch (Exception)

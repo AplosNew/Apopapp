@@ -39,6 +39,8 @@ namespace EssentialUIKit.Views
         {
             InitializeComponent();
             conn = DependencyService.Get<Isqlite>().GetConnection();
+
+           
             var seconds = TimeSpan.FromSeconds(1);
             Device.StartTimer(seconds, () =>
             {

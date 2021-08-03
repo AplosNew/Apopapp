@@ -27,7 +27,10 @@ namespace EssentialUIKit.Views
             EmpId = valuex.SingleOrDefault();
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = value.SingleOrDefault();
-            
+
+            DateEntry.MaximumDate = DateTime.Now;
+            DateEntry.MinimumDate = DateTime.Now.AddDays(-2);
+
             Date = DateTime.Now.ToString("yyyy-MM-dd");
             
             var seconds = TimeSpan.FromSeconds(1);
@@ -119,7 +122,7 @@ namespace EssentialUIKit.Views
                 Device.BeginInvokeOnMainThread(() =>
                 {
                     DisplayAlert("Alert", ex.Message, "OK");
-                });
+                }); 
             }
         }
         private void CheckConnection()
