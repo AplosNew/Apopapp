@@ -22,7 +22,7 @@ namespace EssentialUIKit.Views
         public SQLiteConnection conn;
         string BaseLink, GpId, PlntId, Date, ShiftId, EmpId, CompId, ShiftInTime, RowId;
         decimal apd=1;
-        string UserId, EmpName, ShiftHoursWithoutOT, ShiftFullDayDuration, ShiftSystemID, IsLock;
+        string UserId, EmpName, ShiftHoursWithoutOT, ShiftFullDayDuration,IsLock;
         string ShiftDuration, ShiftHalfDayDuration, ShiftShortDuration, ShiftOutTime;
         List<AttdnManualData> DataToSave = new List<AttdnManualData>();
         List<AttendanceProcessNewProcess> data = new List<AttendanceProcessNewProcess>();

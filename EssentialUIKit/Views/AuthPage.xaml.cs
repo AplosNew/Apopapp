@@ -60,7 +60,7 @@ namespace EssentialUIKit.Views
                 AuthenticationTokenEntry.TextChanged += atn_change;
                 GroupIdEntry.TextChanged += gpid_change;
             }
-            catch(Exception e)
+            catch(Exception)
             {
 
             }

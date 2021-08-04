@@ -19,7 +19,7 @@ namespace EssentialUIKit.Views
     public partial class EmpWiseProdDetail : ContentPage
     {
         public SQLiteConnection conn;
-        string prodorderid, pid, eid, sid,wkname;
+        string pid, eid, sid,wkname;
 
         public EmpWiseProdDetail()
         {

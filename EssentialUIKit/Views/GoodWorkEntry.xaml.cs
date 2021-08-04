@@ -24,7 +24,8 @@ namespace EssentialUIKit.Views
             get { return empInfo; }
             set { this.empInfo = value; }
         }
-        string Date, BaseLink, Api = "api/ManualAttndFromApp/";
+        string Date, BaseLink,OT, Api = "api/ManualAttndFromApp/";
+        decimal apd = 1;
         public SQLiteConnection conn;
         public GoodWorkEntry()
         {
@@ -63,6 +64,7 @@ namespace EssentialUIKit.Views
                     DateEntry.MinimumDate = DateTime.Now.AddDays(y);
                     DateEntry.MaximumDate = DateTime.Now.AddDays(z);
                 }
+                OTEntry.TextChanged += OT_Change;
             }
             catch (Exception e)
             {
@@ -71,6 +73,13 @@ namespace EssentialUIKit.Views
                     DisplayAlert("Alert", e.Message, "OK");
                 });
             }
+        }
+
+        void OT_Change(object sender, TextChangedEventArgs e)
+        {
+            string oldText = e.OldTextValue;
+            string newText = e.NewTextValue;
+            OT = newText;
         }
         private void CheckConnection()
         {
@@ -89,7 +98,21 @@ namespace EssentialUIKit.Views
         private void DateEntry_DateSelected(object sender, DateChangedEventArgs e)
         {
             Date = e.OldDate.ToString("yyyy-MM-dd");
-            Date = e.NewDate.ToString("yyyy-MM-dd");           
+            Date = e.NewDate.ToString("yyyy-MM-dd");
+            CompareDates();
+        }
+
+        void CompareDates()
+        {            
+            int result = DateTime.Compare(Convert.ToDateTime(Date), Convert.ToDateTime(DateTime.Now.ToShortDateString()));
+            if (result > 0)
+            {
+                apd = 0;
+            }
+            else
+            {
+                apd = 1;
+            }
         }
 
         private async void Scan_Clicked(object sender, EventArgs e)

@@ -25,7 +25,7 @@ namespace EssentialUIKit.Views
     {
         string ProcessId, PlantId, WkCenterId, CompanyGpId, BaseLink,durl;
         int counter = 0,extraparam=0,newparam=0;
-        string PersonId,ProdQnty,EntityId, Grade, Remarks,Operation,SkillId,OperationMasterId;
+        string PersonId,ProdQnty,EntityId, Grade, Remarks,Operation;
         string salesorderid, productionorderid, articleid, materialmasterid,EmpId,OPId,Cacheck="true";
         string produrl, inspurl, ShiftId, UserName, ProName, WkCentername="", Parameter="Add";
               
