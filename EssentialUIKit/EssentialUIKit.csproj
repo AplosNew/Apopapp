@@ -131,8 +131,14 @@
     <Compile Update="Views\Detail\Styles.xaml.cs">
       <DependentUpon>%(Filename)</DependentUpon>
     </Compile>
+    <Compile Update="Views\DailyAttendanceHomePage.xaml.cs">
+      <DependentUpon>DailyAttendanceHomePage.xaml</DependentUpon>
+    </Compile>
     <Compile Update="Views\IncomingTextTemplate.xaml.cs">
       <DependentUpon>%(Filename)</DependentUpon>
+    </Compile>
+    <Compile Update="Views\LoginDailyAttendanceForm.xaml.cs">
+      <DependentUpon>LoginDailyAttendanceForm.xaml</DependentUpon>
     </Compile>
     <Compile Update="Views\OutgoingTextTemplate.xaml.cs">
       <DependentUpon>%(Filename)</DependentUpon>

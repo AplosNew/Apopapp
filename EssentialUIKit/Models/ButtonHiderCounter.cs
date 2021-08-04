@@ -33,4 +33,19 @@ namespace EssentialUIKit.Models
         public string PlantName { get; set; }
 
     }
+
+    public class DailyAttendanceModel
+    {
+        [PrimaryKey, AutoIncrement]
+        public Int64 Id { get; set; }
+
+        public string CompanyId { get; set; }
+
+        public string CompanyName { get; set; }
+
+        public string PlantId { get; set; }
+
+        public string PlantName { get; set; }
+
+    }
 }

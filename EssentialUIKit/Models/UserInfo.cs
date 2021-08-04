@@ -32,4 +32,18 @@ namespace EssentialUIKit.Models
         public string IsSysAdmin { get; set; }
 
     }
+
+    public class DailyAttndUserInfo
+    {
+
+        [PrimaryKey, AutoIncrement]
+        public Int64 Id { get; set; }
+
+        public string UserId { get; set; }
+
+        public string Password { get; set; }
+
+        public string IsSysAdmin { get; set; }
+
+    }
 }
