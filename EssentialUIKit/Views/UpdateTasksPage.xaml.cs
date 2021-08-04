@@ -25,7 +25,7 @@ namespace EssentialUIKit.Views
         string Date,Md,Status,Desc,Detail,Point,EmpId,AuditId,AId,AuditIdCr,CrossCheckId,CrCId;
         string CatId, SubCatId,CreatedBy,AssignedId,AssignedName,AuditCh,AuditCck,AuditApId,ApproveId;
         decimal Rating, counter = 1, count = 1, countx = 1,county=1;
-        string Cat, CId,idx, CheckId,ChkId, CheckName, CrheckName, TaskTypeGp,AprId, ApprName,BaseLink;
+        string Cat, CId,idx, CheckId, CheckName, CrheckName, TaskTypeGp,AprId, ApprName,BaseLink;
         List<TaskMasterData> DataToSave = new List<TaskMasterData>();
         List<TaskAuditData> DataToSavex = new List<TaskAuditData>();
         List<TaskModelData> DataToSavea = new List<TaskModelData>();
@@ -642,8 +642,7 @@ namespace EssentialUIKit.Views
         }
 
         void CalldefaultCheck()
-        {
-            CheckId = ChkId;
+        {            
             CheckEntry.Text = CheckName;
         }
 

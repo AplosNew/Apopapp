@@ -163,7 +163,7 @@ namespace EssentialUIKit.Views
                 }
 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 try
                 {

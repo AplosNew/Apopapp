@@ -1,11 +1,14 @@
 ﻿using EssentialUIKit.Models;
 using Flurl.Http;
+using Newtonsoft.Json;
 using Plugin.Connectivity;
 using SQLite;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Text;
 using System.Threading.Tasks;
 using Xamarin.Essentials;
@@ -24,9 +27,12 @@ namespace EssentialUIKit.Views
             get { return empInfo; }
             set { this.empInfo = value; }
         }
-        string Date, BaseLink,OT, Api = "api/ManualAttndFromApp/";
+        string Date, BaseLink,OT, Api = "/api/ManualAttndFromApp/", UserId;
         decimal apd = 1;
         public SQLiteConnection conn;
+        List<PhysicalVerifyModel> DataToSave = new List<PhysicalVerifyModel>();
+        List<AttendanceProcessNewProcess> data = new List<AttendanceProcessNewProcess>();
+
         public GoodWorkEntry()
         {
             InitializeComponent(); 
@@ -43,7 +49,9 @@ namespace EssentialUIKit.Views
             BaseLink = value.SingleOrDefault();
             var IDz = (from y in conn.Table<EmpUtilityModel>() select y.PlantName).ToList();
             OTLbl.Text = IDz.SingleOrDefault();
-
+            var valuex = (from y in conn.Table<EmpUserInfo>() select y.UserId).ToList();
+            UserId = valuex.SingleOrDefault();
+            BaseLink = "https://cloud1.aplos.co/PSLNew";
             Function();
          
         }
@@ -55,13 +63,14 @@ namespace EssentialUIKit.Views
                 Date = DateTime.Now.ToString("yyyy-MM-dd");
                 DateEntry.Date = DateTime.Now;
                 string Url = BaseLink +Api+ "GetOTConfig";
-                var data = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
-                if (data.Count > 0)
-                {
-                    var x = data.ToArray();
-                    var y = x[0].BackDays;
-                    var z = x[0].FutureDays; 
-                    DateEntry.MinimumDate = DateTime.Now.AddDays(y);
+                string json = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetStringAsync();
+                json = JsonConvert.DeserializeObject<string>(json);
+                MyClass model = JsonConvert.DeserializeObject<MyClass>(json);
+                if (model != null)
+                {      
+                    var y = model.BackDays;
+                    var z = model.FutureDays; 
+                    DateEntry.MinimumDate = DateTime.Now.AddDays(-y);
                     DateEntry.MaximumDate = DateTime.Now.AddDays(z);
                 }
                 OTEntry.TextChanged += OT_Change;
@@ -129,7 +138,6 @@ namespace EssentialUIKit.Views
 
                 //Show the result returned.
                 HandleResult(result);
-
                
             }
             catch (Exception ex)
@@ -145,8 +153,8 @@ namespace EssentialUIKit.Views
         {
             if (result != null)
             {
-                string data = result.Text;
-                LoadData(data);
+                string datax = result.Text;
+                LoadData(datax);
 
             }
             else
@@ -155,13 +163,33 @@ namespace EssentialUIKit.Views
             }
 
         }
-        void LoadData(string data)
+        void LoadData(string datax)
         {
             sub.IsVisible = true;
             dataGrid.IsVisible = true;
-            string empsystemId = data.ToString();
+            string empsystemId = datax.ToString();
             empInfo.Add(new EmpOTInfo(empsystemId));
             dataGrid.ItemsSource = EmpInfoCollection;
+
+            if (apd == 0)
+            {
+                var ad = new PhysicalVerifyModel();
+                ad.AddedBy = UserId;              
+                ad.EmpSystemId = empsystemId;
+                ad.OThour =Convert.ToDecimal(OT);
+                ad.WorkDate = Date;
+                DataToSave.Add(ad);
+            }
+            else
+            {
+                var adx = new AttendanceProcessNewProcess();
+                adx.AddedBy = UserId;
+                adx.WorkDate = Date;
+                adx.ManualOt = OT;
+                adx.EmpSystemID = empsystemId;
+                data.Add(adx);
+            }
+
 
         }
         private async void Button_Click(object sender, EventArgs e)
@@ -172,7 +200,81 @@ namespace EssentialUIKit.Views
             {
                 try
                 {
+                    if (string.IsNullOrEmpty(Date) == false && string.IsNullOrEmpty(OT) == false)
+                    {
+                        if (apd == 0)
+                        {
+                            string url = BaseLink + Api + "Create";
+                            sub.IsVisible = false;
+                            var client = new HttpClient();
+                            client.BaseAddress = new Uri(url);
+                            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
+                            StringContent content = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
+                            HttpResponseMessage response = await client.PostAsync(url, content);
+                            var result = await response.Content.ReadAsStringAsync();
+                            var MasterId = JsonConvert.DeserializeObject(result);
+                            if (MasterId.ToString() == DataToSave.Count().ToString())
+                            {
+                                DataToSave.Clear(); 
+                                empInfo.Clear();
+                                dataGrid.IsVisible = false;
+                                Device.BeginInvokeOnMainThread(() =>
+                                {
+                                    DisplayAlert("Alert", "Saved Successfully !!", "OK");
+                                });
+                                await Navigation.PushAsync(new EmpUtilityHomePage());
 
+                            }
+                            else
+                            {
+                                Device.BeginInvokeOnMainThread(() =>
+                                {
+                                    DisplayAlert("Alert", MasterId.ToString(), "OK");
+                                });
+                            }
+                        }
+                        else if (apd == 1)
+                        {
+                            string urlx = BaseLink + Api + "SaveOT";
+                            sub.IsVisible = false;
+                            var clientx = new HttpClient();
+                            clientx.BaseAddress = new Uri(urlx);
+                            clientx.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
+                            StringContent contentx = new StringContent(JsonConvert.SerializeObject(data), Encoding.UTF8, "application/json");
+                            HttpResponseMessage response = await clientx.PostAsync(urlx, contentx);
+                            var resultx = await response.Content.ReadAsStringAsync();
+                            var MasterId = JsonConvert.DeserializeObject(resultx);
+                            if (MasterId.ToString() == data.Count().ToString())
+                            {
+                                data.Clear();
+                                empInfo.Clear();
+                                dataGrid.IsVisible = false;
+                                Device.BeginInvokeOnMainThread(() =>
+                                {
+                                    DisplayAlert("Alert", "Saved Successfully !!", "OK");
+                                });
+                                await Navigation.PushAsync(new EmpUtilityHomePage());
+
+                            }
+                            else
+                            {
+                                Device.BeginInvokeOnMainThread(() =>
+                                {
+                                    DisplayAlert("Alert", MasterId.ToString(), "OK");
+                                });
+                            }
+
+                        }
+
+                    }
+                    else
+                    {
+                        Device.BeginInvokeOnMainThread(() =>
+                        {
+                            DisplayAlert("Alert", "You have to choose required fields", "OK");
+                        });
+
+                    }
                 }
                 catch (Exception ex)
                 {

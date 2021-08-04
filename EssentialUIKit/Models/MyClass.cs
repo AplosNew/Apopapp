@@ -100,8 +100,10 @@ namespace EssentialUIKit.Models
         public string ShiftShortDuration { get; set; }
         public string EmployeeCategoryId { get; set; }
         public bool IsManualInTime { get; set; } 
-        public bool IsManualOutTime { get; set; } 
+        public bool IsManualOutTime { get; set; }
+        public string ManualOt { get; set; } 
         public string OTHr { get; set; } = "";
+        public string EmpSystemID { get; set; } 
         public bool IsOTComfirm { get; set; } = false;
         public bool IsOTEntitled { get; set; } = false;
     }
