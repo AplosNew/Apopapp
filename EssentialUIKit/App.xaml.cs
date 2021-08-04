@@ -46,25 +46,38 @@ namespace EssentialUIKit
             Int64 CountVal4 = count4.Count(); 
             var count5 = (from y in conn.Table<EmpUserInfo>() select y.Id).ToList();
             Int64 CountVal5 = count5.Count();
+            var count6 = (from y in conn.Table<DailyAttendanceModel>() select y.Id).ToList();
+            Int64 CountVal6 = count6.Count();
+            var count7 = (from y in conn.Table<DailyAttndUserInfo>() select y.Id).ToList();
+            Int64 CountVal7 = count7.Count();
 
 
-            if (CountVal == 1 && CountVal1 == 1 && CountVal2 == 1 && CountVal3 != 1 && CountVal5 != 1 && CountVal4 != 1)
+            if (CountVal == 1 && CountVal1 == 1 && CountVal2 == 1 && CountVal3 != 1 
+                && CountVal5 != 1 && CountVal4 != 1 && CountVal6 != 1 && CountVal7 != 1)
             {
                 MainPage = new NavigationPage(new HomePage("0"));
             }
-            else if (CountVal1 == 1 && CountVal3 == 1 && CountVal2 != 1 && CountVal5 != 1 && CountVal != 1 && CountVal4 != 1)
+            else if (CountVal1 == 1 && CountVal3 == 1 && CountVal2 != 1 && CountVal5 != 1
+                && CountVal != 1 && CountVal4 != 1 && CountVal6 != 1 && CountVal7 != 1)
             {
                 MainPage = new NavigationPage(new MyAppHomePage());
             }
-            else if (CountVal1 == 1 && CountVal5 == 1 && CountVal4 == 1 && CountVal2 != 1 && CountVal != 1 && CountVal3 != 1)
+            else if (CountVal1 == 1 && CountVal5 == 1 && CountVal4 == 1 && CountVal2 != 1 
+                && CountVal != 1 && CountVal3 != 1 && CountVal6 != 1 && CountVal7 != 1)
             {
                 MainPage = new NavigationPage(new EmpUtilityHomePage());
+            }
+            else if (CountVal1 == 1 && CountVal6 == 1 && CountVal7 == 1 && 
+                CountVal5 != 1 && CountVal4 != 1 && CountVal2 != 1
+                && CountVal != 1 && CountVal3 != 1 )
+            {
+                MainPage = new NavigationPage(new DailyAttendanceHomePage());
             }
             else
             {
                 MainPage = new NavigationPage(new AppDeciderForm());
             }
-           // MainPage = new NavigationPage(new CollgProjectHome());
+           
         }              
 
        

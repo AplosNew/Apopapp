@@ -12,7 +12,8 @@ namespace EssentialUIKit.ViewModels
 {
     public class PlantSelectionViewModel : BaseViewModel
     {
-        string CompanyId, BaseLink; public SQLiteConnection conn;
+        string CompanyId, BaseLink;
+        public SQLiteConnection conn;
         private ObservableCollection<MyClass> plant = new ObservableCollection<MyClass>();
 
         public ObservableCollection<MyClass> PlantInfo

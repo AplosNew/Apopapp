@@ -45,7 +45,7 @@ namespace EssentialUIKit.Views
                     await Navigation.PushAsync(new ShiftAttndForm());
                     break;
 
-                case "Good Work Entry ":
+                case "Good Work Entry":
                     await Navigation.PushAsync(new PhysicalVerifyForm());
                     break;
 
@@ -57,16 +57,11 @@ namespace EssentialUIKit.Views
                     await Navigation.PushAsync(new ServicesDetailForm());
                     break;
 
-                case "Daily Attendance":
-                        await Navigation.PushAsync(new StatusCheckForm());
-                        break;
+               
                 case "Shift Change New":
                         await Navigation.PushAsync(new ShiftChangeForm());
                         break;
-
-                case "Good Work Entry":
-                        await Navigation.PushAsync(new GoodWorkEntry());
-                        break;
+               
                 }
 
 

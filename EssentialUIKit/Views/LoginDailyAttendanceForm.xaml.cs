@@ -197,7 +197,7 @@ namespace EssentialUIKit.Views
 
                             if (x == 1)
                             {
-                                await Navigation.PushAsync(new PlantSelectionPage());
+                                await Navigation.PushAsync(new DailyAttndPlantSelectionPage());
                             }
                         }
                         else

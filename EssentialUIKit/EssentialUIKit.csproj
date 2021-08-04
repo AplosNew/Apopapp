@@ -143,6 +143,9 @@
     <Compile Update="Views\OutgoingTextTemplate.xaml.cs">
       <DependentUpon>%(Filename)</DependentUpon>
     </Compile>
+    <Compile Update="Views\DailyAttndPlantSelectionPage.xaml.cs">
+      <DependentUpon>DailyAttndPlantSelectionPage.xaml</DependentUpon>
+    </Compile>
     <Compile Update="Views\ShiftChangeForm.xaml.cs">
       <DependentUpon>ShiftChangeForm.xaml</DependentUpon>
     </Compile>

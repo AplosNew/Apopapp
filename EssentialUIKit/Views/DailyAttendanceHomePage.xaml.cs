@@ -27,9 +27,9 @@ namespace EssentialUIKit.Views
                 CheckConnection();
                 return false;
             });
-            var valuex = (from y in conn.Table<EmpUserInfo>() select y.UserId).ToList();
+            var valuex = (from y in conn.Table<DailyAttndUserInfo>() select y.UserId).ToList();
             EmpId = valuex.SingleOrDefault();
-            var valuey = (from y in conn.Table<EmpUtilityModel>() select y.PlantName).ToList();
+            var valuey = (from y in conn.Table<DailyAttendanceModel>() select y.PlantName).ToList();
             Plant = valuey.SingleOrDefault();
             Plntlbl.Text = Plant;
             UserLbl.Text = "UserId : " + EmpId;
@@ -59,7 +59,7 @@ namespace EssentialUIKit.Views
         }
         private async void Iconexample_Activated(object sender, EventArgs e)
         {
-            conn.Execute("delete from EmpUtilityModel");
+            conn.Execute("delete from DailyAttendanceModel");
             await Navigation.PushAsync(new AppDeciderForm());
         }
         private void CheckConnection()

@@ -63,8 +63,19 @@ namespace EssentialUIKit.ViewModels
                     BookmarkedCount= 123,
                     FavouritesCount= 60,
                     SharedCount = 100
+                }, 
+                new Model
+                {
+                    Name = "Daily Attendance",
+                    Author = System.DateTime.Now.ToString("MMMM dd"),
+                    Date = "Hi",
+                    AverageReadingTime = "Hello",
+                    ImagePath= "utility",
+                    BookmarkedCount= 123,
+                    FavouritesCount= 60,
+                    SharedCount = 100
                 }
-               };
+            };
         }
 
       

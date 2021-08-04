@@ -139,6 +139,10 @@ namespace EssentialUIKit.Views
                     case "Employee Utility":
                         await Navigation.PushAsync(new LoginUtilityForm());
                         break;
+                  
+                    case "Daily Attendance":
+                        await Navigation.PushAsync(new LoginDailyAttendanceForm());
+                        break;
                 }
             }
             else

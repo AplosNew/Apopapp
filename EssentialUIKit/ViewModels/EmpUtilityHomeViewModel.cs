@@ -35,7 +35,7 @@ namespace EssentialUIKit.ViewModels
                 },
                 new HomePageModel
                 {
-                    EmployeeName = "Good Work Entry ",
+                    EmployeeName = "Good Work Entry",
                     Image= "verify.png",
                 },              
                 new HomePageModel
@@ -47,17 +47,7 @@ namespace EssentialUIKit.ViewModels
                 {
                     EmployeeName = "Employee Services",
                     Image= "billemp",
-                },
-                 new HomePageModel
-                {
-                    EmployeeName = "Daily Attendance",
-                    Image= "attend.png",
-                },
-                new HomePageModel
-                {
-                    EmployeeName = "Good Work Entry",
-                    Image= "attend.png",
-                },
+                },                 
                  new HomePageModel
                 {
                     EmployeeName = "Shift Change New",
