@@ -84,4 +84,22 @@ namespace EssentialUIKit.Models
          
     }
 
+    public class EmpOTInfo
+    {
+        private string empid;
+       
+        public string EmpId
+        {
+            get { return empid; }
+            set { this.empid = value; }
+        }
+
+     
+        public EmpOTInfo(string empid)
+        {
+            this.EmpId = empid;           
+        }
+
+    }
+
 }
