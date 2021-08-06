@@ -19,7 +19,7 @@ using ZXing.Mobile;
 namespace EssentialUIKit.Views
 {
     [XamlCompilation(XamlCompilationOptions.Compile)]
-    public partial class GoodWorkEntry : ContentPage
+    public partial class OutVerification : ContentPage
     {
         private ObservableCollection<EmpOTInfo> empInfo;
         public ObservableCollection<EmpOTInfo> EmpInfoCollection
@@ -33,7 +33,7 @@ namespace EssentialUIKit.Views
         List<PhysicalVerifyModel> DataToSave = new List<PhysicalVerifyModel>();
         List<AttendanceProcessNewProcess> data = new List<AttendanceProcessNewProcess>();
 
-        public GoodWorkEntry()
+        public OutVerification()
         {
             InitializeComponent(); 
             conn = DependencyService.Get<Isqlite>().GetConnection();
@@ -48,7 +48,7 @@ namespace EssentialUIKit.Views
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = value.SingleOrDefault();
             var IDz = (from y in conn.Table<EmpUtilityModel>() select y.PlantName).ToList();
-            OTLbl.Text = IDz.SingleOrDefault();
+            PlantLbl.Text = IDz.SingleOrDefault();
             var valuex = (from y in conn.Table<EmpUserInfo>() select y.UserId).ToList();
             UserId = valuex.SingleOrDefault();
             BaseLink = "https://cloud1.aplos.co/PSLNew";
@@ -167,6 +167,7 @@ namespace EssentialUIKit.Views
         {
             sub.IsVisible = true;
             dataGrid.IsVisible = true;
+            OTEntry.IsVisible = true;
             string empsystemId = datax.ToString();
             empInfo.Add(new EmpOTInfo(empsystemId));
             dataGrid.ItemsSource = EmpInfoCollection;

@@ -45,11 +45,11 @@ namespace EssentialUIKit.Views
           
             if (b == "In Verification")
             {
-                await Navigation.PushAsync(new GoodWorkEntry());
+                await Navigation.PushAsync(new OutVerification());
             }
             else
             {
-                await Navigation.PushAsync(new BarcodeDespatchForm());
+                await Navigation.PushAsync(new OutVerification());
             }
         }
 

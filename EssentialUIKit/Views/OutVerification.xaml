@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
-    x:Class="EssentialUIKit.Views.GoodWorkEntry"
+    x:Class="EssentialUIKit.Views.OutVerification"
     xmlns="http://xamarin.com/schemas/2014/forms"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:ListCollection="clr-namespace:System.Collections.Generic;assembly=netstandard"
@@ -52,25 +52,8 @@
 
                     </border:SfBorder>
 
-                    <!-- OTHour-->
-                    <Label Grid.Row="2"
-                        FontFamily="{StaticResource Montserrat-Medium}"
-                        Margin="0,24,0,4"
-                        HeightRequest="18"
-                        FontSize="12"
-                        Text="OTmin (Enter in minutes) *"
-                        TextColor="{DynamicResource Gray-800}" />
 
-                    <border:SfBorder Grid.Row="3" BorderColor="{Binding Source={x:Reference OTEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
-                                 Style="{StaticResource BusinessFormBorderStyle}">
-                        <controls:BorderlessEntry
-                            x:Name="OTEntry"  Keyboard="Numeric"                          
-                            Style="{StaticResource EntryTextBoxStyle}"
-                            Text="{Binding OThour}"/>
-
-                    </border:SfBorder>
-
-                    <buttons:SfButton Grid.Row="4"
+                    <buttons:SfButton Grid.Row="2"
                         HorizontalOptions="StartAndExpand"
                         Margin="0,24,0,0" 
                         Style="{StaticResource BlackButtonStyle}"
@@ -97,6 +80,25 @@
                 </syncfusion:SfDataGrid>
 
 
+                <!-- OTHour-->
+                <Label IsVisible="false"
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12" x:Name="otlbl"
+                        Text="OTmin (Enter in minutes) *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder IsVisible="false" BorderColor="{Binding Source={x:Reference OTEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                    <controls:BorderlessEntry
+                            x:Name="OTEntry"  Keyboard="Numeric"                          
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding OThour}"/>
+
+                </border:SfBorder>
+
+
                 <!-- Submit Button -->
                 <buttons:SfButton
                         HorizontalOptions="Center" IsVisible="false"
@@ -115,7 +117,7 @@
                             FontFamily="{StaticResource Montserrat-Bold}"
                             FontSize="16"
                             Style="{StaticResource HeaderLabelStyle}"
-                            x:Name="OTLbl" HorizontalOptions="Start"/>
+                            x:Name="PlantLbl" HorizontalOptions="Start"/>
 
     </NavigationPage.TitleView>
 </ContentPage>
