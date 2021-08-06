@@ -32,7 +32,8 @@ namespace EssentialUIKit
             conn.CreateTable<MyAppUserInfo>(); 
             conn.CreateTable<EmpUserInfo>();
             conn.CreateTable<EmpUtilityModel>();
-
+            conn.CreateTable<DailyAttendanceModel>();
+            conn.CreateTable<DailyAttndUserInfo>();
 
             var count = (from y in conn.Table<ButtonHiderCounter>() select y.Id).ToList();
             Int64 CountVal = count.Count();

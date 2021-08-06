@@ -146,6 +146,9 @@
     <Compile Update="Views\DailyAttndPlantSelectionPage.xaml.cs">
       <DependentUpon>DailyAttndPlantSelectionPage.xaml</DependentUpon>
     </Compile>
+    <Compile Update="Views\InOutSelectionPage.xaml.cs">
+      <DependentUpon>InOutSelectionPage.xaml</DependentUpon>
+    </Compile>
     <Compile Update="Views\ShiftChangeForm.xaml.cs">
       <DependentUpon>ShiftChangeForm.xaml</DependentUpon>
     </Compile>

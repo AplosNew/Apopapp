@@ -29,16 +29,16 @@ namespace EssentialUIKit.ViewModels
             this.EmployeeDetails = new ObservableCollection<HomePageModel>
             {
                 
-                new HomePageModel
-                {
-                    EmployeeName = "Good Work Entry",
-                    Image= "verify.png",
-                },              
+                //new HomePageModel
+                //{
+                //    EmployeeName = "Good Work Entry",
+                //    Image= "verify.png",
+                //},              
                
                  new HomePageModel
                 {
-                    EmployeeName = "Daily Attendance",
-                    Image= "attend.png",
+                    EmployeeName = "Daily Attendance Verification",
+                    Image= "verify.png",
                 }
                 
             };

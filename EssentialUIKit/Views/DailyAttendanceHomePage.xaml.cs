@@ -41,13 +41,13 @@ namespace EssentialUIKit.Views
           { 
             switch (x.EmployeeName)
             {                             
-                case "Daily Attendance":
-                        await Navigation.PushAsync(new StatusCheckForm());
+                case "Daily Attendance Verification":
+                        await Navigation.PushAsync(new InOutSelectionPage());
                         break;
                
-                case "Good Work Entry":
-                        await Navigation.PushAsync(new GoodWorkEntry());
-                        break;
+                //case "Good Work Entry":
+                //        await Navigation.PushAsync(new GoodWorkEntry());
+                //        break;
              }
 
           }

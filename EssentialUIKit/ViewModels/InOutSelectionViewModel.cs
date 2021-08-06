@@ -1,0 +1,41 @@
+﻿using System;
+using System.Collections.ObjectModel;
+using EssentialUIKit.Models.History;
+using Xamarin.Forms;
+using Xamarin.Forms.Internals;
+
+namespace EssentialUIKit.ViewModels
+{
+    [Preserve(AllMembers = true)]
+    public class InOutSelectionViewModel
+    {
+        public InOutSelectionViewModel()
+        {
+            var randomNum = new Random(0123456789);
+            this.TransactionDetails = new ObservableCollection<Transactions>()
+            {
+                new Transactions
+                {
+                     CustomerName = "In Verification",
+                },
+                new Transactions
+                {
+                     CustomerName = "Out Verification",
+                }               
+            };
+
+            this.ItemSelectedCommand = new Command(this.ItemSelected);
+        }
+      
+        public ObservableCollection<Transactions> TransactionDetails { get; set; }
+
+        public Command ItemSelectedCommand { get; set; }
+
+       
+        private void ItemSelected(object selectedItem)
+        {
+            // Do something
+        }
+
+    }
+}
