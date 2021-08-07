@@ -86,7 +86,7 @@
                         Margin="0,24,0,4"
                         HeightRequest="18"
                         FontSize="12" x:Name="otlbl"
-                        Text="OTmin (Enter in minutes) *"
+                        Text="OTmin (Enter in minutes) "
                         TextColor="{DynamicResource Gray-800}" />
 
                     <border:SfBorder x:Name="otborder" Grid.Row="1" IsVisible="false" 

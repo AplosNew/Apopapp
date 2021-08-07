@@ -184,9 +184,9 @@ namespace EssentialUIKit.Views
                 var ad = new PhysicalVerifyModel();
                 ad.AddedBy = UserId;
                 ad.InOutParam = "Out";
+                ad.OThour = "0";
                 ad.EmpSystemId = empsystemId;
                 ad.AddedFromIP = Ip.ToString();
-                ad.OThour =OT;
                 ad.WorkDate = Date;
                 DataToSave.Add(ad);
             }
@@ -194,9 +194,9 @@ namespace EssentialUIKit.Views
             {
                 var adx = new AttendanceProcessNewProcess();
                 adx.AddedBy = UserId;
-                adx.WorkDate = Date;
-                adx.ManualOt = OT;
+                adx.WorkDate = Date;                
                 adx.InOutParam = "Out";
+                adx.ManualOt = "0";
                 adx.AddedFromIP = Ip.ToString();
                 adx.EmpSystemID = empsystemId;
                 data.Add(adx);
@@ -204,6 +204,28 @@ namespace EssentialUIKit.Views
 
 
         }
+
+        private void UploadOTEntry()
+        {
+            if (OT != null)
+            {
+                if (apd == 0)
+                {
+                    for (int j = 0; j < DataToSave.Count(); j++)
+                    {
+                        DataToSave[j].OThour = OT;
+                    }
+                }
+                else
+                {
+                    for (int j = 0; j < data.Count(); j++)
+                    {
+                        data[j].ManualOt = OT;
+                    }
+                }
+            }
+        }
+
         private async void Button_Click(object sender, EventArgs e)
         {
             var current = Connectivity.NetworkAccess;
@@ -214,6 +236,7 @@ namespace EssentialUIKit.Views
                 {
                     if (string.IsNullOrEmpty(Date) == false)
                     {
+                        UploadOTEntry();
                         if (apd == 0)
                         {
                             string url = BaseLink + Api + "Create";
@@ -232,6 +255,7 @@ namespace EssentialUIKit.Views
                                 dataGrid.IsVisible = false;
                                 otlbl.IsVisible = false;
                                 otborder.IsVisible = false;
+                                OT = "";
                                 Device.BeginInvokeOnMainThread(() =>
                                 {
                                     DisplayAlert("Alert", "Saved Successfully !!", "OK");
@@ -265,6 +289,7 @@ namespace EssentialUIKit.Views
                                 dataGrid.IsVisible = false;
                                 otlbl.IsVisible = false;
                                 otborder.IsVisible = false;
+                                OT = "";
                                 Device.BeginInvokeOnMainThread(() =>
                                 {
                                     DisplayAlert("Alert", "Saved Successfully !!", "OK");

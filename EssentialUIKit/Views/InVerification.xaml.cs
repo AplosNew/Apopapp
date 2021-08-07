@@ -267,16 +267,15 @@ namespace EssentialUIKit.Views
                 ad.InOutParam = "In";
                 ad.EmpSystemId = empsystemId;                
                 ad.AddedFromIP = Ip.ToString();                
-                ad.BudgetCode = BudgetId;
                 ad.WorkDate = Date;
+                ad.OThour = "0";
                 DataToSave.Add(ad);
             }
             else
             {
                 var adx = new AttendanceProcessNewProcess();
                 adx.AddedBy = UserId;
-                adx.WorkDate = Date;
-                adx.BudgetCode = BudgetId;
+                adx.WorkDate = Date;                
                 adx.InOutParam = "In";               
                 adx.AddedFromIP = Ip.ToString();
                 adx.EmpSystemID = empsystemId;
@@ -284,6 +283,27 @@ namespace EssentialUIKit.Views
             }
 
 
+        }
+
+        private void BudgetCodeEntry()
+        {
+            if (BudgetId != null)
+            {
+                if (apd == 0)
+                {
+                    for (int j = 0; j < DataToSave.Count(); j++)
+                    {
+                        DataToSave[j].BudgetCode = BudgetId;
+                    }
+                }
+                else
+                {
+                    for (int j = 0; j < data.Count(); j++)
+                    {
+                        data[j].BudgetCode = BudgetId;
+                    }
+                }
+            }
         }
         private async void Button_Click(object sender, EventArgs e)
         {
@@ -295,6 +315,7 @@ namespace EssentialUIKit.Views
                 {
                     if (string.IsNullOrEmpty(Date) == false)
                     {
+                        BudgetCodeEntry();
                         if (apd == 0)
                         {
                             string url = BaseLink + Api + "Create";
