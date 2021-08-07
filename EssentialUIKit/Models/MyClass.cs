@@ -101,7 +101,9 @@ namespace EssentialUIKit.Models
         public string EmployeeCategoryId { get; set; }
         public bool IsManualInTime { get; set; } 
         public bool IsManualOutTime { get; set; }
-        public string ManualOt { get; set; } 
+        public string ManualOt { get; set; }
+        public string BudgetCode { get; set; }
+        public string AddedFromIP { get; set; }
         public string OTHr { get; set; } = "";
         public string EmpSystemID { get; set; } 
         public bool IsOTComfirm { get; set; } = false;

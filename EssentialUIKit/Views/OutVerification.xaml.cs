@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
@@ -167,16 +168,23 @@ namespace EssentialUIKit.Views
         {
             sub.IsVisible = true;
             dataGrid.IsVisible = true;
-            OTEntry.IsVisible = true;
+            otlbl.IsVisible = true;
+            otborder.IsVisible = true;
             string empsystemId = datax.ToString();
             empInfo.Add(new EmpOTInfo(empsystemId));
             dataGrid.ItemsSource = EmpInfoCollection;
+            var Ip = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
+            if (Ip != null)
+            {
+                Ip.ToString();
+            }
 
             if (apd == 0)
             {
                 var ad = new PhysicalVerifyModel();
                 ad.AddedBy = UserId;              
                 ad.EmpSystemId = empsystemId;
+                ad.AddedFromIP = Ip.ToString();
                 ad.OThour =Convert.ToDecimal(OT);
                 ad.WorkDate = Date;
                 DataToSave.Add(ad);
@@ -187,6 +195,7 @@ namespace EssentialUIKit.Views
                 adx.AddedBy = UserId;
                 adx.WorkDate = Date;
                 adx.ManualOt = OT;
+                adx.AddedFromIP = Ip.ToString();
                 adx.EmpSystemID = empsystemId;
                 data.Add(adx);
             }
@@ -201,7 +210,7 @@ namespace EssentialUIKit.Views
             {
                 try
                 {
-                    if (string.IsNullOrEmpty(Date) == false && string.IsNullOrEmpty(OT) == false)
+                    if (string.IsNullOrEmpty(Date) == false)
                     {
                         if (apd == 0)
                         {
@@ -214,16 +223,18 @@ namespace EssentialUIKit.Views
                             HttpResponseMessage response = await client.PostAsync(url, content);
                             var result = await response.Content.ReadAsStringAsync();
                             var MasterId = JsonConvert.DeserializeObject(result);
-                            if (MasterId.ToString() == DataToSave.Count().ToString())
+                            if (MasterId.ToString() == "true")
                             {
                                 DataToSave.Clear(); 
                                 empInfo.Clear();
                                 dataGrid.IsVisible = false;
+                                otlbl.IsVisible = false;
+                                otborder.IsVisible = false;
                                 Device.BeginInvokeOnMainThread(() =>
                                 {
                                     DisplayAlert("Alert", "Saved Successfully !!", "OK");
                                 });
-                                await Navigation.PushAsync(new EmpUtilityHomePage());
+                                await Navigation.PushAsync(new DailyAttendanceHomePage());
 
                             }
                             else
@@ -245,16 +256,18 @@ namespace EssentialUIKit.Views
                             HttpResponseMessage response = await clientx.PostAsync(urlx, contentx);
                             var resultx = await response.Content.ReadAsStringAsync();
                             var MasterId = JsonConvert.DeserializeObject(resultx);
-                            if (MasterId.ToString() == data.Count().ToString())
+                            if (MasterId.ToString() == "true")
                             {
                                 data.Clear();
                                 empInfo.Clear();
                                 dataGrid.IsVisible = false;
+                                otlbl.IsVisible = false;
+                                otborder.IsVisible = false;
                                 Device.BeginInvokeOnMainThread(() =>
                                 {
                                     DisplayAlert("Alert", "Saved Successfully !!", "OK");
                                 });
-                                await Navigation.PushAsync(new EmpUtilityHomePage());
+                                await Navigation.PushAsync(new DailyAttendanceHomePage());
 
                             }
                             else

@@ -13,6 +13,8 @@ namespace EssentialUIKit.Models
         public string UpdatedDate { get; set; }
         public string EmpSystemId { get; set; }
         public decimal OThour { get; set; }
+        public string BudgetCode { get; set; }
+        public string AddedFromIP { get; set; }
         public string Remarks { get; set; }
         public string WorkDate { get; set; }
     }
