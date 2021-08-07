@@ -108,6 +108,7 @@ namespace EssentialUIKit.Models
         public string EmpSystemID { get; set; } 
         public bool IsOTComfirm { get; set; } = false;
         public bool IsOTEntitled { get; set; } = false;
+        public string InOutParam { get; set; }
     }
 
 

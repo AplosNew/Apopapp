@@ -155,7 +155,7 @@ namespace EssentialUIKit.Views
                 phy.AddedBy = UserName;
                 phy.UpdatedBy = UserName;
                 phy.EmpSystemId = Emp;
-                phy.OThour = m;
+                phy.OThour = m.ToString();
                 phy.WorkDate = Date;
                 phy.Remarks = Remarks;
 

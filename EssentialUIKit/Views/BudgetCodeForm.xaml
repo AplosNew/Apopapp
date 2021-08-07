@@ -188,7 +188,7 @@
                         Text="Designation "
                         TextColor="{DynamicResource Gray-800}" />
 
-                <border:SfBorder x:Name="bd2" IsVisible="false" BorderColor="{Binding Source={x:Reference DesgPicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                <border:SfBorder x:Name="bd2" IsVisible="false" BorderColor="{Binding Source={x:Reference NewDesgPicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
                                  Style="{StaticResource BusinessFormBorderStyle}">
                     <controls:BorderlessEntry
                             x:Name="NewDesgPicker"

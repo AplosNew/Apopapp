@@ -171,7 +171,7 @@ namespace EssentialUIKit.Views
                 phy.UpdatedBy = UserName;
                // phy.ShiftSystemId = ShiftId;
                 phy.EmpSystemId = Emp;
-                phy.OThour = Convert.ToDecimal(Othour);
+                phy.OThour = Othour;
                 phy.WorkDate = Date;
                 //phy.InTime = Intime;
                 phy.Remarks = Remarks;

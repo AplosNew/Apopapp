@@ -45,7 +45,7 @@ namespace EssentialUIKit.Views
           
             if (b == "In Verification")
             {
-                await Navigation.PushAsync(new OutVerification());
+                await Navigation.PushAsync(new InVerification());
             }
             else
             {

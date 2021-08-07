@@ -48,9 +48,9 @@ namespace EssentialUIKit.Views
 
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = value.SingleOrDefault();
-            var IDz = (from y in conn.Table<EmpUtilityModel>() select y.PlantName).ToList();
+            var IDz = (from y in conn.Table<DailyAttendanceModel>() select y.PlantName).ToList();
             PlantLbl.Text = IDz.SingleOrDefault();
-            var valuex = (from y in conn.Table<EmpUserInfo>() select y.UserId).ToList();
+            var valuex = (from y in conn.Table<DailyAttndUserInfo>() select y.UserId).ToList();
             UserId = valuex.SingleOrDefault();
             BaseLink = "https://cloud1.aplos.co/PSLNew";
             Function();
@@ -182,10 +182,11 @@ namespace EssentialUIKit.Views
             if (apd == 0)
             {
                 var ad = new PhysicalVerifyModel();
-                ad.AddedBy = UserId;              
+                ad.AddedBy = UserId;
+                ad.InOutParam = "Out";
                 ad.EmpSystemId = empsystemId;
                 ad.AddedFromIP = Ip.ToString();
-                ad.OThour =Convert.ToDecimal(OT);
+                ad.OThour =OT;
                 ad.WorkDate = Date;
                 DataToSave.Add(ad);
             }
@@ -195,6 +196,7 @@ namespace EssentialUIKit.Views
                 adx.AddedBy = UserId;
                 adx.WorkDate = Date;
                 adx.ManualOt = OT;
+                adx.InOutParam = "Out";
                 adx.AddedFromIP = Ip.ToString();
                 adx.EmpSystemID = empsystemId;
                 data.Add(adx);
