@@ -44,6 +44,17 @@ namespace EssentialUIKit.ViewModels
                 },
                 new Model
                 {
+                    Name = "Employee Utility",
+                    Author = System.DateTime.Now.ToString("MMMM dd"),
+                    Date = "Hi",
+                    AverageReadingTime = "Hello",
+                    ImagePath= "utility",
+                    BookmarkedCount= 123,
+                    FavouritesCount= 60,
+                    SharedCount = 100
+                },
+                new Model
+                {
                     Name = "Operations",
                     Author = System.DateTime.Now.ToString("MMMM dd"),
                     Date = "Hi",
@@ -53,17 +64,7 @@ namespace EssentialUIKit.ViewModels
                     FavouritesCount= 60,
                     SharedCount = 100
                 },
-                new Model
-                {
-                    Name = "Employee Utility",
-                    Author = System.DateTime.Now.ToString("MMMM dd"),
-                    Date = "Hi",
-                    AverageReadingTime = "Hello",
-                    ImagePath= "utility",
-                    BookmarkedCount= 123,
-                    FavouritesCount= 60,
-                    SharedCount = 100
-                }, 
+                
                 new Model
                 {
                     Name = "Daily Attendance",

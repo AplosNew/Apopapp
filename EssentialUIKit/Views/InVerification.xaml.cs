@@ -50,8 +50,6 @@ namespace EssentialUIKit.Views
 
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = value.SingleOrDefault();
-            var IDz = (from y in conn.Table<DailyAttendanceModel>() select y.PlantName).ToList();
-            PlantLbl.Text = IDz.SingleOrDefault();
             var valuex = (from y in conn.Table<DailyAttndUserInfo>() select y.UserId).ToList();
             UserId = valuex.SingleOrDefault();
             var ID = (from y in conn.Table<AuthModel>() select y.GroupId).ToList();

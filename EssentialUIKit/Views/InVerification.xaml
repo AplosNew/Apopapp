@@ -155,7 +155,7 @@
 
         <Label
                             FontFamily="{StaticResource Montserrat-Bold}"
-                            FontSize="16"
+                            FontSize="16" Text="In Verification"
                             Style="{StaticResource HeaderLabelStyle}"
                             x:Name="PlantLbl" HorizontalOptions="Start"/>
 
