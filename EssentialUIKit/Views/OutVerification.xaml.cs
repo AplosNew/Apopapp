@@ -183,8 +183,7 @@ namespace EssentialUIKit.Views
             {
                 var ad = new PhysicalVerifyModel();
                 ad.AddedBy = UserId;
-                ad.InOutParam = "Out";
-                ad.OThour = "0";
+                ad.InOutParam = "Out";                
                 ad.EmpSystemId = empsystemId;
                 ad.AddedFromIP = Ip.ToString();
                 ad.WorkDate = Date;
@@ -195,8 +194,7 @@ namespace EssentialUIKit.Views
                 var adx = new AttendanceProcessNewProcess();
                 adx.AddedBy = UserId;
                 adx.WorkDate = Date;                
-                adx.InOutParam = "Out";
-                adx.ManualOt = "0";
+                adx.InOutParam = "Out";                
                 adx.AddedFromIP = Ip.ToString();
                 adx.EmpSystemID = empsystemId;
                 data.Add(adx);

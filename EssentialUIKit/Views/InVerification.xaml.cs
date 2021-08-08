@@ -267,14 +267,13 @@ namespace EssentialUIKit.Views
                 ad.InOutParam = "In";
                 ad.EmpSystemId = empsystemId;                
                 ad.AddedFromIP = Ip.ToString();                
-                ad.WorkDate = Date;
-                ad.OThour = "0";
+                ad.WorkDate = Date;               
                 DataToSave.Add(ad);
             }
             else
             {
                 var adx = new AttendanceProcessNewProcess();
-                adx.AddedBy = UserId;
+                adx.AddedBy = UserId; 
                 adx.WorkDate = Date;                
                 adx.InOutParam = "In";               
                 adx.AddedFromIP = Ip.ToString();
