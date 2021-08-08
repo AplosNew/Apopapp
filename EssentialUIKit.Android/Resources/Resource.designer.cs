@@ -10605,31 +10605,31 @@ namespace EssentialUIKit.Droid
 			public const int crossch = 2131165351;
 			
 			// aapt resource value: 0x7F0700A8
-			public const int deductn = 2131165352;
+			public const int dailyattnd = 2131165352;
 			
 			// aapt resource value: 0x7F0700A9
-			public const int design_bottom_navigation_item_background = 2131165353;
+			public const int deductn = 2131165353;
 			
 			// aapt resource value: 0x7F0700AA
-			public const int design_fab_background = 2131165354;
+			public const int design_bottom_navigation_item_background = 2131165354;
 			
 			// aapt resource value: 0x7F0700AB
-			public const int design_ic_visibility = 2131165355;
+			public const int design_fab_background = 2131165355;
 			
 			// aapt resource value: 0x7F0700AC
-			public const int design_ic_visibility_off = 2131165356;
+			public const int design_ic_visibility = 2131165356;
 			
 			// aapt resource value: 0x7F0700AD
-			public const int design_password_eye = 2131165357;
+			public const int design_ic_visibility_off = 2131165357;
 			
 			// aapt resource value: 0x7F0700AE
-			public const int design_snackbar_background = 2131165358;
+			public const int design_password_eye = 2131165358;
 			
 			// aapt resource value: 0x7F0700AF
-			public const int dropdownbuttonimage = 2131165359;
+			public const int design_snackbar_background = 2131165359;
 			
 			// aapt resource value: 0x7F0700B0
-			public const int fire = 2131165360;
+			public const int dropdownbuttonimage = 2131165360;
 			
 			// aapt resource value: 0x7F0700B1
 			public const int futuret = 2131165361;

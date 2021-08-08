@@ -53,7 +53,7 @@ namespace EssentialUIKit.Views
             PlntId = IDy.SingleOrDefault();
             var IDa = (from y in conn.Table<EmpUtilityModel>() select y.CompanyId).ToList();
             CompId = IDa.SingleOrDefault();
-
+            BaseLink = "https://cloud1.aplos.co/PSLNew";
             Function();
         }
         private void CheckConnection()
@@ -142,7 +142,7 @@ namespace EssentialUIKit.Views
         {
             try
             {
-                var Urlx = "http://43.242.212.120/dhruvpop" +Api+  "GetExistingShift?EmpId=" +EmpId+ "&Date=" + Date ;
+                var Urlx = BaseLink +Api+  "GetExistingShift?EmpId=" +EmpId+ "&Date=" + Date ;
                 var datax = await Urlx.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
                 if (datax.Count() > 0)
                 {
@@ -168,7 +168,7 @@ namespace EssentialUIKit.Views
         {
             try
             {
-                string Url = "http://43.242.212.120/dhruvpop" +Api+ "GetShiftData?Plant=" + PlntId+ "&Date="+Date;
+                string Url = BaseLink +Api+ "GetShiftData?Plant=" + PlntId+ "&Date="+Date;
                 var data = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<AttendanceProcessNewProcess>>();
                 ShiftPicker.DataSource = data;
                 ShiftPicker.DisplayMemberPath = "ShiftName";
@@ -247,7 +247,7 @@ namespace EssentialUIKit.Views
                         LoadData();
                         if (apd == 0)
                         {
-                            string url = "http://43.242.212.120/dhruvpop" +Api+ "SaveData";
+                            string url = BaseLink +Api+ "SaveData";
 
                             var client = new HttpClient();
                             client.BaseAddress = new Uri(url);
@@ -280,7 +280,7 @@ namespace EssentialUIKit.Views
                         {
                             if (IsLock == "false")
                             {
-                                string Url = "http://43.242.212.120/dhruvpop" +Api+ "Save";
+                                string Url = BaseLink +Api+ "Save";
                                 var client = new HttpClient();
                                 client.BaseAddress = new Uri(Url);
                                 client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");

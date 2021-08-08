@@ -71,7 +71,7 @@ namespace EssentialUIKit.ViewModels
                     Author = System.DateTime.Now.ToString("MMMM dd"),
                     Date = "Hi",
                     AverageReadingTime = "Hello",
-                    ImagePath= "utility",
+                    ImagePath= "dailyattnd",
                     BookmarkedCount= 123,
                     FavouritesCount= 60,
                     SharedCount = 100
