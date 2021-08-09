@@ -110,7 +110,7 @@ namespace EssentialUIKit.Views
 
                         Geocoder geoCoder = new Geocoder();
                         IEnumerable<string> possibleAddresses = await geoCoder.GetAddressesForPositionAsync(position);
-                        address = possibleAddresses.FirstOrDefault();
+                        address = possibleAddresses.FirstOrDefault()+" "+Location;
                         CommentEntry.TextChanged += Reason_Text;
                         LocationEntry.Text = address;
                     }
@@ -183,7 +183,7 @@ namespace EssentialUIKit.Views
 
             if (current == NetworkAccess.Internet)
             {
-                if (Lat != null && Long != null && address != null && string.IsNullOrEmpty(AttndType)==false)
+                if (Lat != null && Long != null && string.IsNullOrEmpty(address) == false && string.IsNullOrEmpty(AttndType)==false)
                 {
                     LoadIn();
                     try {
@@ -246,7 +246,7 @@ namespace EssentialUIKit.Views
             if (current == NetworkAccess.Internet)
             {
 
-                if (Lat != null && Long != null && address != null && string.IsNullOrEmpty(AttndType) == false)
+                if (Lat != null && Long != null && string.IsNullOrEmpty(address) == false && string.IsNullOrEmpty(AttndType) == false)
                 {
                     LoadOut();
                     try

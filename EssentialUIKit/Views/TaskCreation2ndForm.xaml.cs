@@ -72,7 +72,7 @@ namespace EssentialUIKit.Views
             try
             {
                 string url = BaseLink + "/api/MyTask/GetEmp?EmpId=" + EmpId;
-                var data = await url.GetJsonAsync<List<MyClass>>();
+                var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
                 CheckPicker.DataSource = data;
                 CheckPicker.DisplayMemberPath = "EmployeeName";
                 CheckPicker.Margin = new Thickness(8, 3, 0, -3);
