@@ -86,18 +86,27 @@ namespace EssentialUIKit.Models
 
     public class EmpOTInfo
     {
-        private string empid;
+        private string empcode;
        
-        public string EmpId
+        public string EmpCode
         {
-            get { return empid; }
-            set { this.empid = value; }
+            get { return empcode; }
+            set { this.empcode = value; }
         }
 
-     
-        public EmpOTInfo(string empid)
+        private string name;
+
+        public string Name
         {
-            this.EmpId = empid;           
+            get { return name; }
+            set { this.name = value; }
+        }
+
+
+        public EmpOTInfo(string empcode,string name)
+        {
+            this.EmpCode = empcode;
+            this.Name = name;
         }
 
     }

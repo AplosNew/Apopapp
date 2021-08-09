@@ -71,10 +71,12 @@
                     </syncfusion:SfDataGrid.GridStyle>
 
                     <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
-                        <syncfusion:GridTextColumn HeaderText="EmployeeId" 
-                                   MappingName="EmpId" />
-                       
-                       
+                        <syncfusion:GridTextColumn HeaderText="EmployeeCode" 
+                                   MappingName="EmpCode" />
+                        <syncfusion:GridTextColumn HeaderText="EmployeeName" 
+                                   MappingName="Name" />
+
+
                     </syncfusion:SfDataGrid.Columns>
 
                 </syncfusion:SfDataGrid>

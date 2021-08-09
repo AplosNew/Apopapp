@@ -168,8 +168,11 @@ namespace EssentialUIKit.Views
             dataGrid.IsVisible = true;
             otlbl.IsVisible = true;
             otborder.IsVisible = true;
-            string empsystemId = datax.ToString();
-            empInfo.Add(new EmpOTInfo(empsystemId));
+            string empsystemId = datax.Split('_')[0].ToString();
+            string EmpCode = datax.Split('_')[1].ToString();
+            string Name = datax.Split('_')[2].ToString();
+          
+            empInfo.Add(new EmpOTInfo(EmpCode,Name));
             dataGrid.ItemsSource = EmpInfoCollection;
             var Ip = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
             if (Ip != null)
