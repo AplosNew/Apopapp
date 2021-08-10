@@ -249,9 +249,9 @@ namespace EssentialUIKit.Views
             dataGrid.IsVisible = true;
             bcode.IsVisible = true;
             bd1.IsVisible = true;
-            string empsystemId = datax.Split('_')[0].ToString();
-            string EmpCode = datax.Split('_')[1].ToString();
-            string Name = datax.Split('_')[2].ToString();
+            string empsystemId = datax.Split('#')[0].ToString();
+            string EmpCode = datax.Split('#')[1].ToString();
+            string Name = datax.Split('#')[2].ToString();
 
             empInfo.Add(new EmpOTInfo(EmpCode,Name));
             dataGrid.ItemsSource = EmpInfoCollection;
