@@ -28,7 +28,7 @@ namespace EssentialUIKit.Views
             get { return empInfo; }
             set { this.empInfo = value; }
         }
-        string Date, BaseLink,OT, Api = "/api/ManualAttndFromApp/", UserId;
+        string Date, BaseLink,OT, Api = "/api/ManualAttndFromApp/", UserId, PlntId;
         decimal apd = 1;
         public SQLiteConnection conn;
         List<PhysicalVerifyModel> DataToSave = new List<PhysicalVerifyModel>();
@@ -50,6 +50,9 @@ namespace EssentialUIKit.Views
             BaseLink = value.SingleOrDefault();
             var valuex = (from y in conn.Table<DailyAttndUserInfo>() select y.UserId).ToList();
             UserId = valuex.SingleOrDefault();
+            var IDy = (from y in conn.Table<DailyAttendanceModel>() select y.PlantId).ToList();
+            PlntId = IDy.SingleOrDefault();
+
             BaseLink = "https://cloud1.aplos.co/PSLNew";
             Function();
          
@@ -195,7 +198,8 @@ namespace EssentialUIKit.Views
                 var adx = new AttendanceProcessNewProcess();
                 adx.AddedBy = UserId;
                 adx.WorkDate = Date;                
-                adx.InOutParam = "Out";                
+                adx.InOutParam = "Out";
+                adx.PlantID = PlntId;
                 adx.AddedFromIP = Ip.ToString();
                 adx.EmpSystemID = empsystemId;
                 data.Add(adx);

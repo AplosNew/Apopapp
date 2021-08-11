@@ -54,9 +54,9 @@ namespace EssentialUIKit.Views
             UserId = valuex.SingleOrDefault();
             var ID = (from y in conn.Table<AuthModel>() select y.GroupId).ToList();
             GpId = ID.SingleOrDefault();
-            var IDx = (from y in conn.Table<EmpUtilityModel>() select y.CompanyId).ToList();
+            var IDx = (from y in conn.Table<DailyAttendanceModel>() select y.CompanyId).ToList();
             CId = IDx.SingleOrDefault();
-            var IDy = (from y in conn.Table<EmpUtilityModel>() select y.PlantId).ToList();
+            var IDy = (from y in conn.Table<DailyAttendanceModel>() select y.PlantId).ToList();
             PlntId = IDy.SingleOrDefault();
 
             BaseLink = "https://cloud1.aplos.co/PSLNew";
@@ -278,6 +278,7 @@ namespace EssentialUIKit.Views
                 adx.WorkDate = Date;                
                 adx.InOutParam = "In";               
                 adx.AddedFromIP = Ip.ToString();
+                adx.PlantID = PlntId;
                 adx.EmpSystemID = empsystemId;
                 data.Add(adx);
             }

@@ -104,6 +104,7 @@ namespace EssentialUIKit.Models
         public string ManualOt { get; set; }
         public string BudgetCode { get; set; }
         public string AddedFromIP { get; set; }
+        public string PlantID { get; set; }
         public string OTHr { get; set; } = "";
         public string EmpSystemID { get; set; } 
         public bool IsOTComfirm { get; set; } = false;
