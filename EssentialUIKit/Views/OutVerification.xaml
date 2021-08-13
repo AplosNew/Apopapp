@@ -88,19 +88,50 @@
                         Margin="0,24,0,4"
                         HeightRequest="18"
                         FontSize="12" x:Name="otlbl"
-                        Text="OTmin (Enter in minutes) "
+                        Text="OThour "
                         TextColor="{DynamicResource Gray-800}" />
 
-                    <border:SfBorder x:Name="otborder" Grid.Row="1" IsVisible="false" 
-                       BorderColor="{Binding Source={x:Reference OTEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
-                                 Style="{StaticResource BusinessFormBorderStyle}">
-                        <controls:BorderlessEntry
-                            x:Name="OTEntry"  Keyboard="Numeric"                          
-                            Style="{StaticResource EntryTextBoxStyle}"
-                            Text="{Binding OThour}"/>
 
+                    <border:SfBorder IsVisible="false" x:Name="otborder" Grid.Row="1"
+                        BorderColor="{Binding Source={x:Reference OTEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                        <combobox:SfComboBox
+                                x:Name="OTEntry"
+                                SelectedValue="{Binding OThour, Mode=TwoWay}"
+                                Style="{StaticResource ComboBoxStyle}"
+                                Watermark="Choose Hours"
+                                VerticalOptions="CenterAndExpand">
+                            <combobox:SfComboBox.ComboBoxSource>
+                                <ListCollection:List x:TypeArguments="x:String">
+                                    <x:String>0.5</x:String>
+                                    <x:String>1</x:String>
+                                    <x:String>1.5</x:String>
+                                    <x:String>2</x:String>
+                                    <x:String>2.5</x:String>
+                                    <x:String>3</x:String>
+                                    <x:String>3.5</x:String>
+                                    <x:String>4</x:String>
+                                    <x:String>4.5</x:String>
+                                    <x:String>5</x:String>
+                                    <x:String>5.5</x:String>
+                                    <x:String>6</x:String>
+                                </ListCollection:List>
+                            </combobox:SfComboBox.ComboBoxSource>
+                            <combobox:SfComboBox.DropDownButtonSettings>
+                                <combobox:DropDownButtonSettings>
+                                    <combobox:DropDownButtonSettings.View>
+                                        <Label
+                                                    FontFamily="{StaticResource FontIcons}"
+                                                    FontSize="25"
+                                                    HorizontalTextAlignment="Center"
+                                                    Text="{StaticResource DropDownButtonIcon}"
+                                                    TextColor="{DynamicResource Gray-600}"
+                                                    VerticalTextAlignment="Center" />
+                                    </combobox:DropDownButtonSettings.View>
+                                </combobox:DropDownButtonSettings>
+                            </combobox:SfComboBox.DropDownButtonSettings>
+                        </combobox:SfComboBox>
                     </border:SfBorder>
-
 
                     <!-- Submit Button -->
                     <buttons:SfButton Grid.Row="2"

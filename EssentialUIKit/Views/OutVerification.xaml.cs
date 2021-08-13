@@ -75,7 +75,7 @@ namespace EssentialUIKit.Views
                     DateEntry.MinimumDate = DateTime.Now.AddDays(-y);
                     DateEntry.MaximumDate = DateTime.Now.AddDays(z);
                 }
-                OTEntry.TextChanged += OT_Change;
+                OTEntry.SelectionChanged += OT_select;
             }
             catch (Exception e)
             {
@@ -86,12 +86,13 @@ namespace EssentialUIKit.Views
             }
         }
 
-        void OT_Change(object sender, TextChangedEventArgs e)
+        private void OT_select(object sender, Syncfusion.XForms.ComboBox.SelectionChangedEventArgs e)
         {
-            string oldText = e.OldTextValue;
-            string newText = e.NewTextValue;
-            OT = newText;
+            var selected = OTEntry.SelectedItem;
+            var Otx = Convert.ToDecimal(selected.ToString());
+            OT = (Otx*60).ToString();
         }
+
         private void CheckConnection()
         {
             if (!CrossConnectivity.Current.IsConnected)
