@@ -103,6 +103,7 @@
                                 VerticalOptions="CenterAndExpand">
                             <combobox:SfComboBox.ComboBoxSource>
                                 <ListCollection:List x:TypeArguments="x:String">
+                                    <x:String>0</x:String>
                                     <x:String>0.5</x:String>
                                     <x:String>1</x:String>
                                     <x:String>1.5</x:String>

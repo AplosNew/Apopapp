@@ -337,7 +337,8 @@ namespace EssentialUIKit.Views
                                 bd1.IsVisible = false;
                                 Device.BeginInvokeOnMainThread(() =>
                                 {
-                                    DisplayAlert("Alert", "Saved Successfully !!", "OK");
+                                    DisplayAlert("Alert", "Saved " + DataToSave.Count.ToString() + " Records Successfully !!", "OK");
+
                                 });
                                 await Navigation.PushAsync(new DailyAttendanceHomePage());
 
@@ -370,7 +371,8 @@ namespace EssentialUIKit.Views
                                 bd1.IsVisible = false;
                                 Device.BeginInvokeOnMainThread(() =>
                                 {
-                                    DisplayAlert("Alert", "Saved Successfully !!", "OK");
+                                    DisplayAlert("Alert", "Saved " + data.Count.ToString() + " Records Successfully !!", "OK");
+
                                 });
                                 await Navigation.PushAsync(new DailyAttendanceHomePage());
 
