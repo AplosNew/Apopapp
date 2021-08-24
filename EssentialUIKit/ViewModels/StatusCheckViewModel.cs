@@ -13,7 +13,7 @@ namespace EssentialUIKit.ViewModels
     public class StatusCheckViewModel : BaseViewModel
     {
         public SQLiteConnection conn;
-        string BudgetCode, BaseLink, Type,Date,x="",y="",z="",a="";
+        string BudgetId, BaseLink, Type,Date,x="",y="",z="",a="";
         private ObservableCollection<MyClass> attndinfo = new ObservableCollection<MyClass>();
 
         public ObservableCollection<MyClass> AttdnInfo
@@ -32,8 +32,8 @@ namespace EssentialUIKit.ViewModels
         {
             conn = DependencyService.Get<Isqlite>().GetConnection();
 
-            var valx = (from y in conn.Table<AttdnStatusModel>() select y.Code).ToList();
-            BudgetCode = valx.SingleOrDefault();
+            var valx = (from y in conn.Table<AttdnStatusModel>() select y.BudgetId).ToList();
+            BudgetId = valx.SingleOrDefault();
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = value.SingleOrDefault();
             var IDx = (from y in conn.Table<AttdnStatusModel>() select y.Date).ToList();
@@ -43,11 +43,11 @@ namespace EssentialUIKit.ViewModels
             string url = "";
             if(Type== "Reporting Officer")
             {
-                url =BaseLink+ "/api/EmpUtility/GetROEmp?Code=" + BudgetCode+ "&Date=" + Date;
+                url =BaseLink+ "/api/EmpUtility/GetROEmp?Code=" + BudgetId + "&Date=" + Date;
             }
             else
             {
-                url =BaseLink+ "/api/EmpUtility/GetPREmp?Code=" + BudgetCode + "&Date=" + Date;
+                url =BaseLink+ "/api/EmpUtility/GetPREmp?Code=" + BudgetId + "&Date=" + Date;
             }
             Function(url);
         }

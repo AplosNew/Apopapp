@@ -17,7 +17,7 @@ namespace EssentialUIKit.Views
     public partial class StatusCheckForm : ContentPage
     {
         public SQLiteConnection conn; decimal c = 0;
-        string EmpId, BaseLink, Type,Date, BudgetCode;
+        string EmpId, BaseLink, Type,Date, BudgetId;
         public StatusCheckForm()
         {
             InitializeComponent();
@@ -41,10 +41,64 @@ namespace EssentialUIKit.Views
             });
             TypePicker.SelectionChanged += type_select;
         }
+        private void type_select(object sender, Syncfusion.XForms.ComboBox.SelectionChangedEventArgs e)
+        {
+            var selected = TypePicker.SelectedItem;
+            Type = selected.ToString();
+            callfunction();
+        }
+
+        async void callfunction()
+        {
+            try
+            {
+                string urly = BaseLink + "/api/EmpUtility/GetSeniorCode?EmpId=" + EmpId;
+                var datay = await urly.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
+                if (datay.Count() > 0)
+                {
+                    foreach (MyClass emp in datay)
+                    {
+                        BudgetId = emp.BudgetId;
+                    }
+                    c = 0;
+                }
+                else
+                {
+                    c = 1;
+                }
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                }); 
+            }
+        }
+        private void CheckConnection()
+        {
+            if (!CrossConnectivity.Current.IsConnected)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
+                });
+
+            }
+            else
+                return;
+        }
+
+       
+        private void DateEntry_DateSelected(object sender, Xamarin.Forms.DateChangedEventArgs e)
+        {
+            Date = e.OldDate.ToString("yyyy-MM-dd");
+            Date = e.NewDate.ToString("yyyy-MM-dd");
+        }
 
         private async void SfButton_Clicked(object sender, EventArgs e)
         {
-            if(Date !=null && Type !=null)
+            if (Date != null && Type != null)
             {
                 if (c != 1)
                 {
@@ -54,14 +108,14 @@ namespace EssentialUIKit.Views
                     if (xy.Count() == 0)
                     {
                         at.Type = Type;
-                        at.Code = BudgetCode;
+                        at.BudgetId = BudgetId;
                         at.Date = Date;
                         x = conn.Insert(at);
                     }
                     else
                     {
                         var id = xy.SingleOrDefault();
-                        at.Code = BudgetCode;
+                        at.BudgetId = BudgetId;
                         at.Type = Type;
                         at.Date = Date;
                         at.Id = id;
@@ -98,58 +152,7 @@ namespace EssentialUIKit.Views
                 });
             }
         }
-        async void callfunction()
-        {
-            try
-            {
-                string urly = BaseLink + "/api/EmpUtility/GetSeniorCode?EmpId=" + EmpId;
-                var datay = await urly.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
-                if (datay.Count() > 0)
-                {
-                    foreach (MyClass emp in datay)
-                    {
-                        BudgetCode = emp.BudgetCode;
-                    }
-                    c = 0;
-                }
-                else
-                {
-                    c = 1;
-                }
-            }
-            catch (Exception ex)
-            {
-                Device.BeginInvokeOnMainThread(() =>
-                {
-                    DisplayAlert("Alert", ex.Message, "OK");
-                }); 
-            }
-        }
-        private void CheckConnection()
-        {
-            if (!CrossConnectivity.Current.IsConnected)
-            {
-                Device.BeginInvokeOnMainThread(() =>
-                {
-                    DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
-                });
 
-            }
-            else
-                return;
-        }
-
-        private void type_select(object sender, Syncfusion.XForms.ComboBox.SelectionChangedEventArgs e)
-        {
-            var selected = TypePicker.SelectedItem;
-            Type = selected.ToString();
-            callfunction();
-        }
-        private void DateEntry_DateSelected(object sender, Xamarin.Forms.DateChangedEventArgs e)
-        {
-            Date = e.OldDate.ToString("yyyy-MM-dd");
-            Date = e.NewDate.ToString("yyyy-MM-dd");
-        }
 
     }
 }

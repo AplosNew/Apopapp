@@ -35,6 +35,7 @@ namespace EssentialUIKit.Models
         public string EmployeeGroupSystemID { get; set; }
         public string Name { get; set; }
         public string BudgetCodeId { get; set; }
+        public string BudgetId { get; set; }
         public string PlantId { get; set; }
         public string Id { get; set; }
         public string Department { get; set; }

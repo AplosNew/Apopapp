@@ -25,7 +25,7 @@ namespace EssentialUIKit.Models
         public Int64 Id { get; set; }
         public string Type { get; set; }
         public string Date { get; set; }
-        public string Code { get; set; }
+        public string BudgetId { get; set; }
 
     }
 }
