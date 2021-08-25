@@ -16,8 +16,8 @@ namespace EssentialUIKit.Views
     [XamlCompilation(XamlCompilationOptions.Compile)]
     public partial class StatusCheckForm : ContentPage
     {
-        public SQLiteConnection conn; decimal c = 0;
-        string EmpId, BaseLink, Type,Date, BudgetId;
+        public SQLiteConnection conn;
+        string EmpId, BaseLink, Type,Date, BudgetId="";
         public StatusCheckForm()
         {
             InitializeComponent();
@@ -30,7 +30,7 @@ namespace EssentialUIKit.Views
 
             DateEntry.MaximumDate = DateTime.Now;
             DateEntry.MinimumDate = DateTime.Now.AddDays(-2);
-
+            callfunction();
             Date = DateTime.Now.ToString("yyyy-MM-dd");
             
             var seconds = TimeSpan.FromSeconds(1);
@@ -44,8 +44,7 @@ namespace EssentialUIKit.Views
         private void type_select(object sender, Syncfusion.XForms.ComboBox.SelectionChangedEventArgs e)
         {
             var selected = TypePicker.SelectedItem;
-            Type = selected.ToString();
-            callfunction();
+            Type = selected.ToString();            
         }
 
         async void callfunction()
@@ -59,12 +58,14 @@ namespace EssentialUIKit.Views
                     foreach (MyClass emp in datay)
                     {
                         BudgetId = emp.BudgetId;
-                    }
-                    c = 0;
+                    }                   
                 }
                 else
                 {
-                    c = 1;
+                    Device.BeginInvokeOnMainThread(() =>
+                    {
+                        DisplayAlert("Alert", "Please assign a Budget Code !!", "OK");
+                    });
                 }
             }
             catch (Exception ex)
@@ -98,10 +99,8 @@ namespace EssentialUIKit.Views
 
         private async void SfButton_Clicked(object sender, EventArgs e)
         {
-            if (Date != null && Type != null)
-            {
-                if (c != 1)
-                {
+            if (Date != null && Type != null && BudgetId!="")
+            {                
                     AttdnStatusModel at = new AttdnStatusModel();
                     int x = 0;
                     var xy = (from y in conn.Table<AttdnStatusModel>() select y.Id).ToList();
@@ -133,16 +132,8 @@ namespace EssentialUIKit.Views
                             DisplayAlert("Alert", "Something Wrong has happened !!", "OK");
                         });
 
-                    }
-                }
-                else
-                {
-                    Device.BeginInvokeOnMainThread(() =>
-                    {
-                        DisplayAlert("Alert", "Please assign a Budget Code !!", "OK");
-                    });
-
-                }
+                    }               
+                
             }
             else
             {

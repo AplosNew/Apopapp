@@ -43,11 +43,11 @@ namespace EssentialUIKit.ViewModels
             string url = "";
             if(Type== "Reporting Officer")
             {
-                url =BaseLink+ "/api/EmpUtility/GetROEmp?Code=" + BudgetId + "&Date=" + Date;
+                url =BaseLink+ "/api/EmpUtility/GetROEmp?BudgetId=" + BudgetId + "&Date=" + Date;
             }
             else
             {
-                url =BaseLink+ "/api/EmpUtility/GetPREmp?Code=" + BudgetId + "&Date=" + Date;
+                url =BaseLink+ "/api/EmpUtility/GetPREmp?BudgetId=" + BudgetId + "&Date=" + Date;
             }
             Function(url);
         }
