@@ -140,7 +140,7 @@ namespace EssentialUIKit.Views
                         scan.UpdatedBy = User;
                         scan.PackingId = PackingId;
                         DataToSave.Add(scan);
-                        if (TotalQty > Convert.ToDecimal(AvailQty))
+                        if (TotalQty >= Convert.ToDecimal(AvailQty))
                         {
                             count = 1;
                         }

@@ -131,17 +131,42 @@ namespace EssentialUIKit.Views
         {
             try
             {
+                var options = new MobileBarcodeScanningOptions();
+                options.PossibleFormats = new List<ZXing.BarcodeFormat>() {
+                ZXing.BarcodeFormat.QR_CODE                
+               };
+                options.TryInverted = true;
+                options.AutoRotate = true;
+                options.TryHarder = true;
+               
                 var scanner = new MobileBarcodeScanner();
+                
 
                 scanner.TopText = "Hold the camera up to the barcode\nAbout 6 inches away";
                 scanner.BottomText = "Wait for the barcode to automatically scan!";
+            
+               // TimeSpan ts = new TimeSpan(0, 0, 0, 0, 500);
+                //await Task.Delay(ts);
+                
+                scanner.AutoFocus();
+                scanner.Torch(true); 
 
                 //This will start scanning
-                ZXing.Result result = await scanner.Scan();
-
-                //Show the result returned.
-                HandleResult(result);
+                ZXing.Result result = await scanner.Scan(options);
                
+                //Show the result returned.
+                //HandleResult(result);
+                if (result != null)
+                {
+                    string datax = result.Text;
+                    LoadData(datax);
+
+                }
+                else
+                {
+                   await DisplayAlert("", "No Barcode !!", "Ok");
+                }
+
             }
             catch (Exception ex)
             {
