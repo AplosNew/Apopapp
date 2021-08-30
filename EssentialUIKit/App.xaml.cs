@@ -78,8 +78,7 @@ namespace EssentialUIKit
             {
                 MainPage = new NavigationPage(new AppDeciderForm());
             }
-
-            //  MainPage = new NavigationPage(new OutVerification());
+            
         }
         #region Properties
 

@@ -12,7 +12,6 @@ using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
-using System.Threading.Tasks;
 using Xamarin.Essentials;
 using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
@@ -136,17 +135,36 @@ namespace EssentialUIKit.Views
         {
             try
             {
+                var options = new MobileBarcodeScanningOptions();
+                options.PossibleFormats = new List<ZXing.BarcodeFormat>() {
+                ZXing.BarcodeFormat.QR_CODE
+               };
+                options.TryInverted = false;
+                options.DisableAutofocus = false;
+                options.AutoRotate = false;
+
                 var scanner = new MobileBarcodeScanner();
 
                 scanner.TopText = "Hold the camera up to the barcode\nAbout 6 inches away";
                 scanner.BottomText = "Wait for the barcode to automatically scan!";
 
-                //This will start scanning
-                ZXing.Result result = await scanner.Scan();
+                scanner.AutoFocus();
 
-                //Show the result returned.
-                HandleResult(result);
-               
+                //This will start scanning
+                ZXing.Result result = await scanner.Scan(options);
+
+                //Show the result returned.              
+                if (result != null)
+                {
+                    string datax = result.Text;
+                    LoadData(datax);
+
+                }
+                else
+                {
+                   await DisplayAlert("", "No Barcode !!", "Ok");
+                }
+
             }
             catch (Exception ex)
             {
@@ -157,21 +175,7 @@ namespace EssentialUIKit.Views
             }
         }
 
-        void HandleResult(ZXing.Result result)
-        {
-            if (result != null)
-            {
-                string datax = result.Text;
-                LoadData(datax);
-
-            }
-            else
-            {
-                DisplayAlert("", "No Barcode !!", "Ok");
-            }
-
-        }
-
+       
         async void BudgetCode()
         {
             try
@@ -243,6 +247,7 @@ namespace EssentialUIKit.Views
                 });
             }
         }
+        
         void LoadData(string datax)
         {
             sub.IsVisible = true;

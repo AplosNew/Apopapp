@@ -11,7 +11,6 @@ using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
-using System.Threading.Tasks;
 using Xamarin.Essentials;
 using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
@@ -135,26 +134,19 @@ namespace EssentialUIKit.Views
                 options.PossibleFormats = new List<ZXing.BarcodeFormat>() {
                 ZXing.BarcodeFormat.QR_CODE                
                };
-                options.TryInverted = true;
-                options.AutoRotate = true;
-                options.TryHarder = true;
-               
+                options.TryInverted = false;
+                options.DisableAutofocus = false;
+                options.AutoRotate = false;
                 var scanner = new MobileBarcodeScanner();
-                
 
                 scanner.TopText = "Hold the camera up to the barcode\nAbout 6 inches away";
                 scanner.BottomText = "Wait for the barcode to automatically scan!";
             
-               // TimeSpan ts = new TimeSpan(0, 0, 0, 0, 500);
-                //await Task.Delay(ts);
-                
                 scanner.AutoFocus();
-                scanner.Torch(true); 
-
+                
                 //This will start scanning
                 ZXing.Result result = await scanner.Scan(options);
                
-                //Show the result returned.
                 //HandleResult(result);
                 if (result != null)
                 {
@@ -176,21 +168,7 @@ namespace EssentialUIKit.Views
                 });
             }
         }
-
-        void HandleResult(ZXing.Result result)
-        {
-            if (result != null)
-            {
-                string datax = result.Text;
-                LoadData(datax);
-
-            }
-            else
-            {
-                DisplayAlert("", "No Barcode !!", "Ok");
-            }
-
-        }
+      
         void LoadData(string datax)
         {
             sub.IsVisible = true;
