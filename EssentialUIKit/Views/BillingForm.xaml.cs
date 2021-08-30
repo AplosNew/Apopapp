@@ -32,6 +32,8 @@ namespace EssentialUIKit.Views
                 return false;
             });
 
+            DateEntry.MaximumDate = DateTime.Now;
+            DateEntry.MinimumDate = DateTime.Now.AddDays(-1);
             var valuex = (from y in conn.Table<EmpUserInfo>() select y.UserId).ToList();
             Name = valuex.SingleOrDefault();
 

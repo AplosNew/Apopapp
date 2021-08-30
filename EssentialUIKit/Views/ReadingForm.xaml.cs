@@ -204,6 +204,11 @@ namespace EssentialUIKit.Views
             
         }
 
+        private async void HomeScreenClick(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new EmpUtilityHomePage());
+        }
+
         private async void BtnClick(object sender, EventArgs e)
         {
             if (x < 0)
@@ -250,9 +255,13 @@ namespace EssentialUIKit.Views
                                 
                                 var result = await response.Content.ReadAsStringAsync();
                                 var MasterId = JsonConvert.DeserializeObject(result);
-                                if (MasterId != null)
+                                if (MasterId.ToString().Contains("ED"))
                                 {
-                                    await Navigation.PushAsync(new ServicesDetailForm());
+                                    Device.BeginInvokeOnMainThread(() =>
+                                    {
+                                        DisplayAlert("Alert", "Saved Successfully...", "Ok");
+                                    });
+                                    await Navigation.PushAsync(new ReadingForm(DataToSave, Service));
                                 }
                                 else
                                 {

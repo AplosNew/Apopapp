@@ -35,18 +35,23 @@
     <ContentPage.Content>
         <ScrollView>
             <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
+                <Grid>
+                    
+                <ImageButton WidthRequest="40" Grid.Row="0"
+                BackgroundColor="WhiteSmoke" Clicked="HomeScreenClick" HorizontalOptions="End" Source="logout.png"/>
 
-
+            
                 <!--Emp Code-->
-                <Label
+                    <Label Grid.Row="0"
                         FontFamily="{StaticResource Montserrat-Medium}"
                         Margin="0,24,0,4"
                         HeightRequest="18"
                         FontSize="12"
                         Text="Employee Code *"
                         TextColor="{DynamicResource Gray-800}" />
+               
 
-                <border:SfBorder
+                <border:SfBorder Grid.Row="1"
                         BorderColor="{Binding Source={x:Reference EmployeePicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
                         Style="{StaticResource BusinessFormBorderStyle}">
 
@@ -54,7 +59,7 @@
                              Watermark = "Search Code"  Style="{StaticResource ComboBoxStyle }" VerticalOptions="CenterAndExpand" />
 
                 </border:SfBorder>
-
+            </Grid>
                 <!--EmpName -->
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -159,5 +164,5 @@
 
             </StackLayout>
         </ScrollView>
-    </ContentPage.Content>
+    </ContentPage.Content>   
 </ContentPage>

@@ -35,9 +35,13 @@
         <ScrollView>
             <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
 
+                <Grid>
+                    <ImageButton WidthRequest="40" Grid.Row="0"
+                BackgroundColor="WhiteSmoke" Clicked="HomeScreenClick" HorizontalOptions="End" Source="logout.png"/>
 
-                <!--Emp Code-->
-                <Label
+
+                    <!--Emp Code-->
+                    <Label Grid.Row="0"
                         FontFamily="{StaticResource Montserrat-Medium}"
                         Margin="0,24,0,4"
                         HeightRequest="18"
@@ -45,20 +49,20 @@
                         Text="Employee Code *"
                         TextColor="{DynamicResource Gray-800}" />
 
-                <border:SfBorder
+                    <border:SfBorder Grid.Row="1"
                         BorderColor="{Binding Source={x:Reference EmployeePicker}, Path=IsFocused,
                     Converter={StaticResource ColorConverter}, ConverterParameter=3}"
                         Style="{StaticResource BusinessFormBorderStyle}">
-                    <!--<SearchBar x:Name="EmployeePicker" Placeholder="Enter Code"></SearchBar>-->
-                    
-                    <autocomplete:SfAutoComplete x:Name="EmployeePicker"
+                        <!--<SearchBar x:Name="EmployeePicker" Placeholder="Enter Code"></SearchBar>-->
+
+                        <autocomplete:SfAutoComplete x:Name="EmployeePicker"
                                     Style="{StaticResource ComboBoxStyle}"
                                      Watermark="Enter Code" MaximumSuggestion="3"                          
                                      VerticalOptions="CenterAndExpand"/>
 
 
-                </border:SfBorder>
-
+                    </border:SfBorder>
+                </Grid>
                 <!--EmpName -->
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
