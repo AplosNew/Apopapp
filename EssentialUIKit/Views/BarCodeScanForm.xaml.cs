@@ -70,7 +70,7 @@ namespace EssentialUIKit.Views
                 return;
         }
        
-        private async void Scanner_Clicked(object sender, EventArgs e)
+        private void Scanner_Clicked(object sender, EventArgs e)
         {
             try
             {

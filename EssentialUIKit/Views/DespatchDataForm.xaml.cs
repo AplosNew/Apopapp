@@ -66,6 +66,26 @@ namespace EssentialUIKit.Views
             BaseLink = value.SingleOrDefault();
 
         }
+
+        private void Scanner_Clicked(object sender, EventArgs e)
+        {
+            try
+            {
+                if (App.MainFunction != null)
+                {
+                    App.MainFunction.Invoke();
+                }
+                return;
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
+
         private async void Mobile_Clicked(object sender, EventArgs e)
         {
             try
