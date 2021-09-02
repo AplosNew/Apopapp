@@ -1,5 +1,6 @@
 ﻿#define HONEYWELLSCANNER
 using Android.App;
+using Android.Content.PM;
 using Android.OS;
 using Android.Support.V7.App;
 using Android.Widget;
@@ -10,8 +11,8 @@ using XamarinScanner;
 
 namespace EssentialUIKit.Droid
 {
+	[Activity(Label = "SecondActivity", Theme = "@style/MainTheme", MainLauncher = false, ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation)]
 
-	[Activity(Label = "SecondActivity")]
 	public class SecondActivity : AppCompatActivity
 	{
 
@@ -106,6 +107,7 @@ namespace EssentialUIKit.Droid
 				BarcodeReader.Result result = await mSelectedReader.SoftwareTriggerAsync(true);
 				if (result.Code == BarcodeReader.Result.Codes.SUCCESS)
 				{
+					//result.Message
 					// Set mSoftOneShotScanStarted to true if not in continuous scan mode.
 					// The mSoftOneShotScanStarted flag is used to turn off the software
 					// trigger after a barcode is read successfully.

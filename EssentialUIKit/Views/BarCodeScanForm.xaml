@@ -36,16 +36,25 @@
     <ContentPage.Content>
         <ScrollView>
             <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
-                
-                   
+
+                <Grid>
                     <!-- Scan Button -->
                     <buttons:SfButton
                         HorizontalOptions="StartAndExpand"
-                        Margin="0,24,0,0" 
+                        Margin="0,24,0,0"  Grid.Row="0"
                         Style="{StaticResource BlackButtonStyle}"
-                        Text="Scan" 
-                        Clicked="Button_Clicked"
-                        WidthRequest="100"/>
+                        Text="Scanner" 
+                        Clicked="Scanner_Clicked"
+                        WidthRequest="120"/>
+
+                    <buttons:SfButton
+                        HorizontalOptions="EndAndExpand"
+                        Margin="0,24,0,0" Grid.Row="0"
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="Camera" 
+                        Clicked="MobileScanner_Clicked"
+                        WidthRequest="120"/>
+                </Grid>
 
                 <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Star" x:Name="dataGrid" IsVisible="false" 
                                       AutoGenerateColumns="False" ScrollingMode="Pixel" >
@@ -65,6 +74,7 @@
                     </syncfusion:SfDataGrid.Columns>
 
                 </syncfusion:SfDataGrid>
+                
                 <!-- Submit Button -->
                     <buttons:SfButton
                         HorizontalOptions="CenterAndExpand"

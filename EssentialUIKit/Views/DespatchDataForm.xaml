@@ -45,7 +45,7 @@
                         Margin="0,24,0,0" 
                         Style="{StaticResource BlackButtonStyle}"
                         Text="Scan" 
-                        Clicked="Button_Clicked"
+                        Clicked="Mobile_Clicked"
                         WidthRequest="100"/>
 
                 <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Star" x:Name="dataGrid" IsVisible="false" 

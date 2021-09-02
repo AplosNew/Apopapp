@@ -15,14 +15,18 @@ using System.Threading.Tasks;
 
 namespace EssentialUIKit
 {
-    
+    public delegate void CallScannerSDK();
+
     [SQLite.Preserve(AllMembers = true)]
     [XamlCompilation(XamlCompilationOptions.Compile)]
+   
     public partial class App
     {
         public SQLiteConnection conn;
-        public App()
+        public static CallScannerSDK MainFunction;
+        public App(CallScannerSDK SdkFunction=null)
         {
+            MainFunction = SdkFunction;   
             Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense("NDAwMDU1QDMxMzgyZTMyMmUzMEdyWU5KZmt2VUFiNW9nOWZtbHA0czRYeitES1RKcU95c2xvckdqelpnTDQ9");
             InitializeComponent();
             conn = DependencyService.Get<Isqlite>().GetConnection();

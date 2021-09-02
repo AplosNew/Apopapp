@@ -55,9 +55,7 @@ namespace EssentialUIKit.Views
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = value.SingleOrDefault();
            
-        }
-
-        
+        }               
 
         private void CheckConnection()
         {
@@ -72,20 +70,25 @@ namespace EssentialUIKit.Views
                 return;
         }
        
-        private async void Button_Clicked(object sender, EventArgs e)
+        private async void Scanner_Clicked(object sender, EventArgs e)
         {
             try
             {
-                var scanner = new MobileBarcodeScanner();
+                if (App.MainFunction != null)
+                {
+                    App.MainFunction.Invoke();
+                }
+                return;
+                //var scanner = new MobileBarcodeScanner();
 
-                scanner.TopText = "Hold the camera up to the barcode\nAbout 6 inches away";
-                scanner.BottomText = "Wait for the barcode to automatically scan!";
+                //scanner.TopText = "Hold the camera up to the barcode\nAbout 6 inches away";
+                //scanner.BottomText = "Wait for the barcode to automatically scan!";
 
                 //This will start scanning
-                ZXing.Result result = await scanner.Scan();
+                //ZXing.Result result = await scanner.Scan();
 
                 //Show the result returned.
-                HandleResult(result);
+               // HandleResult(result);
 
                 //BarcodeReader.Result result = await mSelectedReader.SoftwareTriggerAsync(true);
                 //if (result.Code == BarcodeReader.Result.Codes.SUCCESS)
@@ -109,21 +112,39 @@ namespace EssentialUIKit.Views
             }
         }
 
-
-        void HandleResult(ZXing.Result result)
+        private async void MobileScanner_Clicked(object sender, EventArgs e)
         {
-            if (result != null)
-            {
-                string data = result.Text;
-                LoadData(data);
-               
+            try
+            {               
+                var scanner = new MobileBarcodeScanner();
+
+                scanner.TopText = "Hold the camera up to the barcode\nAbout 6 inches away";
+                scanner.BottomText = "Wait for the barcode to automatically scan!";
+
+                //This will start scanning
+                ZXing.Result result = await scanner.Scan();
+
+                //Show the result returned.
+                if (result != null)
+                {
+                    string data = result.Text;
+                    LoadData(data);
+
+                }
+                else
+                {
+                    await DisplayAlert("", "No Barcode !!", "Ok");
+                }
+
             }
-            else
+            catch (Exception ex)
             {
-                DisplayAlert("", "No Barcode !!", "Ok");
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
             }
-           
-        }
+        }        
 
         void LoadData(string data)
         {
@@ -135,8 +156,7 @@ namespace EssentialUIKit.Views
             string Refnumber= data.Split('#')[3].ToString();
 
             scanInfo.Add(new ScanInfo(PCode, Po, LNo, Refnumber));
-            dataGrid.ItemsSource = ScanInfoCollection;
-            
+            dataGrid.ItemsSource = ScanInfoCollection;            
             
                 var scan = new ItemScanChildData();
                 scan.ProductCode = PCode;

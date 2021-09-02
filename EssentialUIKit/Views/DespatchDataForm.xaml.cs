@@ -66,7 +66,7 @@ namespace EssentialUIKit.Views
             BaseLink = value.SingleOrDefault();
 
         }
-        private async void Button_Clicked(object sender, EventArgs e)
+        private async void Mobile_Clicked(object sender, EventArgs e)
         {
             try
             {
@@ -79,7 +79,15 @@ namespace EssentialUIKit.Views
                 ZXing.Result result = await scanner.Scan();
 
                 //Show the result returned.
-                HandleResult(result);
+                if (result != null)
+                {
+                    string data = result.Text;
+                    LoadData(data);
+                }
+                else
+                {
+                    await DisplayAlert("", "No Barcode !!", "Ok");
+                }
             }
             catch (Exception ex)
             {
@@ -88,21 +96,6 @@ namespace EssentialUIKit.Views
                     DisplayAlert("Alert", ex.Message, "OK");
                 });
             }
-        }
-
-
-        void HandleResult(ZXing.Result result)
-        {
-            if (result != null)
-            {
-                string data = result.Text;
-                LoadData(data);
-            }
-            else
-            {
-                DisplayAlert("", "No Barcode !!", "Ok");
-            }
-
         }
 
         void LoadData(string data)

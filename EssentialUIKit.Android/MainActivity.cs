@@ -1,5 +1,6 @@
 ﻿using Android;
 using Android.App;
+using Android.Content;
 using Android.Content.PM;
 using Android.OS;
 using Android.Runtime;
@@ -37,6 +38,11 @@ namespace EssentialUIKit.Droid
             Manifest.Permission.Camera,
         };
 
+        public void StartSecondActivity()
+        {
+            Intent ScannerIntent = new Intent(this,typeof(SecondActivity));
+            StartActivity(ScannerIntent);
+        }
         protected override void OnStart()
         {
             base.OnStart();
@@ -87,8 +93,11 @@ namespace EssentialUIKit.Droid
             Syncfusion.XForms.Android.PopupLayout.SfPopupLayoutRenderer.Init();
 
             Syncfusion.XForms.Android.Core.Core.Init(this);
+
+            CallScannerSDK SdkFunction= StartSecondActivity;
+
+            this.LoadApplication(new App(SdkFunction));
             
-            this.LoadApplication(new App());
 
             // Change the status bar color
             this.SetStatusBarColor(Android.Graphics.Color.Argb(255, 0, 0, 0));
