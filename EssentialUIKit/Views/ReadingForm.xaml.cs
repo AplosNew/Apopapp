@@ -197,11 +197,20 @@ namespace EssentialUIKit.Views
        
         void subchange()
         {
-            decimal ValTo = Convert.ToDecimal(ToVal);
-            decimal FromTo = Convert.ToDecimal(FromVal);
-            x = ValTo - FromTo;
-            QtyEntry.Text = x.ToString();
-            
+            try
+            {
+                decimal ValTo = Convert.ToDecimal(ToVal);
+                decimal FromTo = Convert.ToDecimal(FromVal);
+                x = ValTo - FromTo;
+                QtyEntry.Text = x.ToString();
+            }
+            catch(Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.ToString(), "OK");
+                });
+            }
         }
 
         private async void HomeScreenClick(object sender, EventArgs e)
