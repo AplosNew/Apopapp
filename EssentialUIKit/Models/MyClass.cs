@@ -62,6 +62,8 @@ namespace EssentialUIKit.Models
         public string Message { get; set; }
         public string BuyerOrder { get; set; }
         public string OwnOrder { get; set; }
+        public string BookedQty { get; set; }
+        public string CartonQty { get; set; }
         public string SkillId { get; set; }
         public string EmployeeName { get; set; }
         public string OperationMasterId { get; set; }

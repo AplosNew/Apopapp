@@ -1,4 +1,5 @@
 ﻿using EssentialUIKit.Models;
+using Flurl.Http;
 using Newtonsoft.Json;
 using Plugin.Connectivity;
 using SQLite;
@@ -22,7 +23,8 @@ namespace EssentialUIKit.Views
     {
         List<ItemScanChildData> DataToSave = new List<ItemScanChildData>();
         public SQLiteConnection conn;
-        string User,PackingId, LotNo, PO,AvailQty, ProdCode, BaseLink; decimal TotalQty=0,count=0;
+        string User,PackingId, LotNo, PO,AvailQty, CartonQty, BookedQty, ProdCode, BaseLink, path = "/api/ItemScan/";
+        decimal TotalQty=0,count=0;
 
         private ObservableCollection<ScanInfo> scanInfo;
         public ObservableCollection<ScanInfo> ScanInfoCollection
@@ -67,6 +69,31 @@ namespace EssentialUIKit.Views
 
         }
 
+        async void CallBookQtyMsg()
+        {
+            try
+            {
+                string Url = BaseLink + path + "GetBookQtyMsg?PackingId=" + PackingId;
+                var data = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
+                if (data.Count > 0)
+                {
+                    var x = data.ToArray();
+                    BookedQty = x[0].BookedQty;
+                    CartonQty = x[0].CartonQty;
+                    Device.BeginInvokeOnMainThread(() =>
+                    {
+                        DisplayAlert("Success", "Total Number of Cartons Booked:- "+ CartonQty+" Total Weight:- "+BookedQty, "OK");
+                    });
+                }                
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
         private void Scanner_Clicked(object sender, EventArgs e)
         {
             try
@@ -181,7 +208,7 @@ namespace EssentialUIKit.Views
                 {
                     if (DataToSave.Count() > 0)
                     {
-                        string urlx =BaseLink+ "/api/ItemScan/CreateDispatch";
+                        string urlx =BaseLink+path+ "CreateDispatch";
                         var clientx = new HttpClient();
                         clientx.BaseAddress = new Uri(urlx);
                         clientx.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
@@ -195,10 +222,7 @@ namespace EssentialUIKit.Views
                             scanInfo.Clear();
                             dataGrid.IsVisible = false;
                             sub.IsVisible = false;
-                            Device.BeginInvokeOnMainThread(() =>
-                            {
-                                DisplayAlert("Alert", "Saved Successfully !!", "OK");
-                            });
+                            CallBookQtyMsg();                           
                         }
                         else
                         {
