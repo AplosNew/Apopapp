@@ -49,12 +49,19 @@
                         Text="Employee Code *"
                         TextColor="{DynamicResource Gray-800}" />
 
-                    <border:SfBorder Grid.Row="1"
+                    <buttons:SfButton Grid.Row="1" IsVisible="false"
+                        HorizontalOptions="StartAndExpand"
+                        Margin="0,10,0,0"
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="Scan" 
+                        Clicked="Scan_Clicked" x:Name="SearchButton"
+                        WidthRequest="100"/>
+
+                    <border:SfBorder Grid.Row="1" IsVisible="false" x:Name="EntryBorder"
                         BorderColor="{Binding Source={x:Reference EmployeePicker}, Path=IsFocused,
                     Converter={StaticResource ColorConverter}, ConverterParameter=3}"
                         Style="{StaticResource BusinessFormBorderStyle}">
-                        <!--<SearchBar x:Name="EmployeePicker" Placeholder="Enter Code"></SearchBar>-->
-
+                     
                         <autocomplete:SfAutoComplete x:Name="EmployeePicker"
                                     Style="{StaticResource ComboBoxStyle}"
                                      Watermark="Enter Code" MaximumSuggestion="3"                          
