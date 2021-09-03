@@ -41,8 +41,7 @@ namespace EssentialUIKit.Views
             PlantId = IDy.SingleOrDefault();
 
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
-            BaseLink = value.SingleOrDefault();
-            BaseLink = "https://cloud1.aplos.co/PSLNew/";
+            BaseLink = value.SingleOrDefault();            
 
             Date = DateTime.Now.ToString("yyyy-MM-dd");
 

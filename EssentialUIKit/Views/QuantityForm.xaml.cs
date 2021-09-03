@@ -15,6 +15,7 @@ using Syncfusion.XForms.Buttons;
 using Xamarin.Essentials;
 using Plugin.Connectivity;
 using System.Net.Http.Headers;
+using ZXing.Mobile;
 
 namespace EssentialUIKit.Views
 {
@@ -68,7 +69,17 @@ namespace EssentialUIKit.Views
         }
         public void callFuncn()
         {
-            callEmpId();
+            if(SelectionMode=="Entry")
+            {
+                EntryBorder.IsVisible = true;
+                SearchButton.IsVisible = false;
+                callEmpId();
+            }
+            else if(SelectionMode=="Scan")
+            {
+                EntryBorder.IsVisible = false;
+                SearchButton.IsVisible = true;
+            }
             CallUOM();
             ParticularsEntry.TextChanged += part_change;
             QntyEntry.TextChanged += qty_change;
@@ -167,7 +178,53 @@ namespace EssentialUIKit.Views
             }
         }
 
-   
+        private async void Scan_Clicked(object sender, EventArgs e)
+        {
+            try
+            {
+                var options = new MobileBarcodeScanningOptions();
+                options.PossibleFormats = new List<ZXing.BarcodeFormat>() {
+                ZXing.BarcodeFormat.QR_CODE
+               };
+                options.TryInverted = false;
+                options.DisableAutofocus = false;
+                options.AutoRotate = false;
+
+                var scanner = new MobileBarcodeScanner();
+
+                scanner.TopText = "Hold the camera up to the barcode\nAbout 6 inches away";
+                scanner.BottomText = "Wait for the barcode to automatically scan!";
+
+                scanner.AutoFocus();
+
+                //This will start scanning
+                ZXing.Result result = await scanner.Scan(options);
+
+                //Show the result returned.              
+                if (result != null)
+                {
+                    string datax = result.Text;
+                    string empsystemId = datax.Split('#')[0].ToString();
+                    string EmpCode = datax.Split('#')[1].ToString();
+                    string Name = datax.Split('#')[2].ToString();
+                    EmpID = empsystemId;
+                    NameEntry.Text = Name;
+                }
+                else
+                {
+                    await DisplayAlert("", "No Barcode !!", "Ok");
+                }
+
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }        
+           
         private void CheckBox_StateChanged(object sender, StateChangedEventArgs e)
         {
             if (e.IsChecked.HasValue && e.IsChecked.Value)
