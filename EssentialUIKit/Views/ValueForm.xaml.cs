@@ -21,15 +21,15 @@ namespace EssentialUIKit.Views
     [XamlCompilation(XamlCompilationOptions.Compile)]
     public partial class ValueForm : ContentPage
     {
-        string EmpID, CompanyGpId, CompanyId, chrg, PrtVal="",Amount, BaseLink,Bill,Service,Ecode;
+        string EmpID, CompanyGpId, CompanyId, chrg, PrtVal="",Amount, BaseLink,Bill,Service,Ecode, SelectionMode;
         public SQLiteConnection conn;
         List<EmployeeData> DataToSave = new List<EmployeeData>();
-        public ValueForm(List<EmployeeData> models,string Ser)
+        public ValueForm(List<EmployeeData> models,string Ser,string Mode)
         {
             InitializeComponent();
             conn = DependencyService.Get<Isqlite>().GetConnection();
             conn.CreateTable<AuthModel>();
-            DataToSave = models;
+            DataToSave = models; SelectionMode = Mode;
             Service = Ser;
             var ID = (from y in conn.Table<AuthModel>() select y.GroupId).ToList();
             CompanyGpId = ID.SingleOrDefault();
@@ -233,7 +233,7 @@ namespace EssentialUIKit.Views
                                 {
                                     DisplayAlert("Alert", "Saved Successfully...", "Ok");
                                 });
-                                await Navigation.PushAsync(new ValueForm(DataToSave, Service));
+                                await Navigation.PushAsync(new ValueForm(DataToSave, Service,SelectionMode));
                             }
                             else
                             {

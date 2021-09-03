@@ -14,6 +14,7 @@ namespace EssentialUIKit.Models
         public string Amount { get; set; }
         public string AddedDate { get; set; }
         public string Quantity { get; set; }
+        public string SelectionMode { get; set; }
         public string Particulars { get; set; }
         public string AddedBy { get; set; }
         public string Service { get; set; }

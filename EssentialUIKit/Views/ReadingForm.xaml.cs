@@ -22,17 +22,18 @@ namespace EssentialUIKit.Views
     [XamlCompilation(XamlCompilationOptions.Compile)]
     public partial class ReadingForm : ContentPage
     {
-        string EmpID, CompanyGpId,Ecode;
+        string EmpID, CompanyGpId,Ecode, SelectionMode;
         string FromVal, ToVal, PrtVal="";
         string chrg,Service,BaseLink,CompanyId;
         decimal x;
         List<EmployeeData> DataToSave = new List<EmployeeData>();
         public SQLiteConnection conn;
-        public ReadingForm(List<EmployeeData> models,string ser)
+        public ReadingForm(List<EmployeeData> models,string ser, string Mode)
         {
             InitializeComponent();
             DataToSave = models;
-            Service = ser;
+            Service = ser; 
+            SelectionMode = Mode;
             conn = DependencyService.Get<Isqlite>().GetConnection();
             conn.CreateTable<AuthModel>();
             conn.CreateTable<UserInfo>();
@@ -270,7 +271,7 @@ namespace EssentialUIKit.Views
                                     {
                                         DisplayAlert("Alert", "Saved Successfully...", "Ok");
                                     });
-                                    await Navigation.PushAsync(new ReadingForm(DataToSave, Service));
+                                    await Navigation.PushAsync(new ReadingForm(DataToSave, Service, SelectionMode));
                                 }
                                 else
                                 {

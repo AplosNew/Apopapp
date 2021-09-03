@@ -18,7 +18,7 @@ namespace EssentialUIKit.Views
     public partial class BillingForm : ContentPage
     {
         public SQLiteConnection conn;
-        string ShiftId, Service, CategoryId, BaseLink, Form = "",Date,Time,Name;
+        string ShiftId, Service, CategoryId, BaseLink, Form = "",Date,Time,Name, SelectionMode;
         string EmpService = "/api/ServiceTypeAndCategory/", PlantId;
         List<EmployeeData> DataToSave = new List<EmployeeData>();
        public BillingForm()
@@ -42,6 +42,7 @@ namespace EssentialUIKit.Views
 
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = value.SingleOrDefault();
+            BaseLink = "https://cloud1.aplos.co/PSLNew/";
 
             Date = DateTime.Now.ToString("yyyy-MM-dd");
 
@@ -114,6 +115,16 @@ namespace EssentialUIKit.Views
         {
             var selected = (EmployeeServices)ServicePicker.SelectedItem;
             var Val = selected.Service;
+            var valx = selected.SelectionMode;
+            if(valx=="0.0")
+            {
+                SelectionMode = "Entry";
+            }
+            else if(valx == "1.0")
+            {
+                SelectionMode = "Scan";
+            }
+            
             Service = Val;
             CategoryPicker.Text = "";
             CallCategory(Service);
@@ -189,15 +200,15 @@ namespace EssentialUIKit.Views
                 DataToSave.Add(emp);
                 if (Form.Contains("Quantity"))
                 {
-                    await Navigation.PushAsync(new QuantityForm(DataToSave, Service));
+                    await Navigation.PushAsync(new QuantityForm(DataToSave, Service,SelectionMode));
                 }
                 else if (Form.Contains("Reading"))
                 {
-                    await Navigation.PushAsync(new ReadingForm(DataToSave, Service));
+                    await Navigation.PushAsync(new ReadingForm(DataToSave, Service, SelectionMode));
                 }
                 else
                 {
-                    await Navigation.PushAsync(new ValueForm(DataToSave, Service));
+                    await Navigation.PushAsync(new ValueForm(DataToSave, Service, SelectionMode));
                 }
             }
             else

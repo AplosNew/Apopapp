@@ -21,11 +21,11 @@ namespace EssentialUIKit.Views
     [XamlCompilation(XamlCompilationOptions.Compile)]
     public partial class QuantityForm : ContentPage
     {
-        string EmpID, CompanyGpId, PrtVal="", chrg, Qnty,Service,BaseLink, Ecode, CompanyId;
+        string EmpID, CompanyGpId, PrtVal="", chrg, Qnty,Service,BaseLink, Ecode, CompanyId,SelectionMode;
         public SQLiteConnection conn;
         List<EmployeeData> DataToSave = new List<EmployeeData>();
 
-        public QuantityForm(List<EmployeeData> models,string Ser)
+        public QuantityForm(List<EmployeeData> models,string Ser,string Mode)
         {
             InitializeComponent();
             conn = DependencyService.Get<Isqlite>().GetConnection();
@@ -39,6 +39,7 @@ namespace EssentialUIKit.Views
 
             DataToSave = models;
             Service = Ser;
+            SelectionMode = Mode;
 
             var ID = (from y in conn.Table<AuthModel>() select y.GroupId).ToList();
             CompanyGpId = ID.SingleOrDefault();
@@ -229,7 +230,7 @@ namespace EssentialUIKit.Views
                                 {
                                     DisplayAlert("Alert", "Saved Successfully...", "Ok");
                                 });
-                                await Navigation.PushAsync(new QuantityForm(DataToSave,Service));
+                                await Navigation.PushAsync(new QuantityForm(DataToSave,Service,SelectionMode));
                             }
                             else
                             {
