@@ -62,7 +62,7 @@ namespace EssentialUIKit.Views
             scanInfo = new ObservableCollection<ScanInfo>();
 
             var valuex = (from y in conn.Table<UserInfo>() select y.UserId).ToList();
-            User = valuex.SingleOrDefault();
+            User = valuex.SingleOrDefault(); 
 
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = value.SingleOrDefault();

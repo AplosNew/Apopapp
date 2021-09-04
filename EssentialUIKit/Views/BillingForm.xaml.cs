@@ -115,11 +115,11 @@ namespace EssentialUIKit.Views
             var selected = (EmployeeServices)ServicePicker.SelectedItem;
             var Val = selected.Service;
             var valx = selected.SelectionMode;
-            if(valx=="0.0")
+            if(valx.Contains("0"))
             {
                 SelectionMode = "Entry";
             }
-            else if(valx == "1.0")
+            else if(valx.Contains("1"))
             {
                 SelectionMode = "Scan";
             }
