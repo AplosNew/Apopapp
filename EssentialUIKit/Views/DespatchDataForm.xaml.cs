@@ -19,7 +19,7 @@ using ZXing.Mobile;
 namespace EssentialUIKit.Views
 {
     [XamlCompilation(XamlCompilationOptions.Compile)]
-    public partial class DespatchDataForm : ContentPage
+    public partial class DespatchDataForm : ContentPage, IBarcodeInterface
     {
         List<ItemScanChildData> DataToSave = new List<ItemScanChildData>();
         public SQLiteConnection conn;
@@ -100,7 +100,7 @@ namespace EssentialUIKit.Views
             {
                 if (App.MainFunction != null)
                 {
-                    App.MainFunction.Invoke(null);
+                    App.MainFunction.Invoke((IBarcodeInterface)this);
                 }
                 return;
             }
@@ -257,6 +257,11 @@ namespace EssentialUIKit.Views
                     DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
                 });
             }
+        }
+
+        public void ReadBarcodeFunc(string Param)
+        {
+            LoadData(Param);
         }
     }
 }

@@ -92,8 +92,6 @@ namespace EssentialUIKit.Droid
             string barcodeData = contents;
             scanvar.ReadBarcodeFunc(barcodeData);
 
-            //barcodeData = $"{barcodeData}{System.Environment.NewLine}{contents}";
-            //scanData.SetText(barcodeData, TextView.BufferType.Normal);
         }
 
         public void OpenBarcodeReader()
