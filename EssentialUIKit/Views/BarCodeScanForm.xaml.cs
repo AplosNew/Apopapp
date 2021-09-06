@@ -19,12 +19,8 @@ using ZXing.Mobile;
 namespace EssentialUIKit.Views
 {
     [XamlCompilation(XamlCompilationOptions.Compile)]
-    public partial class BarCodeScanForm : ContentPage
+    public partial class BarCodeScanForm : ContentPage,IBarcodeInterface
     {
-
-		//private BarcodeReader mSelectedReader { get; set; }
-		//public string scannedData { get; set; }
-		//private bool mSoftOneShotScanStarted = false;
        
         private ObservableCollection<ScanInfo> scanInfo;
         public ObservableCollection<ScanInfo> ScanInfoCollection
@@ -73,35 +69,12 @@ namespace EssentialUIKit.Views
         private void Scanner_Clicked(object sender, EventArgs e)
         {
             try
-            {
+            {                
                 if (App.MainFunction != null)
                 {
-                    App.MainFunction.Invoke();
-                }
-                return;
-                //var scanner = new MobileBarcodeScanner();
-
-                //scanner.TopText = "Hold the camera up to the barcode\nAbout 6 inches away";
-                //scanner.BottomText = "Wait for the barcode to automatically scan!";
-
-                //This will start scanning
-                //ZXing.Result result = await scanner.Scan();
-
-                //Show the result returned.
-               // HandleResult(result);
-
-                //BarcodeReader.Result result = await mSelectedReader.SoftwareTriggerAsync(true);
-                //if (result.Code == BarcodeReader.Result.Codes.SUCCESS)
-                //{
-                //    // Set mSoftOneShotScanStarted to true if not in continuous scan mode.
-                //    // The mSoftOneShotScanStarted flag is used to turn off the software
-                //    // trigger after a barcode is read successfully.
-                //    mSoftOneShotScanStarted = true;
-                //}
-                //else
-                //{
-
-                //}
+                    App.MainFunction.Invoke((IBarcodeInterface)this);
+                }               
+              
             }
             catch(Exception ex)
             {
@@ -144,8 +117,8 @@ namespace EssentialUIKit.Views
                     DisplayAlert("Alert", ex.Message, "OK");
                 });
             }
-        }        
-
+        }
+       
         void LoadData(string data)
         {
             sub.IsVisible = true;
@@ -237,6 +210,11 @@ namespace EssentialUIKit.Views
                     DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
                 });
             }
+        }
+
+        public void ReadBarcodeFunc(string Param)
+        {
+            LoadData(Param);
         }
     }
 }

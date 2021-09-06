@@ -100,7 +100,7 @@ namespace EssentialUIKit.Views
             {
                 if (App.MainFunction != null)
                 {
-                    App.MainFunction.Invoke();
+                    App.MainFunction.Invoke(null);
                 }
                 return;
             }

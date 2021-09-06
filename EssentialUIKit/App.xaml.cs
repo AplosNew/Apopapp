@@ -15,7 +15,12 @@ using System.Threading.Tasks;
 
 namespace EssentialUIKit
 {
-    public delegate void CallScannerSDK();
+    public interface IBarcodeInterface {
+        void ReadBarcodeFunc(string Param);
+       
+    }
+
+    public delegate void CallScannerSDK(IBarcodeInterface scanform);
 
     [SQLite.Preserve(AllMembers = true)]
     [XamlCompilation(XamlCompilationOptions.Compile)]
@@ -83,6 +88,11 @@ namespace EssentialUIKit
                 MainPage = new NavigationPage(new AppDeciderForm());
             }
             
+        }
+
+        public void GetBarcodeData(string Barcode)
+        {
+
         }
         #region Properties
 

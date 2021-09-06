@@ -7,11 +7,13 @@ using Android.Runtime;
 using Android.Support.Design.Widget;
 using Android.Util;
 using Android.Views;
-using Com.Honeywell.Aidc;
 using System;
+using Honeywell.AIDC.CrossPlatform;
 using Xamarin.Forms;
 using Xamarin.Forms.PlatformConfiguration.AndroidSpecific;
 using static Android.Icu.Text.CaseMap;
+using XamarinScanner;
+using EssentialUIKit.Views;
 
 namespace EssentialUIKit.Droid
 {
@@ -21,12 +23,12 @@ namespace EssentialUIKit.Droid
     {
         const int RequestLocationId = 0;
         const int RequestCamera = 101;
-
+        public static IBarcodeInterface scanvar;
 		private BarcodeReader mSelectedReader { get; set; }
-		public string scannedData { get; set; }
+		//public string scannedData { get; set; }
 		private bool mSoftOneShotScanStarted = false;
-
-
+        public App LocalApplication;
+       
         readonly string[] LocationPermissions =
         {
             Manifest.Permission.AccessCoarseLocation,
@@ -38,11 +40,76 @@ namespace EssentialUIKit.Droid
             Manifest.Permission.Camera,
         };
 
-        public void StartSecondActivity()
+        public async void StartSecondActivity(IBarcodeInterface scanform)
         {
-            Intent ScannerIntent = new Intent(this,typeof(SecondActivity));
-            StartActivity(ScannerIntent);
+            scanvar = scanform;           
+            if (mSelectedReader != null && mSelectedReader.IsReaderOpened)
+            {
+                BarcodeReader.Result result = await mSelectedReader.SoftwareTriggerAsync(true);
+                if (result.Code == BarcodeReader.Result.Codes.SUCCESS)
+                {
+                    mSoftOneShotScanStarted = true;
+                }
+                else
+                {
+
+                }
+            }
         }
+
+        public void CloseBarcodeScanner()
+        {
+
+            if (mSelectedReader != null)
+            {
+                mSelectedReader.BarcodeDataReady -= MBarcodeReader_BarcodeDataReady;
+            }
+
+            ScannerCode.CloseBarcodeScanner(mSelectedReader, mSoftOneShotScanStarted);
+
+        }
+
+        private async void MBarcodeReader_BarcodeDataReady(object sender, BarcodeDataArgs e)
+        {
+
+            this.RunOnUiThread(() =>
+            {//Changed Invoke UI Thread
+                if (!string.IsNullOrEmpty(e.Data))
+                    UpdateDetailItemWithScannedValue(e.Data);
+            });
+
+            if (mSoftOneShotScanStarted)
+            {
+                // Turn off the software trigger.
+                await mSelectedReader.SoftwareTriggerAsync(false);
+                mSoftOneShotScanStarted = false;
+            }
+
+        }
+
+        private static void UpdateDetailItemWithScannedValue(string contents)
+        {
+            string barcodeData = contents;
+            scanvar.ReadBarcodeFunc(barcodeData);
+
+            //barcodeData = $"{barcodeData}{System.Environment.NewLine}{contents}";
+            //scanData.SetText(barcodeData, TextView.BufferType.Normal);
+        }
+
+        public void OpenBarcodeReader()
+        {
+
+            mSelectedReader = new BarcodeReader(ScannerCode.SelectedScannerName, Application.ApplicationContext);
+
+            if (mSelectedReader != null)
+            {
+                mSelectedReader.BarcodeDataReady += MBarcodeReader_BarcodeDataReady;
+            }
+
+            ScannerCode.OpenBarcodeReader(mSelectedReader);
+
+        }
+     
         protected override void OnStart()
         {
             base.OnStart();
@@ -68,9 +135,45 @@ namespace EssentialUIKit.Droid
                     RequestPermissions(CameraPermissions, RequestCamera);
                 }
             }
-        }      
+        }
 
+        protected override void OnStop()
+        {
+            try
+            {
+                base.OnStop();
+            }
+            catch (Exception)
+            {
 
+            }
+        }
+        public override void OnBackPressed()
+        {
+            try
+            {
+                base.OnBackPressed();
+
+                mSelectedReader = null;
+                Finish();
+            }
+            catch (Exception)
+            {
+
+            }
+        }
+        protected override void OnPause()
+        {
+            try
+            {
+                base.OnPause();
+
+                CloseBarcodeScanner();
+            }
+            catch (Exception)
+            { }
+            
+        }
         protected override void OnCreate(Bundle savedInstanceState)
         {
 
@@ -95,17 +198,34 @@ namespace EssentialUIKit.Droid
             Syncfusion.XForms.Android.Core.Core.Init(this);
 
             CallScannerSDK SdkFunction= StartSecondActivity;
-
-            this.LoadApplication(new App(SdkFunction));
-            
-
+            LocalApplication = new App(SdkFunction);
+            this.LoadApplication(LocalApplication);
+           
             // Change the status bar color
             this.SetStatusBarColor(Android.Graphics.Color.Argb(255, 0, 0, 0));
 
             // Enable scrolling to the page when the keyboard is enabled
             Xamarin.Forms.Application.Current.On<Xamarin.Forms.PlatformConfiguration.Android>().UseWindowSoftInputModeAdjust(WindowSoftInputModeAdjust.Resize);
         }
-    
+
+        protected override void OnResume()
+        {
+            try 
+            { 
+            
+                base.OnResume();
+            
+                OpenBarcodeReader();
+
+                //lock the orientationt to Portrait
+                this.RequestedOrientation = ScreenOrientation.Portrait;
+            }
+            catch (Exception)
+            {
+
+            }
+
+        }
         public override void OnRequestPermissionsResult(int requestCode, string[] permissions, Permission[] grantResults)
         {
             Xamarin.Essentials.Platform.OnRequestPermissionsResult(requestCode, permissions, grantResults);

@@ -185,9 +185,7 @@ namespace XamarinScanner
             //}
         }
 
-		/// <summary>
-		/// gets all the scanner devices in the device list
-		/// </summary>
+
 		public static async void GetReaderList(Android.Content.Context context)
 		{
 			// get the available scanners            
@@ -198,10 +196,6 @@ namespace XamarinScanner
 			}
 		}
 
-		/// <summary>
-		/// Gets the names of all connected barcode readers
-		/// </summary>
-		/// <returns></returns>
 		public static async Task<List<string>> GetReaderNames(Android.Content.Context context)
         {
             IList<BarcodeReaderInfo> readerList = null;
@@ -232,9 +226,7 @@ namespace XamarinScanner
             }
         }
 
-		/// <summary>
-		/// Opens the selected scanner device.
-		/// </summary>
+
 		public static async void OpenBarcodeReader(BarcodeReader barcodeReader)
 		{
 
@@ -328,11 +320,6 @@ namespace XamarinScanner
 
 		}
 
-        /// <summary>
-        /// Displays alert messages
-        /// </summary>
-        /// <param name="Title"></param>
-        /// <param name="Msg"></param>
         public static void DisplayAlert(string Title, string Msg, Android.Content.Context context)
         {
             alert = new AlertDialog.Builder(context);
