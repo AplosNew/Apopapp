@@ -294,7 +294,7 @@ namespace EssentialUIKit.Views
                     DataToSave[0].To = ToVal;
                     DataToSave[0].Quantity = x.ToString();
                     DataToSave[0].Amount = "0";
-                    DataToSave[0].IsProcessed = "true";
+                    DataToSave[0].IsProcessed = "0";
                     DataToSave[0].Particulars = PrtVal;
                     DataToSave[0].Chargeable = chrg;
 

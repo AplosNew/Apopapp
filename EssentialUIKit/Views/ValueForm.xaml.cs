@@ -256,7 +256,7 @@ namespace EssentialUIKit.Views
                 DataToSave[0].Amount = Amount;
                 DataToSave[0].From = "0";
                 DataToSave[0].To = "0";
-                DataToSave[0].IsProcessed = "true";
+                DataToSave[0].IsProcessed = "0";
                 DataToSave[0].Quantity = "0";
                 DataToSave[0].BillOtherReferenceNo = Bill;
 

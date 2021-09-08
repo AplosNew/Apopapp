@@ -248,7 +248,7 @@ namespace EssentialUIKit.Views
                 DataToSave[0].EmployeeId = EmpID;
                 DataToSave[0].Particulars = PrtVal;
                 DataToSave[0].Chargeable = chrg;
-                DataToSave[0].IsProcessed = "true";
+                DataToSave[0].IsProcessed = "0";
                 DataToSave[0].From = "0";
                 DataToSave[0].To = "0";
                 DataToSave[0].Quantity = Qnty.ToString();
