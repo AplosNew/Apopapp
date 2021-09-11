@@ -271,6 +271,7 @@ namespace EssentialUIKit.Views
                 {
                     try
                     {
+                        sub.IsVisible = false;
                         var current = Connectivity.NetworkAccess;
 
                         if (current == NetworkAccess.Internet)
@@ -292,6 +293,7 @@ namespace EssentialUIKit.Views
                                 {
                                     DisplayAlert("Alert", "Saved Successfully...", "Ok");
                                 });
+                                sub.IsVisible = true;
                                 await Navigation.PushAsync(new ValueForm(DataToSave, Service,SelectionMode));
                             }
                             else

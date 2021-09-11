@@ -163,8 +163,8 @@
 
                 <!-- Submit Button -->
                 <buttons:SfButton
-                        HorizontalOptions="Center"
-                        Margin="0,24,0,0"
+                        HorizontalOptions="Center" IsVisible="true"
+                        Margin="0,24,0,0" x:Name="sub"
                         Style="{StaticResource SfButtonStyle}"
                         Text="SUBMIT" 
                         Clicked="BtnClick"
