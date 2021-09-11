@@ -57,8 +57,7 @@ namespace EssentialUIKit.Views
             CId = IDx.SingleOrDefault();
             var IDy = (from y in conn.Table<DailyAttendanceModel>() select y.PlantId).ToList();
             PlntId = IDy.SingleOrDefault();
-
-            BaseLink = "https://cloud1.aplos.co/PSLNew";
+                      
             Function();
          
         }

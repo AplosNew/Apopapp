@@ -52,8 +52,7 @@ namespace EssentialUIKit.Views
             var IDy = (from y in conn.Table<EmpUtilityModel>() select y.PlantId).ToList();
             PlntId = IDy.SingleOrDefault();
             var IDa = (from y in conn.Table<EmpUtilityModel>() select y.CompanyId).ToList();
-            CompId = IDa.SingleOrDefault();
-            BaseLink = "https://cloud1.aplos.co/PSLNew";
+            CompId = IDa.SingleOrDefault();            
             Function();
         }
         private void CheckConnection()
