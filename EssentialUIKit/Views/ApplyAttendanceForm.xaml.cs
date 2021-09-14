@@ -204,6 +204,10 @@ namespace EssentialUIKit.Views
                                     DisplayAlert("Alert", "You have already submitted In data", "OK");
                                 });
                             }
+                            Device.BeginInvokeOnMainThread(() =>
+                            {
+                                DisplayAlert("Alert", "Saved In Punch Successfully... ", "OK");
+                            });
                             await Navigation.PushAsync(new AttendanceSummary());
                         }
                         else
@@ -261,6 +265,10 @@ namespace EssentialUIKit.Views
                         var Md = JsonConvert.DeserializeObject(resultx);
                         if (Md != null)
                         {
+                            Device.BeginInvokeOnMainThread(() =>
+                            {
+                                DisplayAlert("Alert", "Saved Out Punch Successfully... ", "OK");
+                            });
                             await Navigation.PushAsync(new AttendanceSummary());
                         }
                         else
