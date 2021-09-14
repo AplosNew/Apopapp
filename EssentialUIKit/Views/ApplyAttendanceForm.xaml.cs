@@ -204,10 +204,13 @@ namespace EssentialUIKit.Views
                                     DisplayAlert("Alert", "You have already submitted In data", "OK");
                                 });
                             }
-                            Device.BeginInvokeOnMainThread(() =>
+                            else
                             {
-                                DisplayAlert("Alert", "Saved In Punch Successfully... ", "OK");
-                            });
+                                Device.BeginInvokeOnMainThread(() =>
+                                {
+                                    DisplayAlert("Alert", "Saved In Punch Successfully... ", "OK");
+                                });
+                            }
                             await Navigation.PushAsync(new AttendanceSummary());
                         }
                         else

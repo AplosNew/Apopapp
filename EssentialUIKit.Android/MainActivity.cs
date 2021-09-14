@@ -153,7 +153,7 @@ namespace EssentialUIKit.Droid
                 base.OnBackPressed();
 
                 mSelectedReader = null;
-                Finish();
+                //Finish();
             }
             catch (Exception)
             {
