@@ -42,70 +42,99 @@ namespace EssentialUIKit.Droid
 
         public async void StartSecondActivity(IBarcodeInterface scanform)
         {
-            scanvar = scanform;           
-            if (mSelectedReader != null && mSelectedReader.IsReaderOpened)
+            try
             {
-                BarcodeReader.Result result = await mSelectedReader.SoftwareTriggerAsync(true);
-                if (result.Code == BarcodeReader.Result.Codes.SUCCESS)
+                scanvar = scanform;
+                if (mSelectedReader != null && mSelectedReader.IsReaderOpened)
                 {
-                    mSoftOneShotScanStarted = true;
-                }
-                else
-                {
+                    BarcodeReader.Result result = await mSelectedReader.SoftwareTriggerAsync(true);
+                    if (result.Code == BarcodeReader.Result.Codes.SUCCESS)
+                    {
+                        mSoftOneShotScanStarted = true;
+                    }
+                    else
+                    {
 
+                    }
                 }
+            }
+            catch(Exception)
+            {
+
             }
         }
 
         public void CloseBarcodeScanner()
         {
-
-            if (mSelectedReader != null)
+            try
             {
-                mSelectedReader.BarcodeDataReady -= MBarcodeReader_BarcodeDataReady;
+                if (mSelectedReader != null)
+                {
+                    mSelectedReader.BarcodeDataReady -= MBarcodeReader_BarcodeDataReady;
+                }
+
+                ScannerCode.CloseBarcodeScanner(mSelectedReader, mSoftOneShotScanStarted);
             }
+            catch(Exception)
+            {
 
-            ScannerCode.CloseBarcodeScanner(mSelectedReader, mSoftOneShotScanStarted);
-
+            }
         }
 
         private async void MBarcodeReader_BarcodeDataReady(object sender, BarcodeDataArgs e)
         {
-
-            this.RunOnUiThread(() =>
-            {//Changed Invoke UI Thread
-                if (!string.IsNullOrEmpty(e.Data))
-                    UpdateDetailItemWithScannedValue(e.Data);
-            });
-
-            if (mSoftOneShotScanStarted)
+            try
             {
-                // Turn off the software trigger.
-                await mSelectedReader.SoftwareTriggerAsync(false);
-                mSoftOneShotScanStarted = false;
+                this.RunOnUiThread(() =>
+                {//Changed Invoke UI Thread
+                if (!string.IsNullOrEmpty(e.Data))
+                        UpdateDetailItemWithScannedValue(e.Data);
+                });
+
+                if (mSoftOneShotScanStarted)
+                {
+                    // Turn off the software trigger.
+                    await mSelectedReader.SoftwareTriggerAsync(false);
+                    mSoftOneShotScanStarted = false;
+                }
+            }
+            catch(Exception)
+            {
+
             }
 
         }
 
         private static void UpdateDetailItemWithScannedValue(string contents)
         {
-            string barcodeData = contents;
-            scanvar.ReadBarcodeFunc(barcodeData);
+            try
+            {
+                string barcodeData = contents;
+                scanvar.ReadBarcodeFunc(barcodeData);
+            }
+            catch(Exception)
+            {
 
+            }
         }
 
         public void OpenBarcodeReader()
         {
-
-            mSelectedReader = new BarcodeReader(ScannerCode.SelectedScannerName, Application.ApplicationContext);
-
-            if (mSelectedReader != null)
+            try
             {
-                mSelectedReader.BarcodeDataReady += MBarcodeReader_BarcodeDataReady;
+                mSelectedReader = new BarcodeReader(ScannerCode.SelectedScannerName, Application.ApplicationContext);
+
+                if (mSelectedReader != null)
+                {
+                    mSelectedReader.BarcodeDataReady += MBarcodeReader_BarcodeDataReady;
+                }
+
+                ScannerCode.OpenBarcodeReader(mSelectedReader);
             }
+            catch(Exception)
+            {
 
-            ScannerCode.OpenBarcodeReader(mSelectedReader);
-
+            }
         }
      
         protected override void OnStart()
@@ -169,41 +198,48 @@ namespace EssentialUIKit.Droid
                 CloseBarcodeScanner();
             }
             catch (Exception)
-            { }
+            { 
+            }
             
         }
         protected override void OnCreate(Bundle savedInstanceState)
         {
+            try
+            {
+                Xamarin.Essentials.Platform.Init(this, savedInstanceState);
 
-            Xamarin.Essentials.Platform.Init(this, savedInstanceState);
+                ZXing.Mobile.MobileBarcodeScanner.Initialize(Application);
 
-            ZXing.Mobile.MobileBarcodeScanner.Initialize(Application);
+                Window.AddFlags(WindowManagerFlags.DrawsSystemBarBackgrounds);
 
-            Window.AddFlags(WindowManagerFlags.DrawsSystemBarBackgrounds);
+                Plugin.CurrentActivity.CrossCurrentActivity.Current.Activity = this;
 
-            Plugin.CurrentActivity.CrossCurrentActivity.Current.Activity = this;
+                base.OnCreate(savedInstanceState);
 
-            base.OnCreate(savedInstanceState);
+                Forms.SetFlags("CollectionView_Experimental");
 
-            Forms.SetFlags("CollectionView_Experimental");
+                Forms.Init(this, savedInstanceState);
 
-            Forms.Init(this, savedInstanceState);
-            
-            Xamarin.FormsMaps.Init(this, savedInstanceState);
+                Xamarin.FormsMaps.Init(this, savedInstanceState);
 
-            Syncfusion.XForms.Android.PopupLayout.SfPopupLayoutRenderer.Init();
+                Syncfusion.XForms.Android.PopupLayout.SfPopupLayoutRenderer.Init();
 
-            Syncfusion.XForms.Android.Core.Core.Init(this);
+                Syncfusion.XForms.Android.Core.Core.Init(this);
 
-            CallScannerSDK SdkFunction= StartSecondActivity;
-            LocalApplication = new App(SdkFunction);
-            this.LoadApplication(LocalApplication);
-           
-            // Change the status bar color
-            this.SetStatusBarColor(Android.Graphics.Color.Argb(255, 0, 0, 0));
+                CallScannerSDK SdkFunction = StartSecondActivity;
+                LocalApplication = new App(SdkFunction);
+                this.LoadApplication(LocalApplication);
 
-            // Enable scrolling to the page when the keyboard is enabled
-            Xamarin.Forms.Application.Current.On<Xamarin.Forms.PlatformConfiguration.Android>().UseWindowSoftInputModeAdjust(WindowSoftInputModeAdjust.Resize);
+                // Change the status bar color
+                this.SetStatusBarColor(Android.Graphics.Color.Argb(255, 0, 0, 0));
+
+                // Enable scrolling to the page when the keyboard is enabled
+                Xamarin.Forms.Application.Current.On<Xamarin.Forms.PlatformConfiguration.Android>().UseWindowSoftInputModeAdjust(WindowSoftInputModeAdjust.Resize);
+            }
+            catch(Exception)
+            {
+
+            }
         }
 
         protected override void OnResume()
@@ -226,40 +262,48 @@ namespace EssentialUIKit.Droid
         }
         public override void OnRequestPermissionsResult(int requestCode, string[] permissions, Permission[] grantResults)
         {
-            Xamarin.Essentials.Platform.OnRequestPermissionsResult(requestCode, permissions, grantResults);
-           
-            switch (requestCode)
+            try
+            {
+                Xamarin.Essentials.Platform.OnRequestPermissionsResult(requestCode, permissions, grantResults);
+
+                switch (requestCode)
+                {
+
+                    case RequestLocationId:
+                        {
+                            if ((grantResults.Length == 1) && (grantResults[0] == (int)Permission.Granted))
+                            {
+
+                            }
+                            else
+                            {
+                                Log.Info("TAG", "Location permission was not granted.");
+                            }
+                            break;
+                        }
+
+                    case RequestCamera:
+                        {
+                            if ((grantResults.Length == 1) && (grantResults[0] == (int)Permission.Granted))
+                            {
+
+                            }
+                            else
+                            {
+                                Log.Info("TAG", "Camera permission was not granted.");
+                            }
+
+                            break;
+
+                        }
+                }
+                Camera();
+            } 
+            catch (Exception)
             {
 
-                case RequestLocationId:
-                    {
-                        if ((grantResults.Length == 1) && (grantResults[0] == (int)Permission.Granted))
-                        {
-
-                        }
-                        else
-                        {
-                            Log.Info("TAG", "Location permission was not granted.");
-                        }
-                        break;
-                    }
-
-                case RequestCamera:
-                    {
-                        if ((grantResults.Length == 1) && (grantResults[0] == (int)Permission.Granted))
-                        {
-
-                        }
-                        else
-                        {
-                            Log.Info("TAG", "Camera permission was not granted.");
-                        }
-
-                        break;
-
-                    }
             }
-            Camera();
+
                        
         }
     }
