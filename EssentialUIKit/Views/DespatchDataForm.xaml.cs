@@ -248,6 +248,7 @@ namespace EssentialUIKit.Views
                             scanInfo.Clear();
                             dataGrid.IsVisible = false;
                             sub.IsVisible = false;
+                            TotalQty = 0;
                             CallBookQtyMsg();                           
                         }
                         else
