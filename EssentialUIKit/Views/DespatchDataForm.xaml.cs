@@ -23,8 +23,8 @@ namespace EssentialUIKit.Views
     {
         List<ItemScanChildData> DataToSave = new List<ItemScanChildData>();
         public SQLiteConnection conn;
-        string User,PackingId, LotNo, PO,AvailQty, CartonQty, BookedQty, ProdCode, BaseLink, path = "/api/ItemScan/";
-        decimal TotalQty=0,count=0;
+        string User,PackingId, LotNo, PO,AvailQty, CartonQty, BookedQty, PlanQty, ProdCode, BaseLink, path = "/api/ItemScan/";
+        decimal TotalQty=0,count=0,Qtyexceeded=0;
 
         private ObservableCollection<ScanInfo> scanInfo;
         public ObservableCollection<ScanInfo> ScanInfoCollection
@@ -46,7 +46,7 @@ namespace EssentialUIKit.Views
                 return;
         }
 
-        public DespatchDataForm(string PId,string Ln,string P,string Pc,string aqty)
+        public DespatchDataForm(string ParamPackingId,string ParamLotNo,string ParamPO,string ParamProdCode,string aqty,string Pqty)
         {
             InitializeComponent();
             conn = DependencyService.Get<Isqlite>().GetConnection();
@@ -57,8 +57,9 @@ namespace EssentialUIKit.Views
                 CheckConnection();
                 return false;
             });
-            LotNo = Ln;ProdCode = Pc;
-            PackingId = PId;PO = P; AvailQty = aqty;
+            LotNo = ParamLotNo; ProdCode = ParamProdCode;
+            PackingId = ParamPackingId; PO = ParamPO; AvailQty = aqty;
+            PlanQty = Pqty;
             scanInfo = new ObservableCollection<ScanInfo>();
 
             var valuex = (from y in conn.Table<UserInfo>() select y.UserId).ToList();
@@ -67,6 +68,27 @@ namespace EssentialUIKit.Views
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = value.SingleOrDefault();
 
+        }
+
+        async void GetUpdatedAvailQty()
+        {
+            try
+            {
+                string Url = BaseLink + path + "GetBookQty?Lot=" + LotNo + "&Prod=" + ProdCode + "&PO=" + PO + "&Pqty=" + PlanQty + "&PoLotRefernceId=" + PackingId;
+                var data = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
+                if (data.Count > 0)
+                {
+                    var x = data.ToArray();
+                    AvailQty = x[0].AvailQty;
+                }
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
         }
 
         async void CallBookQtyMsg()
@@ -84,6 +106,7 @@ namespace EssentialUIKit.Views
                     {
                         DisplayAlert("Success", "Total Number of Cartons Booked:- "+ CartonQty+" Total Weight:- "+BookedQty, "OK");
                     });
+                    GetUpdatedAvailQty();
                 }                
             }
             catch (Exception ex)
@@ -159,6 +182,7 @@ namespace EssentialUIKit.Views
             {
                 if (count == 1 || Convert.ToDecimal(AvailQty) <=0)
                 {
+                    Qtyexceeded = 1;
                     Device.BeginInvokeOnMainThread(() =>
                     {
                         DisplayAlert("Alert", "Weight has exceeded PlannedQty.Now you can't scan more !!", "OK");
@@ -166,8 +190,10 @@ namespace EssentialUIKit.Views
                 }
                 else
                 {
+                    Qtyexceeded = 0;
+                        
                     scanInfo.Add(new ScanInfo(PCode, Po, LNo, Refnumber));
-                        TotalQty += Convert.ToDecimal(Netweight);
+                    TotalQty += Convert.ToDecimal(Netweight);
 
                         var scan = new ItemScanChildData();
                         scan.ProductCode = PCode;
@@ -206,7 +232,7 @@ namespace EssentialUIKit.Views
             {
                 try
                 {
-                    if (DataToSave.Count() > 0)
+                    if (DataToSave.Count() > 0 && Qtyexceeded!=1)
                     {
                         string urlx =BaseLink+path+ "CreateDispatch";
                         var clientx = new HttpClient();

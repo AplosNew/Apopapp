@@ -264,7 +264,7 @@ namespace EssentialUIKit.Views
         {
             if (PackingId !=null && LotNo != null && PO != null && ProdCode != null && PlanQty!=null && AvailQty !=null)
             {
-                await Navigation.PushAsync(new DespatchDataForm(PackingId,LotNo,PO,ProdCode,AvailQty));
+                await Navigation.PushAsync(new DespatchDataForm(PackingId,LotNo,PO,ProdCode,AvailQty,PlanQty));
             }
             else
             {
