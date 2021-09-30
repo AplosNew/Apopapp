@@ -96,7 +96,7 @@ namespace EssentialUIKit.Views
                         if (placemark != null)
                         {
                             Locality = placemark.Locality;
-                            Location = placemark.SubAdminArea;
+                            Location = placemark.SubAdminArea;                            
                         }
                         Pin pin = new Pin
                         {
@@ -110,7 +110,7 @@ namespace EssentialUIKit.Views
 
                         Geocoder geoCoder = new Geocoder();
                         IEnumerable<string> possibleAddresses = await geoCoder.GetAddressesForPositionAsync(position);
-                        address = possibleAddresses.FirstOrDefault()+" "+Location;
+                        address = possibleAddresses.FirstOrDefault()+" "+Location+" "+Locality;
                         CommentEntry.TextChanged += Reason_Text;
                         LocationEntry.Text = address;
                     }
