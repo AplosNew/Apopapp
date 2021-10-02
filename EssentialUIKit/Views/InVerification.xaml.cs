@@ -334,16 +334,18 @@ namespace EssentialUIKit.Views
                             var MasterId = JsonConvert.DeserializeObject(result);
                             if (MasterId.ToString() == "true")
                             {
-                                DataToSave.Clear(); 
-                                empInfo.Clear();
+                               
                                 dataGrid.IsVisible = false;
                                 bcode.IsVisible = false;
                                 bd1.IsVisible = false;
+                                var y = DataToSave.Count();
                                 Device.BeginInvokeOnMainThread(() =>
                                 {
-                                    DisplayAlert("Alert", "Saved " + DataToSave.Count.ToString() + " Records Successfully !!", "OK");
+                                    DisplayAlert("Alert", "Saved " + y.ToString() + " Records Successfully !!", "OK");
 
                                 });
+                                DataToSave.Clear();
+                                empInfo.Clear();
                                 await Navigation.PushAsync(new DailyAttendanceHomePage());
 
                             }
@@ -368,16 +370,18 @@ namespace EssentialUIKit.Views
                             var MasterId = JsonConvert.DeserializeObject(resultx);
                             if (MasterId.ToString() == "true")
                             {
-                                data.Clear();
-                                empInfo.Clear();
+                                
                                 dataGrid.IsVisible = false;
                                 bcode.IsVisible = false; 
                                 bd1.IsVisible = false;
+                                var x = data.Count();
                                 Device.BeginInvokeOnMainThread(() =>
                                 {
-                                    DisplayAlert("Alert", "Saved " + data.Count.ToString() + " Records Successfully !!", "OK");
+                                    DisplayAlert("Alert", "Saved " + x.ToString() + " Records Successfully !!", "OK");
 
                                 });
+                                data.Clear();
+                                empInfo.Clear();
                                 await Navigation.PushAsync(new DailyAttendanceHomePage());
 
                             }
