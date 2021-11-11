@@ -20,9 +20,9 @@ namespace EssentialUIKit.Views
     [XamlCompilation(XamlCompilationOptions.Compile)]
     public partial class OTAddingForm : ContentPage
     {
-        List<PhysicalVerifyModel> DataToSave = new List<PhysicalVerifyModel>();
-        string SectionId, SubId, DepId, Category, IsLocked,InTime,OutTime,OT;
-        decimal a = 0, OverStay,b=0;  
+        List<AttendanceProcessNewProcess> DataToSave = new List<AttendanceProcessNewProcess>();
+        string SectionId, SubId, DepId, RowId, IsLocked,InTime,OutTime,OT;
+        decimal a = 0, OverStay;  
         string Remarks = " ", BaseLink,GpId, EmpCode,Name, CId, PlntId, Date, EmpId;
         public SQLiteConnection conn;
         public OTAddingForm(string D,string R, string Dp, string S, string Ss,string Over)
@@ -126,37 +126,30 @@ namespace EssentialUIKit.Views
                     {
                         foreach (MyClass emp in dataz)
                         {
-                            Category = emp.Category;
+                            RowId = emp.RowId;
                             Name = emp.EmployeeName;
                             OutTime = emp.OutTime;
                             InTime = emp.InTime;
                             OverStay = emp.OTHour;
                         }
-                        if (Category == "Present" || Category == "Late" || Category == "Holiday" || Category == "Weekend")
+                        if (Name != null)
                         {
-                            NameEntry.Text = Name;  
-                            b = 0;                       
-                        }
-                        else
-                        {
-                            b = 1;
-                            await DisplayAlert("Hello", "Attendance of " + Name + " on " + Date + " isn't marked Present !! Pls rectify that first !!", "Ok");
                             NameEntry.Text = Name;
                         }
-                    }
-                    
-                    if (InTime !=null)
-                    {
-                        InEntry.Text = InTime;
-                    }
-                    if(OutTime !=null)
-                    {
-                        OutEntry.Text = OutTime;
-                    }
-                    if(OverStay.ToString() !=null)
-                    {
-                        OverStayEntry.Text = OverStay.ToString();
-                    }
+                        if (InTime != null)
+                        {
+                            InEntry.Text = InTime;
+                        }
+                        if (OutTime != null)
+                        {
+                            OutEntry.Text = OutTime;
+                        }
+                        if (OverStay.ToString() != null)
+                        {
+                            OverStayEntry.Text = OverStay.ToString();
+                        }
+                    }                    
+                  
                 }
             }
             else
@@ -168,59 +161,48 @@ namespace EssentialUIKit.Views
                 {
                     foreach (MyClass emp in dataz)
                     {
-                        Category = emp.Category;
+                        RowId = emp.RowId;
                         Name = emp.EmployeeName;
                         OutTime = emp.OutTime;
                         InTime = emp.InTime;
                         OverStay = emp.OTHour;
                     }
-                    if (Category == "Present" || Category == "Late" || Category == "Holiday" || Category == "Weekend")
+                    if (Name != null)
                     {
-                        NameEntry.Text = Name;b = 0;
+                        NameEntry.Text = Name;
                     }
-                    else
+                    if (InTime != null)
                     {
-                        NameEntry.Text = Name;b = 1;
-                        await DisplayAlert("Hello", "Attendance of " + Name + " on " + Date + " isn't marked Present !! Pls rectify that first !!", "Ok");
-
+                        InEntry.Text = InTime;
                     }
-                }              
+                    if (OutTime != null)
+                    {
+                        OutEntry.Text = OutTime;
+                    }
+                    if (OverStay.ToString() != null)
+                    {
+                        OverStayEntry.Text = OverStay.ToString();
+                    }
 
-                if (InTime != null)
-                {
-                    InEntry.Text = InTime;
-                }
-                if (OutTime != null)
-                {
-                    OutEntry.Text = OutTime;
-                }
-                if (OverStay.ToString() != null)
-                {
-                    OverStayEntry.Text = OverStay.ToString();
-                }
+                } 
 
             }
         }
 
         async void LoadData()
         {
-            if (a != 1 && b!=1)
+            if (a != 1 )
             {
-                    var m = Math.Min(OverStay, Convert.ToDecimal(OT));
-                    var Info = (from y in conn.Table<EmpUserInfo>() select y.UserId).ToList();
-                    string UserName = Info.SingleOrDefault();
+                   
+                var Info = (from y in conn.Table<EmpUserInfo>() select y.UserId).ToList();
+                string UserName = Info.SingleOrDefault();
 
-                    var phy = new PhysicalVerifyModel();
-                    phy.AddedDate = DateTime.Now.ToString();
-                    phy.UpdatedDate = DateTime.Now.ToString();
-                    phy.AddedBy = UserName;
-                    phy.UpdatedBy = UserName;
-                    phy.EmpSystemId = EmpId;
-                    phy.OThour = m.ToString();
-                    phy.WorkDate = Date;
-                    phy.Remarks = Remarks;                 
-
-                    DataToSave.Add(phy);               
+                var apd = new AttendanceProcessNewProcess();
+                apd.AddedBy = UserName;
+                apd.ManualOt = OT.ToString();
+                apd.RowId = RowId;
+                  
+                DataToSave.Add(apd);               
             }
             else
             {
@@ -249,12 +231,12 @@ namespace EssentialUIKit.Views
             {
                 try
                 {
-                    if (OT != null && EmpId!=null && OutTime !=null)
+                    if (OT != null && EmpId!=null )
                     {
                         LoadData();
-                        if (a != 1 && b != 1)
+                        if (a != 1 )
                         {
-                            string url = BaseLink + "/api/EmpUtility/CreateOT";
+                            string url = BaseLink + "/api/EmpUtility/SaveManualOT";
                             var client = new HttpClient();
                             client.BaseAddress = new Uri(url);
                             client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
@@ -264,7 +246,7 @@ namespace EssentialUIKit.Views
                             var result = await response.Content.ReadAsStringAsync();
                             var MasterId = JsonConvert.DeserializeObject(result);
 
-                            if (MasterId != null)
+                            if (MasterId.ToString() == "true")
                             {
                                 DataToSave.Clear();
                                 await DisplayAlert("Alert", "Saved Sucessfully !!", "Ok");
@@ -274,7 +256,7 @@ namespace EssentialUIKit.Views
                         }
                         else
                         {
-                            await DisplayAlert("Alert", "Please recitfy already mentioned issues !! ", "Ok");
+                            await DisplayAlert("Alert", "Please rectify already mentioned issues !! ", "Ok");
 
                         }
                     }

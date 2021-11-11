@@ -56,11 +56,6 @@ namespace EssentialUIKit.Views
                 case "Employee Services":
                     await Navigation.PushAsync(new ServicesDetailForm());
                     break;
-
-               
-                //case "Shift Change New":
-                //        await Navigation.PushAsync(new ShiftChangeForm());
-                //        break;
                
                 }
 
