@@ -39,90 +39,42 @@
                     <ImageButton WidthRequest="40" Grid.Row="0"
                 BackgroundColor="WhiteSmoke" Clicked="HomeScreenClick" HorizontalOptions="End" Source="logout.png"/>
 
-
-                    <!--Emp Code-->
+                    <!-- From -->
                     <Label Grid.Row="0"
                         FontFamily="{StaticResource Montserrat-Medium}"
                         Margin="0,24,0,4"
                         HeightRequest="18"
-                        FontSize="12"
-                        Text="Employee Code *"
-                        TextColor="{DynamicResource Gray-800}" />
-
-                    <buttons:SfButton Grid.Row="1" IsVisible="false"
-                        HorizontalOptions="StartAndExpand"
-                        Margin="0,10,0,0"
-                        Style="{StaticResource BlackButtonStyle}"
-                        Text="Scan" 
-                        Clicked="Scan_Clicked" x:Name="SearchButton"
-                        WidthRequest="100"/>
-
-                    <border:SfBorder Grid.Row="1" IsVisible="false" x:Name="EntryBorder"
-                        BorderColor="{Binding Source={x:Reference EmployeePicker}, Path=IsFocused,
-                    Converter={StaticResource ColorConverter}, ConverterParameter=3}"
-                        Style="{StaticResource BusinessFormBorderStyle}">
-                     
-                        <autocomplete:SfAutoComplete x:Name="EmployeePicker"
-                                    Style="{StaticResource ComboBoxStyle}"
-                                     Watermark="Enter Code" MaximumSuggestion="3"                          
-                                     VerticalOptions="CenterAndExpand"/>
-
-
-                    </border:SfBorder>
-                </Grid>
-                <!--EmpName -->
-                <Label
-                        FontFamily="{StaticResource Montserrat-Medium}"
-                        Margin="0,24,0,4"
-                        HeightRequest="18"
-                        FontSize="12"
-                        Text="EmpName *"
-                        TextColor="{DynamicResource Gray-800}" />
-
-                <border:SfBorder BorderColor="{Binding Source={x:Reference NameEntry}, 
-                    Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
-                                 Style="{StaticResource BusinessFormBorderStyle}">
-                    <controls:BorderlessEntry
-                            x:Name="NameEntry"
-                            Keyboard="Text" 
-                            Style="{StaticResource EntryTextBoxStyle}"
-                            Text="{Binding Name}" IsReadOnly="True"/>
-
-                </border:SfBorder>
-
-                <!-- From -->
-                <Label
-                        FontFamily="{StaticResource Montserrat-Medium}"
-                        Margin="0,24,0,4"
-                        HeightRequest="18"
-                        FontSize="12"
+                        FontSize="12.5"
                         Text="From *"
-                        TextColor="{DynamicResource Gray-800}" />
+                        TextColor="red" />
 
-                <border:SfBorder BorderColor="{Binding Source={x:Reference  FromEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                    <border:SfBorder Grid.Row="1" BorderColor="{Binding Source={x:Reference  FromEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
                                  Style="{StaticResource BusinessFormBorderStyle}">
-                    <controls:BorderlessEntry
+                        <controls:BorderlessEntry
                             x:Name="FromEntry"
-                            Keyboard="Numeric"
+                            Keyboard="Numeric" TextColor="Red"
                             Style="{StaticResource EntryTextBoxStyle}"
                             Text="{Binding From}"/>
 
-                </border:SfBorder>
+                    </border:SfBorder>
+
+                </Grid>               
+            
 
                 <!-- To -->
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
                         Margin="0,24,0,4"
                         HeightRequest="18"
-                        FontSize="12"
+                        FontSize="12.5"
                         Text="To *"
-                        TextColor="{DynamicResource Gray-800}" />
+                        TextColor="Red" />
 
                 <border:SfBorder BorderColor="{Binding Source={x:Reference ToEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
                                  Style="{StaticResource BusinessFormBorderStyle}">
                     <controls:BorderlessEntry
                             x:Name="ToEntry"
-                            Keyboard="Numeric"
+                            Keyboard="Numeric" TextColor="Red"
                             Style="{StaticResource EntryTextBoxStyle}"
                             Text="{Binding  To}"/>
 
@@ -186,17 +138,68 @@
                         FontFamily="{StaticResource Montserrat-Medium}"
                         Margin="0,24,0,4"
                         HeightRequest="18"
-                        FontSize="12"
+                        FontSize="12.5"
                         Text="Qty *"
-                        TextColor="{DynamicResource Gray-800}" />
+                        TextColor="Red" />
 
                 <border:SfBorder BorderColor="{Binding Source={x:Reference QtyEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
                                  Style="{StaticResource BusinessFormBorderStyle}">
                     <controls:BorderlessEntry
-                            x:Name="QtyEntry"
+                            x:Name="QtyEntry" TextColor="Red"
                             Keyboard="Text" 
                             Style="{StaticResource EntryTextBoxStyle}"
                             Text="{Binding Qty}"/>
+
+                </border:SfBorder>
+
+                <!--Emp Code-->
+                
+                <Label 
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="Employee Code *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <buttons:SfButton IsVisible="false"
+                        HorizontalOptions="StartAndExpand"
+                        Margin="0,10,0,0"
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="Scan" 
+                        Clicked="Scan_Clicked" x:Name="SearchButton"
+                        WidthRequest="100"/>
+
+                <border:SfBorder IsVisible="false" x:Name="EntryBorder"
+                        BorderColor="{Binding Source={x:Reference EmployeePicker}, Path=IsFocused,
+                    Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+
+                    <autocomplete:SfAutoComplete x:Name="EmployeePicker"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Enter Code" MaximumSuggestion="3"                          
+                                     VerticalOptions="CenterAndExpand"/>
+
+
+                </border:SfBorder>
+
+                <!--EmpName -->
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="EmpName *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder BorderColor="{Binding Source={x:Reference NameEntry}, 
+                    Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                    <controls:BorderlessEntry
+                            x:Name="NameEntry"
+                            Keyboard="Text" 
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Name}" IsReadOnly="True"/>
 
                 </border:SfBorder>
 
