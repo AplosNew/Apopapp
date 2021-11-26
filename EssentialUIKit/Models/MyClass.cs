@@ -7,6 +7,7 @@ namespace EssentialUIKit.Models
     public class MyClass
     {
         public string Value { get; set; }
+        public string MasterId { get; set; }
         public int BackDays { get; set; }
         public int FutureDays { get; set; }
         public string IsLock { get; set; }
@@ -18,6 +19,7 @@ namespace EssentialUIKit.Models
         public string EmpId { get; set; }
         public string PackingLineItemId { get; set; }
         public string SOId { get; set; }
+        public string ItemName { get; set; }
         public string Ecode { get; set; }
         public string Status { get; set; }
         public string Category { get; set; }

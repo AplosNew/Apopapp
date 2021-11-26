@@ -182,6 +182,10 @@ namespace EssentialUIKit.Views
                         await Navigation.PushAsync(new ScanningChoosePage());
                         break;
 
+                    case "Waste Entry":
+                        await Navigation.PushAsync(new WasteTransactionForm());
+                        break;
+
                 }
             }
             else

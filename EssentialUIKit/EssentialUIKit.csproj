@@ -116,6 +116,9 @@
     <Compile Update="AppLayout\Views\Styles.xaml.cs">
         <DependentUpon>%(Filename)</DependentUpon>
     </Compile>
+    <Compile Update="Views\WasteTransactionForm.xaml.cs">
+      <DependentUpon>WasteTransactionForm.xaml</DependentUpon>
+    </Compile>
     <Compile Update="Views\Dashboard\DailyCaloriesReportPage.xaml.cs">
       <DependentUpon>DailyCaloriesReportPage.xaml</DependentUpon>
     </Compile>

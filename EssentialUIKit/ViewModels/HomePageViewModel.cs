@@ -80,6 +80,12 @@ namespace EssentialUIKit.ViewModels
                 {
                     EmployeeName = "Packet Scan",
                     Image= "barcode.png"
+                },
+                    
+                new HomePageModel
+                {
+                    EmployeeName = "Waste Entry",
+                    Image= "barcode.png"
                 }
 
             };
@@ -121,7 +127,14 @@ namespace EssentialUIKit.ViewModels
                 {
                     EmployeeName = "Packet Scan",
                     Image= "barcode.png"
+                },
+                  
+                 new HomePageModel
+                {
+                    EmployeeName = "Waste Entry",
+                    Image= "barcode.png"
                 }
+
 
             };
 
