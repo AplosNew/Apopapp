@@ -117,5 +117,17 @@ namespace EssentialUIKit.Models
         public string InOutParam { get; set; }
     }
 
+    public class WasteTransactionModel
+    {
+        public string Id { get; set; }
+        public string WasteMasterId { get; set; }
+        public string EntityId { get; set; }
+        public string Remarks { get; set; }
+        public string Quantity { get; set; }
+        public string Date { get; set; }
+        public string AddedBy { get; set; }
+        public string AddedFromIP { get; set; }
+       
+    }
 
 }

@@ -85,7 +85,7 @@ namespace EssentialUIKit.ViewModels
                 new HomePageModel
                 {
                     EmployeeName = "Waste Entry",
-                    Image= "barcode.png"
+                    Image= "waste"
                 }
 
             };
@@ -132,7 +132,7 @@ namespace EssentialUIKit.ViewModels
                  new HomePageModel
                 {
                     EmployeeName = "Waste Entry",
-                    Image= "barcode.png"
+                    Image= "waste"
                 }
 
 

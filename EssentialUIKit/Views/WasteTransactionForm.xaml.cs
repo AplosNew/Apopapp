@@ -13,6 +13,7 @@ using System.Net.Http;
 using Newtonsoft.Json;
 using Xamarin.Essentials;
 using System.Net.Http.Headers;
+using System.Net;
 
 namespace EssentialUIKit.Views
 {
@@ -21,8 +22,8 @@ namespace EssentialUIKit.Views
     {
         public SQLiteConnection conn;
         string BaseLink, Userid, sysadmin,Date, PlantId, EntityId,path= "/api/WasteTransaction/";
-        string Remarks,WasteMasterId="", UserInfo, EmpBudgetId="";
-        List<ItemScanData> DataToSave = new List<ItemScanData>();
+        string Remarks,WasteMasterId="",Qnty, UserInfo, EmpBudgetId="";
+        List<WasteTransactionModel> DataToSave = new List<WasteTransactionModel>();
 
         public WasteTransactionForm()
         {
@@ -52,9 +53,19 @@ namespace EssentialUIKit.Views
             var valuez = (from y in conn.Table<ButtonHiderCounter>() select y.PlantName).ToList();
             string Plantname = valuez.SingleOrDefault();
 
+            DateEntry.MaximumDate = DateTime.Now;
             PlantLbl.Text = Plantname;
             CallUserInfo();            
             RemarksEntry.TextChanged += Remarks_Change;
+            QuantityEntry.TextChanged += Qty_change;
+
+        }
+
+        void Qty_change(object sender, TextChangedEventArgs e)
+        {
+            var oldText = e.OldTextValue;
+            var newText = e.NewTextValue;
+            Qnty = newText;
         }
 
         async void CallUserInfo()
@@ -146,21 +157,24 @@ namespace EssentialUIKit.Views
             QuantityEntry.Text = "";
         }
 
-        //void LoadData()
-        //{
-        //    var scan = new ItemScanData();
-        //    scan.AddedBy = Userid;
-        //    scan.UpdatedBy = Userid;
-        //    scan.WorkDate = Date;
-        //    string Time= Date + " " + TimeEntry.Time.ToString(@"hh\:mm");
-        //    scan.Time = Time;
-        //    scan.ShiftId = ShiftId;
-        //    scan.LocMasterId = MovementMasterId;
-        //    scan.Grade = Grade;
-        //    scan.PurposeId = PurposeId;
-        //    scan.Remarks = Remarks;
-        //    DataToSave.Add(scan);
-        //}
+        void LoadData()
+        {
+            var Ip = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
+            if (Ip != null)
+            {
+                Ip.ToString();
+            }
+
+            var waste = new WasteTransactionModel();
+            waste.AddedBy = Userid;
+            waste.Date = Date;
+            waste.EntityId = EntityId;
+            waste.WasteMasterId = WasteMasterId;
+            waste.Quantity =Qnty;
+            waste.Remarks = Remarks;
+            waste.AddedFromIP = Ip.ToString();
+            DataToSave.Add(waste);
+        }
 
         private void CheckConnection()
         {
@@ -184,10 +198,10 @@ namespace EssentialUIKit.Views
                 try
                 {
                     if (EntityId!=null && Date != null
-                        && WasteMasterId != "" )
+                        && WasteMasterId != "" && Qnty!=null)
                     {
-                       // LoadData();
-                        string urlx = BaseLink + path + "SaveHeader";
+                        LoadData();
+                        string urlx = BaseLink + path + "Create";
                         var clientx = new HttpClient();
                         clientx.BaseAddress = new Uri(urlx);
                         clientx.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
@@ -199,7 +213,15 @@ namespace EssentialUIKit.Views
                         if (Md.ToString()=="true")
                         {
                             DataToSave.Clear();
+                            await DisplayAlert("Alert", "Saved Sucessfully !!", "Ok");
                             await Navigation.PushAsync(new WasteTransactionForm());
+                        }
+                        else
+                        {
+                            Device.BeginInvokeOnMainThread(() =>
+                            {
+                                DisplayAlert("Alert", Md.ToString(), "OK");
+                            });
                         }
                     }
                     else

@@ -11423,6 +11423,9 @@ namespace EssentialUIKit.Droid
 			// aapt resource value: 0x7F0701B8
 			public const int verify = 2131165624;
 			
+			// aapt resource value: 0x7F0701B9
+			public const int waste = 2131165625;
+			
 			static Drawable()
 			{
 				global::Android.Runtime.ResourceIdManager.UpdateIdValues();
