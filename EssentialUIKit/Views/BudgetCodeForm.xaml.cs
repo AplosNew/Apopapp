@@ -260,44 +260,54 @@ namespace EssentialUIKit.Views
 
         void LoadData()
         {
-            var Ip = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
-            if (Ip != null)
+            try
             {
-                Ip.ToString();
+                var Ip = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
+                if (Ip != null)
+                {
+                    Ip.ToString();
+                }
+                var IDy = (from y in conn.Table<EmpUserInfo>() select y.UserId).ToList();
+                string UserId = IDy.SingleOrDefault();
+                var emp = new EmployeeInformationViewModel();
+                emp.AddedFromIP = Ip.ToString();
+                emp.AddedBy = UserId;
+                emp.UpdatedBy = UserId;
+                emp.SystemId = EmpId;
+                emp.BudgetCode = NewBudgetId;
+                emp.prevbudgetCode = PrevBudgetId;
+                emp.DepartmentId = DepId;
+                emp.UnitId = UnitId;
+                emp.DivisionId = DivisionId;
+                emp.SectionId = SectionId;
+                emp.SubDivisionId = SubDivisionId;
+                emp.SubSectionId = SubSectionId;
+                emp.LegalDesignationId = PrevLegalId;
+                emp.prevdesgnId = PrevDesgId;
+                emp.PositionID = PosnId;
+                emp.DesignationSystemID = DesgnSysId;
+                emp.DesignationGroupId = DesgGpId;
+                if (EmpType != null)
+                {
+                    emp.EmploymentType = EmpType;
+                }
+                if (EmpGpId != null)
+                {
+                    emp.EmployeeGroupSystemID = EmpGpId;
+                }
+                if (LineId != null)
+                {
+                    emp.LineId = LineId;
+                }
+                DataToSave.Add(emp);
             }
-            var IDy = (from y in conn.Table<EmpUserInfo>() select y.UserId).ToList();
-            string UserId = IDy.SingleOrDefault();
-            var emp = new EmployeeInformationViewModel();
-            emp.AddedFromIP = Ip.ToString();
-            emp.AddedBy = UserId;
-            emp.UpdatedBy = UserId;
-            emp.SystemId = EmpId;
-            emp.BudgetCode = NewBudgetId;
-            emp.prevbudgetCode = PrevBudgetId;
-            emp.DepartmentId = DepId;
-            emp.UnitId = UnitId;
-            emp.DivisionId = DivisionId;
-            emp.SectionId = SectionId;
-            emp.SubDivisionId = SubDivisionId;
-            emp.SubSectionId = SubSectionId;
-            emp.LegalDesignationId = PrevLegalId;
-            emp.prevdesgnId = PrevDesgId;
-            emp.PositionID = PosnId;
-            emp.DesignationSystemID = DesgnSysId;
-            emp.DesignationGroupId = DesgGpId;
-            if(EmpType !=null)
+            catch(Exception exp)
             {
-                emp.EmploymentType = EmpType;
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", exp.Message, "OK");
+                });
             }
-            if(EmpGpId !=null)
-            {
-                emp.EmployeeGroupSystemID = EmpGpId;
-            }
-            if (LineId != null)
-            {
-                emp.LineId = LineId;
-            }
-            DataToSave.Add(emp);
         }
         private async void SfButton_Clicked(object sender, EventArgs e)
         {

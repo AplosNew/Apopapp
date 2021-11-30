@@ -122,37 +122,48 @@ namespace EssentialUIKit.Views
 
         private async void OnTap(object sender, EventArgs e)
         {
-            if (CountVal1 == 1)
+            try
             {
-            var x = (((TappedEventArgs)e).Parameter) as Article;
-            var y = x.Name;
-                switch (y)
+                if (CountVal1 == 1)
                 {
-                    case "MyApp":
-                        await Navigation.PushAsync(new LoginMyApp());
-                        break;
+                    var x = (((TappedEventArgs)e).Parameter) as Article;
+                    var y = x.Name;
+                    switch (y)
+                    {
+                        case "MyApp":
+                            await Navigation.PushAsync(new LoginMyApp());
+                            break;
 
-                    case "Operations":
-                        await Navigation.PushAsync(new LoginMainPage());
-                        break;
-                   
-                    case "Employee Utility":
-                        await Navigation.PushAsync(new LoginUtilityForm());
-                        break;
-                  
-                    case "Daily Attendance":
-                        await Navigation.PushAsync(new LoginDailyAttendanceForm());
-                        break;
+                        case "Operations":
+                            await Navigation.PushAsync(new LoginMainPage());
+                            break;
+
+                        case "Employee Utility":
+                            await Navigation.PushAsync(new LoginUtilityForm());
+                            break;
+
+                        case "Daily Attendance":
+                            await Navigation.PushAsync(new LoginDailyAttendanceForm());
+                            break;
+                    }
+                }
+                else
+                {
+                    Device.BeginInvokeOnMainThread(() =>
+                    {
+                        DisplayAlert("Alert", "Please Configure App Config !!", "OK");
+                    });
                 }
             }
-            else
+            catch (Exception ex)
             {
                 Device.BeginInvokeOnMainThread(() =>
                 {
-                    DisplayAlert("Alert", "Please Configure App Config !!", "OK");
+                    DisplayAlert("Alert", ex.Message, "OK");
                 });
             }
         }
+            
     }
 }
 

@@ -121,16 +121,18 @@ namespace EssentialUIKit.Views
        
         void LoadData(string data)
         {
-            sub.IsVisible = true;
-            dataGrid.IsVisible = true;
-            string PCode= data.Split('#')[0].ToString(); 
-            string Po= data.Split('#')[1].ToString();
-            string LNo= data.Split('#')[2].ToString();
-            string Refnumber= data.Split('#')[3].ToString();
+            try
+            {
+                sub.IsVisible = true;
+                dataGrid.IsVisible = true;
+                string PCode = data.Split('#')[0].ToString();
+                string Po = data.Split('#')[1].ToString();
+                string LNo = data.Split('#')[2].ToString();
+                string Refnumber = data.Split('#')[3].ToString();
 
-            scanInfo.Add(new ScanInfo(PCode, Po, LNo, Refnumber));
-            dataGrid.ItemsSource = ScanInfoCollection;            
-            
+                scanInfo.Add(new ScanInfo(PCode, Po, LNo, Refnumber));
+                dataGrid.ItemsSource = ScanInfoCollection;
+
                 var scan = new ItemScanChildData();
                 scan.ProductCode = PCode;
                 scan.POId = Po;
@@ -145,7 +147,11 @@ namespace EssentialUIKit.Views
                 scan.UpdatedBy = User;
                 scan.LocMasterId = MoveLocId;
                 DataToSave.Add(scan);
-            
+            }
+            catch(Exception)
+            {
+
+            }
         }
       
         private async void SfButton_Clicked(object sender, EventArgs e)
