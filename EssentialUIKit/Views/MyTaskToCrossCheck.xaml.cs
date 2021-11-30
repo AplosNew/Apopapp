@@ -45,63 +45,70 @@ namespace EssentialUIKit.Views
 
         private async void TapGestureRecognizer_Tapped(object sender, EventArgs e)
         {
-            var x = (((TappedEventArgs)e).Parameter) as Article;
-            var y = x.Name; 
-            PageDeciderDataModel pg = new PageDeciderDataModel();
-            int z = 0;
-            var xy = (from m in conn.Table<PageDeciderDataModel>() select m.Id).ToList();
-
-            switch (y)
+            try
             {
-                case "Actionable":
-                    if (xy.Count() == 0)
-                    {
-                        pg.Page = "Actionable Active";
-                        z = conn.Insert(pg);
-                    }
-                    else
-                    {
-                        var id = xy.SingleOrDefault();
-                        pg.Page = "Actionable Active";
-                        pg.Id = id;
-                        z = conn.Update(pg);
-                    }
-                    await Navigation.PushAsync(new ToCrossCheckDetails());
-                    break;
+                var x = (((TappedEventArgs)e).Parameter) as Article;
+                var y = x.Name;
+                PageDeciderDataModel pg = new PageDeciderDataModel();
+                int z = 0;
+                var xy = (from m in conn.Table<PageDeciderDataModel>() select m.Id).ToList();
 
-                case "Non-Actionable":
-                    if (xy.Count() == 0)
-                    {
-                        pg.Page = "Non-Actionable Active";
-                        z = conn.Insert(pg);
-                    }
-                    else
-                    {
-                        var id = xy.SingleOrDefault();
-                        pg.Page = "Non-Actionable Active";
-                        pg.Id = id;
-                        z = conn.Update(pg);
-                    }
-                    await Navigation.PushAsync(new ToCrossCheckDetails());
-                    break;
+                switch (y)
+                {
+                    case "Actionable":
+                        if (xy.Count() == 0)
+                        {
+                            pg.Page = "Actionable Active";
+                            z = conn.Insert(pg);
+                        }
+                        else
+                        {
+                            var id = xy.SingleOrDefault();
+                            pg.Page = "Actionable Active";
+                            pg.Id = id;
+                            z = conn.Update(pg);
+                        }
+                        await Navigation.PushAsync(new ToCrossCheckDetails());
+                        break;
 
-                case "Unread":
-                    if (xy.Count() == 0)
-                    {
-                        pg.Page = "Unread Active";
-                        z = conn.Insert(pg);
-                    }
-                    else
-                    {
-                        var id = xy.SingleOrDefault();
-                        pg.Page = "Unread Active";
-                        pg.Id = id;
-                        z = conn.Update(pg);
-                    }
-                    await Navigation.PushAsync(new ToCrossCheckDetails());
-                    break;
+                    case "Non-Actionable":
+                        if (xy.Count() == 0)
+                        {
+                            pg.Page = "Non-Actionable Active";
+                            z = conn.Insert(pg);
+                        }
+                        else
+                        {
+                            var id = xy.SingleOrDefault();
+                            pg.Page = "Non-Actionable Active";
+                            pg.Id = id;
+                            z = conn.Update(pg);
+                        }
+                        await Navigation.PushAsync(new ToCrossCheckDetails());
+                        break;
 
+                    case "Unread":
+                        if (xy.Count() == 0)
+                        {
+                            pg.Page = "Unread Active";
+                            z = conn.Insert(pg);
+                        }
+                        else
+                        {
+                            var id = xy.SingleOrDefault();
+                            pg.Page = "Unread Active";
+                            pg.Id = id;
+                            z = conn.Update(pg);
+                        }
+                        await Navigation.PushAsync(new ToCrossCheckDetails());
+                        break;
+
+                }
+            }catch(Exception)
+            {
+                
             }
+             
 
         }
 

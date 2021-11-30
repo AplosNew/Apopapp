@@ -102,20 +102,57 @@ namespace EssentialUIKit.Views
 
         async void GetData(string Emp)
         {
-            string month = Date.Split('-')[1];
-            string year = Date.Split('-')[0];
-            string url = BaseLink + "/api/EmpUtility/CheckSalaryLock?EmpId=" + Emp + "&Month=" + month + "&Year=" + year;
-            var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
-            if (data.Count() > 0)
+            try
             {
-                foreach (MyClass emp in data)
+                string month = Date.Split('-')[1];
+                string year = Date.Split('-')[0];
+                string url = BaseLink + "/api/EmpUtility/CheckSalaryLock?EmpId=" + Emp + "&Month=" + month + "&Year=" + year;
+                var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
+                if (data.Count() > 0)
                 {
-                    IsLocked = emp.IsLocked;
-                }
-                if (IsLocked == "true")
-                {
-                    a = 1;
-                    await DisplayAlert("Hello", "Salary of " + EmpCode + "is Locked for this Month.Pls rectify that first !!", "Ok");
+                    foreach (MyClass emp in data)
+                    {
+                        IsLocked = emp.IsLocked;
+                    }
+                    if (IsLocked == "true")
+                    {
+                        a = 1;
+                        await DisplayAlert("Hello", "Salary of " + EmpCode + "is Locked for this Month.Pls rectify that first !!", "Ok");
+                    }
+                    else
+                    {
+                        a = 0;
+                        string urlz = BaseLink + "/api/EmpUtility/GetShiftAttnd?EmpId=" + Emp + "&Date=" + Date;
+                        var dataz = await urlz.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
+                        if (dataz.Count() > 0)
+                        {
+                            foreach (MyClass emp in dataz)
+                            {
+                                RowId = emp.RowId;
+                                Name = emp.EmployeeName;
+                                OutTime = emp.OutTime;
+                                InTime = emp.InTime;
+                                OverStay = emp.OTHour;
+                            }
+                            if (Name != null)
+                            {
+                                NameEntry.Text = Name;
+                            }
+                            if (InTime != null)
+                            {
+                                InEntry.Text = InTime;
+                            }
+                            if (OutTime != null)
+                            {
+                                OutEntry.Text = OutTime;
+                            }
+                            if (OverStay.ToString() != null)
+                            {
+                                OverStayEntry.Text = OverStay.ToString();
+                            }
+                        }
+
+                    }
                 }
                 else
                 {
@@ -148,43 +185,12 @@ namespace EssentialUIKit.Views
                         {
                             OverStayEntry.Text = OverStay.ToString();
                         }
-                    }                    
-                  
-                }
-            }
-            else
-            {
-                a = 0;
-                string urlz = BaseLink + "/api/EmpUtility/GetShiftAttnd?EmpId=" + Emp + "&Date=" + Date;
-                var dataz = await urlz.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
-                if (dataz.Count() > 0)
-                {
-                    foreach (MyClass emp in dataz)
-                    {
-                        RowId = emp.RowId;
-                        Name = emp.EmployeeName;
-                        OutTime = emp.OutTime;
-                        InTime = emp.InTime;
-                        OverStay = emp.OTHour;
-                    }
-                    if (Name != null)
-                    {
-                        NameEntry.Text = Name;
-                    }
-                    if (InTime != null)
-                    {
-                        InEntry.Text = InTime;
-                    }
-                    if (OutTime != null)
-                    {
-                        OutEntry.Text = OutTime;
-                    }
-                    if (OverStay.ToString() != null)
-                    {
-                        OverStayEntry.Text = OverStay.ToString();
+
                     }
 
-                } 
+                }
+            }catch(Exception)
+            {
 
             }
         }

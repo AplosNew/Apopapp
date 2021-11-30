@@ -51,31 +51,38 @@ namespace EssentialUIKit.Views
 
         private async void TapGestureRecognizer_Tapped(object sender, EventArgs e)
         {
-            var x = (((TappedEventArgs)e).Parameter) as MyClass;
-            var b = x.PlantName;
-            var a = x.PlantId;
-
-            var valx = (from y in conn.Table<EmpUtilityModel>() select y.Id).ToList();
-            var id = valx.SingleOrDefault();
-            EmpUtilityModel data = new EmpUtilityModel();
-
-            data.Id = id;
-            data.CompanyId = CompanyId;
-            data.CompanyName = CompanyName;
-            data.PlantId = a;
-            data.PlantName = b;
-            int z = 0;
             try
             {
-                z = conn.Update(data);
+                var x = (((TappedEventArgs)e).Parameter) as MyClass;
+                var b = x.PlantName;
+                var a = x.PlantId;
+
+                var valx = (from y in conn.Table<EmpUtilityModel>() select y.Id).ToList();
+                var id = valx.SingleOrDefault();
+                EmpUtilityModel data = new EmpUtilityModel();
+
+                data.Id = id;
+                data.CompanyId = CompanyId;
+                data.CompanyName = CompanyName;
+                data.PlantId = a;
+                data.PlantName = b;
+                int z = 0;
+                try
+                {
+                    z = conn.Update(data);
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                if (z == 1)
+                {
+                    await Navigation.PushAsync(new EmpUtilityHomePage());
+                }
             }
-            catch (Exception ex)
+            catch(Exception)
             {
-                throw ex;
-            }
-            if (z == 1)
-            {
-                await Navigation.PushAsync(new EmpUtilityHomePage());
+
             }
         }
     }

@@ -186,52 +186,58 @@ namespace EssentialUIKit.Views
 
         private void InsertInDb()
         {
-            EntityModel ent = new EntityModel();
-            EntityModel entx = new EntityModel();
-            ProdLevelModel pro = new ProdLevelModel();
-            ProdLevelModel prox = new ProdLevelModel();
+            try
+            {
+                EntityModel ent = new EntityModel();
+                EntityModel entx = new EntityModel();
+                ProdLevelModel pro = new ProdLevelModel();
+                ProdLevelModel prox = new ProdLevelModel();
 
-            var ID = (from y in conn.Table<EntityModel>() select y.Id).ToList();
-            var x = ID.Count();
-            var IDx = (from y in conn.Table<ProdLevelModel>() select y.Id).ToList();
-            var z = IDx.Count();
-            if (x == 1)
-            {
-                var val = ID.FirstOrDefault();
-                ent.entityid = EntityId;
-                ent.EntName = EntityName;
-                ent.Id = val;
-                ent.ProcessId = ProcessId;
-                ent.ProcessName = ProcessName;
-                ent.ShiftId = ShiftId;
-                ent.ProductionDate = Date;
-                ent.Shiftname = shiftname;
-                conn.Update(ent);
-            }
+                var ID = (from y in conn.Table<EntityModel>() select y.Id).ToList();
+                var x = ID.Count();
+                var IDx = (from y in conn.Table<ProdLevelModel>() select y.Id).ToList();
+                var z = IDx.Count();
+                if (x == 1)
+                {
+                    var val = ID.FirstOrDefault();
+                    ent.entityid = EntityId;
+                    ent.EntName = EntityName;
+                    ent.Id = val;
+                    ent.ProcessId = ProcessId;
+                    ent.ProcessName = ProcessName;
+                    ent.ShiftId = ShiftId;
+                    ent.ProductionDate = Date;
+                    ent.Shiftname = shiftname;
+                    conn.Update(ent);
+                }
 
-            else
-            {
-                entx.entityid = EntityId;
-                entx.ShiftId = ShiftId;
-                entx.ProcessId = ProcessId;
-                entx.ProcessName = ProcessName;
-                entx.Shiftname = shiftname;
-                entx.ProductionDate = Date;
-                entx.EntName = EntityName;
-                conn.Insert(entx);
-            }
+                else
+                {
+                    entx.entityid = EntityId;
+                    entx.ShiftId = ShiftId;
+                    entx.ProcessId = ProcessId;
+                    entx.ProcessName = ProcessName;
+                    entx.Shiftname = shiftname;
+                    entx.ProductionDate = Date;
+                    entx.EntName = EntityName;
+                    conn.Insert(entx);
+                }
 
-            if (z == 1)
+                if (z == 1)
+                {
+                    var val = IDx.FirstOrDefault();
+                    pro.prodlevel = productionLevel;
+                    pro.Id = val;
+                    conn.Update(pro);
+                }
+                else
+                {
+                    pro.prodlevel = productionLevel;
+                    conn.Insert(pro);
+                }
+            }catch(Exception)
             {
-                var val = IDx.FirstOrDefault();
-                pro.prodlevel = productionLevel;
-                pro.Id = val;
-                conn.Update(pro);
-            }
-            else
-            {
-                pro.prodlevel = productionLevel;
-                conn.Insert(pro);
+
             }
         }
    
