@@ -112,29 +112,36 @@ namespace EssentialUIKit.Views
         }
         protected void PickerSelect(object sender, Syncfusion.XForms.ComboBox.SelectionChangedEventArgs e)
         {
-            var item = (MyClass)CompanyPicker.SelectedItem;
-            var x = item.Value;
-            var y = item.Text;
-            CompanyId = x;
-            CompanyName = y;
-
-            var valx = (from yx in conn.Table<EmpUtilityModel>() select yx.Id).ToList();
-
-            EmpUtilityModel data = new EmpUtilityModel();
-
-            data.CompanyName = CompanyName;
-            data.CompanyId = CompanyId;
-            if (valx.Count() == 0)
+            try
             {
-                conn.Insert(data);
-            }
-            else if (valx.Count() > 0)
-            {
-                Int64 id = valx.SingleOrDefault();
+                var item = (MyClass)CompanyPicker.SelectedItem;
+                var x = item.Value;
+                var y = item.Text;
+                CompanyId = x;
+                CompanyName = y;
+
+                var valx = (from yx in conn.Table<EmpUtilityModel>() select yx.Id).ToList();
+
+                EmpUtilityModel data = new EmpUtilityModel();
+
                 data.CompanyName = CompanyName;
                 data.CompanyId = CompanyId;
-                data.Id = id;
-                conn.Update(data);
+                if (valx.Count() == 0)
+                {
+                    conn.Insert(data);
+                }
+                else if (valx.Count() > 0)
+                {
+                    Int64 id = valx.SingleOrDefault();
+                    data.CompanyName = CompanyName;
+                    data.CompanyId = CompanyId;
+                    data.Id = id;
+                    conn.Update(data);
+                }
+            }
+            catch(Exception)
+            {
+
             }
         }
 

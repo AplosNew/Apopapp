@@ -26,26 +26,33 @@ namespace EssentialUIKit.Views
         }
         private void MyCards_tapped(object sender, Syncfusion.ListView.XForms.ItemTappedEventArgs e)
         {
-            var x = (GetFarmModel)e.ItemData;
-            var CropPlanChildId = x.CPCId;
-            var Targetrate = x.Trate;
-            double bb = Convert.ToDouble(x.BalanceBook.Split(' ')[2]);
-            double bp = Convert.ToDouble(x.BalancePurchase.Split(' ')[2]);
-            
-     
-            Device.BeginInvokeOnMainThread(async () =>
+            try
             {
-                string action = await DisplayActionSheet("What do u want to do ?", "CANCEL", "ADD");
-                if (action == "ADD")
-                {
-                    await Navigation.PushAsync(new FarmingSauda2ndForm(CropPlanChildId,Targetrate,bb,bp));
-                }
+                var x = (GetFarmModel)e.ItemData;
+                var CropPlanChildId = x.CPCId;
+                var Targetrate = x.Trate;
+                double bb = Convert.ToDouble(x.BalanceBook.Split(' ')[2]);
+                double bp = Convert.ToDouble(x.BalancePurchase.Split(' ')[2]);
 
-                else
+
+                Device.BeginInvokeOnMainThread(async () =>
                 {
-                    return;
-                }
-            });
+                    string action = await DisplayActionSheet("What do u want to do ?", "CANCEL", "ADD");
+                    if (action == "ADD")
+                    {
+                        await Navigation.PushAsync(new FarmingSauda2ndForm(CropPlanChildId, Targetrate, bb, bp));
+                    }
+
+                    else
+                    {
+                        return;
+                    }
+                });
+            }
+            catch(Exception)
+            {
+
+            }
         }
 
         private void CheckConnection()

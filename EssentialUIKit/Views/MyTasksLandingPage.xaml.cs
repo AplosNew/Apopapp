@@ -171,51 +171,58 @@ namespace EssentialUIKit.Views
 
         private async void Switch_Toggled(object sender, ToggledEventArgs e)
         {
-            toggleswitchModel ts = new toggleswitchModel();
-            int x = 0;
-            var xy = (from y in conn.Table<toggleswitchModel>() select y.Id).ToList();
-                     
-            counter += 1;
-            if(counter%2==0)
-            {
-                lbl.Text = "Closed Tasks";
-                if (xy.Count() == 0)
-                {
-                    ts.count = "0";
-                    x = conn.Insert(ts);
-                    await Navigation.PushAsync(new MyTasksLandingPage("Closed"));
+            try {
+                toggleswitchModel ts = new toggleswitchModel();
+                int x = 0;
+                var xy = (from y in conn.Table<toggleswitchModel>() select y.Id).ToList();
 
+                counter += 1;
+                if (counter % 2 == 0)
+                {
+                    lbl.Text = "Closed Tasks";
+                    if (xy.Count() == 0)
+                    {
+                        ts.count = "0";
+                        x = conn.Insert(ts);
+                        await Navigation.PushAsync(new MyTasksLandingPage("Closed"));
+
+                    }
+                    else
+                    {
+                        var id = xy.SingleOrDefault();
+                        ts.count = "0";
+                        ts.Id = id;
+                        x = conn.Update(ts);
+                        await Navigation.PushAsync(new MyTasksLandingPage("Closed"));
+
+                    }
                 }
                 else
                 {
-                    var id = xy.SingleOrDefault();
-                    ts.count = "0";
-                    ts.Id = id;
-                    x = conn.Update(ts); 
-                    await Navigation.PushAsync(new MyTasksLandingPage("Closed"));
+                    lbl.Text = "Active Tasks";
+                    if (xy.Count() == 0)
+                    {
+                        ts.count = "1";
+                        x = conn.Insert(ts);
+                        await Navigation.PushAsync(new MyTasksLandingPage("Active"));
 
+                    }
+                    else
+                    {
+                        var id = xy.SingleOrDefault();
+                        ts.count = "1";
+                        ts.Id = id;
+                        x = conn.Update(ts);
+                        await Navigation.PushAsync(new MyTasksLandingPage("Active"));
+
+                    }
                 }
             }
-            else
+            catch(Exception)
             {
-                lbl.Text = "Active Tasks";
-                if (xy.Count() == 0)
-                {
-                    ts.count = "1";
-                    x = conn.Insert(ts); 
-                    await Navigation.PushAsync(new MyTasksLandingPage("Active"));
 
-                }
-                else
-                {
-                    var id = xy.SingleOrDefault();
-                    ts.count = "1";
-                    ts.Id = id;
-                    x = conn.Update(ts); 
-                    await Navigation.PushAsync(new MyTasksLandingPage("Active"));
-
-                }
-            }   
+            }
+            
         }
     }
 }

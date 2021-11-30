@@ -249,44 +249,49 @@ namespace EssentialUIKit.Views
         
         void LoadData(string datax)
         {
-            sub.IsVisible = true;
-            dataGrid.IsVisible = true;
-            bcode.IsVisible = true;
-            bd1.IsVisible = true;
-            string empsystemId = datax.Split('#')[0].ToString();
-            string EmpCode = datax.Split('#')[1].ToString();
-            string Name = datax.Split('#')[2].ToString();
-
-            empInfo.Add(new EmpOTInfo(EmpCode,Name));
-            dataGrid.ItemsSource = EmpInfoCollection;
-            var Ip = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
-            if (Ip != null)
+            try
             {
-                Ip.ToString();
-            }
+                sub.IsVisible = true;
+                dataGrid.IsVisible = true;
+                bcode.IsVisible = true;
+                bd1.IsVisible = true;
+                string empsystemId = datax.Split('#')[0].ToString();
+                string EmpCode = datax.Split('#')[1].ToString();
+                string Name = datax.Split('#')[2].ToString();
 
-            if (apd == 0)
-            {
-                var ad = new PhysicalVerifyModel();
-                ad.AddedBy = UserId;
-                ad.InOutParam = "In";
-                ad.EmpSystemId = empsystemId;                
-                ad.AddedFromIP = Ip.ToString();                
-                ad.WorkDate = Date;               
-                DataToSave.Add(ad);
-            }
-            else
-            {
-                var adx = new AttendanceProcessNewProcess();
-                adx.AddedBy = UserId; 
-                adx.WorkDate = Date;                
-                adx.InOutParam = "In";               
-                adx.AddedFromIP = Ip.ToString();
-                adx.PlantID = PlntId;
-                adx.EmpSystemID = empsystemId;
-                data.Add(adx);
-            }
+                empInfo.Add(new EmpOTInfo(EmpCode, Name));
+                dataGrid.ItemsSource = EmpInfoCollection;
+                var Ip = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
+                if (Ip != null)
+                {
+                    Ip.ToString();
+                }
 
+                if (apd == 0)
+                {
+                    var ad = new PhysicalVerifyModel();
+                    ad.AddedBy = UserId;
+                    ad.InOutParam = "In";
+                    ad.EmpSystemId = empsystemId;
+                    ad.AddedFromIP = Ip.ToString();
+                    ad.WorkDate = Date;
+                    DataToSave.Add(ad);
+                }
+                else
+                {
+                    var adx = new AttendanceProcessNewProcess();
+                    adx.AddedBy = UserId;
+                    adx.WorkDate = Date;
+                    adx.InOutParam = "In";
+                    adx.AddedFromIP = Ip.ToString();
+                    adx.PlantID = PlntId;
+                    adx.EmpSystemID = empsystemId;
+                    data.Add(adx);
+                }
+            }catch(Exception)
+            {
+
+            }
 
         }
 

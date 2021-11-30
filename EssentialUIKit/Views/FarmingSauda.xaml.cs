@@ -40,9 +40,9 @@ namespace EssentialUIKit.Views
             });
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = value.SingleOrDefault();
-            Date = System.DateTime.Now.ToString("yyyy-MM-dd");
-            ValDate= System.DateTime.Now.AddDays(2).ToString("yyyy-MM-dd");
-            TimeEntry.Time = System.DateTime.Now.TimeOfDay;
+            Date = DateTime.Now.ToString("yyyy-MM-dd");
+            ValDate= DateTime.Now.AddDays(2).ToString("yyyy-MM-dd");
+            TimeEntry.Time = DateTime.Now.TimeOfDay;
             ValidationDateEntry.Date =Convert.ToDateTime(ValDate);
                         
             CallLocation();

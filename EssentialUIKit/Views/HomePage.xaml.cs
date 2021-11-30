@@ -119,81 +119,93 @@ namespace EssentialUIKit.Views
 
         private void PlntSave_Clicked(object sender, EventArgs e)
         {
-            var valx = (from y in conn.Table<ButtonHiderCounter>() select y.Id).ToList();
-            var id = valx.SingleOrDefault();
-            ButtonHiderCounter data = new ButtonHiderCounter();
-
-            data.Id = id;
-            data.CompanyId = CompanyId;
-            data.CompanyName = CompanyName;
-            data.PlantId = PlantId;
-            data.PlantName = PlantName;
-            int z = 0;
             try
             {
-                z = conn.Update(data);
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            if (z == 1)
-            {
-                Device.BeginInvokeOnMainThread(async () =>
+                var valx = (from y in conn.Table<ButtonHiderCounter>() select y.Id).ToList();
+                var id = valx.SingleOrDefault();
+                ButtonHiderCounter data = new ButtonHiderCounter();
+
+                data.Id = id;
+                data.CompanyId = CompanyId;
+                data.CompanyName = CompanyName;
+                data.PlantId = PlantId;
+                data.PlantName = PlantName;
+                int z = 0;
+                try
                 {
-                    await DisplayAlert("Alert", "You have been LoggedIn Plant", "Ok");
-                });
+                    z = conn.Update(data);
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                if (z == 1)
+                {
+                    Device.BeginInvokeOnMainThread(async () =>
+                    {
+                        await DisplayAlert("Alert", "You have been LoggedIn Plant", "Ok");
+                    });
+                }
+                PlntSave.IsVisible = false;
+            }catch(Exception)
+            {
+
             }
-            PlntSave.IsVisible = false;
         }
 
         private async void Myview_ItemTapped(object sender, Syncfusion.ListView.XForms.ItemTappedEventArgs e)
         {
-            var x = e.ItemData as HomePageModel;
-            if (PlantId != null)
+            try
             {
-                switch (x.EmployeeName) 
+                var x = e.ItemData as HomePageModel;
+                if (PlantId != null)
                 {
-                    case "Production Form":
-                        await Navigation.PushAsync(new ProductionBookingForm());
-                        break;
+                    switch (x.EmployeeName)
+                    {
+                        case "Production Form":
+                            await Navigation.PushAsync(new ProductionBookingForm());
+                            break;
 
-                    //case "Inspection Form":
-                    //    await Navigation.PushAsync(new InspectionDetailsForm());
-                    //    break;
+                        //case "Inspection Form":
+                        //    await Navigation.PushAsync(new InspectionDetailsForm());
+                        //    break;
 
-                    //case "Rejection Form":
-                    //    await Navigation.PushAsync(new RejectionDetailsForm());
-                    //    break;
-                  
-                    case "Order Control Status":
-                       await Navigation.PushAsync(new OrderControlStatusPage());
-                        break;
+                        //case "Rejection Form":
+                        //    await Navigation.PushAsync(new RejectionDetailsForm());
+                        //    break;
 
-                    case "EmpWise Production":
-                        await Navigation.PushAsync(new EmpWiseProduction());
-                        break;
+                        case "Order Control Status":
+                            await Navigation.PushAsync(new OrderControlStatusPage());
+                            break;
 
-                    case "Sauda Booking":
-                        await Navigation.PushAsync(new FarmingSauda());
-                        break;
-                   
-                    case "Packet Scan":
-                        await Navigation.PushAsync(new ScanningChoosePage());
-                        break;
+                        case "EmpWise Production":
+                            await Navigation.PushAsync(new EmpWiseProduction());
+                            break;
 
-                    case "Waste Entry":
-                        await Navigation.PushAsync(new WasteTransactionForm());
-                        break;
+                        case "Sauda Booking":
+                            await Navigation.PushAsync(new FarmingSauda());
+                            break;
 
+                        case "Packet Scan":
+                            await Navigation.PushAsync(new ScanningChoosePage());
+                            break;
+
+                        case "Waste Entry":
+                            await Navigation.PushAsync(new WasteTransactionForm());
+                            break;
+
+                    }
                 }
-            }
-            else
-            {
-                Device.BeginInvokeOnMainThread(async () =>
+                else
                 {
-                    await DisplayAlert("Alert", "Please choose your Plant !", "Ok");
-                });
+                    Device.BeginInvokeOnMainThread(async () =>
+                    {
+                        await DisplayAlert("Alert", "Please choose your Plant !", "Ok");
+                    });
+                }
+            }catch(Exception)
+            {
+
             }
         }
 

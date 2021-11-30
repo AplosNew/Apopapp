@@ -86,58 +86,65 @@ namespace EssentialUIKit.Views
         }
         private async void Myview_ItemTapped(object sender, Syncfusion.ListView.XForms.ItemTappedEventArgs e)
         {
-            var x = e.ItemData as Article;
-            toggleswitchModel ts = new toggleswitchModel();
-            int z = 0;
-            var xy = (from y in conn.Table<toggleswitchModel>() select y.Id).ToList();
-
-            switch (x.Name)
+            try
             {
-                case "My Creation":
-                    if (xy.Count() == 0)
-                    {
-                        ts.count = "1";
-                        z = conn.Insert(ts);
-                    }
-                    else
-                    {
-                        var id = xy.SingleOrDefault();
-                        ts.count = "1";
-                        ts.Id = id;
-                        z = conn.Update(ts);
-                    }
-                    await Navigation.PushAsync(new MyCreationLandingPage("Active"));
-                    break;
-                case "My Tasks":
-                    if (xy.Count() == 0)
-                    {
-                        ts.count = "1";
-                        z = conn.Insert(ts);
-                    }
-                    else
-                    {
-                        var id = xy.SingleOrDefault();
-                        ts.count = "1";
-                        ts.Id = id;
-                        z = conn.Update(ts);
-                    }
-                    await Navigation.PushAsync(new MyTasksLandingPage("Active"));
-                    break;
-                case "To Approve":
-                    await Navigation.PushAsync(new MyTaskToApprove());
-                    break;
-                //case "Update":
-                //    await Navigation.PushAsync(new MyTaskToUpdate());
-                //    break;
-               
-                case "To Cross-Check":
-                    await Navigation.PushAsync(new MyTaskToCrossCheck());
-                    break;
+                var x = e.ItemData as Article;
+                toggleswitchModel ts = new toggleswitchModel();
+                int z = 0;
+                var xy = (from y in conn.Table<toggleswitchModel>() select y.Id).ToList();
 
-                case "To Check":
-                    await Navigation.PushAsync(new MyTaskToCheck());
-                    break;
-                   
+                switch (x.Name)
+                {
+                    case "My Creation":
+                        if (xy.Count() == 0)
+                        {
+                            ts.count = "1";
+                            z = conn.Insert(ts);
+                        }
+                        else
+                        {
+                            var id = xy.SingleOrDefault();
+                            ts.count = "1";
+                            ts.Id = id;
+                            z = conn.Update(ts);
+                        }
+                        await Navigation.PushAsync(new MyCreationLandingPage("Active"));
+                        break;
+                    case "My Tasks":
+                        if (xy.Count() == 0)
+                        {
+                            ts.count = "1";
+                            z = conn.Insert(ts);
+                        }
+                        else
+                        {
+                            var id = xy.SingleOrDefault();
+                            ts.count = "1";
+                            ts.Id = id;
+                            z = conn.Update(ts);
+                        }
+                        await Navigation.PushAsync(new MyTasksLandingPage("Active"));
+                        break;
+                    case "To Approve":
+                        await Navigation.PushAsync(new MyTaskToApprove());
+                        break;
+                    //case "Update":
+                    //    await Navigation.PushAsync(new MyTaskToUpdate());
+                    //    break;
+
+                    case "To Cross-Check":
+                        await Navigation.PushAsync(new MyTaskToCrossCheck());
+                        break;
+
+                    case "To Check":
+                        await Navigation.PushAsync(new MyTaskToCheck());
+                        break;
+
+                }
+            }
+            catch(Exception)
+            {
+
             }
         }
 

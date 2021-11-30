@@ -188,43 +188,50 @@ namespace EssentialUIKit.Views
 
         private void Cal_select(object sender, Syncfusion.XForms.ComboBox.SelectionChangedEventArgs e)
         {
-            var selected = (MyClass)CalenderPicker.SelectedItem;
-            var Val = selected.Value;
-            CalId = Val;
-         
-            CalenderIdModel cal = new CalenderIdModel();
-            
-            var ID = (from y in conn.Table<CalenderIdModel>() select y.Id).ToList();
-            var x = ID.Count();
+            try
+            {
+                var selected = (MyClass)CalenderPicker.SelectedItem;
+                var Val = selected.Value;
+                CalId = Val;
 
-            if (x == 1)
-            {
-                var val = ID.FirstOrDefault();
-                cal.CalId = CalId;
-                cal.EmpPlantId = PlantId;
-                cal.Id = val;
-                conn.Update(cal);
-            }
+                CalenderIdModel cal = new CalenderIdModel();
 
-            else
-            {
-                cal.EmpPlantId = PlantId;
-                cal.CalId = CalId;
-                conn.Insert(cal);
-            }
-            Device.BeginInvokeOnMainThread(async () =>
-            {
-                string action = await DisplayActionSheet("Do you want to see your Leave Balance ?", "No", "Yes");
-                if (action == "Yes")
+                var ID = (from y in conn.Table<CalenderIdModel>() select y.Id).ToList();
+                var x = ID.Count();
+
+                if (x == 1)
                 {
-                    await Navigation.PushAsync(new LeaveBalancePage());
+                    var val = ID.FirstOrDefault();
+                    cal.CalId = CalId;
+                    cal.EmpPlantId = PlantId;
+                    cal.Id = val;
+                    conn.Update(cal);
                 }
 
                 else
                 {
-                    return;
+                    cal.EmpPlantId = PlantId;
+                    cal.CalId = CalId;
+                    conn.Insert(cal);
                 }
-            });
+                Device.BeginInvokeOnMainThread(async () =>
+                {
+                    string action = await DisplayActionSheet("Do you want to see your Leave Balance ?", "No", "Yes");
+                    if (action == "Yes")
+                    {
+                        await Navigation.PushAsync(new LeaveBalancePage());
+                    }
+
+                    else
+                    {
+                        return;
+                    }
+                });
+            }
+            catch(Exception)
+            {
+
+            }
         }
 
         private void From_DateSelected(object sender, DateChangedEventArgs e)

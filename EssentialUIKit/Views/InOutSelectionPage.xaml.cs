@@ -40,19 +40,24 @@ namespace EssentialUIKit.Views
 
         private async void TapGestureRecognizer_Tapped(object sender, EventArgs e)
         {
-            var x = (((TappedEventArgs)e).Parameter) as Transactions;
-            var b = x.CustomerName;
-          
-            if (b == "In Verification")
+            try
             {
-                await Navigation.PushAsync(new InVerification());
+                var x = (((TappedEventArgs)e).Parameter) as Transactions;
+                var b = x.CustomerName;
+
+                if (b == "In Verification")
+                {
+                    await Navigation.PushAsync(new InVerification());
+                }
+                else
+                {
+                    await Navigation.PushAsync(new OutVerification());
+                }
             }
-            else
+            catch(Exception)
             {
-                await Navigation.PushAsync(new OutVerification());
+
             }
         }
-
-
     }
 }

@@ -42,28 +42,35 @@ namespace EssentialUIKit.Views
 
         private async void MyCards_tapped(object sender, Syncfusion.ListView.XForms.ItemTappedEventArgs e)
         {
-            var x = (TaskDetailData)e.ItemData;
-            var id = x.Id;
-         
-                    MasterIdFetchTable dp = new MasterIdFetchTable();
-                    var ID = (from y in conn.Table<MasterIdFetchTable>() select y.Id).ToList();
-                    var xz = ID.Count();
-                    if (xz == 1)
-                    {
-                        var val = ID.FirstOrDefault();
-                        dp.MasterId = id;
-                        dp.Id = val;
-                        conn.Update(dp);
-                    }
+            try {
+                var x = (TaskDetailData)e.ItemData;
+                var id = x.Id;
 
-                    else
-                    {
-                        dp.MasterId = id;
-                        conn.Insert(dp);
-                    }
+                MasterIdFetchTable dp = new MasterIdFetchTable();
+                var ID = (from y in conn.Table<MasterIdFetchTable>() select y.Id).ToList();
+                var xz = ID.Count();
+                if (xz == 1)
+                {
+                    var val = ID.FirstOrDefault();
+                    dp.MasterId = id;
+                    dp.Id = val;
+                    conn.Update(dp);
+                }
 
-                    await Navigation.PushAsync(new UpdateTasksBottomNav());
-                }        
+                else
+                {
+                    dp.MasterId = id;
+                    conn.Insert(dp);
+                }
+
+                await Navigation.PushAsync(new UpdateTasksBottomNav());
+            }catch(Exception)
+            {
+
+            }
+
+            
+        }
     
         private void CheckConnection()
         {
