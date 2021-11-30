@@ -44,42 +44,48 @@ namespace EssentialUIKit.Views
 
         private async void MyCards_tapped(object sender, Syncfusion.ListView.XForms.ItemTappedEventArgs e)
         {
-            var x = (TaskNotificationsListModel)e.ItemData;
-            var id = x.Id;
+            try {
+                var x = (TaskNotificationsListModel)e.ItemData;
+                var id = x.Id;
 
-            MasterIdFetchTable dp = new MasterIdFetchTable();
-            var ID = (from y in conn.Table<MasterIdFetchTable>() select y.Id).ToList();
-            var xz = ID.Count();
-            if (xz == 1)
-            {
-                var val = ID.FirstOrDefault();
-                dp.MasterId = id;
-                dp.Id = val;
-                conn.Update(dp);
-            }
+                MasterIdFetchTable dp = new MasterIdFetchTable();
+                var ID = (from y in conn.Table<MasterIdFetchTable>() select y.Id).ToList();
+                var xz = ID.Count();
+                if (xz == 1)
+                {
+                    var val = ID.FirstOrDefault();
+                    dp.MasterId = id;
+                    dp.Id = val;
+                    conn.Update(dp);
+                }
 
-            else
-            {
-                dp.MasterId = id;
-                conn.Insert(dp);
-            }
-            ReadStatusModel rd = new ReadStatusModel();
-            var IDx = (from y in conn.Table<ReadStatusModel>() select y.Id).ToList();
-            var z = IDx.Count();
-            if (z == 1)
-            {
-                var val = IDx.FirstOrDefault();
-                rd.Status = "Comment";
-                rd.Id = val;
-                conn.Update(rd);
-            }
+                else
+                {
+                    dp.MasterId = id;
+                    conn.Insert(dp);
+                }
+                ReadStatusModel rd = new ReadStatusModel();
+                var IDx = (from y in conn.Table<ReadStatusModel>() select y.Id).ToList();
+                var z = IDx.Count();
+                if (z == 1)
+                {
+                    var val = IDx.FirstOrDefault();
+                    rd.Status = "Comment";
+                    rd.Id = val;
+                    conn.Update(rd);
+                }
 
-            else
-            {
-                rd.Status = "Comment";
-                conn.Insert(rd);
+                else
+                {
+                    rd.Status = "Comment";
+                    conn.Insert(rd);
+                }
+                await Navigation.PushAsync(new NotificationsNavForm());
             }
-            await Navigation.PushAsync(new NotificationsNavForm());
+            catch(Exception)
+            {
+
+            }            
         }
 
     }

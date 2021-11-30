@@ -217,6 +217,7 @@ namespace EssentialUIKit.Views
 
         private void InsertInDb()
         {
+            try { 
             EntityModel ent = new EntityModel();
             var ID = (from y in conn.Table<EntityModel>() select y.Id).ToList();
             var x = ID.Count();
@@ -246,62 +247,73 @@ namespace EssentialUIKit.Views
                 conn.Insert(ent);
             }
 
-            if (WkCenterId != null && WkCentername != null)
-            {
-                DailyProductionWkCenter dwk = new DailyProductionWkCenter();
-
-                var Id = (from y in conn.Table<DailyProductionWkCenter>() select y.Id).ToList();
-                var xy = Id.Count();
-                if (xy == 1)
+                if (WkCenterId != null && WkCentername != null)
                 {
-                    var val = Id.FirstOrDefault();
-                    dwk.WkCenterId = WkCenterId;
-                    dwk.WkCenterName = WkCentername;
-                    dwk.Id = val;
-                    conn.Update(dwk);
-                }
+                    DailyProductionWkCenter dwk = new DailyProductionWkCenter();
 
-                else
-                {
-                    dwk.WkCenterId = WkCenterId;
-                    dwk.WkCenterName = WkCentername;
-                    conn.Insert(dwk);
+                    var Id = (from y in conn.Table<DailyProductionWkCenter>() select y.Id).ToList();
+                    var xy = Id.Count();
+                    if (xy == 1)
+                    {
+                        var val = Id.FirstOrDefault();
+                        dwk.WkCenterId = WkCenterId;
+                        dwk.WkCenterName = WkCentername;
+                        dwk.Id = val;
+                        conn.Update(dwk);
+                    }
+
+                    else
+                    {
+                        dwk.WkCenterId = WkCenterId;
+                        dwk.WkCenterName = WkCentername;
+                        conn.Insert(dwk);
+                    }
                 }
 
 
             }
+            catch(Exception)
+            {
 
+            }
         }
         private async void Button_Click(object sender, EventArgs e)
         {
-            var current = Connectivity.NetworkAccess;
+            try {
+                var current = Connectivity.NetworkAccess;
 
-            if (current == NetworkAccess.Internet)
-            {
-
-                if (ProcessId != null && EntityId != null && WkCenterId!=null && ShiftId != null)
+                if (current == NetworkAccess.Internet)
                 {
-                    InsertInDb();
-                    await Navigation.PushAsync(new EmpWiseProdDetail());
+
+                    if (ProcessId != null && EntityId != null && WkCenterId != null && ShiftId != null)
+                    {
+                        InsertInDb();
+                        await Navigation.PushAsync(new EmpWiseProdDetail());
+                    }
+
+                    else
+                    {
+                        Device.BeginInvokeOnMainThread(() =>
+                        {
+                            DisplayAlert("Alert", "You have to choose required fields", "OK");
+                        });
+                    }
+
                 }
 
                 else
                 {
                     Device.BeginInvokeOnMainThread(() =>
                     {
-                        DisplayAlert("Alert", "You have to choose required fields", "OK");
+                        DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
                     });
                 }
-
             }
-
-            else
+            catch(Exception)
             {
-                Device.BeginInvokeOnMainThread(() =>
-                {
-                    DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
-                });
+
             }
+
         }
     }
 }

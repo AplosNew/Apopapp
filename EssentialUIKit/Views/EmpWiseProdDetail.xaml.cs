@@ -78,43 +78,50 @@ namespace EssentialUIKit.Views
    
         private void MyCards_tapped(object sender, Syncfusion.ListView.XForms.ItemTappedEventArgs e)
         {
-            var x = (EmpWiseProd)e.ItemData;
-            var pid = x.ProductionOrderId;
-            var opid = x.OperationVariationId;
-           
-            DailyPoId dp = new DailyPoId();
-            var ID = (from y in conn.Table<DailyPoId>() select y.Id).ToList();
-            var xz = ID.Count();
-            if (xz == 1)
+            try
             {
-                var val = ID.FirstOrDefault();
-                dp.PrId = pid;
-                dp.Id = val;
-                dp.OperationId = opid;
-                conn.Update(dp);
-            }
+                var x = (EmpWiseProd)e.ItemData;
+                var pid = x.ProductionOrderId;
+                var opid = x.OperationVariationId;
 
-           else
-            {
-                dp.PrId = pid;
-                dp.OperationId = opid;
-                conn.Insert(dp);
-            }
-
-
-            Device.BeginInvokeOnMainThread(async () =>
-            {
-                string action = await DisplayActionSheet("What do u want to do ?", "CANCEL", "DETAILS");
-                if (action == "DETAILS")
+                DailyPoId dp = new DailyPoId();
+                var ID = (from y in conn.Table<DailyPoId>() select y.Id).ToList();
+                var xz = ID.Count();
+                if (xz == 1)
                 {
-                    await Navigation.PushAsync(new EmpWiseProdDescpForm());
+                    var val = ID.FirstOrDefault();
+                    dp.PrId = pid;
+                    dp.Id = val;
+                    dp.OperationId = opid;
+                    conn.Update(dp);
                 }
 
                 else
                 {
-                    return;
+                    dp.PrId = pid;
+                    dp.OperationId = opid;
+                    conn.Insert(dp);
                 }
-            });
+
+
+                Device.BeginInvokeOnMainThread(async () =>
+                {
+                    string action = await DisplayActionSheet("What do u want to do ?", "CANCEL", "DETAILS");
+                    if (action == "DETAILS")
+                    {
+                        await Navigation.PushAsync(new EmpWiseProdDescpForm());
+                    }
+
+                    else
+                    {
+                        return;
+                    }
+                });
+            }
+            catch(Exception)
+            {
+
+            }
         }
 
         private async void Iconexample_Activated(object sender, EventArgs e)

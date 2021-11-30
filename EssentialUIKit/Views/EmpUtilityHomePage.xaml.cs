@@ -36,9 +36,10 @@ namespace EssentialUIKit.Views
         }
         private async void Myview_ItemTapped(object sender, Syncfusion.ListView.XForms.ItemTappedEventArgs e)
         {
-            var x = e.ItemData as HomePageModel;
-          try
-          { 
+            try
+            {
+                var x = e.ItemData as HomePageModel;
+         
                 switch (x.EmployeeName)
             {
                 case "Shift Change":

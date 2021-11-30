@@ -36,9 +36,11 @@ namespace EssentialUIKit.Views
         }
         private async void Myview_ItemTapped(object sender, Syncfusion.ListView.XForms.ItemTappedEventArgs e)
         {
+            try
+            {
+                
             var x = e.ItemData as HomePageModel;
-          try
-          { 
+          
             switch (x.EmployeeName)
             {                             
                 case "Daily Attendance Verification":
