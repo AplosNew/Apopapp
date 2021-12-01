@@ -40,16 +40,23 @@ namespace EssentialUIKit.Views
 
         private async void TapGestureRecognizer_Tapped(object sender, EventArgs e)
         {
-            var x = (((TappedEventArgs)e).Parameter) as Transactions;
-            var b = x.CustomerName;
-          
-            if (b == "Packing")
+            try
             {
-                await Navigation.PushAsync(new BarCodeMainForm());
+                var x = (((TappedEventArgs)e).Parameter) as Transactions;
+                var b = x.CustomerName;
+
+                if (b == "Packing")
+                {
+                    await Navigation.PushAsync(new BarCodeMainForm());
+                }
+                else
+                {
+                    await Navigation.PushAsync(new BarcodeDespatchForm());
+                }
             }
-            else
+            catch(Exception)
             {
-                await Navigation.PushAsync(new BarcodeDespatchForm());
+
             }
         }
 

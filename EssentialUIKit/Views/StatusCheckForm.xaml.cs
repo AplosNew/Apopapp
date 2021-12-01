@@ -99,8 +99,11 @@ namespace EssentialUIKit.Views
 
         private async void SfButton_Clicked(object sender, EventArgs e)
         {
-            if (Date != null && Type != null && BudgetId!="")
-            {                
+            try
+            {
+
+                if (Date != null && Type != null && BudgetId != "")
+                {
                     AttdnStatusModel at = new AttdnStatusModel();
                     int x = 0;
                     var xy = (from y in conn.Table<AttdnStatusModel>() select y.Id).ToList();
@@ -132,14 +135,23 @@ namespace EssentialUIKit.Views
                             DisplayAlert("Alert", "Something Wrong has happened !!", "OK");
                         });
 
-                    }               
-                
+                    }
+                }
+
+
+                else
+                {
+                    Device.BeginInvokeOnMainThread(() =>
+                    {
+                        DisplayAlert("Alert", "You have to choose required fields", "OK");
+                    });
+                }
             }
-            else
+            catch(Exception ex) 
             {
                 Device.BeginInvokeOnMainThread(() =>
                 {
-                    DisplayAlert("Alert", "You have to choose required fields", "OK");
+                    DisplayAlert("Alert", ex.Message, "OK");
                 });
             }
         }

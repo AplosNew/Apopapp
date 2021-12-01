@@ -89,38 +89,46 @@ namespace EssentialUIKit.Views
 
         void CompareDates()
         {
-            int result = DateTime.Compare(Convert.ToDateTime(Date), Convert.ToDateTime(DateTime.Now.ToShortDateString()));
-            if (result > 0)
+            try
             {
-                intimelbl.IsVisible = true;
-                border1.IsVisible = true;
-                border2.IsVisible = true;
-                border3.IsVisible = true;
-                border4.IsVisible = true;
-                Outlbl.IsVisible = true;
+                int result = DateTime.Compare(Convert.ToDateTime(Date), Convert.ToDateTime(DateTime.Now.ToShortDateString()));
+                if (result > 0)
+                {
+                    intimelbl.IsVisible = true;
+                    border1.IsVisible = true;
+                    border2.IsVisible = true;
+                    border3.IsVisible = true;
+                    border4.IsVisible = true;
+                    Outlbl.IsVisible = true;
 
-                OutDate = Date;
-                InDate = Date;
+                    OutDate = Date;
+                    InDate = Date;
 
-                OutDateEntry.Date = Convert.ToDateTime(Convert.ToDateTime(Date).ToString("yyyy-MM-dd"));
-                InDateEntry.Date = Convert.ToDateTime(Convert.ToDateTime(Date).ToString("yyyy-MM-dd"));
+                    OutDateEntry.Date = Convert.ToDateTime(Convert.ToDateTime(Date).ToString("yyyy-MM-dd"));
+                    InDateEntry.Date = Convert.ToDateTime(Convert.ToDateTime(Date).ToString("yyyy-MM-dd"));
 
-                statusborder.IsVisible = true;
-                statuslbl.IsVisible = true;
-                apd = 0;
+                    statusborder.IsVisible = true;
+                    statuslbl.IsVisible = true;
+                    apd = 0;
+                }
+                else
+                {
+                    apd = 1;
+                    intimelbl.IsVisible = false;
+                    border1.IsVisible = false;
+                    border2.IsVisible = false;
+                    border3.IsVisible = false;
+                    border4.IsVisible = false;
+                    Outlbl.IsVisible = false;
+                    statusborder.IsVisible = false;
+                    statuslbl.IsVisible = false;
+                }
             }
-            else
+            catch(Exception)
             {
-                apd = 1;
-                intimelbl.IsVisible = false;
-                border1.IsVisible = false;
-                border2.IsVisible = false;
-                border3.IsVisible = false;
-                border4.IsVisible = false;
-                Outlbl.IsVisible = false;
-                statusborder.IsVisible = false;
-                statuslbl.IsVisible = false;
+            
             }
+               
         }
 
         private void InDateEntry_DateSelected(object sender, Xamarin.Forms.DateChangedEventArgs e)
@@ -265,21 +273,6 @@ namespace EssentialUIKit.Views
                     OutTime = OutDate + " " + OutTimeEntry.Time.ToString(@"hh\:mm");
                     DateTime d1 = Convert.ToDateTime(OutTime);
                     DateTime d2 = Convert.ToDateTime(InTime);
-                   // decimal diff = (d1.Hour - d2.Hour) * 60 + (d1.Minute - d2.Minute) + (d1.Day - d2.Day) * 24 * 60;
-
-                    //if (diff < 0 || diff == 0)
-                    //{
-                    //    m = 1;
-                    //    Device.BeginInvokeOnMainThread(() =>
-                    //    {
-                    //        DisplayAlert("Alert", "Please Enter valid OutTime !!", "OK");
-                    //    });
-
-                    //}
-                    //else
-                    //{
-                    //    m = 0;
-                    //}
                     var ad = new AttdnManualData();
                     ad.AddedBy = UserId;
                     ad.GroupID = GpId;

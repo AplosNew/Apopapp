@@ -230,22 +230,28 @@ namespace EssentialUIKit.Views
 
         private void switch1_Toggled(object sender, ToggledEventArgs e)
         {
-            countx += 1;
-            if (countx % 2 == 0)
+            try
             {
-                CrossCheckPicker.IsVisible = true;
-                bd6.IsVisible = true;
-                CrossCheckEntry.IsVisible = false;
-                bd5.IsVisible = false;
-                CallCrossCheckTo();
-            }
-            else
+                countx += 1;
+                if (countx % 2 == 0)
+                {
+                    CrossCheckPicker.IsVisible = true;
+                    bd6.IsVisible = true;
+                    CrossCheckEntry.IsVisible = false;
+                    bd5.IsVisible = false;
+                    CallCrossCheckTo();
+                }
+                else
+                {
+                    CrossCheckEntry.IsVisible = true;
+                    bd5.IsVisible = true;
+                    CrossCheckPicker.IsVisible = false;
+                    bd6.IsVisible = false;
+                    CalldefaultCrossCheck();
+                }
+            }catch(Exception)
             {
-                CrossCheckEntry.IsVisible = true;
-                bd5.IsVisible = true;
-                CrossCheckPicker.IsVisible = false;
-                bd6.IsVisible = false;
-                CalldefaultCrossCheck();
+
             }
         }
 

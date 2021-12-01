@@ -437,139 +437,143 @@ namespace EssentialUIKit.Views
 
         private void LoadStatusData()
         {
-            var Ip = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
-
-            if (Ip != null)
+            try
             {
-                Ip.ToString();
-            }
+                var Ip = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
 
-            if (TaskTypeGp == "ToDo")
-            {
-                if (Pagex.Equals("Check Close"))
+                if (Ip != null)
                 {
-                    var takx = new TaskModelData();
-                    takx.Ip = Ip.ToString();
-                    takx.EmpId = EmpId;
-                    takx.authorizationtype = "CheckBy";
-                    takx.closed = false;
-                    DataToSavea.Add(takx);
+                    Ip.ToString();
                 }
 
-                else if (Pagex.Equals("Check Active"))
+                if (TaskTypeGp == "ToDo")
                 {
-                    counter = "1";
-                    var takx = new TaskModelData();
-                    takx.Ip = Ip.ToString();
-                    takx.EmpId = EmpId;
-                    takx.authorizationtype = "CheckBy";
-                    takx.closed = true;
-                    DataToSavea.Add(takx);
-                }
-                else if (Pagex.Equals("CrossCheck Close"))
-                {
-                    var takx = new TaskModelData();
-                    takx.Ip = Ip.ToString();
-                    takx.EmpId = EmpId;
-                    takx.authorizationtype = "CrossCheckBy";
-                    takx.closed = false;
-                    DataToSavea.Add(takx);
-                }
+                    if (Pagex.Equals("Check Close"))
+                    {
+                        var takx = new TaskModelData();
+                        takx.Ip = Ip.ToString();
+                        takx.EmpId = EmpId;
+                        takx.authorizationtype = "CheckBy";
+                        takx.closed = false;
+                        DataToSavea.Add(takx);
+                    }
 
-                else if (Pagex.Equals("CrossCheck Active"))
-                {
-                    counter = "2";
-                    var takx = new TaskModelData();
-                    takx.Ip = Ip.ToString();
-                    takx.EmpId = EmpId;
-                    takx.authorizationtype = "CrossCheckBy";
-                    takx.closed = true;
-                    DataToSavea.Add(takx);
-                }
-                else if (Pagex.Equals("Approve Close"))
-                {
-                    var takx = new TaskModelData();
-                    takx.Ip = Ip.ToString();
-                    takx.EmpId = EmpId;
-                    takx.authorizationtype = "ApproveBy";
-                    takx.closed = false;
-                    DataToSavea.Add(takx);
-                }
+                    else if (Pagex.Equals("Check Active"))
+                    {
+                        counter = "1";
+                        var takx = new TaskModelData();
+                        takx.Ip = Ip.ToString();
+                        takx.EmpId = EmpId;
+                        takx.authorizationtype = "CheckBy";
+                        takx.closed = true;
+                        DataToSavea.Add(takx);
+                    }
+                    else if (Pagex.Equals("CrossCheck Close"))
+                    {
+                        var takx = new TaskModelData();
+                        takx.Ip = Ip.ToString();
+                        takx.EmpId = EmpId;
+                        takx.authorizationtype = "CrossCheckBy";
+                        takx.closed = false;
+                        DataToSavea.Add(takx);
+                    }
 
+                    else if (Pagex.Equals("CrossCheck Active"))
+                    {
+                        counter = "2";
+                        var takx = new TaskModelData();
+                        takx.Ip = Ip.ToString();
+                        takx.EmpId = EmpId;
+                        takx.authorizationtype = "CrossCheckBy";
+                        takx.closed = true;
+                        DataToSavea.Add(takx);
+                    }
+                    else if (Pagex.Equals("Approve Close"))
+                    {
+                        var takx = new TaskModelData();
+                        takx.Ip = Ip.ToString();
+                        takx.EmpId = EmpId;
+                        takx.authorizationtype = "ApproveBy";
+                        takx.closed = false;
+                        DataToSavea.Add(takx);
+                    }
+
+                    else
+                    {
+                        counter = "3";
+                        var takx = new TaskModelData();
+                        takx.Ip = Ip.ToString();
+                        takx.EmpId = EmpId;
+                        takx.authorizationtype = "ApproveBy";
+                        takx.closed = true;
+                        DataToSavea.Add(takx);
+                    }
+                }
                 else
                 {
-                    counter = "3";
-                    var takx = new TaskModelData();
-                    takx.Ip = Ip.ToString();
-                    takx.EmpId = EmpId;
-                    takx.authorizationtype = "ApproveBy";
-                    takx.closed = true;
-                    DataToSavea.Add(takx);
+                    if (Pagex.Equals("Check Close"))
+                    {
+                        var takx = new TaskModelData();
+                        takx.Ip = Ip.ToString();
+                        takx.EmpId = EmpId;
+                        takx.authorizationtype = "CheckBy";
+                        takx.closed = false;
+                        DataToSaveb.Add(takx);
+                    }
+
+                    else if (Pagex.Equals("Check Active"))
+                    {
+                        counter = "1";
+                        var takx = new TaskModelData();
+                        takx.Ip = Ip.ToString();
+                        takx.EmpId = EmpId;
+                        takx.authorizationtype = "CheckBy";
+                        takx.closed = true;
+                        DataToSaveb.Add(takx);
+                    }
+                    else if (Pagex.Equals("CrossCheck Close"))
+                    {
+                        var takx = new TaskModelData();
+                        takx.Ip = Ip.ToString();
+                        takx.EmpId = EmpId;
+                        takx.authorizationtype = "CrossCheckBy";
+                        takx.closed = false;
+                        DataToSaveb.Add(takx);
+                    }
+
+                    else if (Pagex.Equals("CrossCheck Active"))
+                    {
+                        counter = "2";
+                        var takx = new TaskModelData();
+                        takx.Ip = Ip.ToString();
+                        takx.EmpId = EmpId;
+                        takx.authorizationtype = "CrossCheckBy";
+                        takx.closed = true;
+                        DataToSaveb.Add(takx);
+                    }
+                    else if (Pagex.Equals("Approve Close"))
+                    {
+                        var takx = new TaskModelData();
+                        takx.Ip = Ip.ToString();
+                        takx.EmpId = EmpId;
+                        takx.authorizationtype = "ApproveBy";
+                        takx.closed = false;
+                        DataToSaveb.Add(takx);
+                    }
+
+                    else
+                    {
+                        counter = "3";
+                        var takx = new TaskModelData();
+                        takx.Ip = Ip.ToString();
+                        takx.EmpId = EmpId;
+                        takx.authorizationtype = "ApproveBy";
+                        takx.closed = true;
+                        DataToSaveb.Add(takx);
+                    }
                 }
             }
-            else
-            {
-                if (Pagex.Equals("Check Close"))
-                {
-                    var takx = new TaskModelData();
-                    takx.Ip = Ip.ToString();
-                    takx.EmpId = EmpId;
-                    takx.authorizationtype = "CheckBy";
-                    takx.closed = false;
-                    DataToSaveb.Add(takx);
-                }
-
-                else if (Pagex.Equals("Check Active"))
-                {
-                    counter = "1";
-                    var takx = new TaskModelData();
-                    takx.Ip = Ip.ToString();
-                    takx.EmpId = EmpId;
-                    takx.authorizationtype = "CheckBy";
-                    takx.closed = true;
-                    DataToSaveb.Add(takx);
-                }
-                else if (Pagex.Equals("CrossCheck Close"))
-                {
-                    var takx = new TaskModelData();
-                    takx.Ip = Ip.ToString();
-                    takx.EmpId = EmpId;
-                    takx.authorizationtype = "CrossCheckBy";
-                    takx.closed = false;
-                    DataToSaveb.Add(takx);
-                }
-
-                else if (Pagex.Equals("CrossCheck Active"))
-                {
-                    counter = "2";
-                    var takx = new TaskModelData();
-                    takx.Ip = Ip.ToString();
-                    takx.EmpId = EmpId;
-                    takx.authorizationtype = "CrossCheckBy";
-                    takx.closed = true;
-                    DataToSaveb.Add(takx);
-                }
-                else if (Pagex.Equals("Approve Close"))
-                {
-                    var takx = new TaskModelData();
-                    takx.Ip = Ip.ToString();
-                    takx.EmpId = EmpId;
-                    takx.authorizationtype = "ApproveBy";
-                    takx.closed = false;
-                    DataToSaveb.Add(takx);
-                }
-
-                else
-                {
-                    counter = "3";
-                    var takx = new TaskModelData();
-                    takx.Ip = Ip.ToString();
-                    takx.EmpId = EmpId;
-                    takx.authorizationtype = "ApproveBy";
-                    takx.closed = true;
-                    DataToSaveb.Add(takx);
-                }
-            }
+            catch (Exception) { }
         }
 
         private async void CheckBox_StateChanged(object sender, StateChangedEventArgs e)

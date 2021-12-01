@@ -34,63 +34,68 @@ namespace EssentialUIKit.Views
 
         private async void MyCards_tapped(object sender, Syncfusion.ListView.XForms.ItemTappedEventArgs e)
         {
-            var x = (TaskDetailData)e.ItemData;
-            var id = x.Id;
+            try
+            {
+                var x = (TaskDetailData)e.ItemData;
+                var id = x.Id;
 
-            MasterIdFetchTable dp = new MasterIdFetchTable();
-                    var ID = (from y in conn.Table<MasterIdFetchTable>() select y.Id).ToList();
-                    var xz = ID.Count();
-                    if (xz == 1)
+                MasterIdFetchTable dp = new MasterIdFetchTable();
+                var ID = (from y in conn.Table<MasterIdFetchTable>() select y.Id).ToList();
+                var xz = ID.Count();
+                if (xz == 1)
+                {
+                    var val = ID.FirstOrDefault();
+                    dp.MasterId = id;
+                    dp.Id = val;
+                    conn.Update(dp);
+                }
+
+                else
+                {
+                    dp.MasterId = id;
+                    conn.Insert(dp);
+                }
+                ChoosePage p = new ChoosePage();
+                var IDx = (from y in conn.Table<ChoosePage>() select y.Id).ToList();
+                var zx = IDx.Count();
+
+                if (uid.Contains("Active"))
+                {
+                    if (zx == 1)
                     {
-                        var val = ID.FirstOrDefault();
-                        dp.MasterId = id;
-                        dp.Id = val;
-                        conn.Update(dp);
+                        var val = IDx.FirstOrDefault();
+                        p.Page = "Approve Active";
+                        p.Id = val;
+                        conn.Update(p);
                     }
 
                     else
                     {
-                        dp.MasterId = id;
-                        conn.Insert(dp);
+                        p.Page = "Approve Active";
+                        conn.Insert(p);
                     }
-            ChoosePage p = new ChoosePage();
-            var IDx = (from y in conn.Table<ChoosePage>() select y.Id).ToList();
-            var zx = IDx.Count();
-
-            if (uid.Contains("Active"))
-            {
-                if (zx == 1)
-                {
-                    var val = IDx.FirstOrDefault();
-                    p.Page = "Approve Active";
-                    p.Id = val;
-                    conn.Update(p);
                 }
-
                 else
                 {
-                    p.Page = "Approve Active";
-                    conn.Insert(p);
-                }
-            }
-            else
-            {
-                if (zx == 1)
-                {
-                    var val = IDx.FirstOrDefault();
-                    p.Page = "Approve Close";
-                    p.Id = val;
-                    conn.Update(p);
-                }
+                    if (zx == 1)
+                    {
+                        var val = IDx.FirstOrDefault();
+                        p.Page = "Approve Close";
+                        p.Id = val;
+                        conn.Update(p);
+                    }
 
-                else
-                {
-                    p.Page = "Approve Close";
-                    conn.Insert(p);
+                    else
+                    {
+                        p.Page = "Approve Close";
+                        conn.Insert(p);
+                    }
                 }
+                await Navigation.PushAsync(new ModificationNav());
+            }catch(Exception)
+            {
+
             }
-            await Navigation.PushAsync(new ModificationNav());
-                         
         }
 
         private void CheckConnection()

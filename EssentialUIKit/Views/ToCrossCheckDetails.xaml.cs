@@ -47,63 +47,68 @@ namespace EssentialUIKit.Views
 
         private async void MyCards_tapped(object sender, Syncfusion.ListView.XForms.ItemTappedEventArgs e)
         {
-            var x = (TaskDetailData)e.ItemData;
-            var id = x.Id;         
-
-            MasterIdFetchTable dp = new MasterIdFetchTable();
-            var ID = (from y in conn.Table<MasterIdFetchTable>() select y.Id).ToList();
-            var xz = ID.Count();
-            ChoosePage p = new ChoosePage();
-            var IDx = (from y in conn.Table<ChoosePage>() select y.Id).ToList();
-            var zx = IDx.Count();
-
-            if (xz == 1)
+            try
             {
-               var val = ID.FirstOrDefault();
-               dp.MasterId = id;
-               dp.Id = val;
-               conn.Update(dp);
-            }
+                var x = (TaskDetailData)e.ItemData;
+                var id = x.Id;
 
-            else
-            {
-              dp.MasterId = id;
-              conn.Insert(dp);
-            }
-            if (uid.Contains("Active"))
-            {
-                if (zx == 1)
+                MasterIdFetchTable dp = new MasterIdFetchTable();
+                var ID = (from y in conn.Table<MasterIdFetchTable>() select y.Id).ToList();
+                var xz = ID.Count();
+                ChoosePage p = new ChoosePage();
+                var IDx = (from y in conn.Table<ChoosePage>() select y.Id).ToList();
+                var zx = IDx.Count();
+
+                if (xz == 1)
                 {
-                    var val = IDx.FirstOrDefault();
-                    p.Page = "CrossCheck Active";
-                    p.Id = val;
-                    conn.Update(p);
+                    var val = ID.FirstOrDefault();
+                    dp.MasterId = id;
+                    dp.Id = val;
+                    conn.Update(dp);
                 }
 
                 else
                 {
-                    p.Page = "CrossCheck Active";
-                    conn.Insert(p);
+                    dp.MasterId = id;
+                    conn.Insert(dp);
                 }
-            }
-            else
-            {
-                if (zx == 1)
+                if (uid.Contains("Active"))
                 {
-                    var val = IDx.FirstOrDefault();
-                    p.Page = "CrossCheck Close";
-                    p.Id = val;
-                    conn.Update(p);
-                }
+                    if (zx == 1)
+                    {
+                        var val = IDx.FirstOrDefault();
+                        p.Page = "CrossCheck Active";
+                        p.Id = val;
+                        conn.Update(p);
+                    }
 
+                    else
+                    {
+                        p.Page = "CrossCheck Active";
+                        conn.Insert(p);
+                    }
+                }
                 else
                 {
-                    p.Page = "CrossCheck Close";
-                    conn.Insert(p);
+                    if (zx == 1)
+                    {
+                        var val = IDx.FirstOrDefault();
+                        p.Page = "CrossCheck Close";
+                        p.Id = val;
+                        conn.Update(p);
+                    }
+
+                    else
+                    {
+                        p.Page = "CrossCheck Close";
+                        conn.Insert(p);
+                    }
                 }
+                await Navigation.PushAsync(new ModificationNav());
+            }catch(Exception)
+            {
+
             }
-            await Navigation.PushAsync(new ModificationNav());
-              
         }
 
     }
