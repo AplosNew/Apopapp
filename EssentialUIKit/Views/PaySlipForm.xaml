@@ -7,10 +7,9 @@
     xmlns:border="clr-namespace:Syncfusion.XForms.Border;assembly=Syncfusion.Core.XForms"
     xmlns:buttons="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"
     xmlns:combobox="clr-namespace:Syncfusion.XForms.ComboBox;assembly=Syncfusion.SfComboBox.XForms"
-    xmlns:controls="clr-namespace:EssentialUIKit.Controls"
     xmlns:converter="clr-namespace:EssentialUIKit.Converters"
     xmlns:model="clr-namespace:EssentialUIKit.Models"
-    xmlns:syncfusion="clr-namespace:Syncfusion.SfDataGrid.XForms;assembly=Syncfusion.SfDataGrid.XForms" 
+    xmlns:autocomplete="clr-namespace:Syncfusion.SfAutoComplete.XForms;assembly=Syncfusion.SfAutoComplete.XForms"
     xmlns:sys="clr-namespace:System;assembly=mscorlib"
     BackgroundColor="{DynamicResource Gray-100}"
     NavigationPage.HasNavigationBar="True">
@@ -83,13 +82,12 @@
                     <border:SfBorder Grid.Row="3"
                         BorderColor="{Binding Source={x:Reference MonthPicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
                         Style="{StaticResource BusinessFormBorderStyle}">
-                        <combobox:SfComboBox
-                                x:Name="MonthPicker"
-                                SelectedValue="{Binding Grade, Mode=TwoWay}"
-                                Style="{StaticResource ComboBoxStyle}"
-                                Watermark="Choose Month"
-                                VerticalOptions="CenterAndExpand">
-                            <combobox:SfComboBox.ComboBoxSource>
+               
+                        <autocomplete:SfAutoComplete x:Name="MonthPicker" MaximumSuggestion="3"  
+                             Watermark = "Choose Month"  Style="{StaticResource ComboBoxStyle }" 
+                                                     VerticalOptions="CenterAndExpand" >
+
+                            <autocomplete:SfAutoComplete.AutoCompleteSource>
                                 <ListCollection:List x:TypeArguments="x:String">
                                     <x:String>January</x:String>
                                     <x:String>February</x:String>
@@ -104,21 +102,8 @@
                                     <x:String>November</x:String>
                                     <x:String>December</x:String>
                                 </ListCollection:List>
-                            </combobox:SfComboBox.ComboBoxSource>
-                            <combobox:SfComboBox.DropDownButtonSettings>
-                                <combobox:DropDownButtonSettings>
-                                    <combobox:DropDownButtonSettings.View>
-                                        <Label
-                                                    FontFamily="{StaticResource FontIcons}"
-                                                    FontSize="25"
-                                                    HorizontalTextAlignment="Center"
-                                                    Text="{StaticResource DropDownButtonIcon}"
-                                                    TextColor="{DynamicResource Gray-600}"
-                                                    VerticalTextAlignment="Center" />
-                                    </combobox:DropDownButtonSettings.View>
-                                </combobox:DropDownButtonSettings>
-                            </combobox:SfComboBox.DropDownButtonSettings>
-                        </combobox:SfComboBox>
+                            </autocomplete:SfAutoComplete.AutoCompleteSource>
+                        </autocomplete:SfAutoComplete>
                     </border:SfBorder>              
                   
 

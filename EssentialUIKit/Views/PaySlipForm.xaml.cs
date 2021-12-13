@@ -121,7 +121,7 @@ namespace EssentialUIKit.Views
             Year = Val;
         }
 
-        private void Month_select(object sender, Syncfusion.XForms.ComboBox.SelectionChangedEventArgs e)
+        private void Month_select(object sender, Syncfusion.SfAutoComplete.XForms.SelectionChangedEventArgs e)
         {
             var selected = MonthPicker.SelectedItem;
             Month = selected.ToString();
