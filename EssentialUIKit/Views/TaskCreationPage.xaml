@@ -326,7 +326,7 @@
                 </border:SfBorder>
 
                 <!-- Submit Button -->
-                <buttons:SfButton
+                <buttons:SfButton x:Name="submitbtn"
                         HorizontalOptions="Center"
                         Margin="0,24,0,0"
                         Style="{StaticResource SfButtonStyle}"

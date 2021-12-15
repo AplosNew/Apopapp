@@ -352,6 +352,7 @@ namespace EssentialUIKit.Views
             if (current == NetworkAccess.Internet)
             {
                 try {
+                    submitbtn.IsVisible = false;
                     LoadData();
                     if (i != 0)
                     {
@@ -363,7 +364,7 @@ namespace EssentialUIKit.Views
                         HttpResponseMessage response = await client.PostAsync(url, content);
                         var resultx = await response.Content.ReadAsStringAsync();
                         var Md = JsonConvert.DeserializeObject(resultx);
-                        if (Md.Equals("true"))
+                        if (Md.ToString().Equals("true"))
                         {
                             Device.BeginInvokeOnMainThread(() =>
                             {

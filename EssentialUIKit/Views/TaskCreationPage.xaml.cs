@@ -355,6 +355,7 @@ namespace EssentialUIKit.Views
                 try {
                     if (Desc != null && Status != null && AssignedId != null && Date != null)
                     {
+                        submitbtn.IsVisible = false;
                         LoadData();
                         string url = BaseLink + "/api/MyTask/TasksCreate";
                         var client = new HttpClient();
@@ -364,7 +365,7 @@ namespace EssentialUIKit.Views
                         HttpResponseMessage response = await client.PostAsync(url, content);
                         var result = await response.Content.ReadAsStringAsync();
                         var Md = JsonConvert.DeserializeObject(result);
-                        if (Md != null)
+                        if (Md.ToString().Contains("TD"))
                         {
                             LoadChildData(Md.ToString());
 
