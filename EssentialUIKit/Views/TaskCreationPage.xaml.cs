@@ -355,6 +355,11 @@ namespace EssentialUIKit.Views
                 try {
                     if (Desc != null && Status != null && AssignedId != null && Date != null)
                     {
+                        Device.BeginInvokeOnMainThread(() =>
+                        {
+                            DisplayAlert("Alert", "Please Wait ...", "OK");
+                        });
+
                         submitbtn.IsVisible = false;
                         LoadData();
                         string url = BaseLink + "/api/MyTask/TasksCreate";

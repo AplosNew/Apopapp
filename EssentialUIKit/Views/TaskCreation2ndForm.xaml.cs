@@ -352,6 +352,7 @@ namespace EssentialUIKit.Views
             if (current == NetworkAccess.Internet)
             {
                 try {
+
                     submitbtn.IsVisible = false;
                     LoadData();
                     if (i != 0)

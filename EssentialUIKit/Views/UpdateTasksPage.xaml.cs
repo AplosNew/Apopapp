@@ -828,7 +828,7 @@ namespace EssentialUIKit.Views
                             HttpResponseMessage response = await client.PostAsync(url, content);
                             var result = await response.Content.ReadAsStringAsync();
                             var Mdx = JsonConvert.DeserializeObject(result);
-                            if (Mdx != null)
+                            if (Mdx.ToString() =="true")
                             {
                                 await Navigation.PushAsync(new MyTaskHomePage());
                             }
@@ -843,7 +843,7 @@ namespace EssentialUIKit.Views
                             HttpResponseMessage response = await client.PostAsync(url, content);
                             var result = await response.Content.ReadAsStringAsync();
                             var Mdx = JsonConvert.DeserializeObject(result);
-                            if (Mdx != null)
+                            if (Mdx.ToString()=="true")
                             {
                                 await Navigation.PushAsync(new MyTaskHomePage());
                             }
@@ -874,7 +874,9 @@ namespace EssentialUIKit.Views
             {
                 try {
                     if (Desc != null && Status != null && AssignedId != null)
-                    {
+                    {                     
+
+                        submitbtn.IsVisible = false;
                         LoadData();
                         string url = BaseLink + "/api/MyTask/TasksCreate";
                         var client = new HttpClient();
