@@ -1,5 +1,4 @@
-﻿using EssentialUIKit.DataService;
-using EssentialUIKit.Models;
+﻿using EssentialUIKit.Models;
 using Flurl.Http;
 using Plugin.Connectivity;
 using SQLite;
@@ -8,7 +7,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Xamarin.Forms;
 using Model = EssentialUIKit.Models.TaskNotificationsListModel;
-using Xamarin.Forms.Internals;
 using Xamarin.Forms.Xaml;
 
 namespace EssentialUIKit.Views
@@ -128,10 +126,6 @@ namespace EssentialUIKit.Views
                     case "To Approve":
                         await Navigation.PushAsync(new MyTaskToApprove());
                         break;
-                    //case "Update":
-                    //    await Navigation.PushAsync(new MyTaskToUpdate());
-                    //    break;
-
                     case "To Cross-Check":
                         await Navigation.PushAsync(new MyTaskToCrossCheck());
                         break;
@@ -148,7 +142,7 @@ namespace EssentialUIKit.Views
             }
         }
 
-        private async void BackButton_Clicked(object sender, System.EventArgs e)
+        private async void BackButton_Clicked(object sender, EventArgs e)
         {
             await Navigation.PopAsync();            
         }

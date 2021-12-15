@@ -97,17 +97,31 @@ namespace EssentialUIKit.ViewModels
                 var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
                 if (data != null)
                 {
-                    var x = data.ToArray();
-                    var z = x[0].NoOfTasks;
-                    var zx = x[2].NoOfTasks;
-                    var zd = x[7].NoOfTasks;
-                    var ze = x[8].NoOfTasks;
-                    var zf = x[9].NoOfTasks;
-                    val = "(" + z + ")";
-                    valx = "(" + zx + ")";
-                    vald = "(" + zd + ")";
-                    vale = "(" + ze + ")";
-                    valf = "(" + zf + ")";
+                    
+                var x = data.ToArray();
+                    for (int i = 0; i < x.Count(); i++)
+                    {
+                        if (x[i].TaskType == "CrossCheckBy")
+                        {
+                            vale = "(" + x[i].NoOfTasks + ")";
+                        }
+                        if (x[i].TaskType == "CheckBy")
+                        {
+                            vald = "(" + x[i].NoOfTasks + ")";
+                        }
+                        if (x[i].TaskType == "ApproveBy")
+                        {
+                            valf = "(" + x[i].NoOfTasks + ")";
+                        }
+                        if (x[i].TaskType == "MyTasks")
+                        {
+                            valx = "(" + x[i].NoOfTasks + ")";
+                        }
+                        if (x[i].TaskType == "Home")
+                        {
+                            val = "(" + x[i].NoOfTasks + ")";
+                        }
+                    }
                 }
             }
             catch (Exception ex)
@@ -141,14 +155,15 @@ namespace EssentialUIKit.ViewModels
                 new Model
                 {
                     ImagePath = "crossch",
-                    Name = "To Cross-Check",Author=vale,
+                    Name = "To Cross-Check",
+                    Author=vale,
                 },
 
                 new Model
                 {
                     ImagePath = "approve.png",
                     Name = "To Approve",
-                     Author=valf,
+                    Author=valf,
                 }             
             };
 

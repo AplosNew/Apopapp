@@ -2,16 +2,11 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Net.Http;
-using System.Runtime.Serialization;
-using System.Threading.Tasks;
 using EssentialUIKit.Models;
 using EssentialUIKit.Views;
 using Flurl.Http;
-using Newtonsoft.Json;
 using SQLite;
 using Xamarin.Forms;
-using Xamarin.Forms.Internals;
 using Model = EssentialUIKit.Models.Article;
 
 namespace EssentialUIKit.ViewModels
@@ -103,16 +98,30 @@ namespace EssentialUIKit.ViewModels
                 if (data != null)
                 {
                     var x = data.ToArray();
-                    var z = x[0].NoOfTasks;
-                    var zx = x[2].NoOfTasks;
-                    var zd = x[7].NoOfTasks;
-                    var ze = x[8].NoOfTasks;
-                    var zf = x[9].NoOfTasks;
-                    val = "(" + z + ")";
-                    valx = "(" + zx + ")";
-                    vald = "(" + zd + ")";
-                    vale = "(" + ze + ")";
-                    valf = "(" + zf + ")";                  
+                    for(int i=0;i<x.Count();i++)
+                    { 
+                        if(x[i].TaskType== "CrossCheckBy")
+                        {
+                            vale = "(" + x[i].NoOfTasks + ")";                            
+                        }
+                        if (x[i].TaskType == "CheckBy")
+                        {
+                            vald = "(" + x[i].NoOfTasks + ")";
+                        }
+                        if (x[i].TaskType == "ApproveBy")
+                        {
+                            valf = "(" + x[i].NoOfTasks + ")";
+                        }
+                        if (x[i].TaskType == "MyTasks")
+                        {
+                            valx = "(" + x[i].NoOfTasks + ")";
+                        }
+                        if (x[i].TaskType == "Home")
+                        {
+                            val = "(" + x[i].NoOfTasks + ")";
+                        }
+
+                    }
                 }
             }
             catch (Exception ex)
