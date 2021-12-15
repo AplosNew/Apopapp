@@ -326,7 +326,7 @@
                 <!-- Submit Button -->
                 <buttons:SfButton
                         HorizontalOptions="Center"
-                        Margin="0,24,0,0"
+                        Margin="0,24,0,0" x:Name="submitbtn"
                         Style="{StaticResource SfButtonStyle}"
                         Text="UPDATE" Clicked="SfButton_Clicked" 
                         WidthRequest="200"/>

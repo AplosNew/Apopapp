@@ -522,7 +522,7 @@ namespace EssentialUIKit.Views
                             HttpResponseMessage response = await client.PostAsync(url, content);
                             var result = await response.Content.ReadAsStringAsync();
                             var Mdx = JsonConvert.DeserializeObject(result);
-                            if (Mdx != null)
+                            if (Mdx.ToString()=="true")
                             {
                                 await Navigation.PushAsync(new MyTaskHomePage());
                             }
@@ -537,7 +537,7 @@ namespace EssentialUIKit.Views
                             HttpResponseMessage response = await client.PostAsync(url, content);
                             var result = await response.Content.ReadAsStringAsync();
                             var Mdx = JsonConvert.DeserializeObject(result);
-                            if (Mdx != null)
+                            if (Mdx.ToString() == "true")
                             {
                                 await Navigation.PushAsync(new MyTaskHomePage());
                             }
@@ -568,6 +568,7 @@ namespace EssentialUIKit.Views
                 try {
                     if (Status != null && CommDate != null)
                     {
+                        submitbtn.IsVisible = false;
                         LoadData();
                         string url = BaseLink + "/api/MyTask/TasksCreate";
                         var client = new HttpClient();
@@ -577,7 +578,7 @@ namespace EssentialUIKit.Views
                         HttpResponseMessage response = await client.PostAsync(url, content);
                         var result = await response.Content.ReadAsStringAsync();
                         var Mdx = JsonConvert.DeserializeObject(result);
-                        if (Mdx != null)
+                        if (Mdx.ToString().Contains("TD"))
                         {
                             string urlx = BaseLink + "/api/UpdateAud/MId/" + Md;
 

@@ -886,7 +886,7 @@ namespace EssentialUIKit.Views
                         HttpResponseMessage response = await client.PostAsync(url, content);
                         var result = await response.Content.ReadAsStringAsync();
                         var Mdx = JsonConvert.DeserializeObject(result);
-                        if (Mdx != null)
+                        if (Mdx.ToString().Contains("TD"))
                         {
                             string urlx = BaseLink + "/api/Aud/MId/" + Md;
 
