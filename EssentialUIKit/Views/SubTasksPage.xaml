@@ -75,12 +75,6 @@
                                 Spacing="0"
                                 VerticalOptions="Fill">
 
-                                <!--  Back Button  -->
-                                <!--<buttons:SfButton
-                                   Clicked="SfButton_Clicked"
-                                    Style="{StaticResource NavigationBarButtonStyle}"
-                                    Text="{StaticResource Back}" />-->
-
                                 <!--  Profile Name  -->
                                 <Label
                                     FontFamily="{StaticResource Montserrat-SemiBold}"
@@ -89,9 +83,7 @@
                                     TextColor="{DynamicResource Gray-900}"
                                     VerticalOptions="Center"
                                     VerticalTextAlignment="Center"/>
-
-                                <ImageButton Clicked="ImageButton_Clicked" HorizontalOptions="EndAndExpand" BackgroundColor="White" Source="home.png"></ImageButton>
-
+                             
                             </StackLayout>
                         </DataTemplate>
                     </listView:SfListView.HeaderTemplate>

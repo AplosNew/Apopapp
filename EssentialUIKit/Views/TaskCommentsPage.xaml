@@ -84,8 +84,6 @@
                                     VerticalOptions="Center"
                                     VerticalTextAlignment="Center"/>
 
-                                <ImageButton HorizontalOptions="EndAndExpand" BackgroundColor="White" Source="home.png" Clicked="ImageButton_Clicked"></ImageButton>
-
                             </StackLayout>
                         </DataTemplate>
                     </listView:SfListView.HeaderTemplate>

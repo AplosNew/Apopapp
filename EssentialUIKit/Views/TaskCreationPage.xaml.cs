@@ -102,7 +102,7 @@ namespace EssentialUIKit.Views
             Rating= Convert.ToDecimal(e.Value);
         }
 
-        private void DateSelected(object sender, Xamarin.Forms.DateChangedEventArgs e)
+        private void DateSelected(object sender, DateChangedEventArgs e)
         {
             Date = e.OldDate.ToString("yyyy-MM-dd");
             Date = e.NewDate.ToString("yyyy-MM-dd");           

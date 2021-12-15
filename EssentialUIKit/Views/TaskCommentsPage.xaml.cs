@@ -39,11 +39,6 @@ namespace EssentialUIKit.Views
             }
             else
                 return;
-        }
-             
-        private async void ImageButton_Clicked(object sender, EventArgs e)
-        {
-            await Navigation.PushAsync(new MyAppHomePage());
-        }
+        }     
     }
 }
