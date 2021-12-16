@@ -268,31 +268,38 @@ namespace EssentialUIKit.Views
                 {
                     if (ManualOT != null && EmpId!=null )
                     {
-                        LoadData();
-                        if (a != 1 )
+                        if (Convert.ToDecimal(ManualOT) > OverStay)
                         {
-                            string url = BaseLink + "/api/EmpUtility/SaveManualOT";
-                            var client = new HttpClient();
-                            client.BaseAddress = new Uri(url);
-                            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
-                            StringContent content = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
-                            HttpResponseMessage response = await client.PostAsync(url, content);
-
-                            var result = await response.Content.ReadAsStringAsync();
-                            var MasterId = JsonConvert.DeserializeObject(result);
-
-                            if (MasterId.ToString() == "true")
-                            {
-                                DataToSave.Clear();
-                                await DisplayAlert("Alert", "Saved Sucessfully !!", "Ok");
-                                await Navigation.PushAsync(new OTAddingForm(Date, DepId, SectionId, SubId));
-
-                            }
+                            await DisplayAlert("Alert", "You can't do entry more than OverStay !!", "Ok");
                         }
                         else
                         {
-                            await DisplayAlert("Alert", "Please rectify already mentioned issues !! ", "Ok");
+                            LoadData();
+                            if (a != 1)
+                            {
+                                string url = BaseLink + "/api/EmpUtility/SaveManualOT";
+                                var client = new HttpClient();
+                                client.BaseAddress = new Uri(url);
+                                client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
+                                StringContent content = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
+                                HttpResponseMessage response = await client.PostAsync(url, content);
 
+                                var result = await response.Content.ReadAsStringAsync();
+                                var MasterId = JsonConvert.DeserializeObject(result);
+
+                                if (MasterId.ToString() == "true")
+                                {
+                                    DataToSave.Clear();
+                                    await DisplayAlert("Alert", "Saved Sucessfully !!", "Ok");
+                                    await Navigation.PushAsync(new OTAddingForm(Date, DepId, SectionId, SubId));
+
+                                }
+                            }
+                            else
+                            {
+                                await DisplayAlert("Alert", "Please rectify already mentioned issues !! ", "Ok");
+
+                            }
                         }
                     }
                     else
