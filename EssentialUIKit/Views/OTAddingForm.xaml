@@ -132,19 +132,19 @@
                 </border:SfBorder>
 
                 <!-- OTHour-->
-                <Label
+                <Label IsVisible="false" 
                         FontFamily="{StaticResource Montserrat-Medium}"
                         Margin="0,24,0,4"
                         HeightRequest="18"
-                        FontSize="12"
+                        FontSize="12" x:Name="otlbl"
                         Text="OTmin (Enter in minutes) *"
                         TextColor="{DynamicResource Gray-800}" />
 
-                <border:SfBorder BorderColor="{Binding Source={x:Reference OTEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                <border:SfBorder IsVisible="false" x:Name="otborder"
+                                 BorderColor="{Binding Source={x:Reference OTEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
                                  Style="{StaticResource BusinessFormBorderStyle}">
                     <controls:BorderlessEntry
-                            x:Name="OTEntry"
-                            IsReadOnly="True"
+                            x:Name="OTEntry"                           
                             Style="{StaticResource EntryTextBoxStyle}"
                             Text="{Binding OThour}"/>
 

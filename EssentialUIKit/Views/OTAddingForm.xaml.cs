@@ -52,6 +52,8 @@ namespace EssentialUIKit.Views
                 CheckConnection();
                 return false;
             });
+            OTEntry.TextChanged += OT_Text;
+
         }
         void Function()
         {
@@ -95,7 +97,7 @@ namespace EssentialUIKit.Views
         {
                 var selected = (TestClass)EmployeePicker.SelectedItem;
                 var x = selected.Value;
-                var y = selected.Code;
+                var y = selected.Code;                
                 EmpId = x;EmpCode = y;
                 GetData(EmpId);
         }
@@ -150,6 +152,16 @@ namespace EssentialUIKit.Views
                             {
                                 OverStayEntry.Text = OverStay.ToString();
                             }
+                            if(OverStay>0)
+                            {
+                                otborder.IsVisible = true;
+                                otlbl.IsVisible = true;
+                            }
+                            else
+                            {
+                                otborder.IsVisible = false;
+                                otlbl.IsVisible = false;
+                            }
                         }
 
                     }
@@ -185,6 +197,16 @@ namespace EssentialUIKit.Views
                         {
                             OverStayEntry.Text = OverStay.ToString();
                         }
+                        if (OverStay > 0)
+                        { 
+                            otborder.IsVisible = true;
+                            otlbl.IsVisible = true;
+                        }
+                        else
+                        {
+                            otborder.IsVisible = false;
+                            otlbl.IsVisible = false;
+                        }
 
                     }
 
@@ -193,6 +215,12 @@ namespace EssentialUIKit.Views
             {
 
             }
+        }
+        void OT_Text(object sender, TextChangedEventArgs e)
+        {
+            string oldText = e.OldTextValue;
+            string newText = e.NewTextValue;
+            ManualOT = newText;
         }
 
         async void LoadData()
@@ -205,9 +233,8 @@ namespace EssentialUIKit.Views
 
                 var apd = new AttendanceProcessNewProcess();
                 apd.AddedBy = UserName;
-                // apd.ManualOt = OT.ToString(); ManualOT
-                apd.RowId = RowId;
-                
+                apd.ManualOt = ManualOT.ToString(); 
+                apd.RowId = RowId;                
                   
                 DataToSave.Add(apd);               
             }
@@ -216,6 +243,7 @@ namespace EssentialUIKit.Views
                 await DisplayAlert("Alert", "Please recitfy already mentioned issues !! ", "Ok");
             }
         }
+       
         private void CheckConnection()
         {
             if (!CrossConnectivity.Current.IsConnected)
