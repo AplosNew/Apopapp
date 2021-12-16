@@ -17,7 +17,7 @@ namespace EssentialUIKit.Views
     [XamlCompilation(XamlCompilationOptions.Compile)]
     public partial class PhysicalVerifyForm : ContentPage
     {
-        string Remarks=" ", Date, BaseLink, ShiftId, PlantId, EmpId,Plant, OT;
+        string Date, BaseLink, ShiftId, PlantId, EmpId,Plant;
         string DepId, SectionId, SubId;
         public SQLiteConnection conn;
         public PhysicalVerifyForm()
@@ -45,16 +45,7 @@ namespace EssentialUIKit.Views
             CallDep();
             CallSection();
             CallSubSection();
-            RemarksEntry.TextChanged += Reason_Text;            
             Date = DateTime.Now.ToString("yyyy-MM-dd");
-            OTEntry.TextChanged += OT_Text;
-        }
-
-        void OT_Text(object sender, TextChangedEventArgs e)
-        {
-            string oldText = e.OldTextValue;
-            string newText = e.NewTextValue;
-            OT = newText;
         }
      
         async void CallDep()
@@ -181,14 +172,6 @@ namespace EssentialUIKit.Views
             var selected = (MyClass)ShiftPicker.SelectedItem;
             ShiftId = selected.Value;                    
         }
-
-        void Reason_Text(object sender, TextChangedEventArgs e)
-        {
-            string oldText = e.OldTextValue;
-            string newText = e.NewTextValue;
-            Remarks = newText;
-        }
-
         private void CheckConnection()
         {
             if (!CrossConnectivity.Current.IsConnected)
@@ -209,9 +192,9 @@ namespace EssentialUIKit.Views
 
             if (current == NetworkAccess.Internet)
             {
-                if (Date != null && ShiftId !=null && OT !=null)
+                if (Date != null && ShiftId !=null)
                 {
-                    await Navigation.PushAsync(new OTAddingForm(Date,Remarks, DepId, SectionId, SubId,OT));
+                    await Navigation.PushAsync(new OTAddingForm(Date,DepId, SectionId, SubId));
 
                 }
                 else

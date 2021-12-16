@@ -21,20 +21,20 @@ namespace EssentialUIKit.Views
     public partial class OTAddingForm : ContentPage
     {
         List<AttendanceProcessNewProcess> DataToSave = new List<AttendanceProcessNewProcess>();
-        string SectionId, SubId, DepId, RowId, IsLocked,InTime,OutTime,OT;
+        string SectionId, SubId, DepId, RowId, IsLocked,InTime,OutTime,ManualOT;
         decimal a = 0, OverStay;  
-        string Remarks = " ", BaseLink,GpId, EmpCode,Name, CId, PlntId, Date, EmpId;
+        string BaseLink,GpId, EmpCode,Name, CId, PlntId, Date, EmpId;
         public SQLiteConnection conn;
-        public OTAddingForm(string D,string R, string Dp, string S, string Ss,string Over)
+        public OTAddingForm(string D,string Dp, string S, string Ss)
         {
             InitializeComponent();
-            Date = D;  Remarks = R;
+            Date = D;
             if (S != null && Ss != null && Dp != null)
             {
                 SectionId = S;
                 DepId = Dp; SubId = Ss;
             }
-            OT = Over;
+          
             conn = DependencyService.Get<Isqlite>().GetConnection();
             var ID = (from y in conn.Table<AuthModel>() select y.GroupId).ToList();
             GpId = ID.SingleOrDefault();
@@ -44,7 +44,7 @@ namespace EssentialUIKit.Views
             PlntId = IDy.SingleOrDefault();
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = value.SingleOrDefault();
-            OTEntry.Text = OT;
+          
             Function();
             var seconds = TimeSpan.FromSeconds(1);
             Device.StartTimer(seconds, () =>
@@ -205,8 +205,9 @@ namespace EssentialUIKit.Views
 
                 var apd = new AttendanceProcessNewProcess();
                 apd.AddedBy = UserName;
-                apd.ManualOt = OT.ToString();
+                // apd.ManualOt = OT.ToString(); ManualOT
                 apd.RowId = RowId;
+                
                   
                 DataToSave.Add(apd);               
             }
@@ -237,7 +238,7 @@ namespace EssentialUIKit.Views
             {
                 try
                 {
-                    if (OT != null && EmpId!=null )
+                    if (ManualOT != null && EmpId!=null )
                     {
                         LoadData();
                         if (a != 1 )
@@ -256,7 +257,7 @@ namespace EssentialUIKit.Views
                             {
                                 DataToSave.Clear();
                                 await DisplayAlert("Alert", "Saved Sucessfully !!", "Ok");
-                                await Navigation.PushAsync(new OTAddingForm(Date, Remarks, DepId, SectionId, SubId,OT));
+                                await Navigation.PushAsync(new OTAddingForm(Date, DepId, SectionId, SubId));
 
                             }
                         }

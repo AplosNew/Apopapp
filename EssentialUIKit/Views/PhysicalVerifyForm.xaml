@@ -141,49 +141,8 @@
                     <autocomplete:SfAutoComplete x:Name="SubSecnPicker" Style="{StaticResource ComboBoxStyle}"
                      Watermark="Select SubSection" MaximumSuggestion="3"  VerticalOptions="CenterAndExpand"  />
 
-                </border:SfBorder>
-
-                <!-- OTHour-->
-                <Label
-                        FontFamily="{StaticResource Montserrat-Medium}"
-                        Margin="0,24,0,4"
-                        HeightRequest="18"
-                        FontSize="12"
-                        Text="OTmin (Enter in minutes) *"
-                        TextColor="{DynamicResource Gray-800}" />
-
-                <border:SfBorder BorderColor="{Binding Source={x:Reference OTEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
-                                 Style="{StaticResource BusinessFormBorderStyle}">
-                    <controls:BorderlessEntry
-                            x:Name="OTEntry"
-                            Placeholder="Enter in minutes" Keyboard="Numeric"
-                            Style="{StaticResource EntryTextBoxStyle}"
-                            Text="{Binding OThour}"/>
-
-                </border:SfBorder>
-                
-                <!-- Remarks -->
-                    <Label
-                        FontFamily="{StaticResource Montserrat-Medium}"
-                        Margin="0,24,0,4"
-                        HeightRequest="18"
-                        FontSize="12"
-                        Text="Remarks "
-                        TextColor="{DynamicResource Gray-800}" />
-
-                    <border:SfBorder BorderColor="{Binding Source={x:Reference RemarksEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
-                                 Style="{StaticResource BusinessFormBorderStyle}">
-                        <controls:BorderlessEntry
-                            x:Name="RemarksEntry"
-                            Placeholder="Enter Remarks" Keyboard="Text"
-                            Style="{StaticResource EntryTextBoxStyle}"
-                            Text="{Binding Remarks}"/>
-
-                    </border:SfBorder>
-                
-                
-
-
+                </border:SfBorder>            
+          
                     <!-- Submit Button -->
                     <buttons:SfButton
                         HorizontalOptions="Center"
