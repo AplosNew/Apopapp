@@ -24,7 +24,8 @@ namespace EssentialUIKit.Models
         [PrimaryKey, AutoIncrement]
         public Int64 Id { get; set; }
         public string Type { get; set; }
-        public string Date { get; set; }
+        public string FromDate { get; set; }
+        public string ToDate { get; set; }
         public string BudgetId { get; set; }
 
     }

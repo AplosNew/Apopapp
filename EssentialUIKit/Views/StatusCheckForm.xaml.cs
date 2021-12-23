@@ -17,7 +17,7 @@ namespace EssentialUIKit.Views
     public partial class StatusCheckForm : ContentPage
     {
         public SQLiteConnection conn;
-        string EmpId, BaseLink, Type,Date, BudgetId="";
+        string EmpId, BaseLink, Type,FromDate,ToDate, BudgetId="";
         public StatusCheckForm()
         {
             InitializeComponent();
@@ -30,9 +30,12 @@ namespace EssentialUIKit.Views
 
             DateEntry.MaximumDate = DateTime.Now;
             DateEntry.MinimumDate = DateTime.Now.AddDays(-2);
+            ToDateEntry.MinimumDate= DateTime.Now.AddDays(-2);
+            ToDateEntry.MaximumDate= DateTime.Now;
             callfunction();
-            Date = DateTime.Now.ToString("yyyy-MM-dd");
-            
+            FromDate = DateTime.Now.ToString("yyyy-MM-dd");
+            ToDate = DateTime.Now.ToString("yyyy-MM-dd");
+
             var seconds = TimeSpan.FromSeconds(1);
             Device.StartTimer(seconds, () =>
             {
@@ -91,10 +94,15 @@ namespace EssentialUIKit.Views
         }
 
        
-        private void DateEntry_DateSelected(object sender, Xamarin.Forms.DateChangedEventArgs e)
+        private void DateEntry_DateSelected(object sender, DateChangedEventArgs e)
         {
-            Date = e.OldDate.ToString("yyyy-MM-dd");
-            Date = e.NewDate.ToString("yyyy-MM-dd");
+            FromDate = e.OldDate.ToString("yyyy-MM-dd");
+            FromDate = e.NewDate.ToString("yyyy-MM-dd");
+        }
+        private void ToDateEntry_DateSelected(object sender, DateChangedEventArgs e)
+        {
+            ToDate = e.OldDate.ToString("yyyy-MM-dd");
+            ToDate = e.NewDate.ToString("yyyy-MM-dd");
         }
 
         private async void SfButton_Clicked(object sender, EventArgs e)
@@ -102,7 +110,7 @@ namespace EssentialUIKit.Views
             try
             {
 
-                if (Date != null && Type != null && BudgetId != "")
+                if (FromDate != null && Type != null && BudgetId != "" && ToDate!=null)
                 {
                     AttdnStatusModel at = new AttdnStatusModel();
                     int x = 0;
@@ -111,7 +119,8 @@ namespace EssentialUIKit.Views
                     {
                         at.Type = Type;
                         at.BudgetId = BudgetId;
-                        at.Date = Date;
+                        at.FromDate = FromDate;
+                        at.ToDate = ToDate;
                         x = conn.Insert(at);
                     }
                     else
@@ -119,7 +128,8 @@ namespace EssentialUIKit.Views
                         var id = xy.SingleOrDefault();
                         at.BudgetId = BudgetId;
                         at.Type = Type;
-                        at.Date = Date;
+                        at.FromDate = FromDate;
+                        at.ToDate = ToDate;
                         at.Id = id;
                         x = conn.Update(at);
 

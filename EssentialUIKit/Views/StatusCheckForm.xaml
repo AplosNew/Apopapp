@@ -38,7 +38,7 @@
                         Margin="0,24,0,4"
                         HeightRequest="18"
                         FontSize="12"
-                        Text="Date *"
+                        Text="FromDate *"
                         TextColor="{DynamicResource Gray-800}" />
 
                     <border:SfBorder Grid.Row="1" BorderColor="{Binding Source={x:Reference DateEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
@@ -52,6 +52,27 @@
 
 
                     </border:SfBorder>
+                   
+                    <Label Grid.Row="1"
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="ToDate *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder Grid.Row="1" BorderColor="{Binding Source={x:Reference ToDateEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+
+
+                        <DatePicker x:Name="ToDateEntry" 
+                                 Format="yyyy-MMM-dd" FontSize="16" 
+                                 Date="{Binding Source={x:Static sys:DateTime.Now}}" 
+                               DateSelected="ToDateEntry_DateSelected" />
+
+
+                    </border:SfBorder>
+
 
                     <!--Type -->
                     <Label Grid.Row="2"
