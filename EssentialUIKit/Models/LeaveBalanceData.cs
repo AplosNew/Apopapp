@@ -75,9 +75,10 @@ namespace EssentialUIKit.Models
 
         public event PropertyChangedEventHandler PropertyChanged;
 
-      
+
+        #region Data
         private string applied = null;
-        public string Applied
+        public string AppliedLeave
         {
             get { return applied; }
             set
@@ -91,7 +92,7 @@ namespace EssentialUIKit.Models
         }
 
         private string availed = null;
-        public string Availed
+        public string AvailedDays
         {
             get { return availed; }
             set
@@ -104,15 +105,15 @@ namespace EssentialUIKit.Models
             }
         }
         
-        private string encashed = null;
-        public string Encashed
+        private string carryfwdopeningbalance = null;
+        public string CarryForwardOpeningBalance
         {
-            get { return encashed; }
+            get { return carryfwdopeningbalance; }
             set
             {
-                if (encashed != value)
+                if (carryfwdopeningbalance != value)
                 {
-                    encashed = value;
+                    carryfwdopeningbalance = value;
                     OnPropertyChanged6();
                 }
             }
@@ -147,7 +148,7 @@ namespace EssentialUIKit.Models
         }
 
         private string callocate = null;
-        public string CurrentAllocation
+        public string CurrentYearAllocation
         {
             get { return callocate; }
             set
@@ -159,26 +160,12 @@ namespace EssentialUIKit.Models
                 }
             }
         }
-
-        private string ldays = null;
-        public string LeaveDays
-        {
-            get { return ldays; }
-            set
-            {
-                if (ldays != value)
-                {
-                    ldays = value;
-                    OnPropertyChangedz();
-                }
-            }
-        }
-
+             
         public string LeaveDaysAllowed { get; set; }
-        public string Balance { get; set; }
-        public string Bf { get; set; }
-      
+        public string OpeningBalance { get; set; }
+        public string ClosingBalance { get; set; }
 
+        #endregion
 
         protected void OnPropertyChanged4([CallerMemberName] string backstart = null)
         {
@@ -196,13 +183,9 @@ namespace EssentialUIKit.Models
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(applied));
         }
-        protected void OnPropertyChangedz([CallerMemberName] string ldays = null)
+        protected void OnPropertyChanged6([CallerMemberName] string carryfwdopeningbalance = null)
         {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(ldays));
-        }
-        protected void OnPropertyChanged6([CallerMemberName] string encashed = null)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(encashed));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(carryfwdopeningbalance));
         }
         protected void OnPropertyChanged7([CallerMemberName] string availed = null)
         {

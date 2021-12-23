@@ -84,28 +84,28 @@
                                         <Grid Grid.Row="1" Grid.ColumnSpan="4">
 
                                             <StackLayout Grid.Column="0" Spacing="0" Grid.ColumnSpan="3">
-                                                <Label Text="{Binding  LeaveDays}" HorizontalOptions="StartAndExpand" Style="{StaticResource CardLabel}" />
+                                                <Label Text="{Binding  CurrentYearAllocation}" HorizontalOptions="StartAndExpand" Style="{StaticResource CardLabel}" />
                                             </StackLayout>
                                         </Grid>
 
                                         <Grid Grid.Row="2" Grid.ColumnSpan="5">
 
                                             <StackLayout Grid.Column="0" Spacing="0" Grid.ColumnSpan="4" >
-                                                <Label Text="{Binding Applied}" HorizontalOptions="Start" Style="{StaticResource CardLabel}" />
+                                                <Label Text="{Binding AppliedLeave}" HorizontalOptions="Start" Style="{StaticResource CardLabel}" />
                                             </StackLayout >
 
                                             <StackLayout Grid.Column="4" Spacing="0" Grid.ColumnSpan="5">
-                                                <Label Text="{Binding Availed}" HorizontalOptions="End" Style="{StaticResource CardLabel}" />
+                                                <Label Text="{Binding AvailedDays}" HorizontalOptions="End" Style="{StaticResource CardLabel}" />
                                             </StackLayout>
                                         </Grid>
 
                                         <Grid Grid.Row="3" Grid.ColumnSpan="5">
 
                                             <StackLayout Grid.Column="0" Spacing="0" Grid.ColumnSpan="5">
-                                                <Label Text="{Binding Encashed}" Style="{StaticResource CardLabel}" />
+                                                <Label Text="{Binding OpeningBalance}" Style="{StaticResource CardLabel}" />
                                             </StackLayout>
                                             <StackLayout Grid.Column="4" Spacing="0" Grid.ColumnSpan="5">
-                                                <Label Text="{Binding Balance}" HorizontalOptions="End" Style="{StaticResource CardLabel}" />
+                                                <Label Text="{Binding ClosingBalance}" HorizontalOptions="End" Style="{StaticResource CardLabel}" />
                                             </StackLayout>
                                       
                                         </Grid>

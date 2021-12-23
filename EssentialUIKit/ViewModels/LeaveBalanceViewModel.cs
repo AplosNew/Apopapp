@@ -38,8 +38,7 @@ namespace EssentialUIKit.ViewModels
 
         public async void Function()
         {
-        string url = BaseLink+"/api/LeaveSystem/GetLeaveBalance?GroupId="+GroupId+
-         "&PlantId="+PlantId+"&EmpId="+EmpId+"&CalId="+CalId;
+        string url = BaseLink+"/api/LeaveSystem/GetLeaveBalance?EmpId="+EmpId+"&CalId="+CalId;
             try
             {
                 var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<LeaveBalanceData>>();
@@ -54,13 +53,11 @@ namespace EssentialUIKit.ViewModels
                             {
                                 Id = emp.Id,
                                 LeaveName = emp.LeaveName,
-                                BroughtForward = "BroughtForward : " + emp.BroughtForward,
-                                LeaveDays = "Leave Days Allowed : " + (Convert.ToDecimal(emp.LeaveDays) + Convert.ToDecimal(emp.BroughtForward)).ToString(),
-                                Balance = "Balance : " + (Convert.ToDecimal(emp.LeaveDays) + Convert.ToDecimal(emp.BroughtForward) - Convert.ToDecimal(emp.Applied)).ToString(),
-                                Availed = "Availed : " + Convert.ToDecimal(emp.Availed),
-                                Applied = "Applied : " + Convert.ToDecimal(emp.Applied),
-                                Encashed = "Encashed : " + Convert.ToDecimal(emp.Encashed),
-                                CurrentAllocation = "Current Year Allocation : " + emp.CurrentAllocation,
+                                OpeningBalance= "Opening : " + (Convert.ToDecimal(emp.CarryForwardOpeningBalance) + Convert.ToDecimal(emp.BroughtForward)).ToString("F2"),
+                                AvailedDays = "Availed : " + Convert.ToDecimal(emp.AvailedDays).ToString("F2"),
+                                AppliedLeave = "Applied : " + Convert.ToDecimal(emp.AppliedLeave).ToString("F2"),
+                                CurrentYearAllocation = "Allocation : " + Convert.ToDecimal(emp.CurrentYearAllocation).ToString("F2"),
+                                ClosingBalance= "Closing : "+ (Convert.ToDecimal(emp.CarryForwardOpeningBalance)+ Convert.ToDecimal(emp.BroughtForward)+ Convert.ToDecimal(emp.CurrentYearAllocation)- Convert.ToDecimal(emp.AvailedDays)).ToString("F2"),
                                 BackgroundGradientStart = "#d54381",
                                 BackgroundGradientEnd = "#7644ad",
                                 CardTypeIcon = "Visa.png"
