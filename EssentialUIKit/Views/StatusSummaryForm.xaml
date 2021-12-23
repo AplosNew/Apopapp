@@ -40,7 +40,7 @@
                             BorderColor="{DynamicResource Gray-White}"
                             CornerRadius="4"
                             HasShadow="True"
-                            HeightRequest="90" >
+                            HeightRequest="130" >
 
                             <Grid ColumnSpacing="0" RowSpacing="0">
                                 <Grid.RowDefinitions>
@@ -77,11 +77,25 @@
                                         TextColor="{DynamicResource Gray-900}" />
                                 </StackLayout>
 
-
-                                <!--  Transaction description and date  -->
-
                                 <StackLayout
                                     Grid.Row="1"
+                                    Grid.Column="1"
+                                    Padding="0"
+                                    helper:RTLHelper.Margin="0,0,16,0"
+                                    Orientation="Horizontal"
+                                    Spacing="0">
+                                    <Label
+                                        FontFamily="{StaticResource Montserrat-SemiBold}"
+                                        FontSize="13"
+                                        HorizontalOptions="StartAndExpand"
+                                        Text="{Binding Date}"
+                                        TextColor="{DynamicResource Gray-900}" />
+
+                                  
+                                </StackLayout>
+
+                                <StackLayout
+                                    Grid.Row="2"
                                     Grid.Column="1"
                                     Padding="0"
                                     helper:RTLHelper.Margin="0,0,16,0"
@@ -104,7 +118,7 @@
                                 </StackLayout>
                                
                                 <StackLayout
-                                    Grid.Row="2"
+                                    Grid.Row="3"
                                     Grid.Column="1"
                                     Padding="0"
                                     helper:RTLHelper.Margin="0,0,16,0"

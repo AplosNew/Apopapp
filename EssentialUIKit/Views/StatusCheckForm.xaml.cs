@@ -29,8 +29,6 @@ namespace EssentialUIKit.Views
             BaseLink = value.SingleOrDefault();
 
             DateEntry.MaximumDate = DateTime.Now;
-            DateEntry.MinimumDate = DateTime.Now.AddDays(-2);
-            ToDateEntry.MinimumDate= DateTime.Now.AddDays(-2);
             ToDateEntry.MaximumDate= DateTime.Now;
             callfunction();
             FromDate = DateTime.Now.ToString("yyyy-MM-dd");
