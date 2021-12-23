@@ -39,7 +39,7 @@ namespace EssentialUIKit.ViewModels
             var IDx = (from y in conn.Table<AttdnStatusModel>() select y.FromDate).ToList();
             FromDate = IDx.SingleOrDefault();
             var IDz = (from y in conn.Table<AttdnStatusModel>() select y.ToDate).ToList();
-            ToDate = IDx.SingleOrDefault();
+            ToDate = IDz.SingleOrDefault();
             var IDy = (from y in conn.Table<AttdnStatusModel>() select y.Type).ToList();
             Type = IDy.SingleOrDefault();
             string url = "";

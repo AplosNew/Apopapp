@@ -112,39 +112,53 @@ namespace EssentialUIKit.Views
 
                 if (FromDate != null && Type != null && BudgetId != "" && ToDate!=null)
                 {
-                    AttdnStatusModel at = new AttdnStatusModel();
-                    int x = 0;
-                    var xy = (from y in conn.Table<AttdnStatusModel>() select y.Id).ToList();
-                    if (xy.Count() == 0)
-                    {
-                        at.Type = Type;
-                        at.BudgetId = BudgetId;
-                        at.FromDate = FromDate;
-                        at.ToDate = ToDate;
-                        x = conn.Insert(at);
-                    }
-                    else
-                    {
-                        var id = xy.SingleOrDefault();
-                        at.BudgetId = BudgetId;
-                        at.Type = Type;
-                        at.FromDate = FromDate;
-                        at.ToDate = ToDate;
-                        at.Id = id;
-                        x = conn.Update(at);
-
-                    }
-                    if (x == 1)
-                    {
-                        await Navigation.PushAsync(new StatusSummaryForm());
-                    }
-                    else
+                    DateTime Frmdate = Convert.ToDateTime(FromDate);
+                    DateTime Tdate = Convert.ToDateTime(ToDate);
+                    int result = DateTime.Compare(Convert.ToDateTime(Frmdate), Convert.ToDateTime(Tdate));
+                    if (result > 0)
                     {
                         Device.BeginInvokeOnMainThread(() =>
                         {
-                            DisplayAlert("Alert", "Something Wrong has happened !!", "OK");
+                            DisplayAlert("Alert", "From Date cann't be greater than ToDate !!", "OK");
                         });
+                    }
+                    else
+                    {
 
+                        AttdnStatusModel at = new AttdnStatusModel();
+                        int x = 0;
+                        var xy = (from y in conn.Table<AttdnStatusModel>() select y.Id).ToList();
+                        if (xy.Count() == 0)
+                        {
+                            at.Type = Type;
+                            at.BudgetId = BudgetId;
+                            at.FromDate = FromDate;
+                            at.ToDate = ToDate;
+                            x = conn.Insert(at);
+                        }
+                        else
+                        {
+                            var id = xy.SingleOrDefault();
+                            at.BudgetId = BudgetId;
+                            at.Type = Type;
+                            at.FromDate = FromDate;
+                            at.ToDate = ToDate;
+                            at.Id = id;
+                            x = conn.Update(at);
+
+                        }
+                        if (x == 1)
+                        {
+                            await Navigation.PushAsync(new StatusSummaryForm());
+                        }
+                        else
+                        {
+                            Device.BeginInvokeOnMainThread(() =>
+                            {
+                                DisplayAlert("Alert", "Something Wrong has happened !!", "OK");
+                            });
+
+                        }
                     }
                 }
 

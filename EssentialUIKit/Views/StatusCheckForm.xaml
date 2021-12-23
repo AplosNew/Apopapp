@@ -32,6 +32,7 @@
         <ScrollView>
             <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
                 <Grid>
+                    
                     <!-- Date -->
                     <Label Grid.Row="0"
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -53,7 +54,7 @@
 
                     </border:SfBorder>
                    
-                    <Label Grid.Row="1"
+                    <Label Grid.Row="2"
                         FontFamily="{StaticResource Montserrat-Medium}"
                         Margin="0,24,0,4"
                         HeightRequest="18"
@@ -61,7 +62,7 @@
                         Text="ToDate *"
                         TextColor="{DynamicResource Gray-800}" />
 
-                    <border:SfBorder Grid.Row="1" BorderColor="{Binding Source={x:Reference ToDateEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                    <border:SfBorder Grid.Row="3" BorderColor="{Binding Source={x:Reference ToDateEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
                                  Style="{StaticResource BusinessFormBorderStyle}">
 
 
@@ -75,7 +76,7 @@
 
 
                     <!--Type -->
-                    <Label Grid.Row="2"
+                    <Label Grid.Row="4"
                         FontFamily="{StaticResource Montserrat-Medium}"
                         Margin="0,24,0,4"
                         HeightRequest="18"
@@ -83,7 +84,7 @@
                         Text="Type *"
                         TextColor="{DynamicResource Gray-800}" />
 
-                    <border:SfBorder Grid.Row="3"
+                    <border:SfBorder Grid.Row="5"
                         BorderColor="{Binding Source={x:Reference TypePicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
                         Style="{StaticResource BusinessFormBorderStyle}">
                         <combobox:SfComboBox
@@ -119,7 +120,7 @@
                     <!-- Submit Button -->
                     <buttons:SfButton
                         HorizontalOptions="Center"
-                        Margin="0,24,0,0" Grid.Row="5"
+                        Margin="0,24,0,0" Grid.Row="7"
                         Style="{StaticResource SfButtonStyle}"
                         Text="SUBMIT" Clicked="SfButton_Clicked" 
                         WidthRequest="200"/>
