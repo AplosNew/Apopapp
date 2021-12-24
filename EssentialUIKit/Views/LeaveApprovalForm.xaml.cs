@@ -21,6 +21,7 @@ namespace EssentialUIKit.Views
         string EmpId, BaseLink,GroupId, EmpType, CompId,PlantId;
 
         private ObservableCollection<DataGridLeaveApproval> leaveapprovalInfo;
+
         public ObservableCollection<DataGridLeaveApproval> LeaveApprovalCollection
         {
             get { return leaveapprovalInfo; }
@@ -41,7 +42,6 @@ namespace EssentialUIKit.Views
             var value = (from y in conn.Table<AuthModel>() select y.GroupId).ToList();
             GroupId = value.SingleOrDefault();
 
-
             leaveapprovalInfo = new ObservableCollection<DataGridLeaveApproval>();
 
             var seconds = TimeSpan.FromSeconds(0.5);
@@ -51,7 +51,8 @@ namespace EssentialUIKit.Views
                 return false;
             });
             EmpTypeFunction();
-        }
+        }      
+
         private void CheckConnection()
         {
             if (!CrossConnectivity.Current.IsConnected)
@@ -125,12 +126,18 @@ namespace EssentialUIKit.Views
                         string EmpCode = emp.EmployeeCode;
                         string EmpName = emp.EmployeeName;
                         string DOJ = emp.DOJ;
+                        string Desgn = emp.GivenDesignation;
+                        string Entity = emp.Entity;
                         string leaveName = emp.LeaveName;
                         string FromDate = emp.FromDate;
                         string ToDate = emp.ToDate;
                         string LDays = emp.LeaveDays;
-                        leaveapprovalInfo.Add(new DataGridLeaveApproval(EmpCode, EmpName,DOJ, leaveName,FromDate,ToDate,LDays));
+                        leaveapprovalInfo.Add(new DataGridLeaveApproval(EmpCode, EmpName,DOJ,Desgn, leaveName,FromDate,ToDate,LDays,Entity));
                     }
+                    dataGrid.IsVisible = true;
+                    ApproveBtn.IsVisible = true;
+                    RejectBtn.IsVisible = true;
+                    dataGrid.ItemsSource = LeaveApprovalCollection;
 
                 }               
             }
@@ -142,5 +149,21 @@ namespace EssentialUIKit.Views
                 });
             }
         }
+
+        private void ApproveBtn_Clicked(object sender, EventArgs e)
+        {
+
+        }
+
+        private void RejectBtn_Clicked(object sender, EventArgs e)
+        {
+
+        }
+        private void dataGrid_SelectionChanged(object sender, Syncfusion.SfDataGrid.XForms.GridSelectionChangedEventArgs e)
+        {
+
+        }
+
+
     }
 }

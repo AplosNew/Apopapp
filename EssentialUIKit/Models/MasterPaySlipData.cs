@@ -226,10 +226,12 @@ namespace EssentialUIKit.Models
         private string empcode;
         private string name;
         private string dojchild;
+        private string desgn;
         private string leave;
         private string fmDate; 
         private string tdate;
         private string ldays;
+        private string entity;
 
         public string EmployeeCode
         {
@@ -247,6 +249,12 @@ namespace EssentialUIKit.Models
         {
             get { return dojchild; }
             set { this.dojchild = value; }
+        }
+
+        public string Designation
+        {
+            get { return desgn; }
+            set { this.desgn = value; }
         }
         public string Leave
         {
@@ -271,16 +279,24 @@ namespace EssentialUIKit.Models
             set { this.ldays = value; }
         }
 
+        public string Entity
+        {
+            get { return entity; }
+            set { this.entity = value; }
+        }
 
-        public DataGridLeaveApproval(string empcode, string name, string dojchild,string leave,string fmDate,string tdate,string ldays)
+
+        public DataGridLeaveApproval(string empcode, string name, string dojchild,string desgn,string leave,string fmDate,string tdate,string ldays,string entity)
         {
             this.EmployeeCode = empcode;
             this.Name = name;
             this.DOJ = dojchild;
+            this.Designation = desgn;
             this.Leave = leave;
             this.FromDate = fmDate;
             this.ToDate = tdate;
             this.LeaveDays = ldays;
+            this.Entity = entity;
         }
 
     }
