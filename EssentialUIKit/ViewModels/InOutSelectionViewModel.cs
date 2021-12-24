@@ -38,4 +38,37 @@ namespace EssentialUIKit.ViewModels
         }
 
     }
+
+    public class LeaveSelectionModeViewModel
+    {
+        public LeaveSelectionModeViewModel()
+        {
+            var randomNum = new Random(0123456789);
+            this.TransactionDetails = new ObservableCollection<Transactions>()
+            {
+                new Transactions
+                {
+                     CustomerName = "Apply Leave",
+                },
+                new Transactions
+                {
+                     CustomerName = "Approve Leave",
+                }
+            };
+
+            this.ItemSelectedCommand = new Command(this.ItemSelected);
+        }
+
+        public ObservableCollection<Transactions> TransactionDetails { get; set; }
+
+        public Command ItemSelectedCommand { get; set; }
+
+
+        private void ItemSelected(object selectedItem)
+        {
+            // Do something
+        }
+
+    }
+
 }

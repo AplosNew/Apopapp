@@ -44,7 +44,7 @@ namespace EssentialUIKit.Views
                         break;
 
                     case "Leave System":
-                        await Navigation.PushAsync(new LeaveHistoryPage());
+                        await Navigation.PushAsync(new LeaveSelectionModeForm());
                         break;
 
                     case "Attendance System":
