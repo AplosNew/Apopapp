@@ -4,6 +4,7 @@ using Plugin.Connectivity;
 using SQLite;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -18,6 +19,14 @@ namespace EssentialUIKit.Views
     {
         public SQLiteConnection conn;
         string EmpId, BaseLink,GroupId, EmpType, CompId,PlantId;
+
+        private ObservableCollection<DataGridLeaveApproval> leaveapprovalInfo;
+        public ObservableCollection<DataGridLeaveApproval> LeaveApprovalCollection
+        {
+            get { return leaveapprovalInfo; }
+            set { this.leaveapprovalInfo = value; }
+        }
+
         public LeaveApprovalForm()
         {
             InitializeComponent();
@@ -31,6 +40,10 @@ namespace EssentialUIKit.Views
 
             var value = (from y in conn.Table<AuthModel>() select y.GroupId).ToList();
             GroupId = value.SingleOrDefault();
+
+
+            leaveapprovalInfo = new ObservableCollection<DataGridLeaveApproval>();
+
             var seconds = TimeSpan.FromSeconds(0.5);
             Device.StartTimer(seconds, () =>
             {
@@ -109,7 +122,14 @@ namespace EssentialUIKit.Views
                 {
                     foreach (LeaveVM emp in datay)
                     {
-                        
+                        string EmpCode = emp.EmployeeCode;
+                        string EmpName = emp.EmployeeName;
+                        string DOJ = emp.DOJ;
+                        string leaveName = emp.LeaveName;
+                        string FromDate = emp.FromDate;
+                        string ToDate = emp.ToDate;
+                        string LDays = emp.LeaveDays;
+                        leaveapprovalInfo.Add(new DataGridLeaveApproval(EmpCode, EmpName,DOJ, leaveName,FromDate,ToDate,LDays));
                     }
 
                 }               

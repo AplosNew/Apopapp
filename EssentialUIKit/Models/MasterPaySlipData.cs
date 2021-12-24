@@ -4,6 +4,7 @@ using System.Text;
 
 namespace EssentialUIKit.Models
 {   
+    // PaySlip Models
     public class EarningHead
     {
         public string Text { get; set; }
@@ -183,7 +184,6 @@ namespace EssentialUIKit.Models
         }
 
     }
-
     public class DataGridDeduction
     {
         private string dedh;
@@ -218,4 +218,72 @@ namespace EssentialUIKit.Models
         }
 
     }
+
+    /// Leave Approval Models
+
+    public class DataGridLeaveApproval
+    {
+        private string empcode;
+        private string name;
+        private string dojchild;
+        private string leave;
+        private string fmDate; 
+        private string tdate;
+        private string ldays;
+
+        public string EmployeeCode
+        {
+            get { return empcode; }
+            set { this.empcode = value; }
+        }
+
+        public string Name
+        {
+            get { return name; }
+            set { this.name = value; }
+        }
+
+        public string DOJ
+        {
+            get { return dojchild; }
+            set { this.dojchild = value; }
+        }
+        public string Leave
+        {
+            get { return leave; }
+            set { this.leave = value; }
+        }
+        public string FromDate
+        {
+            get { return fmDate; }
+            set { this.fmDate = value; }
+        }
+
+        public string ToDate
+        {
+            get { return tdate; }
+            set { this.tdate = value; }
+        }
+
+        public string LeaveDays
+        {
+            get { return ldays; }
+            set { this.ldays = value; }
+        }
+
+
+        public DataGridLeaveApproval(string empcode, string name, string dojchild,string leave,string fmDate,string tdate,string ldays)
+        {
+            this.EmployeeCode = empcode;
+            this.Name = name;
+            this.DOJ = dojchild;
+            this.Leave = leave;
+            this.FromDate = fmDate;
+            this.ToDate = tdate;
+            this.LeaveDays = ldays;
+        }
+
+    }
+
+
 }
