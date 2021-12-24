@@ -48,4 +48,32 @@ namespace EssentialUIKit.Models
         public string RespersonId { get;set;}
         public string ResPersonName { get; set; }
      }
+    public class LeaveVM
+    {
+        public bool isNoBenefit { get; set; }
+
+        public bool CheckBoxSelect { get; set; }
+        public string EmployeeID { get; set; }
+        public string LvTrnMsID { get; set; }
+        public string EmployeeCode { get; set; }
+        public string BudgetCode { get; set; }
+        public string EmployeeName { get; set; }
+        public string EmpType { get; set; }
+        public string NationalID { get; set; }
+        public string GivenDesignation { get; set; }
+        public string Entity { get; set; }
+        public string DOJ { get; set; }
+        public string LeaveName { get; set; }
+        public string LeaveDescription { get; set; }
+        public string FromDate { get; set; }
+        public string ToDate { get; set; }
+        public string LeaveDays { get; set; }
+        public string Reason { get; set; }
+        public string ComAssignLvSystemID { get; set; }
+        public string LTSystemID { get; set; }
+        public string LvTransSystemID { get; set; }
+        public string CalanderYearID { get; set; }
+        public bool MPolicyId { get; set; }
+    }
+
 }

@@ -1,4 +1,8 @@
-﻿using System;
+﻿using EssentialUIKit.Models;
+using Flurl.Http;
+using Plugin.Connectivity;
+using SQLite;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -12,9 +16,111 @@ namespace EssentialUIKit.Views
     [XamlCompilation(XamlCompilationOptions.Compile)]
     public partial class LeaveApprovalForm : ContentPage
     {
+        public SQLiteConnection conn;
+        string EmpId, BaseLink,GroupId, EmpType, CompId,PlantId;
         public LeaveApprovalForm()
         {
             InitializeComponent();
+          
+            conn = DependencyService.Get<Isqlite>().GetConnection();
+            var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+            EmpId = valuex.SingleOrDefault();
+
+            var valuey = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
+            BaseLink = valuey.SingleOrDefault();
+
+            var value = (from y in conn.Table<AuthModel>() select y.GroupId).ToList();
+            GroupId = value.SingleOrDefault();
+            var seconds = TimeSpan.FromSeconds(0.5);
+            Device.StartTimer(seconds, () =>
+            {
+                CheckConnection();
+                return false;
+            });
+            EmpTypeFunction();
+        }
+        private void CheckConnection()
+        {
+            if (!CrossConnectivity.Current.IsConnected)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
+                });
+            }
+            else
+                return;
+        }
+
+        public async void EmpTypeFunction()
+        {
+            try
+            {
+                string urly = BaseLink + "/api/EmployeeData/GetEmpType?EmpId=" + EmpId;
+                var datay = await urly.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
+                if (datay.Count() > 0)
+                {
+                    foreach (MyClass emp in datay)
+                    {
+                        EmpType = emp.EmpType;
+                    }
+
+                }
+                if (EmpType != "Guest")
+                {
+
+                    string urlx = BaseLink + "/api/LeaveSystem/GetEmp?EmpId=" + EmpId;
+                    var datax = await urlx.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<LeaveData>>();
+                    if (datax != null)
+                    {
+                        foreach (LeaveData emp in datax)
+                        {
+                            PlantId = emp.PlantID;
+                            CompId = emp.CompanyId;                           
+                        }
+                        LeaveDataFunction();
+                    }                   
+                }
+                else
+                {
+                    Device.BeginInvokeOnMainThread(() =>
+                    {
+                        DisplayAlert("Alert", "Hi there, Guest User you can not Approve Leave !! ", "OK");
+                    });
+
+                }
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
+
+        public async void LeaveDataFunction()
+        {
+            try
+            {
+                string urly = BaseLink + "/api/LeaveSystem/GetLeaveApprovalList?CGId="+GroupId+ "&plantId="+PlantId+ "&isControlAdmin=false&isSysAdmin=false&EmpId=" + EmpId+ "&CompId="+CompId;
+                var datay = await urly.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<LeaveVM>>();
+                if (datay.Count() > 0)
+                {
+                    foreach (LeaveVM emp in datay)
+                    {
+                        
+                    }
+
+                }               
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
         }
     }
 }
