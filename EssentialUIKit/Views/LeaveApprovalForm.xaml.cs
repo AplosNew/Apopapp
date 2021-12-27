@@ -19,6 +19,7 @@ namespace EssentialUIKit.Views
     {
         public SQLiteConnection conn;
         string EmpId, BaseLink,GroupId, EmpType, CompId,PlantId;
+        List<LeaveVM> DataToSave = new List<LeaveVM>();
 
         private ObservableCollection<DataGridLeaveApproval> leaveapprovalInfo;
 
@@ -150,6 +151,17 @@ namespace EssentialUIKit.Views
             }
         }
 
+        void LoadData()
+        {
+            //var ad = new LeaveVM();
+            //ad.EmployeeID = UserId;
+            //ad.InOutParam = "In";
+            //ad.EmpSystemId = empsystemId;
+            //ad.AddedFromIP = Ip.ToString();
+            //ad.WorkDate = Date;
+            //DataToSave.Add(ad);
+        }
+
         private void ApproveBtn_Clicked(object sender, EventArgs e)
         {
 
@@ -161,7 +173,17 @@ namespace EssentialUIKit.Views
         }
         private void dataGrid_SelectionChanged(object sender, Syncfusion.SfDataGrid.XForms.GridSelectionChangedEventArgs e)
         {
+            //var selectedItem = Convert.to e.AddedItems[0]; //dataGrid.CurrentItem; 
+            //var x = selectedItem.ToString();
+            //var y = x[0].employeeid;
 
+            //var ad = new LeaveVM();
+            //ad.EmployeeID = UserId;
+            //ad.InOutParam = "In";
+            //ad.EmpSystemId = empsystemId;
+            //ad.AddedFromIP = Ip.ToString();
+            //ad.WorkDate = Date;
+           // DataToSave.Add(ad);
         }
 
 
