@@ -28,7 +28,7 @@
             <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
 
                 <syncfusion:SfDataGrid SelectionChanged="dataGrid_SelectionChanged" Margin="0,24,0,0" ColumnSizer="Star" x:Name="dataGrid" IsVisible="false" 
-                                 AutoGenerateColumns="False" SelectionUnit="Row" ScrollingMode="Pixel" SelectionMode="Single">
+                                 AutoGenerateColumns="False" SelectionUnit="Row" ScrollingMode="Pixel" SelectionMode="SingleDeselect">
 
                     <syncfusion:SfDataGrid.GridStyle>
                         <syncfusion:DataGridStyle AlternatingRowColor="White"/>
