@@ -136,9 +136,10 @@ namespace EssentialUIKit.Views
                     }
                       if (x == 1)
                     {
+                        string HiEmoji = new Emoji(0x1F917).ToString();
                         Device.BeginInvokeOnMainThread(async () =>
                         {
-                            await DisplayAlert("Alert", "Authentication is Successful", "Ok");
+                            await DisplayAlert("Hello " + HiEmoji, "Authentication is Successful ...", "Ok");
                         });
 
                     }

@@ -6,6 +6,7 @@ using SQLite;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Data;
 using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -144,7 +145,7 @@ namespace EssentialUIKit.Views
                         string LDays = emp.LeaveDays;
                         string EmployeePlant = emp.PlantId;
                         string EmpCompany = emp.CompanyId;
-                        leaveapprovalInfo.Add(new DataGridLeaveApproval(EmpCode, EmpName, DOJ, Desgn, leaveName, FromDate, ToDate, LDays, Entity, EmpxId, LvtrnsId,EmployeePlant,EmpCompany,CalanderId, LTSystemId));
+                        leaveapprovalInfo.Add(new DataGridLeaveApproval(EmpCode, EmpName, DOJ, Desgn, leaveName, FromDate, ToDate, LDays, Entity, EmpxId, LvtrnsId,EmployeePlant,EmpCompany,CalanderId, LTSystemId,false));
 
                     }
                     dataGrid.IsVisible = true;
@@ -163,40 +164,78 @@ namespace EssentialUIKit.Views
             }
         }
 
+        void LoadData()
+        {
+            try
+            {
+                var records = dataGrid.View.Records;
+                foreach (var record in records)
+                {
+                    var x = (DataGridLeaveApproval)record.Data;
+                    if (x.IsCheck == true)
+                    {
+                        var ad = new LeaveVM();
+                        ad.EmployeeID = x.EmployeeId;
+                        ad.LvTransSystemID = x.LvTransactionId;
+                        ad.FromDate = x.FromDate;
+                        ad.ToDate = x.ToDate;
+                        ad.UserId = EmpId;
+                        ad.GroupID = GroupId;
+                        ad.PlantId = x.EmpPlant;
+                        ad.CompanyId = x.EmpCompany;
+                        ad.CalanderYearID = x.CalanderYearID;
+                        ad.LTSystemID = x.LTSystemId;
+                        DataToSave.Add(ad);
+                    }
+                }
+            }
+            catch(Exception)
+            {
+               
+            }
+        }
+
         private void dataGrid_SelectionChanged(object sender, Syncfusion.SfDataGrid.XForms.GridSelectionChangedEventArgs e)
         {
             try
             {
 
-                var selectedItem = dataGrid.CurrentItem;
-                var x = (DataGridLeaveApproval)selectedItem;
-                DataToSave.Clear();
+                //var records = dataGrid.View.Records;
+                //foreach (var record in records)
+                //{
+                //    DataRow dr = record.Data as DataRow;
+                //    dr.BeginEdit();
+                //    dr["IsCheck"] = false;
+                //    dr.EndEdit();
+                //}
 
-                var ad = new LeaveVM();
-                ad.EmployeeID = x.EmployeeId;
-                ad.LvTransSystemID = x.LvTransactionId;
-                ad.FromDate = x.FromDate;
-                ad.ToDate = x.ToDate;
-                ad.UserId = EmpId;
-                ad.GroupID = GroupId;
-                ad.PlantId = x.EmpPlant;
-                ad.CompanyId = x.EmpCompany;
-                ad.CalanderYearID = x.CalanderYearID;
-                ad.LTSystemID = x.LTSystemId;
-                DataToSave.Add(ad);
-
+                    
+                var addedItem =dataGrid.SelectedItems;
+                foreach (var record in addedItem)
+                {
+                   // addedItem.
+                    //dataGrid.SelectedItems.
+                  //  this.dataGrid.BeginEdit(;
+                    DataRow dr = record as DataRow;
+                    dr.BeginEdit();
+                    dr["IsCheck"] = true;
+                    dr.EndEdit();
+                }
+                
             }
-            catch (Exception ex)
+            catch(Exception ex)
             {
                 throw ex;
             }
+            
         }
+
 
         #endregion
 
-        #region Saving Functions 
+         #region Saving Functions 
 
-        private async void ApproveBtn_Clicked(object sender, EventArgs e)
+         private async void ApproveBtn_Clicked(object sender, EventArgs e)
         {
             var current = Connectivity.NetworkAccess;
 
@@ -204,6 +243,7 @@ namespace EssentialUIKit.Views
             {
                 try
                 {
+                    LoadData();
                     if (DataToSave.Count > 0)
                     {
                         string urlx = BaseLink + API + "LeaveApprove";
@@ -252,7 +292,7 @@ namespace EssentialUIKit.Views
             }
         }
 
-        private async void RejectBtn_Clicked(object sender, EventArgs e)
+         private async void RejectBtn_Clicked(object sender, EventArgs e)
         {
             var current = Connectivity.NetworkAccess;
 
@@ -260,6 +300,7 @@ namespace EssentialUIKit.Views
             {
                 try
                 {
+                    LoadData();
                     if (DataToSave.Count > 0)
                     {
                         string HiEmoji = new Emoji(0x1F917).ToString();
@@ -313,7 +354,7 @@ namespace EssentialUIKit.Views
             }
         }
 
-        #endregion
+         #endregion
     }
      
 }
