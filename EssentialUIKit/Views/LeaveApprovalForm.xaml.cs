@@ -21,7 +21,7 @@ namespace EssentialUIKit.Views
     public partial class LeaveApprovalForm : ContentPage
     {
         public SQLiteConnection conn;
-        string EmpId, BaseLink,GroupId, EmpType, CompId,PlantId,API= "/api/LeaveSystem/";
+        string EmpId, BaseLink, GroupId, EmpType, CompId, PlantId, API = "/api/LeaveSystem/",Reason="";
         List<LeaveVM> DataToSave = new List<LeaveVM>();
 
         private ObservableCollection<DataGridLeaveApproval> leaveapprovalInfo;
@@ -35,7 +35,7 @@ namespace EssentialUIKit.Views
         public LeaveApprovalForm()
         {
             InitializeComponent();
-          
+
             conn = DependencyService.Get<Isqlite>().GetConnection();
             var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
             EmpId = valuex.SingleOrDefault();
@@ -55,7 +55,7 @@ namespace EssentialUIKit.Views
                 return false;
             });
             EmpTypeFunction();
-        }      
+        }
 
         private void CheckConnection()
         {
@@ -70,6 +70,8 @@ namespace EssentialUIKit.Views
                 return;
         }
 
+        #region DataSet Functions
+       
         public async void EmpTypeFunction()
         {
             try
@@ -94,10 +96,10 @@ namespace EssentialUIKit.Views
                         foreach (LeaveData emp in datax)
                         {
                             PlantId = emp.PlantID;
-                            CompId = emp.CompanyId;                           
+                            CompId = emp.CompanyId;
                         }
                         LeaveDataFunction();
-                    }                   
+                    }
                 }
                 else
                 {
@@ -121,14 +123,14 @@ namespace EssentialUIKit.Views
         {
             try
             {
-                string urly = BaseLink +API+ "GetLeaveApprovalList?CGId="+GroupId+ "&plantId="+PlantId+ "&isControlAdmin=false&isSysAdmin=false&EmpId=" + EmpId+ "&CompId="+CompId;
+                string urly = BaseLink + API + "GetLeaveApprovalList?plantId=" + PlantId + "&isControlAdmin=false&isSysAdmin=false&EmpId=" + EmpId + "&CompId=" + CompId;
                 var datay = await urly.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<LeaveVM>>();
                 if (datay.Count() > 0)
                 {
                     foreach (LeaveVM emp in datay)
                     {
                         string EmpCode = emp.EmployeeCode;
-                        string EmpId = emp.EmployeeID;
+                        string EmpxId = emp.EmployeeID;
                         string LvtrnsId = emp.LvTransSystemID;
                         string EmpName = emp.EmployeeName;
                         string DOJ = emp.DOJ;
@@ -138,14 +140,17 @@ namespace EssentialUIKit.Views
                         string FromDate = emp.FromDate;
                         string ToDate = emp.ToDate;
                         string LDays = emp.LeaveDays;
-                        leaveapprovalInfo.Add(new DataGridLeaveApproval(EmpCode, EmpName,DOJ,Desgn, leaveName,FromDate,ToDate,LDays,Entity,EmpId,LvtrnsId));
+                        string EmployeePlant = emp.PlantId;
+                        string EmpCompany = emp.CompanyId;
+                        leaveapprovalInfo.Add(new DataGridLeaveApproval(EmpCode, EmpName, DOJ, Desgn, leaveName, FromDate, ToDate, LDays, Entity, EmpxId, LvtrnsId,EmployeePlant,EmpCompany));
+
                     }
                     dataGrid.IsVisible = true;
                     ApproveBtn.IsVisible = true;
                     RejectBtn.IsVisible = true;
                     dataGrid.ItemsSource = LeaveApprovalCollection;
 
-                }               
+                }
             }
             catch (Exception ex)
             {
@@ -155,6 +160,37 @@ namespace EssentialUIKit.Views
                 });
             }
         }
+
+        private void dataGrid_SelectionChanged(object sender, Syncfusion.SfDataGrid.XForms.GridSelectionChangedEventArgs e)
+        {
+            try
+            {
+
+                var selectedItem = dataGrid.CurrentItem;
+                var x = (DataGridLeaveApproval)selectedItem;
+                DataToSave.Clear();
+
+                var ad = new LeaveVM();
+                ad.EmployeeID = x.EmployeeId;
+                ad.LvTransSystemID = x.LvTransactionId;
+                ad.FromDate = x.FromDate;
+                ad.ToDate = x.ToDate;
+                ad.UserId = EmpId;
+                ad.GroupID = GroupId;
+                ad.PlantId = x.EmpPlant;
+                ad.CompanyId = x.EmpCompany;
+                DataToSave.Add(ad);
+
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        #endregion
+
+        #region Saving Functions 
 
         private async void ApproveBtn_Clicked(object sender, EventArgs e)
         {
@@ -178,7 +214,7 @@ namespace EssentialUIKit.Views
                         {
                             Device.BeginInvokeOnMainThread(() =>
                             {
-                                DisplayAlert("Alert", "Saved Successfully !!", "OK");
+                                DisplayAlert("Alert", "Leave Approved Successfully !!", "OK");
 
                             });
                             DataToSave.Clear();
@@ -200,7 +236,7 @@ namespace EssentialUIKit.Views
                             DisplayAlert("Alert", "Plz Choose Leave you want to Approve ...", "OK");
                         });
                     }
-                    
+
                 }
                 catch (Exception ex)
                 {
@@ -212,33 +248,62 @@ namespace EssentialUIKit.Views
             }
         }
 
-        private void RejectBtn_Clicked(object sender, EventArgs e)
+        private async void RejectBtn_Clicked(object sender, EventArgs e)
         {
+            var current = Connectivity.NetworkAccess;
 
-        }
-        private void dataGrid_SelectionChanged(object sender, Syncfusion.SfDataGrid.XForms.GridSelectionChangedEventArgs e)
-        {
-            try 
+            if (current == NetworkAccess.Internet)
             {
+                try
+                {
+                    if (DataToSave.Count > 0 && Reason != "")
+                    {
+                        string urlx = BaseLink + API + "LeaveReject";
+                        var clientx = new HttpClient();
+                        clientx.BaseAddress = new Uri(urlx);
+                        clientx.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
+                        StringContent contentx = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
+                        HttpResponseMessage response = await clientx.PostAsync(urlx, contentx);
+                        var resultx = await response.Content.ReadAsStringAsync();
+                        var MasterId = JsonConvert.DeserializeObject(resultx);
+                        if (MasterId.ToString() == "true")
+                        {
+                            Device.BeginInvokeOnMainThread(() =>
+                            {
+                                DisplayAlert("Alert", "Leave Rejected Successfully !!", "OK");
 
-                var selectedItem = dataGrid.CurrentItem;
-                var x = (DataGridLeaveApproval)selectedItem;
-                DataToSave.Clear();
-                
-                var ad = new LeaveVM();
-                ad.EmployeeID = x.EmployeeId;
-                ad.LvTransSystemID = x.LvTransactionId;
-                ad.FromDate = x.FromDate;
-                ad.ToDate = x.ToDate;
-                DataToSave.Add(ad);
-            
+                            });
+                            DataToSave.Clear();
+                            await Navigation.PushAsync(new LeaveApprovalForm());
+                        }
+                        else
+                        {
+                            Device.BeginInvokeOnMainThread(() =>
+                            {
+                                DisplayAlert("Alert", MasterId.ToString(), "OK");
+                            });
+                        }
+                    }
+                    else
+                    {
+                        Device.BeginInvokeOnMainThread(() =>
+                        {
+                            DisplayAlert("Alert", "Plz Choose required fields ...", "OK");
+                        });
+                    }
+                }             
+                catch (Exception ex)
+                {
+                    Device.BeginInvokeOnMainThread(() =>
+                    {
+                        DisplayAlert("Alert", ex.Message, "OK");
+                    });
+                }
+
             }
-            catch(Exception ex)
-            {
-                throw ex;
-            }           
         }
 
-
+        #endregion
     }
+     
 }

@@ -50,8 +50,14 @@ namespace EssentialUIKit.Models
      }
     public class LeaveVM
     {
-        public bool isNoBenefit { get; set; }
+        #region New Fields
+        public string UserId { get; set; }
+        public string PlantId { get; set; }
+        public string GroupID { get; set; }
+        public string CompanyId { get; set; }
 
+        #endregion
+        public bool isNoBenefit { get; set; }
         public bool CheckBoxSelect { get; set; }
         public string EmployeeID { get; set; }
         public string LvTrnMsID { get; set; }
