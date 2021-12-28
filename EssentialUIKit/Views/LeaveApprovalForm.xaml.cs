@@ -135,6 +135,8 @@ namespace EssentialUIKit.Views
                         string EmpName = emp.EmployeeName;
                         string DOJ = emp.DOJ;
                         string Desgn = emp.GivenDesignation;
+                        string LTSystemId = emp.LTSystemID;
+                        string CalanderId = emp.CalanderYearID;
                         string Entity = emp.Entity;
                         string leaveName = emp.LeaveName;
                         string FromDate = emp.FromDate;
@@ -142,7 +144,7 @@ namespace EssentialUIKit.Views
                         string LDays = emp.LeaveDays;
                         string EmployeePlant = emp.PlantId;
                         string EmpCompany = emp.CompanyId;
-                        leaveapprovalInfo.Add(new DataGridLeaveApproval(EmpCode, EmpName, DOJ, Desgn, leaveName, FromDate, ToDate, LDays, Entity, EmpxId, LvtrnsId,EmployeePlant,EmpCompany));
+                        leaveapprovalInfo.Add(new DataGridLeaveApproval(EmpCode, EmpName, DOJ, Desgn, leaveName, FromDate, ToDate, LDays, Entity, EmpxId, LvtrnsId,EmployeePlant,EmpCompany,CalanderId, LTSystemId));
 
                     }
                     dataGrid.IsVisible = true;
@@ -179,6 +181,8 @@ namespace EssentialUIKit.Views
                 ad.GroupID = GroupId;
                 ad.PlantId = x.EmpPlant;
                 ad.CompanyId = x.EmpCompany;
+                ad.CalanderYearID = x.CalanderYearID;
+                ad.LTSystemID = x.LTSystemId;
                 DataToSave.Add(ad);
 
             }
@@ -256,39 +260,45 @@ namespace EssentialUIKit.Views
             {
                 try
                 {
-                    if (DataToSave.Count > 0 && Reason != "")
+                    if (DataToSave.Count > 0)
                     {
-                        string urlx = BaseLink + API + "LeaveReject";
-                        var clientx = new HttpClient();
-                        clientx.BaseAddress = new Uri(urlx);
-                        clientx.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
-                        StringContent contentx = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
-                        HttpResponseMessage response = await clientx.PostAsync(urlx, contentx);
-                        var resultx = await response.Content.ReadAsStringAsync();
-                        var MasterId = JsonConvert.DeserializeObject(resultx);
-                        if (MasterId.ToString() == "true")
-                        {
-                            Device.BeginInvokeOnMainThread(() =>
-                            {
-                                DisplayAlert("Alert", "Leave Rejected Successfully !!", "OK");
+                        string HiEmoji = new Emoji(0x1F917).ToString();
+                        Reason = await DisplayPromptAsync("Hi  " + HiEmoji, "Could you plz update the reason for Cancellation ?");
 
-                            });
-                            DataToSave.Clear();
-                            await Navigation.PushAsync(new LeaveApprovalForm());
-                        }
-                        else
+                        if (string.IsNullOrEmpty(Reason) == false)
                         {
-                            Device.BeginInvokeOnMainThread(() =>
+                            string urlx = BaseLink + "/api/Reject/Reason/" + Reason;
+                            var clientx = new HttpClient();
+                            clientx.BaseAddress = new Uri(urlx);
+                            clientx.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
+                            StringContent contentx = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
+                            HttpResponseMessage response = await clientx.PostAsync(urlx, contentx);
+                            var resultx = await response.Content.ReadAsStringAsync();
+                            var MasterId = JsonConvert.DeserializeObject(resultx);
+                            if (MasterId.ToString() == "true")
                             {
-                                DisplayAlert("Alert", MasterId.ToString(), "OK");
-                            });
+                                Device.BeginInvokeOnMainThread(() =>
+                                {
+                                    DisplayAlert("Alert", "Leave Rejected Successfully !!", "OK");
+
+                                });
+                                DataToSave.Clear();
+                                await Navigation.PushAsync(new LeaveApprovalForm());
+                            }
+                            else
+                            {
+                                Device.BeginInvokeOnMainThread(() =>
+                                {
+                                    DisplayAlert("Alert", MasterId.ToString(), "OK");
+                                });
+                            }
                         }
-                    }
+                    }                                                                                                                                                                                                                                                                                                  
                     else
                     {
                         Device.BeginInvokeOnMainThread(() =>
                         {
-                            DisplayAlert("Alert", "Plz Choose required fields ...", "OK");
+                            DisplayAlert("Alert", "Plz Choose Leave you want to Reject ...", "OK");
                         });
                     }
                 }             
