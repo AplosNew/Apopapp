@@ -147,7 +147,7 @@ namespace EssentialUIKit.Views
                         string LDays = emp.LeaveDays;
                         string EmployeePlant = emp.PlantId;
                         string EmpCompany = emp.CompanyId;
-                        leaveapprovalInfo.Add(new DataGridLeaveApproval(EmpCode, EmpName, DOJ, Desgn, leaveName, FromDate, ToDate, LDays, Entity, EmpxId, LvtrnsId,EmployeePlant,EmpCompany,CalanderId, LTSystemId,false));
+                        leaveapprovalInfo.Add(new DataGridLeaveApproval(EmpCode, EmpName, DOJ, Desgn, leaveName, FromDate, ToDate, LDays, Entity, EmpxId, LvtrnsId,EmployeePlant,EmpCompany,CalanderId, LTSystemId));
 
                     }
                     dataGrid.IsVisible = true;

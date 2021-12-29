@@ -238,16 +238,10 @@ namespace EssentialUIKit.Models
         private string plant;
         private string company;
         private string calndid;
-        private string Ltsystemid;
-        private bool ischeck;
+        private string Ltsystemid;       
         #endregion
 
         #region Objects
-        public bool IsCheck
-        {
-            get { return ischeck; }
-            set { this.ischeck = value; }
-        }
         public string EmployeeCode
         {
             get { return empcode; }
@@ -336,7 +330,7 @@ namespace EssentialUIKit.Models
         #endregion
 
         #region Constructor
-        public DataGridLeaveApproval(string empcode, string name, string dojchild,string desgn,string leave,string fmDate,string tdate,string ldays,string entity,string empid,string LvtrnsId,string plant,string company,string calndid,string Ltsystemid,bool ischeck)
+        public DataGridLeaveApproval(string empcode, string name, string dojchild,string desgn,string leave,string fmDate,string tdate,string ldays,string entity,string empid,string LvtrnsId,string plant,string company,string calndid,string Ltsystemid)
         {
             this.EmployeeCode = empcode;
             this.Name = name;
@@ -353,7 +347,7 @@ namespace EssentialUIKit.Models
             this.EmpCompany = company;
             this.LTSystemId = Ltsystemid;
             this.CalanderYearID = calndid;
-            this.IsCheck = ischeck;
+           
         }
         #endregion
     }
