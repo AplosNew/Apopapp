@@ -4,8 +4,10 @@ using Newtonsoft.Json;
 using Plugin.Connectivity;
 using SQLite;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.Data;
 using System.Linq;
 using System.Net.Http;
@@ -168,72 +170,61 @@ namespace EssentialUIKit.Views
         {
             try
             {
-                var records = dataGrid.View.Records;
-                foreach (var record in records)
-                {
-                    var x = (DataGridLeaveApproval)record.Data;
-                    if (x.IsCheck == true)
-                    {
-                        var ad = new LeaveVM();
-                        ad.EmployeeID = x.EmployeeId;
-                        ad.LvTransSystemID = x.LvTransactionId;
-                        ad.FromDate = x.FromDate;
-                        ad.ToDate = x.ToDate;
-                        ad.UserId = EmpId;
-                        ad.GroupID = GroupId;
-                        ad.PlantId = x.EmpPlant;
-                        ad.CompanyId = x.EmpCompany;
-                        ad.CalanderYearID = x.CalanderYearID;
-                        ad.LTSystemID = x.LTSystemId;
-                        DataToSave.Add(ad);
-                    }
-                }
-            }
-            catch(Exception)
-            {
-               
-            }
-        }
-
-        private void dataGrid_SelectionChanged(object sender, Syncfusion.SfDataGrid.XForms.GridSelectionChangedEventArgs e)
-        {
-            try
-            {
-
-                //var records = dataGrid.View.Records;
-                //foreach (var record in records)
-                //{
-                //    DataRow dr = record.Data as DataRow;
-                //    dr.BeginEdit();
-                //    dr["IsCheck"] = false;
-                //    dr.EndEdit();
-                //}
-
-                    
-                var addedItem =dataGrid.SelectedItems;
-                foreach (var record in addedItem)
-                {
-                   // addedItem.
-                    //dataGrid.SelectedItems.
-                  //  this.dataGrid.BeginEdit(;
-                    DataRow dr = record as DataRow;
-                    dr.BeginEdit();
-                    dr["IsCheck"] = true;
-                    dr.EndEdit();
-                }
+                StringCollection StrDistinctLeaveIds = new StringCollection();
                 
+                IList row = dataGrid.SelectedItems;
+                if (row.Count > 0)
+                {
+                    #region Finding of Selected DataGrid Items
+
+                    foreach (var i in row)
+                    {
+                        var x = (DataGridLeaveApproval)i;
+                        string LvTemp = x.LvTransactionId;
+                        if (StrDistinctLeaveIds.Contains(LvTemp))
+                        {
+                            continue;
+                        }
+
+                        StrDistinctLeaveIds.Add(LvTemp);
+
+                    }
+                    #endregion
+
+                    #region Saving in DataSet
+                    var records = dataGrid.View.Records;
+                    foreach (var record in records)
+                    {
+                        var x = (DataGridLeaveApproval)record.Data;
+                        if (StrDistinctLeaveIds.Contains(x.LvTransactionId))
+                        {
+                            var ad = new LeaveVM();
+                            ad.EmployeeID = x.EmployeeId;
+                            ad.LvTransSystemID = x.LvTransactionId;
+                            ad.FromDate = x.FromDate;
+                            ad.ToDate = x.ToDate;
+                            ad.UserId = EmpId;
+                            ad.GroupID = GroupId;
+                            ad.PlantId = x.EmpPlant;
+                            ad.CompanyId = x.EmpCompany;
+                            ad.CalanderYearID = x.CalanderYearID;
+                            ad.LTSystemID = x.LTSystemId;
+                            DataToSave.Add(ad);
+                        }
+                    }
+                    #endregion
+                }
             }
             catch(Exception ex)
             {
                 throw ex;
             }
-            
         }
 
-
+      
         #endregion
 
-         #region Saving Functions 
+        #region Saving Functions 
 
          private async void ApproveBtn_Clicked(object sender, EventArgs e)
         {
@@ -354,7 +345,7 @@ namespace EssentialUIKit.Views
             }
         }
 
-         #endregion
+        #endregion
     }
      
 }
