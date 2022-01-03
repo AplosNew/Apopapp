@@ -128,14 +128,14 @@ namespace EssentialUIKit.Views
             EntityId = selected.Id;
             ItemEntry.Text = "";
             QuantityEntry.Text = "";
-            CallItem(EntityId);
+            CallItem();
         }
 
-        async void CallItem(string Entity)
+        async void CallItem()
         {
             try
             {
-                string Url = BaseLink + path + "GetItemName?Entity=" + Entity+ "&BudgetId="+EmpBudgetId;
+                string Url = BaseLink + path + "GetItemName?BudgetId="+EmpBudgetId;
                 var data = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
                 ItemEntry.DataSource = data;
                 ItemEntry.DisplayMemberPath = "ItemName";
