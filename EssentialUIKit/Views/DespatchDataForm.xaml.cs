@@ -173,12 +173,12 @@ namespace EssentialUIKit.Views
             sub.IsVisible = true;
             dataGrid.IsVisible = true;
             string PCode = data.Split('#')[0].ToString();
-            string Po = data.Split('#')[1].ToString();
+            string Pox = data.Split('#')[1].ToString();
             string LNo = data.Split('#')[2].ToString();
             string Refnumber = data.Split('#')[3].ToString();
             string Netweight= data.Split('#')[5].ToString();
 
-            if(PO == Po && LotNo == LNo && ProdCode == PCode)
+            if(PO.Contains(Pox) && LotNo.Contains(LNo) && ProdCode.Contains(PCode))
             {
                 if (count == 1 || Convert.ToDecimal(AvailQty) <=0)
                 {
@@ -192,12 +192,12 @@ namespace EssentialUIKit.Views
                 {
                     Qtyexceeded = 0;
                         
-                    scanInfo.Add(new ScanInfo(PCode, Po, LNo, Refnumber));
+                    scanInfo.Add(new ScanInfo(PCode, Pox, LNo, Refnumber));
                     TotalQty += Convert.ToDecimal(Netweight);
 
                         var scan = new ItemScanChildData();
                         scan.ProductCode = PCode;
-                        scan.POId = Po;
+                        scan.POId = Pox;
                         scan.LotNo = LNo;
                         scan.RefNo = Refnumber;
                         scan.NetWeight = Netweight;
