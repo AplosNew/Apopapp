@@ -57,6 +57,11 @@ namespace EssentialUIKit.ViewModels
                 {
                     EmployeeName = "Pay Slip",
                     Image = "payslip",
+                }, 
+                new HomePageModel
+                {
+                    EmployeeName = "Expected Visitor Entry",
+                    Image = "payslip",
                 }
             };
 

@@ -116,6 +116,9 @@
     <Compile Update="AppLayout\Views\Styles.xaml.cs">
         <DependentUpon>%(Filename)</DependentUpon>
     </Compile>
+    <Compile Update="Views\ExpectedVisiterForm.xaml.cs">
+      <DependentUpon>ExpectedVisiterForm.xaml</DependentUpon>
+    </Compile>
     <Compile Update="Views\LeaveSelectionModeForm.xaml.cs">
       <DependentUpon>LeaveSelectionModeForm.xaml</DependentUpon>
     </Compile>
