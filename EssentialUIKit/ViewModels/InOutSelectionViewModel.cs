@@ -71,4 +71,36 @@ namespace EssentialUIKit.ViewModels
 
     }
 
+    public class ExpectedVisitorSelectionViewModel
+    {
+        public ExpectedVisitorSelectionViewModel()
+        {
+            var randomNum = new Random(0123456789);
+            this.TransactionDetails = new ObservableCollection<Transactions>()
+            {
+                new Transactions
+                {
+                     CustomerName = "Visitor Entry",
+                },
+                new Transactions
+                {
+                     CustomerName = "Visitor's List",
+                }
+            };
+
+            this.ItemSelectedCommand = new Command(this.ItemSelected);
+        }
+
+        public ObservableCollection<Transactions> TransactionDetails { get; set; }
+
+        public Command ItemSelectedCommand { get; set; }
+
+
+        private void ItemSelected(object selectedItem)
+        {
+            // Do something
+        }
+
+    }
+
 }

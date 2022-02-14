@@ -63,8 +63,8 @@ namespace EssentialUIKit.Views
                         await Navigation.PushAsync(new PaySlipForm());
                         break;
                     
-                    case "Expected Visitor Entry":
-                        await Navigation.PushAsync(new ExpectedVisiterForm());
+                    case "Visitor Details":
+                        await Navigation.PushAsync(new ExpectedVisitorSelection());
                         break;
                 }
             }

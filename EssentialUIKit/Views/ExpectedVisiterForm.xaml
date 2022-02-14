@@ -8,7 +8,7 @@
     xmlns:buttons="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"
     xmlns:combobox="clr-namespace:Syncfusion.XForms.ComboBox;assembly=Syncfusion.SfComboBox.XForms"
     xmlns:controls="clr-namespace:EssentialUIKit.Controls" 
-    Title="Expected Visitor Entry"
+    Title="Visitor Entry Form"
     xmlns:converter="clr-namespace:EssentialUIKit.Converters"
     xmlns:model="clr-namespace:EssentialUIKit.Models"
     xmlns:sys="clr-namespace:System;assembly=mscorlib"

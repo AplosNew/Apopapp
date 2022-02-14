@@ -119,6 +119,9 @@
     <Compile Update="Views\ExpectedVisiterForm.xaml.cs">
       <DependentUpon>ExpectedVisiterForm.xaml</DependentUpon>
     </Compile>
+    <Compile Update="Views\ExpectedVisitorSelection.xaml.cs">
+      <DependentUpon>ExpectedVisitorSelection.xaml</DependentUpon>
+    </Compile>
     <Compile Update="Views\LeaveSelectionModeForm.xaml.cs">
       <DependentUpon>LeaveSelectionModeForm.xaml</DependentUpon>
     </Compile>
