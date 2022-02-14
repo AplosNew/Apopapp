@@ -161,13 +161,13 @@
                         Text="Visitor Name *"
                         TextColor="{DynamicResource Gray-800}" />
 
-                <border:SfBorder BorderColor="{Binding Source={x:Reference PurpEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                <border:SfBorder BorderColor="{Binding Source={x:Reference VisitorNameEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
                                  Style="{StaticResource BusinessFormBorderStyle}">
                     <controls:BorderlessEntry
-                            x:Name="NameEntry"
+                            x:Name="VisitorNameEntry"
                             Placeholder="Enter Visitor's Name" Keyboard="Text"
                             Style="{StaticResource EntryTextBoxStyle}"
-                            Text="{Binding Purpose}"/>
+                            Text="{Binding VisitorName}"/>
 
                 </border:SfBorder>
 
@@ -189,6 +189,7 @@
                             Text="{Binding Purpose}"/>
 
                 </border:SfBorder>
+           
                 <!--
                 
                 <Label

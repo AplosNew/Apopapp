@@ -16,16 +16,17 @@ namespace EssentialUIKit.Models
         #endregion
 
         #region Other Fields
+        public string param { get; set; }
         public string Id { get; set; }
         public string CardNo { get; set; }
         public string Purpose { get; set; }
         public string Remarks { get; set; }
-        public DateTime ExpectedDate { get; set; }
-        public DateTime ExpectedTime { get; set; }
-        public DateTime InDate { get; set; }
-        public DateTime InTime { get; set; }
-        public DateTime OutDate { get; set; }
-        public DateTime OutTime { get; set; }
+        public string ExpectedDate { get; set; }
+        public string ExpectedTime { get; set; }
+        public string InDate { get; set; }
+        public string InTime { get; set; }
+        public string OutDate { get; set; }
+        public string OutTime { get; set; }
         public string VisitorType { get; set; }
         public string VisitorCategory { get; set; }
         public string VisitorName { get; set; }
