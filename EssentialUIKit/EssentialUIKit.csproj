@@ -119,6 +119,9 @@
     <Compile Update="Views\ExpectedVisiterForm.xaml.cs">
       <DependentUpon>ExpectedVisiterForm.xaml</DependentUpon>
     </Compile>
+    <Compile Update="Views\ExpectedVisitor_List.xaml.cs">
+      <DependentUpon>ExpectedVisitor_List.xaml</DependentUpon>
+    </Compile>
     <Compile Update="Views\ExpectedVisitorSelection.xaml.cs">
       <DependentUpon>ExpectedVisitorSelection.xaml</DependentUpon>
     </Compile>
@@ -240,6 +243,9 @@
       <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
     </EmbeddedResource>
     <EmbeddedResource Update="Views\EmpWiseProduction.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Views\ExpectedVisitor_List.xaml">
       <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
     </EmbeddedResource>
     <EmbeddedResource Update="Views\FarmingSauda.xaml">

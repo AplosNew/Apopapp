@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 using System.Text;
 
 namespace EssentialUIKit.Models
@@ -39,4 +41,147 @@ namespace EssentialUIKit.Models
         #endregion
     }
 
+    public class ExpectedVisitorModel
+    {
+        private string vname = null;
+        public string VisitorName
+        {
+            get { return vname; }
+            set
+            {
+                if (vname != value)
+                {
+                    vname = value;
+                    OnPropertyChangedx();
+                }
+            }
+        }
+
+        private string cardtype = null;
+        public string CardTypeIcon
+        {
+            get
+            {
+                return cardtype;
+            }
+            set
+            {
+                if (cardtype != value)
+                {
+                    cardtype = value;
+                    OnPropertyChanged3();
+                }
+            }
+        }
+
+        private string backstart = null;
+      
+        public string BackgroundGradientStart
+        {
+            get { return backstart; }
+            set
+            {
+                if (backstart != value)
+                {
+                    backstart = value;
+                    OnPropertyChanged4();
+
+                }
+            }
+        }
+
+        private string backend = null;
+
+        public string BackgroundGradientEnd
+        {
+            get
+            {
+                return backend;
+            }
+            set
+            {
+                if (backend != value)
+                {
+                    backend = value;
+                    OnPropertyChanged5();
+                }
+            }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        private string exptime = null;
+        public string ExpectedTime
+        {
+            get { return exptime; }
+            set
+            {
+                if (exptime != value)
+                {
+                    exptime = value;
+                    OnPropertyChangedy();
+                }
+            }
+        }
+            
+        private string catg = null;
+        public string VisitorCategory
+        {
+            get { return catg; }
+            set
+            {
+                if (catg != value)
+                {
+                    catg = value;
+                    OnPropertyChanged6();
+                }
+            }
+        }
+
+        private string type = null;
+        public string VisitorType
+        {
+            get { return type; }
+            set
+            {
+                if (type != value)
+                {
+                    type = value;
+                    OnPropertyChanged8();
+                }
+            }
+        }
+
+        protected void OnPropertyChanged4([CallerMemberName] string backstart = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(backstart));
+        }
+        protected void OnPropertyChanged5([CallerMemberName] string backend = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(backend));
+        }
+        protected void OnPropertyChangedx([CallerMemberName] string vname = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(vname));
+        }
+        protected void OnPropertyChangedy([CallerMemberName] string exptime = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(exptime));
+        }
+
+        protected void OnPropertyChanged6([CallerMemberName] string catg = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(catg));
+        }
+     
+        protected void OnPropertyChanged8([CallerMemberName] string type = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(type));
+        }
+
+        protected void OnPropertyChanged3([CallerMemberName] string cardtype = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(cardtype));
+        }
+    }
 }

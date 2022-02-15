@@ -51,7 +51,7 @@ namespace EssentialUIKit.Views
                 }
                 else
                 {
-                    await Navigation.PushAsync(new OutVerification());
+                    await Navigation.PushAsync(new ExpectedVisitor_List());
                 }
             }
             catch(Exception)

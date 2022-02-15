@@ -43,7 +43,7 @@ namespace EssentialUIKit.Views
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = value.SingleOrDefault();
             
-            var valuex = (from y in conn.Table<UserInfo>() select y.UserId).ToList();
+            var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
             Userid = valuex.SingleOrDefault();
 
             var valuey = (from y in conn.Table<AuthModel>() select y.GroupId).ToList();

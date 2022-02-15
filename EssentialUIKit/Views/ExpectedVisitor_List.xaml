@@ -1,0 +1,114 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:cards="clr-namespace:Syncfusion.XForms.Cards;assembly=Syncfusion.Cards.XForms"
+             xmlns:ListView="clr-namespace:Syncfusion.ListView.XForms;assembly=Syncfusion.SfListView.XForms"
+             xmlns:ViewModel="clr-namespace:EssentialUIKit.ViewModels"
+             xmlns:gradient="clr-namespace:Syncfusion.XForms.Graphics;assembly=Syncfusion.Core.XForms"
+             x:Class="EssentialUIKit.Views.ExpectedVisitor_List" 
+             BackgroundColor="{DynamicResource Gray-100} "
+             NavigationPage.HasNavigationBar="true" Title="Today's Visit">
+
+    <ContentPage.BindingContext>
+        <ViewModel:ExpectedVisitorViewmodel/>
+    </ContentPage.BindingContext>
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles4.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+        <Grid RowSpacing="0" ColumnSpacing="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!--  ListView displaying saved cards  -->
+            <ListView:SfListView x:Name="myCards" AutoFitMode="Height" IsScrollBarVisible="False" ItemSpacing="16,24,16,0" 
+                                 SelectionGesture="Tap" SelectionBackgroundColor="Transparent" 
+                                 SelectionMode="Single" AllowSwiping="True"
+                                 ItemsSource="{Binding VisitorDetails}">
+                <ListView:SfListView.ItemTemplate>
+                    <DataTemplate>
+                        <cards:SfCardView CornerRadius="6" HasShadow="True" HeightRequest="120" WidthRequest="310" 
+                                              HorizontalOptions="CenterAndExpand">
+                            <cards:SfCardView.Content>
+                                <Grid>
+                                    <gradient:SfGradientView>
+                                        <gradient:SfGradientView.BackgroundBrush>
+                                            <gradient:SfLinearGradientBrush>
+                                                <gradient:SfLinearGradientBrush.GradientStops>
+                                                    <gradient:SfGradientStop Color="{Binding BackgroundGradientStart}" 
+                                                       Offset="0.0"/>
+                                                    <gradient:SfGradientStop Color="{Binding BackgroundGradientEnd}" 
+                                                       Offset="1.0"/>
+                                                </gradient:SfLinearGradientBrush.GradientStops>
+                                            </gradient:SfLinearGradientBrush>
+                                        </gradient:SfGradientView.BackgroundBrush>
+                                    </gradient:SfGradientView>
+
+                                    <Grid RowSpacing="10" Margin="16,20" >
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+
+                                        </Grid.RowDefinitions>
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+
+                                        </Grid.ColumnDefinitions>
+
+
+                                        <Grid Grid.Row="0" Grid.ColumnSpan="4">
+
+                                            <StackLayout Grid.Column="0" Spacing="0" Grid.ColumnSpan="3" >
+                                                <Label Text="{Binding VisitorName}"  Style="{StaticResource CardLabel}" />
+                                            </StackLayout>
+                                        </Grid>
+
+                                        <Grid Grid.Row="1" Grid.ColumnSpan="4">
+
+                                            <StackLayout Grid.Column="0" Spacing="0" Grid.ColumnSpan="3">
+                                                <Label Text="{Binding  VisitorType}"  Style="{StaticResource CardLabel}" />
+                                            </StackLayout>
+                                        </Grid>
+
+                                        <Grid Grid.Row="2" Grid.ColumnSpan="5">
+
+                                            <StackLayout Grid.Column="0" Spacing="0" Grid.ColumnSpan="4" >
+                                                <Label Text="{Binding VisitorCategory}"  Style="{StaticResource CardLabel}" />
+                                            </StackLayout >
+
+
+                                        </Grid>
+
+                                        <Grid Grid.Row="3" Grid.ColumnSpan="5">
+
+                                            <StackLayout Grid.Column="0" Spacing="0" Grid.ColumnSpan="5">
+                                                <Label Text="{Binding ExpectedTime}" Style="{StaticResource CardLabel}" />
+                                            </StackLayout>
+
+                                        </Grid>
+
+
+                                    </Grid>
+                                </Grid>
+                            </cards:SfCardView.Content>
+                        </cards:SfCardView>
+                    </DataTemplate>
+                </ListView:SfListView.ItemTemplate>
+            </ListView:SfListView>            
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>
