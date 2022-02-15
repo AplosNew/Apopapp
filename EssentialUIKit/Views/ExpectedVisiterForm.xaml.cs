@@ -14,6 +14,7 @@ using Newtonsoft.Json;
 using Xamarin.Essentials;
 using System.Net.Http.Headers;
 using System.Net;
+using Syncfusion.SfAutoComplete.XForms;
 
 namespace EssentialUIKit.Views
 {
@@ -21,7 +22,7 @@ namespace EssentialUIKit.Views
     public partial class ExpectedVisiterForm : ContentPage
     {
         public SQLiteConnection conn;
-        string BaseLink, Userid,Date,Type,Category, ToMeet = "208468";
+        string BaseLink, Userid,Date,Type,Category, GroupId, EmpCode, ToMeet;
         string Remarks,Purpose, VisitorName;
         List<VisitorModel> DataToSave = new List<VisitorModel>();
 
@@ -45,11 +46,15 @@ namespace EssentialUIKit.Views
             var valuex = (from y in conn.Table<UserInfo>() select y.UserId).ToList();
             Userid = valuex.SingleOrDefault();
 
+            var valuey = (from y in conn.Table<AuthModel>() select y.GroupId).ToList();
+            GroupId = valuey.SingleOrDefault();
+
             PurpEntry.TextChanged += Purp_Change;
             RemarksEntry.TextChanged += Remarks_Change;
             VisitorNameEntry.TextChanged += Visitor_Name_Change;
             VisitorTypePicker.SelectionChanged += Type_select;
             VisitorCategoryPicker.SelectionChanged += Category_select;
+            callEmpName();
         }
 
         #region Text Fields
@@ -100,7 +105,6 @@ namespace EssentialUIKit.Views
             var emp = new VisitorModel();
             emp.AddedFromIP = Ip.ToString();
             emp.AddedBy = Userid;
-            ToMeet = "208468";
             emp.ToMeet = ToMeet;
             emp.Purpose = Purpose;
             emp.Remarks = Remarks;
@@ -116,6 +120,75 @@ namespace EssentialUIKit.Views
             emp.ExpectedTime = Time;
             DataToSave.Add(emp);
         }
+
+        async void callEmpName()
+        {
+            try
+            {
+                string url = BaseLink + "/api/QMSInspection/LoadAllResPersonDetailsForSelection?CompanyGroupId=" + GroupId +"";
+                var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<TestClass>>();
+                EmployeePicker.DataSource = data;
+                EmployeePicker.DisplayMemberPath = "Text";
+                EmployeePicker.Margin = new Thickness(8, 3, 0, -3);
+                EmployeePicker.SelectionChanged += Emp_select;
+                EmployeePicker.HeightRequest = 40;
+                EmployeePicker.TextSize = 16;
+                EmployeePicker.ShowBorder = true;
+                EmployeePicker.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
+
+        private void Emp_select(object sender, EventArgs e)
+        {
+            var selected = (TestClass)EmployeePicker.SelectedItem;
+            var x = selected.Code;
+            var y = selected.Value;
+            EmpCode = x;
+            ToMeet = y;
+            calldata(EmpCode);
+        }
+        async void calldata(string Emp)
+        {
+            try
+            {
+                string urlx = BaseLink + "/api/EmpUtility/GetEmpInfo?Code=" + Emp;
+                var datax = await urlx.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
+                if (datax != null)
+                {
+                    string Desgn="", Dep="";
+                    foreach (MyClass emp in datax)
+                    {
+                        Desgn = emp.Designation;
+                        Dep = emp.Department;
+                       
+                    }
+                    if (Desgn != null && Dep != null)
+                    {
+                        DesgPicker.Text = Desgn;
+                        DepPicker.Text = Dep;
+                        desgborder.IsVisible = true;
+                        desglbl.IsVisible = true;
+                        depborder.IsVisible = true;
+                        deplbl.IsVisible = true;
+                    }                   
+                }
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
+
 
         private void CheckConnection()
         {
@@ -155,6 +228,12 @@ namespace EssentialUIKit.Views
                         if (MasterId != null)
                         {
                             DataToSave.Clear();
+
+                            string HiEmoji = new Emoji(0x1F917).ToString();
+                            Device.BeginInvokeOnMainThread(async () =>
+                            {
+                                await DisplayAlert("Hello " + HiEmoji, "Saved Successfully ...", "Ok");
+                            });                         
                             await Navigation.PushAsync(new ExpectedVisitorSelection());
                         }
                         else

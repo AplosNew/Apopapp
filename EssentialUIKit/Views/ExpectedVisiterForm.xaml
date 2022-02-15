@@ -7,6 +7,7 @@
     xmlns:border="clr-namespace:Syncfusion.XForms.Border;assembly=Syncfusion.Core.XForms"
     xmlns:buttons="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"
     xmlns:combobox="clr-namespace:Syncfusion.XForms.ComboBox;assembly=Syncfusion.SfComboBox.XForms"
+    xmlns:autocomplete="clr-namespace:Syncfusion.SfAutoComplete.XForms;assembly=Syncfusion.SfAutoComplete.XForms"
     xmlns:controls="clr-namespace:EssentialUIKit.Controls" 
     Title="Visitor Entry Form"
     xmlns:converter="clr-namespace:EssentialUIKit.Converters"
@@ -190,14 +191,14 @@
 
                 </border:SfBorder>
            
-                <!--
+                <!-- To Meet -->
                 
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
                         Margin="0,24,0,4"
                         HeightRequest="18"
                         FontSize="12"
-                        Text="Employee Code *"
+                        Text="To Meet *"
                         TextColor="{DynamicResource Gray-800}" />
 
                 <border:SfBorder
@@ -205,28 +206,48 @@
                         Style="{StaticResource BusinessFormBorderStyle}">
 
                     <autocomplete:SfAutoComplete x:Name="EmployeePicker" MaximumSuggestion="3"  
-                             Watermark = "Search Code"  Style="{StaticResource ComboBoxStyle }" VerticalOptions="CenterAndExpand" />
+                             Watermark = "Search Name"  Style="{StaticResource ComboBoxStyle }"
+                                                 VerticalOptions="CenterAndExpand" />
 
                 </border:SfBorder>
 
+
+                <!--Department-->
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
-                        Margin="0,24,0,4"
+                        Margin="0,24,0,4" x:Name="deplbl"
                         HeightRequest="18"
-                        FontSize="12"
-                        Text="EmpName"
+                        FontSize="12" IsVisible="false"
+                        Text="Department "
                         TextColor="{DynamicResource Gray-800}" />
 
-                <border:SfBorder BorderColor="{Binding Source={x:Reference NameEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                <border:SfBorder x:Name="depborder" IsVisible="false" BorderColor="{Binding Source={x:Reference DepPicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
                                  Style="{StaticResource BusinessFormBorderStyle}">
                     <controls:BorderlessEntry
-                            x:Name="NameEntry"
-                            Keyboard="Text" 
-                            Style="{StaticResource EntryTextBoxStyle}"
-                            Text="{Binding Name}" IsReadOnly="True"/>
+                            x:Name="DepPicker"
+                            Keyboard="Text" IsReadOnly="True"
+                            Style="{StaticResource EntryTextBoxStyle}"/>
 
                 </border:SfBorder>
-                -->
+
+                <!--Designation-->
+                <Label x:Name="desglbl"
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18" IsVisible="false"
+                        FontSize="12"
+                        Text="Designation "
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder IsVisible="false" x:Name="desgborder"
+                                 BorderColor="{Binding Source={x:Reference DesgPicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                    <controls:BorderlessEntry
+                            x:Name="DesgPicker"
+                            Keyboard="Text" IsReadOnly="True"
+                            Style="{StaticResource EntryTextBoxStyle}"/>
+
+                </border:SfBorder>
 
                 <!--Remarks -->
                 <Label

@@ -23,7 +23,7 @@ namespace EssentialUIKit.Views
     {
         public SQLiteConnection conn;
         string BaseLink, GpId, PlntId, Date, ShiftId, EmpId, CompId;
-        decimal m=0,apd=1;
+        decimal apd=1;
         string Status, InTime, OutTime, UserId, EmpName;
         string InDate, OutDate;              
         string ShiftName, Timings;
