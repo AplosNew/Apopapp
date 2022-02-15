@@ -11424,7 +11424,10 @@ namespace EssentialUIKit.Droid
 			public const int verify = 2131165624;
 			
 			// aapt resource value: 0x7F0701B9
-			public const int waste = 2131165625;
+			public const int visitor = 2131165625;
+			
+			// aapt resource value: 0x7F0701BA
+			public const int waste = 2131165626;
 			
 			static Drawable()
 			{

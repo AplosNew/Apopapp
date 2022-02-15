@@ -57,7 +57,11 @@ namespace EssentialUIKit.Views
                 case "Employee Services":
                     await Navigation.PushAsync(new ServicesDetailForm());
                     break;
-               
+
+                case "Visitor Verification":
+                    await Navigation.PushAsync(new GateInOutSelectionPage());
+                    break;
+
                 }
 
 
