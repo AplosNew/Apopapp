@@ -47,7 +47,7 @@ namespace EssentialUIKit.Views
 
                 if (b == "In Verification")
                 {
-                    //await Navigation.PushAsync(new InVerification());
+                    await Navigation.PushAsync(new GateVerification_InEntry_Form());
                 }
                 else
                 {

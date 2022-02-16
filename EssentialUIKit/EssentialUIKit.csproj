@@ -116,6 +116,9 @@
     <Compile Update="AppLayout\Views\Styles.xaml.cs">
         <DependentUpon>%(Filename)</DependentUpon>
     </Compile>
+    <Compile Update="Views\VisitorGateEntryInForm.xaml.cs">
+      <DependentUpon>VisitorGateEntryInForm.xaml</DependentUpon>
+    </Compile>
     <Compile Update="Views\ExpectedVisiterForm.xaml.cs">
       <DependentUpon>ExpectedVisiterForm.xaml</DependentUpon>
     </Compile>
@@ -258,6 +261,9 @@
       <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
     </EmbeddedResource>
     <EmbeddedResource Update="Views\FarmingSaudaDetail.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Views\GateVerification_InEntry_Form.xaml">
       <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
     </EmbeddedResource>
     <EmbeddedResource Update="Views\LeaveApprovalForm.xaml">

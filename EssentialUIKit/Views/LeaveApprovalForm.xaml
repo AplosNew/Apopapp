@@ -11,7 +11,7 @@
     NavigationPage.HasNavigationBar="True">
 
     <ContentPage.BindingContext>
-        <model:ItemScanData />
+        <model:LeaveVM />
     </ContentPage.BindingContext>
 
     <ContentPage.Resources>

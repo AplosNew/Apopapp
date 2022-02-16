@@ -1,0 +1,78 @@
+﻿<ContentPage
+    x:Class="EssentialUIKit.Views.GateVerification_InEntry_Form"
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converter="clr-namespace:EssentialUIKit.Converters"
+    xmlns:buttons="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"   
+    xmlns:model="clr-namespace:EssentialUIKit.Models"
+    xmlns:syncfusion="clr-namespace:Syncfusion.SfDataGrid.XForms;assembly=Syncfusion.SfDataGrid.XForms" 
+    BackgroundColor="{DynamicResource Gray-100}"
+    NavigationPage.HasNavigationBar="True">
+
+    <ContentPage.BindingContext>
+        <model:VisitorModel />
+    </ContentPage.BindingContext>
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converter:BooleanToColorConverter x:Key="ColorConverter" />
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
+
+                <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Star" x:Name="dataGrid" IsVisible="false" 
+                                 AutoGenerateColumns="False" SelectionUnit="Row" ScrollingMode="Pixel" SelectionMode="Multiple">
+
+                    <syncfusion:SfDataGrid.GridStyle>
+                        <syncfusion:DataGridStyle AlternatingRowColor="White"/>
+                    </syncfusion:SfDataGrid.GridStyle>
+
+                    <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
+                        <syncfusion:GridTextColumn ColumnSizer="Auto" HeaderText="Visitor Name"  MappingName="Name" />
+                        <syncfusion:GridTextColumn ColumnSizer="Auto" HeaderText="Category"   MappingName="VisitorCategory" />
+                        <syncfusion:GridTextColumn ColumnSizer="Auto" HeaderText="Visitor Type"   MappingName="VisitorType" />
+                        <syncfusion:GridTextColumn ColumnSizer="Auto" HeaderText="ToMeet"   MappingName="ToMeet" />
+                        <syncfusion:GridTextColumn ColumnSizer="Auto" HeaderText="Purpose"   MappingName="Purpose" />
+                        <syncfusion:GridTextColumn ColumnSizer="Auto" HeaderText="Id" IsHidden="True"  MappingName="Id" />
+                       
+                    </syncfusion:SfDataGrid.Columns>
+
+                </syncfusion:SfDataGrid>
+
+                <Grid>
+                    <!-- Submit Button -->
+                    <buttons:SfButton Grid.Row="0"
+                        HorizontalOptions="Start" x:Name="ApproveBtn"
+                        Margin="0,24,0,0" IsVisible="false" Clicked="ApproveBtn_Clicked"
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="Approve"                        
+                        WidthRequest="150"/>
+
+                    <buttons:SfButton Grid.Row="0"
+                        HorizontalOptions="End" x:Name="RejectBtn"
+                        Margin="0,24,0,0" IsVisible="false"
+                        Clicked="RejectBtn_Clicked"
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="Reject"                          
+                        WidthRequest="150"/>
+                </Grid>
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+
+    <NavigationPage.TitleView>
+
+        <Label
+                            FontFamily="{StaticResource Montserrat-Bold}"
+                            FontSize="16"
+                            Style="{StaticResource HeaderLabelStyle}"
+                            Text="In Entry Transaction" HorizontalOptions="Start"/>
+
+    </NavigationPage.TitleView>
+</ContentPage>

@@ -184,4 +184,66 @@ namespace EssentialUIKit.Models
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(cardtype));
         }
     }
+
+    public class DataGridVisitorVerification
+    {
+        #region Variables
+        private string category;
+        private string tomeet;
+        private string name;
+        private string type;
+        private string purp;
+        private string id;
+        #endregion
+
+        #region Objects
+        public string VisitorCategory
+        {
+            get { return category; }
+            set { this.category = value; }
+        }
+
+        public string Name
+        {
+            get { return name; }
+            set { this.name = value; }
+        }
+
+        public string VisitorType
+        {
+            get { return type; }
+            set { this.type = value; }
+        }
+
+        public string ToMeet
+        {
+            get { return tomeet; }
+            set { this.tomeet = value; }
+        }
+        public string Purpose
+        {
+            get { return purp; }
+            set { this.purp = value; }
+        }
+        public string Id
+        {
+            get { return id; }
+            set { this.id = value; }
+        }
+        
+       
+        #endregion
+
+        #region Constructor
+        public DataGridVisitorVerification(string category, string name, string tomeet, string type, string purp, string id)
+        {
+            this.VisitorCategory = category;
+            this.Name = name;
+            this.ToMeet = tomeet;
+            this.VisitorType = type;
+            this.Id = id;
+            this.Purpose = purp;            
+        }
+        #endregion
+    }
 }
