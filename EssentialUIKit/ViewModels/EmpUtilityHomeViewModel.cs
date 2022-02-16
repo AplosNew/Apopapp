@@ -51,7 +51,7 @@ namespace EssentialUIKit.ViewModels
                  new HomePageModel
                 {
                     EmployeeName = "Visitor Verification",
-                    Image= "billemp",
+                    Image= "visitor",
                 }
             };
 

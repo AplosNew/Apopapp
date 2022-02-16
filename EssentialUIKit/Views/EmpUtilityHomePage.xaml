@@ -109,7 +109,8 @@
                                     CornerRadius="18"
                                     HorizontalOptions="Center"
                                     VerticalOptions="Center">
-                                    <Image BackgroundColor="{DynamicResource Gray-200}" 
+                                    <Image 
+                                        BackgroundColor="White" 
                                            Source="{Binding Image}" Style="{StaticResource AboutUsImageStyle}">
 
                                     </Image>
