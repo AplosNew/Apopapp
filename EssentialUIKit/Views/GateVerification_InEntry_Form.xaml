@@ -3,7 +3,9 @@
     xmlns="http://xamarin.com/schemas/2014/forms"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:converter="clr-namespace:EssentialUIKit.Converters"
+    xmlns:border="clr-namespace:Syncfusion.XForms.Border;assembly=Syncfusion.Core.XForms"    
     xmlns:buttons="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"   
+    xmlns:controls="clr-namespace:EssentialUIKit.Controls" 
     xmlns:model="clr-namespace:EssentialUIKit.Models"
     xmlns:syncfusion="clr-namespace:Syncfusion.SfDataGrid.XForms;assembly=Syncfusion.SfDataGrid.XForms" 
     BackgroundColor="{DynamicResource Gray-100}"
@@ -26,15 +28,30 @@
         <ScrollView>
             <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
 
+                <Grid>
+
+                    <border:SfBorder x:Name="searchborder" IsVisible="false" Grid.Row="0" BorderColor="{Binding Source={x:Reference SearchEntry}, 
+                        Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                        <controls:BorderlessEntry
+                            x:Name="SearchEntry" 
+                            Placeholder="Search Here" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding VisitorName}"/>
+
+                    </border:SfBorder>
+                    
+                </Grid>
+
                 <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Star" x:Name="dataGrid" IsVisible="false" 
-                                 AutoGenerateColumns="False" SelectionUnit="Row" ScrollingMode="Pixel" SelectionMode="Multiple">
+                                 AutoGenerateColumns="False" SelectionUnit="Row" ScrollingMode="Pixel" SelectionMode="SingleDeselect">
 
                     <syncfusion:SfDataGrid.GridStyle>
                         <syncfusion:DataGridStyle AlternatingRowColor="White"/>
                     </syncfusion:SfDataGrid.GridStyle>
 
                     <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
-                        <syncfusion:GridTextColumn ColumnSizer="Auto" HeaderText="Visitor Name"  MappingName="Name" />
+                        <syncfusion:GridTextColumn ColumnSizer="Auto" HeaderText="Visitor Name"  MappingName="VisitorName" />
                         <syncfusion:GridTextColumn ColumnSizer="Auto" HeaderText="Category"   MappingName="VisitorCategory" />
                         <syncfusion:GridTextColumn ColumnSizer="Auto" HeaderText="Visitor Type"   MappingName="VisitorType" />
                         <syncfusion:GridTextColumn ColumnSizer="Auto" HeaderText="ToMeet"   MappingName="ToMeet" />
@@ -48,11 +65,11 @@
                 <Grid>
                     <!-- Submit Button -->
                     <buttons:SfButton Grid.Row="0"
-                        HorizontalOptions="Start" x:Name="SubmitBtn"
+                        x:Name="SubmitBtn"
                         Margin="0,24,0,0" IsVisible="false" Clicked="SubmitBtn_Clicked"
                         Style="{StaticResource BlackButtonStyle}"
                         Text="Submit"                        
-                        WidthRequest="150"/>                   
+                        WidthRequest="120"/>                   
                 </Grid>
             </StackLayout>
         </ScrollView>

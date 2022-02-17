@@ -3,8 +3,10 @@ using Flurl.Http;
 using Plugin.Connectivity;
 using SQLite;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -19,8 +21,7 @@ namespace EssentialUIKit.Views
     {
         public SQLiteConnection conn;
         string BaseLink, Category,ToMeet,Type,API = "/api/VisitorService/";
-        string Purpose, VisitorName,_Id,Desg,Department;
-
+        string Purpose, VisitorName,_Id,Desg,Department, SearchedValue="";
 
         private ObservableCollection<DataGridVisitorVerification> visitorInfo;
 
@@ -44,10 +45,16 @@ namespace EssentialUIKit.Views
             {
                 CheckConnection();
                 return false;
-            });
+            });   
+            SearchEntry.TextChanged += Search_Change;
             VisitorDataFunction();
         }
-
+        void Search_Change(object sender, TextChangedEventArgs e)
+        {
+            var newText = e.NewTextValue;
+            SearchedValue = newText;
+            DataSourceChange(SearchedValue);
+        }
         private void CheckConnection()
         {
             if (!CrossConnectivity.Current.IsConnected)
@@ -84,7 +91,9 @@ namespace EssentialUIKit.Views
                     }
                     dataGrid.IsVisible = true;
                     dataGrid.ItemsSource = VisitorInformation;
-
+                    SubmitBtn.IsVisible = true;
+                    SearchEntry.IsVisible = true;
+                    searchborder.IsVisible = true;
                 }
             }
             catch (Exception ex)
@@ -96,9 +105,53 @@ namespace EssentialUIKit.Views
             }
         }
 
-        private async void SubmitBtn_Clicked(object sender, EventArgs e)
+        async void LoadData()
         {
-            await Navigation.PushAsync(new VisitorGateEntryForm(Category,Type,ToMeet,Purpose,VisitorName,_Id,Desg,Department));
+            try
+            {             
+                IList row = dataGrid.SelectedItems;
+                if (row.Count ==1)
+                {
+                    #region Finding of Selected DataGrid Items
+
+                    foreach (var i in row)
+                    {
+                        var x = (DataGridVisitorVerification)i;
+                        _Id = x.Id;
+                        Type = x.VisitorType;
+                        Category = x.VisitorCategory;
+                        VisitorName = x.VisitorName;
+                        Purpose = x.Purpose;
+                        ToMeet = x.ToMeet;
+
+                    }
+                    #endregion
+                    await Navigation.PushAsync(new VisitorGateEntryForm(Category, Type, ToMeet, Purpose, VisitorName, _Id, Desg, Department));
+
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        void DataSourceChange(string SearchedValue)
+        {
+            if (SearchedValue != "")
+            {
+                var y = VisitorInformation.Where(x => x.VisitorName.StartsWith(SearchedValue) || x.ToMeet.StartsWith(SearchedValue));
+                this.dataGrid.ItemsSource = y;
+            }
+            else
+            {
+                this.dataGrid.ItemsSource = VisitorInformation;
+            }
+        }
+        
+        private void SubmitBtn_Clicked(object sender, EventArgs e)
+        {          
+            LoadData();
         }
     }
 }

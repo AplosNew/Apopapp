@@ -205,7 +205,7 @@ namespace EssentialUIKit.Models
             set { this.category = value; }
         }
 
-        public string Name
+        public string VisitorName
         {
             get { return name; }
             set { this.name = value; }
@@ -240,7 +240,7 @@ namespace EssentialUIKit.Models
         public DataGridVisitorVerification(string category, string name, string tomeet, string type, string purp, string id)
         {
             this.VisitorCategory = category;
-            this.Name = name;
+            this.VisitorName = name;
             this.ToMeet = tomeet;
             this.VisitorType = type;
             this.Id = id;
