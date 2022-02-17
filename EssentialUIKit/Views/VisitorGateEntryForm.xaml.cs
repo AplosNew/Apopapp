@@ -22,8 +22,8 @@ namespace EssentialUIKit.Views
     public partial class VisitorGateEntryForm : ContentPage
     {
         public SQLiteConnection conn;
-        string BaseLink, Userid,Date,Type,Category, GroupId, EmpCode, ToMeet;
-        string Remarks,Purpose, VisitorName;
+        string BaseLink, Userid,Remarks,Purpose,_Id,CardNo="";
+        string NoOfPerson="0", MobileNo="0";
         List<VisitorModel> DataToSave = new List<VisitorModel>();
 
         public VisitorGateEntryForm(string cat,string ty,string tmeet,string purp,string name,string _id,string desg,string dep)
@@ -37,19 +37,27 @@ namespace EssentialUIKit.Views
                 return false;
             });
 
-
+            Purpose = purp;_Id = _id;
+          
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = value.SingleOrDefault();
             
             var valuex = (from y in conn.Table<EmpUserInfo>() select y.UserId).ToList();
             Userid = valuex.SingleOrDefault();
 
-            var valuey = (from y in conn.Table<AuthModel>() select y.GroupId).ToList();
-            GroupId = valuey.SingleOrDefault();
-
+            DepPicker.Text = dep;
+            DesgPicker.Text = desg;
+            EmpPicker.Text = tmeet;
+            VisitorCatEntry.Text = cat;
+            PurpEntry.Text = Purpose;
+            VisitorNameEntry.Text = name;
+            VisitortypeEntry.Text = ty;
+            
             PurpEntry.TextChanged += Purp_Change;
             RemarksEntry.TextChanged += Remarks_Change;
-           
+            CardNoEntry.TextChanged += CardNo_Change;
+            PersonNoEntry.TextChanged += PersonNo_Change;
+            MobileNoEntry.TextChanged += MobileNo_Change;
         }
 
         #region Text Fields
@@ -58,10 +66,21 @@ namespace EssentialUIKit.Views
             var newText = e.NewTextValue;
             Purpose = newText;
         }
-        void Visitor_Name_Change(object sender, TextChangedEventArgs e)
+        void MobileNo_Change(object sender, TextChangedEventArgs e)
         {
             var newText = e.NewTextValue;
-            VisitorName = newText;
+            MobileNo = newText;
+        }
+
+        void PersonNo_Change(object sender, TextChangedEventArgs e)
+        {
+            var newText = e.NewTextValue;
+            NoOfPerson = newText;
+        }
+        void CardNo_Change(object sender, TextChangedEventArgs e)
+        {
+            var newText = e.NewTextValue;
+            CardNo = newText;
         }
 
         void Remarks_Change(object sender, TextChangedEventArgs e)
@@ -71,14 +90,7 @@ namespace EssentialUIKit.Views
         }
 
         #endregion
-      
-        private void EstimatedDateEntry_DateSelected(object sender, DateChangedEventArgs e)
-        {
-            Date = e.OldDate.ToString("yyyy-MM-dd");
-            Date = e.NewDate.ToString("yyyy-MM-dd");
-        }
-
-     
+                 
         void LoadData()
         {
             var Ip = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
@@ -89,19 +101,15 @@ namespace EssentialUIKit.Views
             var emp = new VisitorModel();
             emp.AddedFromIP = Ip.ToString();
             emp.AddedBy = Userid;
-            emp.ToMeet = ToMeet;
+            emp.Id = _Id;
             emp.Purpose = Purpose;
             emp.Remarks = Remarks;
-            emp.VisitorCategory = Category;
-            emp.VisitorType = Type;
-            emp.VisitorName = VisitorName;
-            emp.CardNo = DBNull.Value.ToString();
-            emp.NoOfPerson = 1;
-            emp.MobileNo = DBNull.Value.ToString();
-           // emp.param = "Future";
+            emp.CardNo = CardNo;
+            emp.NoOfPerson = NoOfPerson;
+            emp.MobileNo = MobileNo;
+            emp.param = "In";
             DataToSave.Add(emp);
         }
-
 
         private void CheckConnection()
         {
@@ -124,11 +132,10 @@ namespace EssentialUIKit.Views
             {
                 try
                 {
-                    if (Purpose != null && Type != null && Category!=null 
-                        && VisitorName!=null && ToMeet!=null)
+                    if (CardNo != "" && MobileNo != "0" && NoOfPerson!="0" && Purpose!=null)
                     {
                         LoadData();
-                        string url = BaseLink + "/api/VisitorService/SaveEmpVisit";
+                        string url = BaseLink + "/api/VisitorService/SaveInOutTime";
 
                         var client = new HttpClient();
                         client.BaseAddress = new Uri(url);
@@ -138,7 +145,7 @@ namespace EssentialUIKit.Views
                         var result = await response.Content.ReadAsStringAsync();
                         var MasterId = JsonConvert.DeserializeObject(result);
 
-                        if (MasterId != null)
+                        if (MasterId.ToString() == "true")
                         {
                             DataToSave.Clear();
 
@@ -147,7 +154,7 @@ namespace EssentialUIKit.Views
                             {
                                 await DisplayAlert("Hello " + HiEmoji, "Saved Successfully ...", "Ok");
                             });                         
-                            await Navigation.PushAsync(new ExpectedVisitorSelection());
+                            await Navigation.PushAsync(new GateInOutSelectionPage());
                         }
                         else
                         {

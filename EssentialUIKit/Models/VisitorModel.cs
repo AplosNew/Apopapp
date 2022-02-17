@@ -34,7 +34,7 @@ namespace EssentialUIKit.Models
         public string VisitorName { get; set; }
         public string MobileNo { get; set; }
         public string ToMeet { get; set; }
-        public decimal NoOfPerson { get; set; }
+        public string NoOfPerson { get; set; }
         public string InDone { get; set; }
         public string OutDone { get; set; }
         public string Designation { get; set; }
@@ -196,6 +196,8 @@ namespace EssentialUIKit.Models
         private string type;
         private string purp;
         private string id;
+        private string desg;
+        private string dep;
         #endregion
 
         #region Objects
@@ -203,6 +205,16 @@ namespace EssentialUIKit.Models
         {
             get { return category; }
             set { this.category = value; }
+        }
+        public string Department
+        {
+            get { return dep; }
+            set { this.dep = value; }
+        }
+        public string Designation
+        {
+            get { return desg; }
+            set { this.desg = value; }
         }
 
         public string VisitorName
@@ -237,14 +249,16 @@ namespace EssentialUIKit.Models
         #endregion
 
         #region Constructor
-        public DataGridVisitorVerification(string category, string name, string tomeet, string type, string purp, string id)
+        public DataGridVisitorVerification(string category, string name, string tomeet, string type, string purp, string id,string desg,string dep)
         {
             this.VisitorCategory = category;
             this.VisitorName = name;
             this.ToMeet = tomeet;
             this.VisitorType = type;
             this.Id = id;
-            this.Purpose = purp;            
+            this.Purpose = purp;
+            this.Designation = desg;
+            this.Department = dep;
         }
         #endregion
     }

@@ -86,7 +86,7 @@ namespace EssentialUIKit.Views
                         _Id = emp.Id;
                         Desg= emp.Designation;
                         Department = emp.Department;
-                        visitorInfo.Add(new DataGridVisitorVerification(Category, VisitorName, ToMeet, Type, Purpose, _Id));
+                        visitorInfo.Add(new DataGridVisitorVerification(Category, VisitorName, ToMeet, Type, Purpose, _Id,Desg,Department));
 
                     }
                     dataGrid.IsVisible = true;
@@ -123,7 +123,8 @@ namespace EssentialUIKit.Views
                         VisitorName = x.VisitorName;
                         Purpose = x.Purpose;
                         ToMeet = x.ToMeet;
-
+                        Desg = x.Designation;
+                        Department = x.Department;
                     }
                     #endregion
                     await Navigation.PushAsync(new VisitorGateEntryForm(Category, Type, ToMeet, Purpose, VisitorName, _Id, Desg, Department));

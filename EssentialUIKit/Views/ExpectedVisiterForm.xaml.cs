@@ -112,7 +112,7 @@ namespace EssentialUIKit.Views
             emp.VisitorType = Type;
             emp.VisitorName = VisitorName;
             emp.CardNo = DBNull.Value.ToString();
-            emp.NoOfPerson = 1;
+            emp.NoOfPerson = "1";
             emp.MobileNo = DBNull.Value.ToString();
             emp.param = "Future";
             emp.ExpectedDate = Date;
