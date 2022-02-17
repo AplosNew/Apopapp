@@ -37,6 +37,8 @@ namespace EssentialUIKit.Models
         public decimal NoOfPerson { get; set; }
         public string InDone { get; set; }
         public string OutDone { get; set; }
+        public string Designation { get; set; }
+        public string Department { get; set; }
 
         #endregion
     }

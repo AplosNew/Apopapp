@@ -18,8 +18,10 @@ namespace EssentialUIKit.Views
     public partial class GateVerification_InEntry_Form : ContentPage
     {
         public SQLiteConnection conn;
-        string BaseLink, UserId, API = "/api/VisitorService/";
-       
+        string BaseLink, Category,ToMeet,Type,API = "/api/VisitorService/";
+        string Purpose, VisitorName,_Id,Desg,Department;
+
+
         private ObservableCollection<DataGridVisitorVerification> visitorInfo;
 
         public ObservableCollection<DataGridVisitorVerification> VisitorInformation
@@ -31,10 +33,7 @@ namespace EssentialUIKit.Views
         {
             InitializeComponent();
             conn = DependencyService.Get<Isqlite>().GetConnection();
-            
-            var valuex = (from y in conn.Table<EmpUserInfo>() select y.UserId).ToList();
-            UserId = valuex.SingleOrDefault();
-
+                    
             var valuey = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = valuey.SingleOrDefault();
 
@@ -46,7 +45,9 @@ namespace EssentialUIKit.Views
                 CheckConnection();
                 return false;
             });
+            VisitorDataFunction();
         }
+
         private void CheckConnection()
         {
             if (!CrossConnectivity.Current.IsConnected)
@@ -70,13 +71,15 @@ namespace EssentialUIKit.Views
                 {
                     foreach (VisitorModel emp in datay)
                     {
-                        string Category = emp.VisitorCategory;
-                        string Type = emp.VisitorType;
-                        string ToMeet = emp.ToMeet;
-                        string Purpose = emp.Purpose;
-                        string VisitorName = emp.VisitorName;
-                        string Id = emp.Id;
-                        visitorInfo.Add(new DataGridVisitorVerification(Category, VisitorName, ToMeet, Type, Purpose, Id));
+                        Category = emp.VisitorCategory;
+                        Type = emp.VisitorType;
+                        ToMeet = emp.ToMeet;
+                        Purpose = emp.Purpose;
+                        VisitorName = emp.VisitorName;
+                        _Id = emp.Id;
+                        Desg= emp.Designation;
+                        Department = emp.Department;
+                        visitorInfo.Add(new DataGridVisitorVerification(Category, VisitorName, ToMeet, Type, Purpose, _Id));
 
                     }
                     dataGrid.IsVisible = true;
@@ -93,5 +96,9 @@ namespace EssentialUIKit.Views
             }
         }
 
+        private async void SubmitBtn_Clicked(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new VisitorGateEntryForm(Category,Type,ToMeet,Purpose,VisitorName,_Id,Desg,Department));
+        }
     }
 }

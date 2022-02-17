@@ -48,19 +48,11 @@
                 <Grid>
                     <!-- Submit Button -->
                     <buttons:SfButton Grid.Row="0"
-                        HorizontalOptions="Start" x:Name="ApproveBtn"
-                        Margin="0,24,0,0" IsVisible="false" Clicked="ApproveBtn_Clicked"
+                        HorizontalOptions="Start" x:Name="SubmitBtn"
+                        Margin="0,24,0,0" IsVisible="false" Clicked="SubmitBtn_Clicked"
                         Style="{StaticResource BlackButtonStyle}"
-                        Text="Approve"                        
-                        WidthRequest="150"/>
-
-                    <buttons:SfButton Grid.Row="0"
-                        HorizontalOptions="End" x:Name="RejectBtn"
-                        Margin="0,24,0,0" IsVisible="false"
-                        Clicked="RejectBtn_Clicked"
-                        Style="{StaticResource BlackButtonStyle}"
-                        Text="Reject"                          
-                        WidthRequest="150"/>
+                        Text="Submit"                        
+                        WidthRequest="150"/>                   
                 </Grid>
             </StackLayout>
         </ScrollView>

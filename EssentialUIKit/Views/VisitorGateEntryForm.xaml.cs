@@ -19,14 +19,14 @@ using Syncfusion.SfAutoComplete.XForms;
 namespace EssentialUIKit.Views
 {
     [XamlCompilation(XamlCompilationOptions.Compile)]
-    public partial class VisitorGateEntryInForm : ContentPage
+    public partial class VisitorGateEntryForm : ContentPage
     {
         public SQLiteConnection conn;
         string BaseLink, Userid,Date,Type,Category, GroupId, EmpCode, ToMeet;
         string Remarks,Purpose, VisitorName;
         List<VisitorModel> DataToSave = new List<VisitorModel>();
 
-        public VisitorGateEntryInForm()
+        public VisitorGateEntryForm(string cat,string ty,string tmeet,string purp,string name,string _id,string desg,string dep)
         {
             InitializeComponent();
             conn = DependencyService.Get<Isqlite>().GetConnection();
@@ -37,13 +37,11 @@ namespace EssentialUIKit.Views
                 return false;
             });
 
-            Date = DateTime.Now.ToString("yyyy-MM-dd");
-            ExpectedTimeEntry.Time = DateTime.Now.TimeOfDay;
 
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = value.SingleOrDefault();
             
-            var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+            var valuex = (from y in conn.Table<EmpUserInfo>() select y.UserId).ToList();
             Userid = valuex.SingleOrDefault();
 
             var valuey = (from y in conn.Table<AuthModel>() select y.GroupId).ToList();
@@ -51,10 +49,7 @@ namespace EssentialUIKit.Views
 
             PurpEntry.TextChanged += Purp_Change;
             RemarksEntry.TextChanged += Remarks_Change;
-            VisitorNameEntry.TextChanged += Visitor_Name_Change;
-            VisitorTypePicker.SelectionChanged += Type_select;
-            VisitorCategoryPicker.SelectionChanged += Category_select;
-            callEmpName();
+           
         }
 
         #region Text Fields
@@ -83,18 +78,7 @@ namespace EssentialUIKit.Views
             Date = e.NewDate.ToString("yyyy-MM-dd");
         }
 
-        private void Type_select(object sender, Syncfusion.XForms.ComboBox.SelectionChangedEventArgs e)
-        {
-            var selected = VisitorTypePicker.SelectedItem;
-            Type = selected.ToString();
-        }
-
-        private void Category_select(object sender, Syncfusion.XForms.ComboBox.SelectionChangedEventArgs e)
-        {
-            var selected = VisitorCategoryPicker.SelectedItem;
-            Category = selected.ToString();
-        }
-
+     
         void LoadData()
         {
             var Ip = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
@@ -114,79 +98,8 @@ namespace EssentialUIKit.Views
             emp.CardNo = DBNull.Value.ToString();
             emp.NoOfPerson = 1;
             emp.MobileNo = DBNull.Value.ToString();
-            emp.param = "Future";
-            emp.ExpectedDate = Date;
-            string Time= Date + " " +ExpectedTimeEntry.Time.ToString(@"hh\:mm");
-            emp.ExpectedTime = Time;
+           // emp.param = "Future";
             DataToSave.Add(emp);
-        }
-
-        async void callEmpName()
-        {
-            try
-            {
-                string url = BaseLink + "/api/QMSInspection/LoadAllResPersonDetailsForSelection?CompanyGroupId=" + GroupId +"";
-                var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<TestClass>>();
-                EmployeePicker.DataSource = data;
-                EmployeePicker.DisplayMemberPath = "Text";
-                EmployeePicker.Margin = new Thickness(8, 3, 0, -3);
-                EmployeePicker.SelectionChanged += Emp_select;
-                EmployeePicker.HeightRequest = 40;
-                EmployeePicker.TextSize = 16;
-                EmployeePicker.ShowBorder = true;
-                EmployeePicker.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
-            }
-            catch (Exception ex)
-            {
-                Device.BeginInvokeOnMainThread(() =>
-                {
-                    DisplayAlert("Alert", ex.Message, "OK");
-                });
-            }
-        }
-
-        private void Emp_select(object sender, EventArgs e)
-        {
-            var selected = (TestClass)EmployeePicker.SelectedItem;
-            var x = selected.Code;
-            var y = selected.Value;
-            EmpCode = x;
-            ToMeet = y;
-            calldata(EmpCode);
-        }
-        async void calldata(string Emp)
-        {
-            try
-            {
-                string urlx = BaseLink + "/api/EmpUtility/GetEmpInfo?Code=" + Emp;
-                var datax = await urlx.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
-                if (datax != null)
-                {
-                    string Desgn="", Dep="";
-                    foreach (MyClass emp in datax)
-                    {
-                        Desgn = emp.Designation;
-                        Dep = emp.Department;
-                       
-                    }
-                    if (Desgn != null && Dep != null)
-                    {
-                        DesgPicker.Text = Desgn;
-                        DepPicker.Text = Dep;
-                        desgborder.IsVisible = true;
-                        desglbl.IsVisible = true;
-                        depborder.IsVisible = true;
-                        deplbl.IsVisible = true;
-                    }                   
-                }
-            }
-            catch (Exception ex)
-            {
-                Device.BeginInvokeOnMainThread(() =>
-                {
-                    DisplayAlert("Alert", ex.Message, "OK");
-                });
-            }
         }
 
 
