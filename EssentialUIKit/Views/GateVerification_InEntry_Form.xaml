@@ -30,7 +30,15 @@
 
                 <Grid>
 
-                    <border:SfBorder x:Name="searchborder" IsVisible="false" Grid.Row="0" BorderColor="{Binding Source={x:Reference SearchEntry}, 
+                    <buttons:SfButton Grid.Row="0"
+                        x:Name="NewEntryBtn"
+                        Margin="0,16,0,0" Clicked="NewEntryBtn_Clicked"
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="Add New" HorizontalOptions="End"                   
+                        WidthRequest="80"/>                    
+
+
+                    <border:SfBorder x:Name="searchborder" IsVisible="false" Grid.Row="1" BorderColor="{Binding Source={x:Reference SearchEntry}, 
                         Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
                                  Style="{StaticResource BusinessFormBorderStyle}">
                         <controls:BorderlessEntry

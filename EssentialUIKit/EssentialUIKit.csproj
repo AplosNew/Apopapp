@@ -116,6 +116,9 @@
     <Compile Update="AppLayout\Views\Styles.xaml.cs">
         <DependentUpon>%(Filename)</DependentUpon>
     </Compile>
+    <Compile Update="Views\GateNewEntryForm.xaml.cs">
+      <DependentUpon>GateNewEntryForm.xaml</DependentUpon>
+    </Compile>
     <Compile Update="Views\GateVerification_OutEntry_Form.xaml.cs">
       <DependentUpon>GateVerification_OutEntry_Form.xaml</DependentUpon>
     </Compile>

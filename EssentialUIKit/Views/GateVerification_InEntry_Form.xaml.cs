@@ -100,6 +100,10 @@ namespace EssentialUIKit.Views
                 });
             }
         }
+        private  async void NewEntryBtn_Clicked(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new GateNewEntryForm());
+        }
 
         async void LoadData()
         {
