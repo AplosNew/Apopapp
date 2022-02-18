@@ -135,6 +135,64 @@
 
                 </border:SfBorder>
 
+                <!-- CardNo -->
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="CardNo *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder BorderColor="{Binding Source={x:Reference CardNoEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                    <controls:BorderlessEntry
+                            x:Name="CardNoEntry"
+                            Placeholder="Enter CardNo" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding CardNo}"/>
+
+                </border:SfBorder>
+
+                <!--MobileNo -->
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="Mobile No *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder BorderColor="{Binding Source={x:Reference MobileNoEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                    <controls:BorderlessEntry
+                            x:Name="MobileNoEntry"
+                            Placeholder="Enter MobileNo" Keyboard="Numeric"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding MobileNo}"/>
+
+                </border:SfBorder>
+
+                <!--No of Person -->
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="No of Person *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder BorderColor="{Binding Source={x:Reference PersonNoEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                    <controls:BorderlessEntry
+                            x:Name="PersonNoEntry"
+                            Placeholder="Enter No of Person" Keyboard="Numeric"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding NoOfPerson}"/>
+
+                </border:SfBorder>
+
+
                 <!--Purpose -->
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
