@@ -5,10 +5,9 @@ using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
-using System.Threading.Tasks;
 using EssentialUIKit.Models;
-using EssentialUIKit.Models.History;
 using Flurl.Http;
+using EssentialUIKit.Views;
 using Newtonsoft.Json;
 using Plugin.Connectivity;
 using SQLite;
@@ -24,7 +23,7 @@ namespace EssentialUIKit.Views
     {
         public SQLiteConnection conn;
         string BaseLink, Userid, Type, Category, GroupId, EmpCode, ToMeet;
-        string Remarks, Purpose, VisitorName;
+        string Remarks, Purpose, VisitorName,CardNo="",NoOfPerson = "0", MobileNo = "0";
         List<VisitorModel> DataToSave = new List<VisitorModel>();
 
         public GateNewEntryForm()
@@ -42,7 +41,7 @@ namespace EssentialUIKit.Views
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = value.SingleOrDefault();
 
-            var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+            var valuex = (from y in conn.Table<EmpUserInfo>() select y.UserId).ToList();
             Userid = valuex.SingleOrDefault();
 
             var valuey = (from y in conn.Table<AuthModel>() select y.GroupId).ToList();
@@ -53,6 +52,9 @@ namespace EssentialUIKit.Views
             VisitorNameEntry.TextChanged += Visitor_Name_Change;
             VisitorTypePicker.SelectionChanged += Type_select;
             VisitorCategoryPicker.SelectionChanged += Category_select;
+            CardNoEntry.TextChanged += CardNo_Change;
+            PersonNoEntry.TextChanged += PersonNo_Change;
+            MobileNoEntry.TextChanged += MobileNo_Change;
             callEmpName();
         }
 
@@ -74,7 +76,26 @@ namespace EssentialUIKit.Views
             Remarks = newText;
         }
 
+        void MobileNo_Change(object sender, TextChangedEventArgs e)
+        {
+            var newText = e.NewTextValue;
+            MobileNo = newText;
+        }
+
+        void PersonNo_Change(object sender, TextChangedEventArgs e)
+        {
+            var newText = e.NewTextValue;
+            NoOfPerson = newText;
+        }
+        void CardNo_Change(object sender, TextChangedEventArgs e)
+        {
+            var newText = e.NewTextValue;
+            CardNo = newText;
+        }
+
         #endregion
+
+        #region Dropdowns 
 
         private void Type_select(object sender, Syncfusion.XForms.ComboBox.SelectionChangedEventArgs e)
         {
@@ -88,6 +109,8 @@ namespace EssentialUIKit.Views
             Category = selected.ToString();
         }
 
+        #endregion
+     
         void LoadData()
         {
             var Ip = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
@@ -104,9 +127,9 @@ namespace EssentialUIKit.Views
             emp.VisitorCategory = Category;
             emp.VisitorType = Type;
             emp.VisitorName = VisitorName;
-            emp.CardNo = DBNull.Value.ToString();
-            emp.NoOfPerson = "1";
-            emp.MobileNo = DBNull.Value.ToString();
+            emp.CardNo = CardNo;
+            emp.NoOfPerson = NoOfPerson;
+            emp.MobileNo = MobileNo;
             emp.param = "In";
             DataToSave.Add(emp);
         }
@@ -144,6 +167,7 @@ namespace EssentialUIKit.Views
             ToMeet = y;
             calldata(EmpCode);
         }
+     
         async void calldata(string Emp)
         {
             try
@@ -179,7 +203,6 @@ namespace EssentialUIKit.Views
             }
         }
 
-
         private void CheckConnection()
         {
             if (!CrossConnectivity.Current.IsConnected)
@@ -202,7 +225,7 @@ namespace EssentialUIKit.Views
                 try
                 {
                     if (Purpose != null && Type != null && Category != null
-                        && VisitorName != null && ToMeet != null)
+                        && VisitorName != null && ToMeet != null && NoOfPerson!="0" && MobileNo !="0")
                     {
                         LoadData();
                         string url = BaseLink + "/api/VisitorService/SaveEmpVisit";
@@ -224,7 +247,7 @@ namespace EssentialUIKit.Views
                             {
                                 await DisplayAlert("Hello " + HiEmoji, "Saved Successfully ...", "Ok");
                             });
-                            await Navigation.PushAsync(new ExpectedVisitorSelection());
+                            await Navigation.PushAsync(new GateInOutSelectionPage());
                         }
                         else
                         {

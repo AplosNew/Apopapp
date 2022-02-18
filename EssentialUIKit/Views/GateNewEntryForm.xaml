@@ -9,10 +9,9 @@
     xmlns:combobox="clr-namespace:Syncfusion.XForms.ComboBox;assembly=Syncfusion.SfComboBox.XForms"
     xmlns:autocomplete="clr-namespace:Syncfusion.SfAutoComplete.XForms;assembly=Syncfusion.SfAutoComplete.XForms"
     xmlns:controls="clr-namespace:EssentialUIKit.Controls" 
-    Title="Add New"
+    Title="Add New Entry"
     xmlns:converter="clr-namespace:EssentialUIKit.Converters"
     xmlns:model="clr-namespace:EssentialUIKit.Models"
-    xmlns:sys="clr-namespace:System;assembly=mscorlib"
     BackgroundColor="{DynamicResource Gray-100}"
     NavigationPage.HasNavigationBar="True">
 
