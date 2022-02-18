@@ -225,7 +225,7 @@ namespace EssentialUIKit.Views
                         var result = await response.Content.ReadAsStringAsync();
                         var MasterId = JsonConvert.DeserializeObject(result);
 
-                        if (MasterId != null)
+                        if (MasterId.ToString().Contains("VSD"))
                         {
                             DataToSave.Clear();
 
