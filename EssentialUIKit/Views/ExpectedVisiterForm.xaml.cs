@@ -23,7 +23,7 @@ namespace EssentialUIKit.Views
     {
         public SQLiteConnection conn;
         string BaseLink, Userid,Date,Type,Category, GroupId, EmpCode, ToMeet;
-        string Remarks,Purpose, VisitorName;
+        string Remarks,Purpose, VisitorName, EmpType,MyName;
         List<VisitorModel> DataToSave = new List<VisitorModel>();
 
         public ExpectedVisiterForm()
@@ -54,8 +54,55 @@ namespace EssentialUIKit.Views
             VisitorNameEntry.TextChanged += Visitor_Name_Change;
             VisitorTypePicker.SelectionChanged += Type_select;
             VisitorCategoryPicker.SelectionChanged += Category_select;
-            callEmpName();
+            Function();            
         }
+
+        public async void Function()
+        {
+            try
+            {
+                string urly = BaseLink + "/api/EmployeeData/GetEmpType?EmpId=" + Userid;
+                var datay = await urly.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
+                if (datay.Count() > 0)
+                {
+                    foreach (MyClass emp in datay)
+                    {   
+                        EmpType = emp.EmpType;
+                    }
+                }
+                if (EmpType != "Guest")
+                {
+                    string urlx = BaseLink + "/api/LeaveSystem/GetEmp?EmpId=" + Userid;
+                    var datax = await urlx.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<LeaveData>>();
+                    if (datax != null)
+                    {
+                        foreach (LeaveData emp in datax)
+                        {
+                            MyName = emp.EmpName;
+                        }
+                        callEmpName();
+                    }                   
+
+                }
+                else
+                {
+                    string msg = "Hi there, Guest User you cann't do Visitor Entry Leave !! ";
+                    Device.BeginInvokeOnMainThread(() =>
+                    {
+                        DisplayAlert("Alert", msg, "OK");
+                    });
+                   
+                }
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
+
 
         #region Text Fields
         void Purp_Change(object sender, TextChangedEventArgs e)
@@ -76,7 +123,8 @@ namespace EssentialUIKit.Views
         }
 
         #endregion
-      
+
+        #region Other Fields
         private void EstimatedDateEntry_DateSelected(object sender, DateChangedEventArgs e)
         {
             Date = e.OldDate.ToString("yyyy-MM-dd");
@@ -95,6 +143,8 @@ namespace EssentialUIKit.Views
             Category = selected.ToString();
         }
 
+        #endregion
+       
         void LoadData()
         {
             var Ip = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
@@ -104,7 +154,7 @@ namespace EssentialUIKit.Views
             }
             var emp = new VisitorModel();
             emp.AddedFromIP = Ip.ToString();
-            emp.AddedBy = Userid;
+            emp.AddedBy = MyName;
             emp.ToMeet = ToMeet;
             emp.Purpose = Purpose;
             emp.Remarks = Remarks;
@@ -268,8 +318,6 @@ namespace EssentialUIKit.Views
                     DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
                 });
             }
-
-        }
-      
+        }      
     }
 }

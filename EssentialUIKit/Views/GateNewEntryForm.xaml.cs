@@ -15,6 +15,7 @@ using Syncfusion.SfAutoComplete.XForms;
 using Xamarin.Essentials;
 using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
+using System.Text.RegularExpressions;
 
 namespace EssentialUIKit.Views
 {
@@ -22,6 +23,7 @@ namespace EssentialUIKit.Views
     public partial class GateNewEntryForm : ContentPage
     {
         public SQLiteConnection conn;
+        decimal breakcounter=1;
         string BaseLink, Userid, Type, Category, GroupId, EmpCode, ToMeet;
         string Remarks, Purpose, VisitorName,CardNo="",NoOfPerson = "0", MobileNo = "0";
         List<VisitorModel> DataToSave = new List<VisitorModel>();
@@ -82,6 +84,20 @@ namespace EssentialUIKit.Views
             MobileNo = newText;
         }
 
+        void ValidateMobileNo(string MobileNo)
+        {
+                breakcounter = 0;
+                string Count = MobileNo.Length.ToString();
+                if (Count != "10")
+                {
+                    string HiEmoji = new Emoji(0x1F917).ToString();
+                    breakcounter = 1;
+                    Device.BeginInvokeOnMainThread(() =>
+                    {
+                        DisplayAlert("Hello "+HiEmoji, "Please Enter 10 digit Valid Mobile Number ... ", "OK");
+                    });
+                }            
+        }
         void PersonNo_Change(object sender, TextChangedEventArgs e)
         {
             var newText = e.NewTextValue;
@@ -227,34 +243,38 @@ namespace EssentialUIKit.Views
                     if (Purpose != null && Type != null && Category != null
                         && VisitorName != null && ToMeet != null && NoOfPerson!="0" && MobileNo !="0")
                     {
-                        LoadData();
-                        string url = BaseLink + "/api/VisitorService/SaveEmpVisit";
-
-                        var client = new HttpClient();
-                        client.BaseAddress = new Uri(url);
-                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
-                        StringContent content = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
-                        HttpResponseMessage response = await client.PostAsync(url, content);
-                        var result = await response.Content.ReadAsStringAsync();
-                        var MasterId = JsonConvert.DeserializeObject(result);
-
-                        if (MasterId.ToString().Contains("VSD"))
+                        ValidateMobileNo(MobileNo);
+                        if (breakcounter == 0)
                         {
-                            DataToSave.Clear();
+                            LoadData();
+                            string url = BaseLink + "/api/VisitorService/SaveEmpVisit";
 
-                            string HiEmoji = new Emoji(0x1F917).ToString();
-                            Device.BeginInvokeOnMainThread(async () =>
+                            var client = new HttpClient();
+                            client.BaseAddress = new Uri(url);
+                            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
+                            StringContent content = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
+                            HttpResponseMessage response = await client.PostAsync(url, content);
+                            var result = await response.Content.ReadAsStringAsync();
+                            var MasterId = JsonConvert.DeserializeObject(result);
+
+                            if (MasterId.ToString().Contains("VSD"))
                             {
-                                await DisplayAlert("Hello " + HiEmoji, "Saved Successfully ...", "Ok");
-                            });
-                            await Navigation.PushAsync(new GateInOutSelectionPage());
-                        }
-                        else
-                        {
-                            Device.BeginInvokeOnMainThread(() =>
+                                DataToSave.Clear();
+
+                                string HiEmoji = new Emoji(0x1F917).ToString();
+                                Device.BeginInvokeOnMainThread(async () =>
+                                {
+                                    await DisplayAlert("Hello " + HiEmoji, "Saved Successfully ...", "Ok");
+                                });
+                                await Navigation.PushAsync(new GateInOutSelectionPage());
+                            }
+                            else
                             {
-                                DisplayAlert("Alert", MasterId.ToString(), "OK");
-                            });
+                                Device.BeginInvokeOnMainThread(() =>
+                                {
+                                    DisplayAlert("Alert", MasterId.ToString(), "OK");
+                                });
+                            }
                         }
                     }
                     else
