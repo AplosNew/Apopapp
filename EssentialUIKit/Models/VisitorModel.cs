@@ -19,6 +19,7 @@ namespace EssentialUIKit.Models
 
         #region Other Fields
         public string param { get; set; }
+        public string VisitorLocation { get; set; }
         public string Id { get; set; }
         public string CardNo { get; set; }
         public string Purpose { get; set; }

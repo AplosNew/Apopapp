@@ -19,8 +19,9 @@ namespace EssentialUIKit.Views
     public partial class VisitorGateEntryForm : ContentPage
     {
         public SQLiteConnection conn;
+        decimal breakcounter = 1;
         string BaseLink, Userid,Remarks,Purpose,_Id,CardNo="";
-        string NoOfPerson="0", MobileNo="0";
+        string NoOfPerson="0", MobileNo="0", Location;
         List<VisitorModel> DataToSave = new List<VisitorModel>();
 
         public VisitorGateEntryForm(string cat,string ty,string tmeet,string purp,string name,string _id,string desg,string dep)
@@ -55,6 +56,7 @@ namespace EssentialUIKit.Views
             CardNoEntry.TextChanged += CardNo_Change;
             PersonNoEntry.TextChanged += PersonNo_Change;
             MobileNoEntry.TextChanged += MobileNo_Change;
+            VisitorLocEntry.TextChanged += Loc_Change;
         }
 
         #region Text Fields
@@ -62,6 +64,11 @@ namespace EssentialUIKit.Views
         {
             var newText = e.NewTextValue;
             Purpose = newText;
+        }
+        void Loc_Change(object sender, TextChangedEventArgs e)
+        {
+            var newText = e.NewTextValue;
+            Location = newText;
         }
         void MobileNo_Change(object sender, TextChangedEventArgs e)
         {
@@ -87,7 +94,22 @@ namespace EssentialUIKit.Views
         }
 
         #endregion
-                 
+
+        void ValidateMobileNo(string MobileNo)
+        {
+            breakcounter = 0;
+            string Count = MobileNo.Length.ToString();
+            if (Count != "10")
+            {
+                string HiEmoji = new Emoji(0x1F917).ToString();
+                breakcounter = 1;
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Hello " + HiEmoji, "Please Enter 10 digit Valid Mobile Number ... ", "OK");
+                });
+            }
+        }
+
         void LoadData()
         {
             var Ip = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
@@ -104,6 +126,7 @@ namespace EssentialUIKit.Views
             emp.CardNo = CardNo;
             emp.NoOfPerson = NoOfPerson;
             emp.MobileNo = MobileNo;
+            emp.VisitorLocation = Location;
             emp.param = "In";
             DataToSave.Add(emp);
         }
@@ -129,36 +152,40 @@ namespace EssentialUIKit.Views
             {
                 try
                 {
-                    if (CardNo != "" && MobileNo != "0" && NoOfPerson!="0" && Purpose!=null)
+                    if (CardNo != "" && Location!=null && MobileNo != "0" && NoOfPerson!="0" && Purpose!=null)
                     {
-                        LoadData();
-                        string url = BaseLink + "/api/VisitorService/SaveInOutTime";
-
-                        var client = new HttpClient();
-                        client.BaseAddress = new Uri(url);
-                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
-                        StringContent content = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
-                        HttpResponseMessage response = await client.PostAsync(url, content);
-                        var result = await response.Content.ReadAsStringAsync();
-                        var MasterId = JsonConvert.DeserializeObject(result);
-
-                        if (MasterId.ToString() == "true")
+                        ValidateMobileNo(MobileNo);
+                        if (breakcounter == 0)
                         {
-                            DataToSave.Clear();
+                            LoadData();
+                            string url = BaseLink + "/api/VisitorService/SaveInOutTime";
 
-                            string HiEmoji = new Emoji(0x1F917).ToString();
-                            Device.BeginInvokeOnMainThread(async () =>
+                            var client = new HttpClient();
+                            client.BaseAddress = new Uri(url);
+                            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
+                            StringContent content = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
+                            HttpResponseMessage response = await client.PostAsync(url, content);
+                            var result = await response.Content.ReadAsStringAsync();
+                            var MasterId = JsonConvert.DeserializeObject(result);
+
+                            if (MasterId.ToString() == "true")
                             {
-                                await DisplayAlert("Hello " + HiEmoji, "Saved Successfully ...", "Ok");
-                            });                         
-                            await Navigation.PushAsync(new GateInOutSelectionPage());
-                        }
-                        else
-                        {
-                            Device.BeginInvokeOnMainThread(() =>
+                                DataToSave.Clear();
+
+                                string HiEmoji = new Emoji(0x1F917).ToString();
+                                Device.BeginInvokeOnMainThread(async () =>
+                                {
+                                    await DisplayAlert("Hello " + HiEmoji, "Saved Successfully ...", "Ok");
+                                });
+                                await Navigation.PushAsync(new GateInOutSelectionPage());
+                            }
+                            else
                             {
-                                DisplayAlert("Alert", MasterId.ToString(), "OK");
-                            });
+                                Device.BeginInvokeOnMainThread(() =>
+                                {
+                                    DisplayAlert("Alert", MasterId.ToString(), "OK");
+                                });
+                            }
                         }
                     }
                     else

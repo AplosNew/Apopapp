@@ -7,7 +7,6 @@ using System.Net.Http.Headers;
 using System.Text;
 using EssentialUIKit.Models;
 using Flurl.Http;
-using EssentialUIKit.Views;
 using Newtonsoft.Json;
 using Plugin.Connectivity;
 using SQLite;
@@ -15,7 +14,6 @@ using Syncfusion.SfAutoComplete.XForms;
 using Xamarin.Essentials;
 using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
-using System.Text.RegularExpressions;
 
 namespace EssentialUIKit.Views
 {
@@ -24,7 +22,7 @@ namespace EssentialUIKit.Views
     {
         public SQLiteConnection conn;
         decimal breakcounter=1;
-        string BaseLink, Userid, Type, Category, GroupId, EmpCode, ToMeet;
+        string BaseLink, Userid, Type, Category, GroupId, EmpCode, ToMeet,Location;
         string Remarks, Purpose, VisitorName,CardNo="",NoOfPerson = "0", MobileNo = "0";
         List<VisitorModel> DataToSave = new List<VisitorModel>();
 
@@ -57,6 +55,7 @@ namespace EssentialUIKit.Views
             CardNoEntry.TextChanged += CardNo_Change;
             PersonNoEntry.TextChanged += PersonNo_Change;
             MobileNoEntry.TextChanged += MobileNo_Change;
+            VisitorLocEntry.TextChanged += Loc_Change;
             callEmpName();
         }
 
@@ -65,6 +64,11 @@ namespace EssentialUIKit.Views
         {
             var newText = e.NewTextValue;
             Purpose = newText;
+        }
+        void Loc_Change(object sender, TextChangedEventArgs e)
+        {
+            var newText = e.NewTextValue;
+            Location = newText;
         }
         void Visitor_Name_Change(object sender, TextChangedEventArgs e)
         {
@@ -143,6 +147,7 @@ namespace EssentialUIKit.Views
             emp.VisitorCategory = Category;
             emp.VisitorType = Type;
             emp.VisitorName = VisitorName;
+            emp.VisitorLocation = Location;
             emp.CardNo = CardNo;
             emp.NoOfPerson = NoOfPerson;
             emp.MobileNo = MobileNo;
@@ -240,7 +245,7 @@ namespace EssentialUIKit.Views
             {
                 try
                 {
-                    if (Purpose != null && Type != null && Category != null
+                    if (Location!=null && Purpose != null && Type != null && Category != null
                         && VisitorName != null && ToMeet != null && NoOfPerson!="0" && MobileNo !="0")
                     {
                         ValidateMobileNo(MobileNo);

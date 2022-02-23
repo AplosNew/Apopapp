@@ -3,16 +3,12 @@
     x:Class="EssentialUIKit.Views.VisitorGateEntryForm"
     xmlns="http://xamarin.com/schemas/2014/forms"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:ListCollection="clr-namespace:System.Collections.Generic;assembly=netstandard"
     xmlns:border="clr-namespace:Syncfusion.XForms.Border;assembly=Syncfusion.Core.XForms"
     xmlns:buttons="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"
-    xmlns:combobox="clr-namespace:Syncfusion.XForms.ComboBox;assembly=Syncfusion.SfComboBox.XForms"
-    xmlns:autocomplete="clr-namespace:Syncfusion.SfAutoComplete.XForms;assembly=Syncfusion.SfAutoComplete.XForms"
     xmlns:controls="clr-namespace:EssentialUIKit.Controls" 
     Title="Visitor Entry Form"
     xmlns:converter="clr-namespace:EssentialUIKit.Converters"
     xmlns:model="clr-namespace:EssentialUIKit.Models"
-    xmlns:sys="clr-namespace:System;assembly=mscorlib"
     BackgroundColor="{DynamicResource Gray-100}"
     NavigationPage.HasNavigationBar="True">
 
@@ -89,6 +85,26 @@
                             Placeholder="Enter Visitor's Name" Keyboard="Text"
                             Style="{StaticResource EntryTextBoxStyle}"
                             Text="{Binding VisitorName}"/>
+
+                </border:SfBorder>
+
+
+                <!-- Visitor Location -->
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="Visitor Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder BorderColor="{Binding Source={x:Reference VisitorLocEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                    <controls:BorderlessEntry
+                            x:Name="VisitorLocEntry" 
+                            Placeholder="Enter Visitor's Location" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding VisitorLocation}"/>
 
                 </border:SfBorder>
 
