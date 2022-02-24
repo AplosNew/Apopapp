@@ -263,4 +263,93 @@ namespace EssentialUIKit.Models
         }
         #endregion
     }
+
+    public class DataGridVisitorVerificationOutScreen
+    {
+        #region Variables
+        private string category;
+        private string tomeet;
+        private string name;
+        private string type;
+        private string purp;
+        private string id;
+        private string desg;
+        private string dep;
+        private string intime;
+        private string indate;
+        #endregion
+
+        #region Objects
+        public string VisitorCategory
+        {
+            get { return category; }
+            set { this.category = value; }
+        }
+        public string Department
+        {
+            get { return dep; }
+            set { this.dep = value; }
+        }
+        public string Designation
+        {
+            get { return desg; }
+            set { this.desg = value; }
+        }
+
+        public string VisitorName
+        {
+            get { return name; }
+            set { this.name = value; }
+        }
+
+        public string VisitorType
+        {
+            get { return type; }
+            set { this.type = value; }
+        }
+
+        public string ToMeet
+        {
+            get { return tomeet; }
+            set { this.tomeet = value; }
+        }
+        public string Purpose
+        {
+            get { return purp; }
+            set { this.purp = value; }
+        }
+        public string Id
+        {
+            get { return id; }
+            set { this.id = value; }
+        }
+        public string InDate
+        {
+            get { return indate; }
+            set { this.indate = value; }
+        }
+        public string InTime
+        {
+            get { return intime; }
+            set { this.intime = value; }
+        }
+
+        #endregion
+
+        #region Constructor
+        public DataGridVisitorVerificationOutScreen(string category, string name, string tomeet, string type, string purp, string id, string desg, string dep,string intime,string indate)
+        {
+            this.VisitorCategory = category;
+            this.VisitorName = name;
+            this.ToMeet = tomeet;
+            this.VisitorType = type;
+            this.Id = id;
+            this.Purpose = purp;
+            this.Designation = desg;
+            this.Department = dep;
+            this.InTime = intime;
+            this.InDate = indate;
+        }
+        #endregion
+    }
 }

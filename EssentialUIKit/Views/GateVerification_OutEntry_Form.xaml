@@ -55,9 +55,11 @@
                         <syncfusion:GridTextColumn ColumnSizer="Auto" HeaderText="Category"   MappingName="VisitorCategory" />
                         <syncfusion:GridTextColumn ColumnSizer="Auto" HeaderText="Visitor Type"   MappingName="VisitorType" />
                         <syncfusion:GridTextColumn ColumnSizer="Auto" HeaderText="ToMeet"   MappingName="ToMeet" />
+                        <syncfusion:GridTextColumn ColumnSizer="Auto" HeaderText="InDate"  MappingName="InDate" />
+                        <syncfusion:GridTextColumn ColumnSizer="Auto" HeaderText="InTime"  MappingName="InTime" />
                         <syncfusion:GridTextColumn ColumnSizer="Auto" HeaderText="Purpose"   MappingName="Purpose" />
                         <syncfusion:GridTextColumn ColumnSizer="Auto" HeaderText="Id" IsHidden="True"  MappingName="Id" />
-                       
+                      
                     </syncfusion:SfDataGrid.Columns>
 
                 </syncfusion:SfDataGrid>

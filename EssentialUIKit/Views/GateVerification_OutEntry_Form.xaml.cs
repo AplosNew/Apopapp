@@ -27,9 +27,9 @@ namespace EssentialUIKit.Views
 
         List<VisitorModel> DataToSave = new List<VisitorModel>();
 
-        private ObservableCollection<DataGridVisitorVerification> visitorInfo;
+        private ObservableCollection<DataGridVisitorVerificationOutScreen> visitorInfo;
 
-        public ObservableCollection<DataGridVisitorVerification> VisitorInformation
+        public ObservableCollection<DataGridVisitorVerificationOutScreen> VisitorInformation
         {
             get { return visitorInfo; }
             set { this.visitorInfo = value; }
@@ -45,7 +45,7 @@ namespace EssentialUIKit.Views
             var valuex = (from y in conn.Table<EmpUserInfo>() select y.UserId).ToList();
             Userid = valuex.SingleOrDefault();
 
-            visitorInfo = new ObservableCollection<DataGridVisitorVerification>();
+            visitorInfo = new ObservableCollection<DataGridVisitorVerificationOutScreen>();
 
             var seconds = TimeSpan.FromSeconds(0.5);
             Device.StartTimer(seconds, () =>
@@ -93,7 +93,9 @@ namespace EssentialUIKit.Views
                         _Id = emp.Id;
                         string Desg= emp.Designation;
                         string Department = emp.Department;
-                        visitorInfo.Add(new DataGridVisitorVerification(Category, VisitorName, ToMeet, Type, Purpose, _Id,Desg,Department));
+                        string In = emp.InTime;
+                        string InDate = emp.InDate;
+                        visitorInfo.Add(new DataGridVisitorVerificationOutScreen(Category, VisitorName, ToMeet, Type, Purpose, _Id,Desg,Department,In,InDate));
 
                     }
                     dataGrid.IsVisible = true;
@@ -122,7 +124,7 @@ namespace EssentialUIKit.Views
 
                     foreach (var i in row)
                     {
-                        var x = (DataGridVisitorVerification)i;
+                        var x = (DataGridVisitorVerificationOutScreen)i;
                         _Id = x.Id;                     
                     }
 
@@ -215,7 +217,7 @@ namespace EssentialUIKit.Views
         {
             if (SearchedValue != "")
             {
-                var y = VisitorInformation.Where(x => x.VisitorName.StartsWith(SearchedValue) || x.ToMeet.StartsWith(SearchedValue));
+                var y = VisitorInformation.Where(x => x.VisitorName.StartsWith(SearchedValue) || x.ToMeet.StartsWith(SearchedValue) || x.InDate.StartsWith(SearchedValue));
                 this.dataGrid.ItemsSource = y;
             }
             else
