@@ -20,7 +20,7 @@ namespace EssentialUIKit.Views
     {
         public SQLiteConnection conn;
         decimal breakcounter = 1;
-        string BaseLink, Userid,Remarks,Purpose,_Id,CardNo="";
+        string BaseLink, Userid,Remarks,Purpose, VehicleNo,_Id, CardNo="";
         string NoOfPerson="0", MobileNo="0", Location;
         List<VisitorModel> DataToSave = new List<VisitorModel>();
 
@@ -57,6 +57,7 @@ namespace EssentialUIKit.Views
             PersonNoEntry.TextChanged += PersonNo_Change;
             MobileNoEntry.TextChanged += MobileNo_Change;
             VisitorLocEntry.TextChanged += Loc_Change;
+            VehicleNoEntry.TextChanged += VehicleNo_Change;
         }
 
         #region Text Fields
@@ -86,7 +87,11 @@ namespace EssentialUIKit.Views
             var newText = e.NewTextValue;
             CardNo = newText;
         }
-
+        void VehicleNo_Change(object sender, TextChangedEventArgs e)
+        {
+            var newText = e.NewTextValue;
+            VehicleNo = newText;
+        }
         void Remarks_Change(object sender, TextChangedEventArgs e)
         {
             var newText = e.NewTextValue;
@@ -124,6 +129,7 @@ namespace EssentialUIKit.Views
             emp.Purpose = Purpose;
             emp.Remarks = Remarks;
             emp.CardNo = CardNo;
+            emp.VehicleNo = VehicleNo;
             emp.NoOfPerson = NoOfPerson;
             emp.MobileNo = MobileNo;
             emp.VisitorLocation = Location;

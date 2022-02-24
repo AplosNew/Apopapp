@@ -23,7 +23,7 @@ namespace EssentialUIKit.Views
         public SQLiteConnection conn;
         decimal breakcounter=1;
         string BaseLink, Userid, Type, Category, GroupId, EmpCode, ToMeet,Location;
-        string Remarks, Purpose, VisitorName,CardNo="",NoOfPerson = "0", MobileNo = "0";
+        string Remarks, Purpose, VisitorName,VehicleNo,CardNo="",NoOfPerson = "0", MobileNo = "0";
         List<VisitorModel> DataToSave = new List<VisitorModel>();
 
         public GateNewEntryForm()
@@ -56,6 +56,7 @@ namespace EssentialUIKit.Views
             PersonNoEntry.TextChanged += PersonNo_Change;
             MobileNoEntry.TextChanged += MobileNo_Change;
             VisitorLocEntry.TextChanged += Loc_Change;
+            VehicleNoEntry.TextChanged += VehicleNo_Change;
             callEmpName();
         }
 
@@ -69,6 +70,11 @@ namespace EssentialUIKit.Views
         {
             var newText = e.NewTextValue;
             Location = newText;
+        }
+        void VehicleNo_Change(object sender, TextChangedEventArgs e)
+        {
+            var newText = e.NewTextValue;
+            VehicleNo = newText;
         }
         void Visitor_Name_Change(object sender, TextChangedEventArgs e)
         {
@@ -148,6 +154,7 @@ namespace EssentialUIKit.Views
             emp.VisitorType = Type;
             emp.VisitorName = VisitorName;
             emp.VisitorLocation = Location;
+            emp.VehicleNo = VehicleNo;
             emp.CardNo = CardNo;
             emp.NoOfPerson = NoOfPerson;
             emp.MobileNo = MobileNo;
@@ -306,8 +313,6 @@ namespace EssentialUIKit.Views
                     DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
                 });
             }
-
         }
-
     }
 }

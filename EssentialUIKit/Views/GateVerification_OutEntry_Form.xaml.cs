@@ -148,7 +148,7 @@ namespace EssentialUIKit.Views
             }
         }
 
-        private async void SaveRecords()
+        private void SaveRecords()
         {
             var current = Connectivity.NetworkAccess;
 
@@ -157,34 +157,45 @@ namespace EssentialUIKit.Views
                 try
                 {
                     if (_Id != "")
-                    {                        
-                        string url = BaseLink + "/api/VisitorService/SaveInOutTime";
-                        var client = new HttpClient();
-                        client.BaseAddress = new Uri(url);
-                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
-                        StringContent content = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
-                        HttpResponseMessage response = await client.PostAsync(url, content);
-                        var result = await response.Content.ReadAsStringAsync();
-                        var MasterId = JsonConvert.DeserializeObject(result);
-
-                        if (MasterId.ToString() == "true")
+                    {
+                        Device.BeginInvokeOnMainThread(async () =>
                         {
-                            DataToSave.Clear();
+                            string action = await DisplayActionSheet("Are you sure you want to Submit ?", "No", "Yes");
+                            if (action == "Yes")
+                            {
+                                string url = BaseLink + "/api/VisitorService/SaveInOutTime";
+                                var client = new HttpClient();
+                                client.BaseAddress = new Uri(url);
+                                client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
+                                StringContent content = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
+                                HttpResponseMessage response = await client.PostAsync(url, content);
+                                var result = await response.Content.ReadAsStringAsync();
+                                var MasterId = JsonConvert.DeserializeObject(result);
 
-                            string HiEmoji = new Emoji(0x1F917).ToString();
-                            Device.BeginInvokeOnMainThread(async () =>
+                                if (MasterId.ToString() == "true")
+                                {
+                                    DataToSave.Clear();
+                                    string HiEmoji = new Emoji(0x1F917).ToString();
+                                    Device.BeginInvokeOnMainThread(async () =>
+                                    {
+                                        await DisplayAlert("Hello " + HiEmoji, "Saved Successfully ...", "Ok");
+                                    });
+                                    await Navigation.PushAsync(new GateInOutSelectionPage());
+                                }
+                                else
+                                {
+                                    Device.BeginInvokeOnMainThread(() =>
+                                    {
+                                        DisplayAlert("Alert", MasterId.ToString(), "OK");
+                                    });
+                                }
+                            }
+                            else
                             {
-                                await DisplayAlert("Hello " + HiEmoji, "Saved Successfully ...", "Ok");
-                            });
-                            await Navigation.PushAsync(new GateInOutSelectionPage());
-                        }
-                        else
-                        {
-                            Device.BeginInvokeOnMainThread(() =>
-                            {
-                                DisplayAlert("Alert", MasterId.ToString(), "OK");
-                            });
-                        }
+                                return;
+                            }
+                        });
+                       
                     }
                     else
                     {

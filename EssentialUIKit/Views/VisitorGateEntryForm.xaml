@@ -183,7 +183,27 @@
                             Text="{Binding Purpose}"/>
 
                 </border:SfBorder>
-           
+
+                <!-- Vehicle No -->
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="Vehicle No"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder BorderColor="{Binding Source={x:Reference VehicleNoEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                    <controls:BorderlessEntry
+                            x:Name="VehicleNoEntry" 
+                            Placeholder="Enter VehicleNo" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding VehicleNo}"/>
+
+                </border:SfBorder>
+
+
                 <!-- To Meet -->
                 
                 <Label
