@@ -252,7 +252,7 @@ namespace EssentialUIKit.Views
             {
                 try
                 {
-                    if (Location!=null && Purpose != null && Type != null && Category != null
+                    if (Location!=null && Purpose != null && Type != null && Category != null && CardNo!=""
                         && VisitorName != null && ToMeet != null && NoOfPerson!="0" && MobileNo !="0")
                     {
                         ValidateMobileNo(MobileNo);
@@ -282,6 +282,7 @@ namespace EssentialUIKit.Views
                             }
                             else
                             {
+                                DataToSave.Clear();
                                 Device.BeginInvokeOnMainThread(() =>
                                 {
                                     DisplayAlert("Alert", MasterId.ToString(), "OK");

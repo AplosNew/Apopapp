@@ -187,6 +187,7 @@ namespace EssentialUIKit.Views
                             }
                             else
                             {
+                                DataToSave.Clear();
                                 Device.BeginInvokeOnMainThread(() =>
                                 {
                                     DisplayAlert("Alert", MasterId.ToString(), "OK");
