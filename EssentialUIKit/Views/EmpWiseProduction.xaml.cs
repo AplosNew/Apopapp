@@ -70,10 +70,13 @@ namespace EssentialUIKit.Views
             {
                 string Url = BaseLink + "/api/EmpUtility/GetUserId?UserId=" + Userid;
                 var data = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
-                var x = data.ToArray();
-                var y = x[0].Value;
-                UserInfo = y;
-                CallEntity(UserInfo);
+                if (data.Count() > 0)
+                {                
+                    var x = data.ToArray();
+                    var y = x[0].Value;
+                    UserInfo = y;
+                    CallEntity(UserInfo);
+                }
             }
             catch (Exception e)
             {
@@ -272,9 +275,12 @@ namespace EssentialUIKit.Views
 
 
             }
-            catch(Exception)
+            catch(Exception ex)
             {
-
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
             }
         }
         private async void Button_Click(object sender, EventArgs e)
@@ -309,9 +315,12 @@ namespace EssentialUIKit.Views
                     });
                 }
             }
-            catch(Exception)
+            catch(Exception ex)
             {
-
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
             }
 
         }

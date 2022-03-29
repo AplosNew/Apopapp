@@ -28,7 +28,8 @@ namespace EssentialUIKit.Views
         string PersonId,ProdQnty,EntityId, Grade, Remarks,Operation;
         string salesorderid, productionorderid, articleid, materialmasterid,EmpId,OPId,Cacheck="true";
         string produrl, inspurl, ShiftId, UserName, ProName, WkCentername="", Parameter="Add";
-              
+        string Period, PeriodId; 
+
         public SQLiteConnection conn;
 
         List<EmpWiseProd> DataToSave = new List<EmpWiseProd>();
@@ -82,6 +83,8 @@ namespace EssentialUIKit.Views
                 CheckConnection();
                 return false;
             });
+
+            CallPeriod();
             CallOrder();
             CallFuncn();
         }
@@ -285,6 +288,33 @@ namespace EssentialUIKit.Views
             callEmpId();
 
         }
+
+        async void CallPeriod()
+        {
+            try
+            {
+                var urlx = BaseLink + durl + "GetPeriod";
+                var data = await urlx.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
+                if(data.Count()>0)
+                {
+                    foreach(var item in data)
+                    {
+                        Period = item.Text;
+                        PeriodId = item.Value;
+                    }
+                    PeriodEntry.Text = Period;
+                }               
+                
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
+
 
         async void CallOrder()
         {
