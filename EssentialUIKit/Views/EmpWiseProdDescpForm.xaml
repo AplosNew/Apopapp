@@ -117,13 +117,6 @@
                                         TextColor="{DynamicResource Gray-900}" />
 
 
-                                    <!--<Label
-                                        FontFamily="{StaticResource Montserrat-SemiBold}"
-                                        FontSize="13.5"
-                                        HorizontalOptions="End"
-                                        HorizontalTextAlignment="End"
-                                        Text="{Binding SOId}"
-                                        TextColor="{DynamicResource Gray-900}" />-->
                                 </StackLayout>
                             </Grid>
                         </control:CustomShadowFrame>

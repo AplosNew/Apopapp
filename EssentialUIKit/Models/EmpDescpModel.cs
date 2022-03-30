@@ -33,18 +33,7 @@ namespace EssentialUIKit.Models
                 }
             }
         }
-        public string SOId
-        {
-            get { return so; }
-            set
-            {
-                if (so != value)
-                {
-                    so = value;
-                    OnPropertyChanged5();
-                }
-            }
-        }
+       
 
         public string POId
         {
@@ -70,14 +59,14 @@ namespace EssentialUIKit.Models
                 }
             }
         }
-        public string Quantity
+        public string Qty
         {
-            get { return qty; }
+            get { return quantity; }
             set
             {
-                if (qty != value)
+                if (quantity != value)
                 {
-                    qty = value;
+                    quantity = value;
                     OnPropertyChanged3();
                 }
             }
@@ -99,9 +88,8 @@ namespace EssentialUIKit.Models
         private string emp = null;
         private string time = null;
         private string buyer = null;
-        private string qty = null;
+        private string quantity = null;
         private string op = null;
-        private string so = null;
         private string pr = null;
 
         public event PropertyChangedEventHandler PropertyChanged;
@@ -113,17 +101,13 @@ namespace EssentialUIKit.Models
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(op));
         }
-        protected void OnPropertyChanged3([CallerMemberName] string qty = null)
+        protected void OnPropertyChanged3([CallerMemberName] string quantity = null)
         {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(qty));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(quantity));
         }
         protected void OnPropertyChanged4([CallerMemberName] string buyer = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(buyer));
-        }
-        protected void OnPropertyChanged5([CallerMemberName] string so = null)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(so));
         }
         protected void OnPropertyChanged6([CallerMemberName] string pr = null)
         {

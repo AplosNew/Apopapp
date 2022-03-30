@@ -13,7 +13,6 @@ using Flurl.Http;
 using Newtonsoft.Json;
 using SQLite;
 using Xamarin.Forms;
-using Xamarin.Forms.Internals;
 
 namespace EssentialUIKit.ViewModels
 {
@@ -146,7 +145,7 @@ namespace EssentialUIKit.ViewModels
             var Idyz = (from y in conn.Table<DailyPoId>() select y.OperationId).ToList();
             string opid = Idyz.SingleOrDefault();
 
-            string url = BaseLink + "/api/DailyProductions/GetDetailProductionList?ProdnDate=" + sourceDateText + "&EntityId=" + EntityId + "&ProcessId=" + ProId + "&ShiftId=" + Shiftid + "&WkId=" + wkid + "&PoId=" + prodid+"&OPId="+opid;
+            string url = BaseLink + "/api/EmpWiseProductions/GetDetailProductionList?ProdnDate=" + sourceDateText + "&EntityId=" + EntityId + "&ProcessId=" + ProId + "&ShiftId=" + Shiftid + "&WkId=" + wkid + "&PoId=" + prodid+"&OPId="+opid;
 
             try
             {
@@ -164,7 +163,7 @@ namespace EssentialUIKit.ViewModels
                                 Employee = "Emp:- " + prod.Employee,
                                 Time = "Time:- " + prod.Time,
                                 Buyer = "Buyer:- " + prod.Buyer,
-                                Quantity = "Qty:- " + prod.Quantity.Split('.')[0],
+                                Qty = "Qty:- " + prod.Qty.Split('.')[0],
                                 POId = "POId:-" + prod.POId,
                                 Id = prod.Id
                             });
