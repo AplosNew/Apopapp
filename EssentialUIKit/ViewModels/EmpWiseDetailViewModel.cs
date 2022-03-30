@@ -83,7 +83,7 @@ namespace EssentialUIKit.ViewModels
                                 ProductionOrderId = prod.ProductionOrderId,
                                 POId = "POId- " + prod.ProductionOrderId,
                                 OperationVariationId = prod.OperationVariationId,
-                                Qty = "Qty-  " + prod.Qty.Split('.')[0],
+                                Qty = "Qty-" + prod.Qty.Split('.')[0],
                                 BackgroundGradientStart = "#d54381",
                                 BackgroundGradientEnd = "#7644ad",
                                 CardTypeIcon = "Visa.png"
