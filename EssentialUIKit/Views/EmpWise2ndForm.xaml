@@ -110,38 +110,38 @@
                 </border:SfBorder>
 
                 
-                <!-- SkillId -->
+                <!-- Operation Code -->
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
                         Margin="0,24,0,4"
                         HeightRequest="18"
                         FontSize="12"
-                        Text="SkillId *"
+                        Text="Operation Code *"
                         TextColor="{DynamicResource Gray-800}" />
 
-                <border:SfBorder BorderColor="{Binding Source={x:Reference SkillEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                <border:SfBorder BorderColor="{Binding Source={x:Reference OpCodeEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
                                  Style="{StaticResource BusinessFormBorderStyle}">
                     <controls:BorderlessEntry
-                            x:Name="SkillEntry"
+                            x:Name="OpCodeEntry"
                             Keyboard="Text" IsReadOnly="True"
                             Style="{StaticResource EntryTextBoxStyle}"/>
 
                 </border:SfBorder>
              
 
-                <!--OperationMasterId-->
+                <!--Sequence-->
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
                         Margin="0,24,0,4"
                         HeightRequest="18"
                         FontSize="12"
-                        Text="OperationId *"
+                        Text="Sequence *"
                         TextColor="{DynamicResource Gray-800}" />
 
-                <border:SfBorder BorderColor="{Binding Source={x:Reference OperationEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                <border:SfBorder BorderColor="{Binding Source={x:Reference SequenceEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
                                  Style="{StaticResource BusinessFormBorderStyle}">
                     <controls:BorderlessEntry
-                            x:Name="OperationEntry"
+                            x:Name="SequenceEntry"
                             Keyboard="Text" IsReadOnly="True"
                             Style="{StaticResource EntryTextBoxStyle}"/>
 
@@ -218,67 +218,7 @@
                             Text="{Binding ProducedQuantity}"/>
 
                 </border:SfBorder>
-
-                <!--Grade-->
-                <Label
-                        FontFamily="{StaticResource Montserrat-Medium}"
-                        Margin="0,24,0,4"
-                        HeightRequest="18"
-                        FontSize="12"
-                        Text="Grade *"
-                        TextColor="{DynamicResource Gray-800}" />
-
-                <border:SfBorder
-                        BorderColor="{Binding Source={x:Reference GradePicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
-                        Style="{StaticResource BusinessFormBorderStyle}">
-                    <combobox:SfComboBox
-                                x:Name="GradePicker"
-                                SelectedValue="{Binding Shift, Mode=TwoWay}"
-                                Style="{StaticResource ComboBoxStyle}"
-                                Watermark="Choose Grade"
-                                VerticalOptions="CenterAndExpand">
-                        <combobox:SfComboBox.ComboBoxSource>
-                            <ListCollection:List x:TypeArguments="x:String">
-                                <x:String>A</x:String>
-                                <x:String>B</x:String>
-                                <x:String>C</x:String>
-                                <x:String>D</x:String>
-                            </ListCollection:List>
-                        </combobox:SfComboBox.ComboBoxSource>
-                        <combobox:SfComboBox.DropDownButtonSettings>
-                            <combobox:DropDownButtonSettings>
-                                <combobox:DropDownButtonSettings.View>
-                                    <Label
-                                                    FontFamily="{StaticResource FontIcons}"
-                                                    FontSize="25"
-                                                    HorizontalTextAlignment="Center"
-                                                    Text="{StaticResource DropDownButtonIcon}"
-                                                    TextColor="{DynamicResource Gray-600}"
-                                                    VerticalTextAlignment="Center" />
-                                </combobox:DropDownButtonSettings.View>
-                            </combobox:DropDownButtonSettings>
-                        </combobox:SfComboBox.DropDownButtonSettings>
-                    </combobox:SfComboBox>
-                </border:SfBorder>
-
-                <!-- Responsible Person -->
-                <Label
-                        FontFamily="{StaticResource Montserrat-Medium}"
-                        Margin="0,24,0,4"
-                        HeightRequest="18"
-                        FontSize="12"
-                        Text="Responsible Person"
-                        TextColor="{DynamicResource Gray-800}" />
-
-                <border:SfBorder
-                        BorderColor="{Binding Source={x:Reference ResPerson}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
-                        Style="{StaticResource BusinessFormBorderStyle}">
-
-                    <autocomplete:SfAutoComplete x:Name="ResPerson"
-                     Style="{StaticResource ComboBoxStyle}" MaximumSuggestion="3" 
-                    Watermark="Responsible Person" VerticalOptions="CenterAndExpand" />
-                </border:SfBorder>
-
+               
                <!--Remarks -->
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"

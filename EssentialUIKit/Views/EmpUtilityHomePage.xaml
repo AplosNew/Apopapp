@@ -6,7 +6,6 @@
     xmlns:behaviour="clr-namespace:EssentialUIKit.Behaviors"
     xmlns:border="clr-namespace:Syncfusion.XForms.Border;assembly=Syncfusion.Core.XForms"
     xmlns:listView="clr-namespace:Syncfusion.ListView.XForms;assembly=Syncfusion.SfListView.XForms"
-    xmlns:buttons="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"
     xmlns:viewModel="clr-namespace:EssentialUIKit.ViewModels"
     BackgroundColor="{DynamicResource Gray-White}"
     NavigationPage.HasNavigationBar="True" NavigationPage.HasBackButton="False">

@@ -23,11 +23,11 @@ namespace EssentialUIKit.Views
     [XamlCompilation(XamlCompilationOptions.Compile)]
     public partial class EmpWise2ndForm : ContentPage
     {
-        string ProcessId, PlantId, WkCenterId, CompanyGpId, BaseLink,durl;
+        string ProcessId, PlantId, WkCenterId, CompanyGpId, BaseLink;
         int counter = 0,extraparam=0,newparam=0;
-        string PersonId,ProdQnty,EntityId, Grade, Remarks,Operation;
-        string salesorderid, productionorderid, articleid, materialmasterid,EmpId,OPId,Cacheck="true";
-        string produrl, inspurl, ShiftId, UserName, ProName, WkCentername="", Parameter="Add";
+        string ProdQnty,EntityId, Remarks,Operation;
+        string salesorderid, productionorderid, EmpId,OPId,Cacheck="true";
+        string produrl, durl, ShiftId, empurl, UserName, ProName, WkCentername="", Parameter="Add";
         string Period, PeriodId; 
 
         public SQLiteConnection conn;
@@ -39,8 +39,9 @@ namespace EssentialUIKit.Views
         {
             InitializeComponent();
             produrl = "/api/ProductionSummary/";
-            durl = "/api/DailyProductions/";            
-            inspurl = "/api/QMSInspection/";
+            durl = "/api/DailyProductions/";
+            empurl = "/api/EmpWiseProductions/";
+            
             conn = DependencyService.Get<Isqlite>().GetConnection(); 
             conn.CreateTable<DailyProductionWkCenter>();
 
@@ -107,9 +108,7 @@ namespace EssentialUIKit.Views
             try
             {
                 callEmpId();
-                CallResperson();
                 ProducedQuantityEntry.TextChanged += prod_change;
-                GradePicker.SelectionChanged += grade_select;
                 RemarksEntry.TextChanged += remarks_change;
             }
             catch (Exception e)
@@ -192,69 +191,17 @@ namespace EssentialUIKit.Views
             var Id = selected.Value;
             EmpId = Id;            
         }      
-        async void CallResperson()
-        {
-            try
-            {
-                string url = BaseLink + inspurl + "LoadAllResPersonDetailsForSelection?CompanyGroupId=" + CompanyGpId;
-                var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
-                ResPerson.DataSource = data;
-                ResPerson.DisplayMemberPath = "Text";
-                ResPerson.Margin = new Thickness(8, 3, 0, -3);
-                ResPerson.SelectionChanged += ResPerson_select;
-                ResPerson.HeightRequest = 40;
-                ResPerson.TextSize = 16;
-                ResPerson.ShowBorder = true;
-                ResPerson.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
-            }
-            catch (Exception ex)
-            {
-                Device.BeginInvokeOnMainThread(() =>
-                {
-                    DisplayAlert("Alert", ex.Message, "OK");
-                });
-            }
-        }
-
-        private void ResPerson_select(object sender, Syncfusion.SfAutoComplete.XForms.SelectionChangedEventArgs e)
-        {
-            var selected = (MyClass)ResPerson.SelectedItem;
-            var Id = selected.Value;
-            PersonId = Id;
-        }
-
+    
         async void CallOperation()
         {
             try
             {
                 string Urlx = "";
-                Urlx = BaseLink + durl + "/GetOperation?ProdOrderId=" + productionorderid;
+                Urlx = BaseLink + empurl + "GetOperation?ProdOrderId=" + productionorderid;
                 var data = await Urlx.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
                 OperationPicker.DataSource = data;
                 OperationPicker.DisplayMemberPath = "Text";
                 OperationPicker.SelectionChanged += operation_item_select;
-            }
-            catch (Exception ex)
-            {
-                Device.BeginInvokeOnMainThread(() =>
-                {
-                    DisplayAlert("Alert", ex.Message, "OK");
-                });
-            }
-        }
-
-        async void CallSkill()
-        {
-            try
-            {
-                string Urlx = "";
-                Urlx = BaseLink + durl + "/GetOPSkill?Operation=" + Operation;
-                var data = await Urlx.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
-                var x = data.ToArray();
-                var y = x[0].SkillId;
-                var z = x[0].OperationMasterId;
-                SkillEntry.Text = y;
-                OperationEntry.Text = z;
             }
             catch (Exception ex)
             {
@@ -284,7 +231,8 @@ namespace EssentialUIKit.Views
             var selected = (MyClass)OperationPicker.SelectedItem;
             OPId = selected.Value;
             Operation = selected.Text;
-            CallSkill();
+            OpCodeEntry.Text = selected.Code;
+            SequenceEntry.Text = selected.Sequence.ToString();
             callEmpId();
 
         }
@@ -293,7 +241,7 @@ namespace EssentialUIKit.Views
         {
             try
             {
-                var urlx = BaseLink + durl + "GetPeriod";
+                var urlx = BaseLink + empurl + "GetPeriod";
                 var data = await urlx.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
                 if(data.Count()>0)
                 {
@@ -314,7 +262,6 @@ namespace EssentialUIKit.Views
                 });
             }
         }
-
 
         async void CallOrder()
         {
@@ -345,31 +292,20 @@ namespace EssentialUIKit.Views
             var selected = (MyClass)OrderPicker.SelectedItem;
             var sorderid = selected.SalesOrderId;
             var porderid = selected.ProductionOrderId;
-            var artclid = selected.ArticleId;
-            var mmasterid = selected.MaterialMasterId;
-
+        
             salesorderid = sorderid;
-            articleid = artclid;
-            materialmasterid = mmasterid;
             productionorderid = porderid;
-
             OperationPicker.Text = "";
             CallOperation();
-
         }
 
-        private void grade_select(object sender, Syncfusion.XForms.ComboBox.SelectionChangedEventArgs e)
-        {
-            var selected = GradePicker.SelectedItem;
-            Grade = selected.ToString();
-        }
-
+     
         private void datafuncn()
         {
             try
             {
                 var prod = new EmpWiseProd();
-                var opw = new operationwise();
+                //var opw = new operationwise();
 
                 var Idm = (from y in conn.Table<EntityModel>() select y.ProductionDate).ToList();
                 string Date = Idm.SingleOrDefault();
@@ -382,34 +318,29 @@ namespace EssentialUIKit.Views
                 }
 
                 prod.AddedBy = UserName;
+                prod.AddedFromIP = Ip.ToString();
                 prod.AddedDate = DateTime.Now.ToString();
-                prod.PlantId = PlantId;
                 prod.ProcessId = ProcessId;
-                prod.EntityId = EntityId;
-                prod.ProductionDate = Date;
+                prod.Date = Date;
+                prod.PeriodId = PeriodId;
                 prod.ShiftId = ShiftId;
-                prod.ResponsiblePersonId = PersonId;
-                prod.EmployeeInformationSystemID = EmpId;
-                prod.Quantity = ProdQnty;
+                prod.EmployeeId = EmpId;
+                prod.Qty = ProdQnty;
                 prod.OperationVariationId = OPId;
-                prod.WorkCenterMasterId = WkCenterId;
-                prod.MaterialMasterArticleId = articleid;
-                prod.SalesOrderMasterID = salesorderid;
+                prod.WorkCenterId = WkCenterId;
                 prod.ProductionOrderId = productionorderid;
-                prod.MaterialMasterId = materialmasterid;
                 prod.Remarks = Remarks;
-                prod.Grade = Grade;
 
-                opw.AddedBy = UserName;
-                opw.AddedFromIP = Ip.ToString();
-                opw.AddedDate = DateTime.Now.ToString();
-                opw.OperationVariationId = OPId;
-                opw.WorkCenterId = WkCenterId;
-                opw.EmployeeId = EmpId;
-                opw.EntryDate = Date;
+                //opw.AddedBy = UserName;
+                //opw.AddedFromIP = Ip.ToString();
+                //opw.AddedDate = DateTime.Now.ToString();
+                //opw.OperationVariationId = OPId;
+                //opw.WorkCenterId = WkCenterId;
+                //opw.EmployeeId = EmpId;
+                //opw.EntryDate = Date;
 
                 DataToSave.Add(prod);
-                DataToSavex.Add(opw);
+               // DataToSavex.Add(opw);
             }
             catch (Exception ex)
             {
@@ -448,7 +379,7 @@ namespace EssentialUIKit.Views
             if (current == NetworkAccess.Internet)
             {
                 try {
-                    if (EmpId != null && OPId != null && GradePicker.SelectedValue != null && ProdQnty != null && OrderPicker.SelectedValue != null)
+                    if (EmpId != null && OPId != null && ProdQnty != null && OrderPicker.SelectedValue != null)
                     {
                         if (newparam == 2)
                         {
@@ -458,7 +389,7 @@ namespace EssentialUIKit.Views
                                 Parameter = "Override";
                             }
                         }
-                        string url = BaseLink + durl + "Create";
+                        string url = BaseLink + empurl + "Create";
                         var client = new HttpClient();
                         client.BaseAddress = new Uri(url);
                         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
@@ -479,7 +410,7 @@ namespace EssentialUIKit.Views
                                 opw.AddedBy = UserName;
                                 opw.OperationVariationId = OPId;
                                 DataToDelete.Add(opw);
-                                string urlz = BaseLink + durl + "DeleteOp";
+                                string urlz = BaseLink + empurl + "DeleteOp";
                                 var clientz = new HttpClient();
                                 clientz.BaseAddress = new Uri(urlz);
                                 clientz.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
@@ -494,7 +425,7 @@ namespace EssentialUIKit.Views
                             }
                             else
                             {
-                                string urlx = BaseLink + durl + "CreateOp";
+                                string urlx = BaseLink + empurl + "CreateOp";
                                 var clientx = new HttpClient();
                                 clientx.BaseAddress = new Uri(urlx);
                                 clientx.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");

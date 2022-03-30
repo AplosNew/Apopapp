@@ -26,6 +26,7 @@ namespace EssentialUIKit.Models
         public string Category { get; set; }
         public string IsOTEntitled { get; set; }
         public decimal OTHour { get; set; }
+        public string Sequence { get; set; }
         public string Timings { get; set; }
         public string PlantName { get; set; }
         public string ShiftId { get; set; }

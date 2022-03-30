@@ -92,7 +92,7 @@ namespace EssentialUIKit.Models
         public event PropertyChangedEventHandler PropertyChanged;
 
         private string prodndate = null;
-        public string ProductionDate
+        public string Date
         {
             get { return prodndate; }
             set
@@ -104,38 +104,34 @@ namespace EssentialUIKit.Models
                 }
             }
         }
-        private string qty = null;
-        public string Quantity
+       
+        private string quantity = null;
+        public string Qty
         {
-            get { return qty; }
+            get { return quantity; }
             set
             {
-                if (qty != value)
+                if (quantity != value)
                 {
-                    qty = value;
+                    quantity = value;
                     OnPropertyChanged7();
                 }
 
             }
         }
-        public string ProductionBookingPeriodId { get; set; }
-        public string Grade { get; set; }
-        public string ResponsiblePersonId { get; set; }
+        public string PeriodId { get; set; }
         public string Remarks { get; set; }
         public string AddedBy { get; set; }
         public string AddedDate { get; set; }
         public string AddedFromIP { get; set; }
         public string PlantId { get; set; }
-        public string EmployeeInformationSystemID { get; set; }
+        public string EmployeeId { get; set; }
         public string EntityId { get; set; }
+       
         private string shift = null;
-        public string Entity
-        {
-            get;set;
-        }
+        public string Entity{ get; set; }
         public string RefNo { get; set; }
         public string WorkStationDailyID { get; set; }
-        public string FLAG { get; set; }
         private string process = null;
         public string Process
         {
@@ -152,14 +148,12 @@ namespace EssentialUIKit.Models
                 }
             }
         }
-
         public string ProcessId { get; set; }
         public string SalesOrderMasterID { get; set; }
         public string ProductionOrderId { get; set; }
         public string POId { get; set; }
-        public string MaterialMasterId { get; set; }
-        public string MaterialMasterArticleId { get; set; }
-        public string WorkCenterMasterId { get; set; }
+        public string WorkCenterId { get; set; }
+      
         private string workcenter = null;
         public string WorkCenter
         {
@@ -224,9 +218,9 @@ namespace EssentialUIKit.Models
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(prodndate));
         }
-        protected void OnPropertyChanged7([CallerMemberName] string qty = null)
+        protected void OnPropertyChanged7([CallerMemberName] string quantity = null)
         {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(qty));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(quantity));
         }
         protected void OnPropertyChanged8([CallerMemberName] string backstart = null)
         {

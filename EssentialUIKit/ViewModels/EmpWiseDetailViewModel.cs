@@ -80,9 +80,9 @@ namespace EssentialUIKit.ViewModels
 
                             this.EmpWiseDetails.Add(new EmpWiseProd()
                             {
-                                ProductionDate = prod.ProductionDate,
+                                Date = prod.Date,
                                 Operation = "OP-  " + prod.Operation,
-                                WorkCenterMasterId = prod.WorkCenterMasterId,
+                                WorkCenterId = prod.WorkCenterId,
                                 Process = prod.Process,
                                 ProductionShift = prod.ProductionShift,
                                 Id = prod.Id,
@@ -90,7 +90,7 @@ namespace EssentialUIKit.ViewModels
                                 POId = "POId- " + prod.ProductionOrderId,
                                 OperationVariationId = prod.OperationVariationId,
                                 SalesOrderMasterID = prod.SalesOrderMasterID,
-                                Quantity = "Qty-  " + prod.Quantity.Split('.')[0],
+                                Qty = "Qty-  " + prod.Qty.Split('.')[0],
                                 BackgroundGradientStart = "#d54381",
                                 BackgroundGradientEnd = "#7644ad",
                                 CardTypeIcon = "Visa.png"
