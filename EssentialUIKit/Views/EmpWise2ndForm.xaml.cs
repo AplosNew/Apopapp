@@ -1,19 +1,16 @@
 ﻿using EssentialUIKit.Models;
 using Flurl.Http;
-using Flurl.Http.Configuration;
 using Newtonsoft.Json;
 using Plugin.Connectivity;
 using SQLite;
 using Syncfusion.SfAutoComplete.XForms;
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
-using System.Threading.Tasks;
 using Xamarin.Essentials;
 using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
@@ -24,22 +21,21 @@ namespace EssentialUIKit.Views
     public partial class EmpWise2ndForm : ContentPage
     {
         string ProcessId, PlantId, WkCenterId, CompanyGpId, BaseLink;
-        int counter = 0,extraparam=0,newparam=0;
-        string ProdQnty,EntityId, Remarks,Operation;
-        string salesorderid, productionorderid, EmpId,OPId,Cacheck="true";
-        string produrl, durl, ShiftId, empurl, UserName, ProName, WkCentername="", Parameter="Add";
+        int counter = 0,extraparam=0;
+        string ProdQnty,EntityId, Remarks,CompanyId;
+        string productionorderid, EmpId,OPId,Cacheck="true";
+        string produrl, ShiftId, empurl, UserName, ProName, WkCentername="";
         string Period, PeriodId; 
 
         public SQLiteConnection conn;
 
         List<EmpWiseProd> DataToSave = new List<EmpWiseProd>();
-        List<operationwise> DataToSavex = new List<operationwise>();
-        List<operationwise> DataToDelete = new List<operationwise>();
+       // List<operationwise> DataToSavex = new List<operationwise>();
+        //List<operationwise> DataToDelete = new List<operationwise>();
         public EmpWise2ndForm()
         {
             InitializeComponent();
             produrl = "/api/ProductionSummary/";
-            durl = "/api/DailyProductions/";
             empurl = "/api/EmpWiseProductions/";
             
             conn = DependencyService.Get<Isqlite>().GetConnection(); 
@@ -53,6 +49,9 @@ namespace EssentialUIKit.Views
 
             var Idx = (from y in conn.Table<ButtonHiderCounter>() select y.PlantId).ToList();
             PlantId = Idx.SingleOrDefault();
+
+            var Idxy = (from y in conn.Table<ButtonHiderCounter>() select y.CompanyId).ToList();
+            CompanyId = Idxy.SingleOrDefault();
 
             var Info = (from y in conn.Table<UserInfo>() select y.UserId).ToList();
             UserName = Info.SingleOrDefault();
@@ -124,18 +123,17 @@ namespace EssentialUIKit.Views
             try
             {
                 string url = "";
-                url = BaseLink + durl + "GetEmp?AddedBy=" + UserName + "&&WkId=" + WkCenterId + "&&OPId=" + OPId;
+                url = BaseLink + empurl + "GetEmp?AddedBy=" + UserName + "&&WkId=" + WkCenterId + "&&OPId=" + OPId;
                 var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
                 if (data.Count == 0 && Cacheck == "true")
                 {
 
                     Dborder.IsVisible = false;
                     SBorder.IsVisible = true;
-                    url = BaseLink + "/api/QMSInspection/LoadAllResPersonDetailsForSelection?CompanyGroupId=" + CompanyGpId;
+                    url = BaseLink + "/api/EmpUtility/GetEmpCode?GpId=" + CompanyGpId + "&PlantId=" + PlantId + "&CompId=" + CompanyId;
                     var datax = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
                     EmployeePicker.DataSource = datax;
                     EmployeePicker.DisplayMemberPath = "Text";
-                    newparam = 1;
                     EmployeePicker.Margin = new Thickness(8, 3, 0, -3);
                     EmployeePicker.SelectionChanged += Emp_select;
                     EmployeePicker.HeightRequest = 40;
@@ -156,11 +154,10 @@ namespace EssentialUIKit.Views
                 {
                     Dborder.IsVisible = false;
                     SBorder.IsVisible = true;
-                    url = BaseLink + "/api/QMSInspection/LoadAllResPersonDetailsForSelection?CompanyGroupId=" + CompanyGpId;
+                    url = BaseLink + "/api/EmpUtility/GetEmpCode?GpId=" + CompanyGpId+ "&PlantId="+PlantId+ "&CompId=" + CompanyId;
                     var datax = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
                     EmployeePicker.DataSource = datax;
                     EmployeePicker.DisplayMemberPath = "Text";
-                    newparam = 2;
                     EmployeePicker.Margin = new Thickness(8, 3, 0, -3);
                     EmployeePicker.SelectionChanged += Emp_select;
                     EmployeePicker.HeightRequest = 40;
@@ -230,7 +227,6 @@ namespace EssentialUIKit.Views
         {
             var selected = (MyClass)OperationPicker.SelectedItem;
             OPId = selected.Value;
-            Operation = selected.Text;
             OpCodeEntry.Text = selected.Code;
             SequenceEntry.Text = selected.Sequence.ToString();
             callEmpId();
@@ -290,15 +286,11 @@ namespace EssentialUIKit.Views
         private void order_select(object sender, Syncfusion.SfAutoComplete.XForms.SelectionChangedEventArgs e)
         {
             var selected = (MyClass)OrderPicker.SelectedItem;
-            var sorderid = selected.SalesOrderId;
             var porderid = selected.ProductionOrderId;
-        
-            salesorderid = sorderid;
             productionorderid = porderid;
             OperationPicker.Text = "";
             CallOperation();
         }
-
      
         private void datafuncn()
         {
@@ -381,14 +373,7 @@ namespace EssentialUIKit.Views
                 try {
                     if (EmpId != null && OPId != null && ProdQnty != null && OrderPicker.SelectedValue != null)
                     {
-                        if (newparam == 2)
-                        {
-                            string action = await DisplayActionSheet("What do you want to do with Employee ?", "Add", "Override");
-                            if (action == "Override")
-                            {
-                                Parameter = "Override";
-                            }
-                        }
+                       
                         string url = BaseLink + empurl + "Create";
                         var client = new HttpClient();
                         client.BaseAddress = new Uri(url);
@@ -398,46 +383,11 @@ namespace EssentialUIKit.Views
                         HttpResponseMessage response = await client.PostAsync(url, content);
 
                         var result = await response.Content.ReadAsStringAsync();
-
                         var MasterId = JsonConvert.DeserializeObject(result);
 
                         if (MasterId != null)
-                        {
-                            if (Parameter.Equals("Override"))
-                            {
-                                var opw = new operationwise();
-                                opw.WorkCenterId = WkCenterId;
-                                opw.AddedBy = UserName;
-                                opw.OperationVariationId = OPId;
-                                DataToDelete.Add(opw);
-                                string urlz = BaseLink + empurl + "DeleteOp";
-                                var clientz = new HttpClient();
-                                clientz.BaseAddress = new Uri(urlz);
-                                clientz.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
-
-                                StringContent contentz = new StringContent(JsonConvert.SerializeObject(DataToDelete), Encoding.UTF8, "application/json");
-                                HttpResponseMessage responsez = await client.PostAsync(urlz, contentz);
-
-                            }
-                            if (extraparam == 1)
-                            {
-                                await Navigation.PushAsync(new EmpWiseProdDetail());
-                            }
-                            else
-                            {
-                                string urlx = BaseLink + empurl + "CreateOp";
-                                var clientx = new HttpClient();
-                                clientx.BaseAddress = new Uri(urlx);
-                                clientx.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
-                                StringContent contentx = new StringContent(JsonConvert.SerializeObject(DataToSavex), Encoding.UTF8, "application/json");
-                                HttpResponseMessage responsex = await clientx.PostAsync(urlx, contentx);
-                                var resultx = await responsex.Content.ReadAsStringAsync();
-                                var Md = JsonConvert.DeserializeObject(resultx);
-                                if (Md != null)
-                                {
-                                    await Navigation.PushAsync(new EmpWiseProdDetail());
-                                }
-                            }
+                        {                           
+                            
                         }
                     }
                     else

@@ -148,7 +148,7 @@ namespace EssentialUIKit.Views
         {
             try
             {
-                string Url = BaseLink + produrl + "GetShiftGroupCbo?plantId=" + PlantId;
+                string Url = BaseLink + "/api/ItemScan/GetShift?PlantId=" + PlantId;
                 var data = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
                 ShiftPicker.DataSource = data;
                 ShiftPicker.DisplayMemberPath = "Text";

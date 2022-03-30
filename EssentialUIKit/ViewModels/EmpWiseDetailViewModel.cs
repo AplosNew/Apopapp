@@ -1,13 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
 using System.Collections.ObjectModel;
 using Xamarin.Forms;
-using Xamarin.Forms.Internals;
 using EssentialUIKit.Models;
-using Xamarin.Essentials;
-using System.Windows.Input;
-using EssentialUIKit.Views;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using Flurl.Http;
@@ -66,7 +61,7 @@ namespace EssentialUIKit.ViewModels
             var Id = (from y in conn.Table<DailyProductionWkCenter>() select y.WkCenterId).ToList();
             string Wkid = Id.SingleOrDefault();
 
-            string url = BaseLink + "/api/DailyProductions/GetListAPIforProduction?ProdnDate=" + sourceDateText + "&EntityId=" + EntityId + "&ProcessId=" + ProId + "&ShiftId=" + Shftid+"&WkId="+Wkid;
+            string url = BaseLink + "/api/EmpWiseProductions/GetListAPIforProduction?ProdnDate=" + sourceDateText + "&EntityId=" + EntityId + "&ProcessId=" + ProId + "&ShiftId=" + Shftid+"&WkId="+Wkid;
             try
             {
                 var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<EmpWiseProd>>();
@@ -89,7 +84,6 @@ namespace EssentialUIKit.ViewModels
                                 ProductionOrderId = prod.ProductionOrderId,
                                 POId = "POId- " + prod.ProductionOrderId,
                                 OperationVariationId = prod.OperationVariationId,
-                                SalesOrderMasterID = prod.SalesOrderMasterID,
                                 Qty = "Qty-  " + prod.Qty.Split('.')[0],
                                 BackgroundGradientStart = "#d54381",
                                 BackgroundGradientEnd = "#7644ad",
