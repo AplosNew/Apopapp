@@ -65,7 +65,7 @@ namespace EssentialUIKit.ViewModels
             try
             {
                 var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<EmpWiseProd>>();
-                if (data != null)
+                if (data.Count()>0)
                 {
                     this.EmpWiseDetails = new ObservableCollection<EmpWiseProd>();
                     {
@@ -79,8 +79,7 @@ namespace EssentialUIKit.ViewModels
                                 Operation = "OP-  " + prod.Operation,
                                 WorkCenterId = prod.WorkCenterId,
                                 Process = prod.Process,
-                                ProductionShift = prod.ProductionShift,
-                                Id = prod.Id,
+                                ProductionShift = prod.ProductionShift,                                
                                 ProductionOrderId = prod.ProductionOrderId,
                                 POId = "POId- " + prod.ProductionOrderId,
                                 OperationVariationId = prod.OperationVariationId,
