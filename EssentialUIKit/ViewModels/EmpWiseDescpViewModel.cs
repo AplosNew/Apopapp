@@ -3,14 +3,9 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
-using System.Net.Http;
-using System.Net.Http.Headers;
 using System.Runtime.CompilerServices;
-using System.Text;
 using EssentialUIKit.Models;
-using EssentialUIKit.Views;
 using Flurl.Http;
-using Newtonsoft.Json;
 using SQLite;
 using Xamarin.Forms;
 
@@ -20,7 +15,7 @@ namespace EssentialUIKit.ViewModels
     {
         private ObservableCollection<EmpDescpModel> empDescp = null;
 
-        List<EmpDescpModel> DataToDelete = new List<EmpDescpModel>();
+       // List<EmpDescpModel> DataToDelete = new List<EmpDescpModel>();
 
         public SQLiteConnection conn;
         string BaseLink;
@@ -44,71 +39,71 @@ namespace EssentialUIKit.ViewModels
 
         public event PropertyChangedEventHandler PropertyChanged;
 
-        public Command MyCommand
-        {
-            get
-            {
-                return new Command(p =>
-                {
+        //public Command MyCommand
+        //{
+        //    get
+        //    {
+        //        return new Command(p =>
+        //        {
 
-                    var vm = (EmpDescpModel)p;
-                    var x = vm.Id;
+        //            var vm = (EmpDescpModel)p;
+        //            var x = vm.Id;
 
-                    var prod = new EmpDescpModel();
-                    prod.Id = x;
-                    DataToDelete.Add(prod);
+        //            var prod = new EmpDescpModel();
+        //            prod.Id = x;
+        //            DataToDelete.Add(prod);
 
-                    postfunction();
+        //            postfunction();
 
-                });
-            }
+        //        });
+        //    }
 
-        }
+        //}
 
 
-        public void postfunction()
-        {
-            Device.BeginInvokeOnMainThread(async () =>
-            {
-                string action = await Application.Current.MainPage.DisplayActionSheet("What do u want to do ?", "CANCEL", "DELETE");
-                if (action == "DELETE")
-                {
-                    try
-                    {
-                        string urlx = BaseLink + "/api/DailyProductions/Delete";
-                        var client = new HttpClient();
-                        client.BaseAddress = new Uri(urlx);
-                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
-                        StringContent content = new StringContent(JsonConvert.SerializeObject(DataToDelete), Encoding.UTF8, "application/json");
-                        HttpResponseMessage response = await client.PostAsync(urlx, content);
-                        checkfuncn(response);
-                    }
-                    catch (Exception ex)
-                    {
-                        await Application.Current.MainPage.DisplayAlert("Alert", ex.Message, "ok");
-                    }
+        //public void postfunction()
+        //{
+        //    Device.BeginInvokeOnMainThread(async () =>
+        //    {
+        //        string action = await Application.Current.MainPage.DisplayActionSheet("What do u want to do ?", "CANCEL", "DELETE");
+        //        if (action == "DELETE")
+        //        {
+        //            try
+        //            {
+        //                string urlx = BaseLink + "/api/DailyProductions/Delete";
+        //                var client = new HttpClient();
+        //                client.BaseAddress = new Uri(urlx);
+        //                client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
+        //                StringContent content = new StringContent(JsonConvert.SerializeObject(DataToDelete), Encoding.UTF8, "application/json");
+        //                HttpResponseMessage response = await client.PostAsync(urlx, content);
+        //                checkfuncn(response);
+        //            }
+        //            catch (Exception ex)
+        //            {
+        //                await Application.Current.MainPage.DisplayAlert("Alert", ex.Message, "ok");
+        //            }
 
-                }
+        //        }
 
-                else
-                {
-                    return;
-                }
-            });
+        //        else
+        //        {
+        //            return;
+        //        }
+        //    });
 
-        }
+        //}
 
-        async void checkfuncn(HttpResponseMessage response)
-        {
-            if (response.IsSuccessStatusCode)
-            {
-                await Application.Current.MainPage.Navigation.PushAsync(new EmpWiseProdDetail());
-            }
-            else
-            {
-                await Application.Current.MainPage.DisplayAlert("Alert", "Something Wrong has happened", "Ok");
-            }
-        }
+        //async void checkfuncn(HttpResponseMessage response)
+        //{
+        //    if (response.IsSuccessStatusCode)
+        //    {
+        //        await Application.Current.MainPage.Navigation.PushAsync(new EmpWiseProdDetail());
+        //    }
+        //    else
+        //    {
+        //        await Application.Current.MainPage.DisplayAlert("Alert", "Something Wrong has happened", "Ok");
+        //    }
+        //}
 
         public EmpWiseDescpViewModel()
         {

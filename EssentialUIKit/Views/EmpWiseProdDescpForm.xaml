@@ -40,10 +40,7 @@
                             CornerRadius="4"
                             HasShadow="True"
                             HeightRequest="140">
-                            <control:CustomShadowFrame.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding Path=BindingContext.MyCommand, Source={x:Reference EmpDescp}}" CommandParameter="{Binding .}" />
-                            </control:CustomShadowFrame.GestureRecognizers>
-
+                           
                             <Grid ColumnSpacing="0" RowSpacing="0">
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />
