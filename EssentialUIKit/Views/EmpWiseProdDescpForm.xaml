@@ -71,7 +71,7 @@
                                         FontSize="13.5"
                                         HorizontalOptions="End"
                                         HorizontalTextAlignment="End"
-                                        Text="{Binding Quantity}"
+                                        Text="{Binding Qty}"
                                         TextColor="{DynamicResource Gray-900}" />
                                 </StackLayout>
 

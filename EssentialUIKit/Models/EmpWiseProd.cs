@@ -1,8 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using System.Text;
 
 namespace EssentialUIKit.Models
 {
@@ -184,7 +181,8 @@ namespace EssentialUIKit.Models
             }
         }
         public string ShiftId { get; set; }
-       
+        public string OperationSeq { get; set; }
+
         protected void OnPropertyChanged3([CallerMemberName] string cardtype = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(cardtype));

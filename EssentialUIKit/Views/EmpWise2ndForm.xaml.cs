@@ -22,7 +22,7 @@ namespace EssentialUIKit.Views
     {
         string ProcessId, PlantId, WkCenterId, CompanyGpId, BaseLink;
         int counter = 0,extraparam=0;
-        string ProdQnty,EntityId, Remarks,CompanyId;
+        string ProdQnty,EntityId, Remarks,CompanyId,Sequence;
         string productionorderid, EmpId,OPId,Cacheck="true";
         string produrl, ShiftId, empurl, UserName, ProName, WkCentername="";
         string Period, PeriodId; 
@@ -30,8 +30,6 @@ namespace EssentialUIKit.Views
         public SQLiteConnection conn;
 
         List<EmpWiseProd> DataToSave = new List<EmpWiseProd>();
-       // List<operationwise> DataToSavex = new List<operationwise>();
-        //List<operationwise> DataToDelete = new List<operationwise>();
         public EmpWise2ndForm()
         {
             InitializeComponent();
@@ -228,7 +226,8 @@ namespace EssentialUIKit.Views
             var selected = (MyClass)OperationPicker.SelectedItem;
             OPId = selected.Value;
             OpCodeEntry.Text = selected.Code;
-            SequenceEntry.Text = selected.Sequence.ToString();
+            Sequence = selected.Sequence.ToString();
+            SequenceEntry.Text = Sequence;
             callEmpId();
 
         }
@@ -292,12 +291,11 @@ namespace EssentialUIKit.Views
             CallOperation();
         }
      
-        private void datafuncn()
+        private void LoadData()
         {
             try
             {
                 var prod = new EmpWiseProd();
-                //var opw = new operationwise();
 
                 var Idm = (from y in conn.Table<EntityModel>() select y.ProductionDate).ToList();
                 string Date = Idm.SingleOrDefault();
@@ -322,17 +320,8 @@ namespace EssentialUIKit.Views
                 prod.WorkCenterId = WkCenterId;
                 prod.ProductionOrderId = productionorderid;
                 prod.Remarks = Remarks;
-
-                //opw.AddedBy = UserName;
-                //opw.AddedFromIP = Ip.ToString();
-                //opw.AddedDate = DateTime.Now.ToString();
-                //opw.OperationVariationId = OPId;
-                //opw.WorkCenterId = WkCenterId;
-                //opw.EmployeeId = EmpId;
-                //opw.EntryDate = Date;
-
+                prod.OperationSeq = Sequence;
                 DataToSave.Add(prod);
-               // DataToSavex.Add(opw);
             }
             catch (Exception ex)
             {
@@ -364,7 +353,7 @@ namespace EssentialUIKit.Views
 
         private async void SfButton_Clicked(object sender, EventArgs e)
         {
-            datafuncn();
+            LoadData();
 
             var current = Connectivity.NetworkAccess;
 
@@ -385,9 +374,9 @@ namespace EssentialUIKit.Views
                         var result = await response.Content.ReadAsStringAsync();
                         var MasterId = JsonConvert.DeserializeObject(result);
 
-                        if (MasterId != null)
-                        {                           
-                            
+                        if (MasterId.ToString().Contains("OP"))
+                        {
+                            await Navigation.PushAsync(new EmpWiseProdDetail());
                         }
                     }
                     else
