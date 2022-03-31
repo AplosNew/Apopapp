@@ -7,6 +7,7 @@ namespace EssentialUIKit.Models
     public class MyClass
     {
         public string Value { get; set; }
+        public string OperationMasterId { get; set; }
         public string WorkDate { get; set; }
         public string MasterId { get; set; }
         public int BackDays { get; set; }
@@ -70,7 +71,6 @@ namespace EssentialUIKit.Models
         public string CartonQty { get; set; }
         public string SkillId { get; set; }
         public string EmployeeName { get; set; }
-        public string OperationMasterId { get; set; }
         public string ProductionOrderId { get; set; }
         public string Code { get; set; }
         public string EmployeeId { get; set; }

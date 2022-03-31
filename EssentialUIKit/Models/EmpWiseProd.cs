@@ -117,6 +117,7 @@ namespace EssentialUIKit.Models
             }
         }
         public string PeriodId { get; set; }
+        public string OperationMasterId { get; set; }
         public string Remarks { get; set; }
         public string AddedBy { get; set; }
         public string AddedDate { get; set; }
@@ -127,8 +128,7 @@ namespace EssentialUIKit.Models
        
         private string shift = null;
         public string Entity{ get; set; }
-        public string RefNo { get; set; }
-        public string WorkStationDailyID { get; set; }
+
         private string process = null;
         public string Process
         {
@@ -146,7 +146,6 @@ namespace EssentialUIKit.Models
             }
         }
         public string ProcessId { get; set; }
-        public string SalesOrderMasterID { get; set; }
         public string ProductionOrderId { get; set; }
         public string POId { get; set; }
         public string WorkCenterId { get; set; }

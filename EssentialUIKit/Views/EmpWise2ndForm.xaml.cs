@@ -22,7 +22,7 @@ namespace EssentialUIKit.Views
     {
         string ProcessId, PlantId, WkCenterId, CompanyGpId, BaseLink;
         int counter = 0,extraparam=0;
-        string ProdQnty,EntityId, Remarks,CompanyId,Sequence;
+        string ProdQnty,EntityId, Remarks,CompanyId,Sequence, OperationMasterId;
         string productionorderid, EmpId,OPId,Cacheck="true";
         string produrl, ShiftId, empurl, UserName, ProName, WkCentername="";
         string Period, PeriodId; 
@@ -192,7 +192,7 @@ namespace EssentialUIKit.Views
             try
             {
                 string Urlx = "";
-                Urlx = BaseLink + empurl + "GetOperation?ProdOrderId=" + productionorderid;
+                Urlx = BaseLink + empurl + "GetOperation?ProdOrderId=" + productionorderid+"&ProcessId="+ProcessId;
                 var data = await Urlx.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
                 OperationPicker.DataSource = data;
                 OperationPicker.DisplayMemberPath = "Text";
@@ -226,6 +226,7 @@ namespace EssentialUIKit.Views
             var selected = (MyClass)OperationPicker.SelectedItem;
             OPId = selected.Value;
             OpCodeEntry.Text = selected.Code;
+            OperationMasterId=selected.OperationMasterId;
             Sequence = selected.Sequence.ToString();
             SequenceEntry.Text = Sequence;
             callEmpId();
@@ -321,6 +322,7 @@ namespace EssentialUIKit.Views
                 prod.ProductionOrderId = productionorderid;
                 prod.Remarks = Remarks;
                 prod.OperationSeq = Sequence;
+                prod.OperationMasterId = OperationMasterId;
                 DataToSave.Add(prod);
             }
             catch (Exception ex)

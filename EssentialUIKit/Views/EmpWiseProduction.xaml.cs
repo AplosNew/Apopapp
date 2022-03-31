@@ -33,7 +33,7 @@ namespace EssentialUIKit.Views
             var CID = (from y in conn.Table<ButtonHiderCounter>() select y.CompanyId).ToList();
             CompanyId = CID.SingleOrDefault();
 
-            ProductionDateEntry.MinimumDate = DateTime.Now;
+            ProductionDateEntry.MinimumDate = DateTime.Now.AddDays(-1);
             ProductionDateEntry.MaximumDate = DateTime.Now;
             Date = DateTime.Now.ToString("yyyy-MM-dd");
 
