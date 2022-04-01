@@ -380,6 +380,13 @@ namespace EssentialUIKit.Views
                         {
                             await Navigation.PushAsync(new EmpWiseProdDetail());
                         }
+                        else
+                        {
+                            Device.BeginInvokeOnMainThread(() =>
+                            {
+                                DisplayAlert("Alert", MasterId.ToString(), "OK");
+                            });
+                        }
                     }
                     else
                     {
