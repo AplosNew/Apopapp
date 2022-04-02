@@ -6,11 +6,11 @@ using SQLite;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
-using System.Threading.Tasks;
 using Xamarin.Essentials;
 using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
@@ -26,6 +26,7 @@ namespace EssentialUIKit.Views
         string User,PackingId, LotNo, PO,AvailQty, CartonQty, BookedQty, PlanQty, ProdCode, BaseLink, path = "/api/ItemScan/";
         decimal TotalQty=0,count=0,Qtyexceeded=0;
 
+        StringCollection StrRefNo = new StringCollection();
         private ObservableCollection<ScanInfo> scanInfo;
         public ObservableCollection<ScanInfo> ScanInfoCollection
         {
@@ -90,7 +91,7 @@ namespace EssentialUIKit.Views
                 });
             }
         }
-
+        
         async void CallBookQtyMsg()
         {
             try
@@ -117,6 +118,7 @@ namespace EssentialUIKit.Views
                 });
             }
         }
+
         private void Scanner_Clicked(object sender, EventArgs e)
         {
             try
@@ -178,22 +180,30 @@ namespace EssentialUIKit.Views
             string Refnumber = data.Split('#')[3].ToString();
             string Netweight= data.Split('#')[5].ToString();
 
-            if(PO.Contains(Pox) && LotNo.Contains(LNo) && ProdCode.Contains(PCode))
+            if (StrRefNo.Contains(Refnumber))
             {
-                if (count == 1 || Convert.ToDecimal(AvailQty) <=0)
+
+            }
+            else
+            {
+
+                if (PO.Contains(Pox) && LotNo.Contains(LNo) && ProdCode.Contains(PCode))
                 {
-                    Qtyexceeded = 1;
-                    Device.BeginInvokeOnMainThread(() =>
+                    if (count == 1 || Convert.ToDecimal(AvailQty) <= 0)
                     {
-                        DisplayAlert("Alert", "Weight has exceeded PlannedQty.Now you can't scan more !!", "OK");
-                    });
-                }
-                else
-                {
-                    Qtyexceeded = 0;
-                        
-                    scanInfo.Add(new ScanInfo(PCode, Pox, LNo, Refnumber));
-                    TotalQty += Convert.ToDecimal(Netweight);
+                        Qtyexceeded = 1;
+                        Device.BeginInvokeOnMainThread(() =>
+                        {
+                            DisplayAlert("Alert", "Weight has exceeded PlannedQty.Now you can't scan more !!", "OK");
+                        });
+                    }
+                    else
+                    {
+                        StrRefNo.Add(Refnumber);
+                        Qtyexceeded = 0;
+
+                        scanInfo.Add(new ScanInfo(PCode, Pox, LNo, Refnumber));
+                        TotalQty += Convert.ToDecimal(Netweight);
 
                         var scan = new ItemScanChildData();
                         scan.ProductCode = PCode;
@@ -210,16 +220,17 @@ namespace EssentialUIKit.Views
                         {
                             count = 1;
                         }
-                   
-                    dataGrid.ItemsSource = ScanInfoCollection;
+
+                        dataGrid.ItemsSource = ScanInfoCollection;
+                    }
                 }
-            }
-            else
-            {
-                Device.BeginInvokeOnMainThread(() =>
+                else
                 {
-                    DisplayAlert("Alert", "Please validate PO,LOT and ProductCode !!", "OK");
-                });
+                    Device.BeginInvokeOnMainThread(() =>
+                    {
+                        DisplayAlert("Alert", "Please validate PO,LOT and ProductCode !!", "OK");
+                    });
+                }
             }
           
         }

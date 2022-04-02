@@ -5,6 +5,7 @@ using SQLite;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -31,6 +32,9 @@ namespace EssentialUIKit.Views
         public SQLiteConnection conn;
         string MasterId, MoveLocId,User,BaseLink;
         List<ItemScanChildData> DataToSave = new List<ItemScanChildData>();
+      
+        StringCollection StrRefNo = new StringCollection();
+
         public BarCodeScanForm(string MId,string LocId,string Name)
         {
             InitializeComponent();
@@ -130,23 +134,33 @@ namespace EssentialUIKit.Views
                 string LNo = data.Split('#')[2].ToString();
                 string Refnumber = data.Split('#')[3].ToString();
 
-                scanInfo.Add(new ScanInfo(PCode, Po, LNo, Refnumber));
-                dataGrid.ItemsSource = ScanInfoCollection;
+                if (StrRefNo.Contains(Refnumber))
+                {
 
-                var scan = new ItemScanChildData();
-                scan.ProductCode = PCode;
-                scan.POId = Po;
-                scan.LotNo = LNo;
-                scan.RefNo = Refnumber;
-                scan.Cones = data.Split('#')[4].ToString();
-                scan.NetWeight = data.Split('#')[5].ToString();
-                scan.GWeight = data.Split('#')[6].ToString();
-                scan.PackedBy = data.Split('#')[7].ToString();
-                scan.Shade = data.Split('#')[8].ToString();
-                scan.AddedBy = User;
-                scan.UpdatedBy = User;
-                scan.LocMasterId = MoveLocId;
-                DataToSave.Add(scan);
+                }
+                else
+                {
+
+                    StrRefNo.Add(Refnumber);
+
+                    scanInfo.Add(new ScanInfo(PCode, Po, LNo, Refnumber));
+                    dataGrid.ItemsSource = ScanInfoCollection;
+
+                    var scan = new ItemScanChildData();
+                    scan.ProductCode = PCode;
+                    scan.POId = Po;
+                    scan.LotNo = LNo;
+                    scan.RefNo = Refnumber;
+                    scan.Cones = data.Split('#')[4].ToString();
+                    scan.NetWeight = data.Split('#')[5].ToString();
+                    scan.GWeight = data.Split('#')[6].ToString();
+                    scan.PackedBy = data.Split('#')[7].ToString();
+                    scan.Shade = data.Split('#')[8].ToString();
+                    scan.AddedBy = User;
+                    scan.UpdatedBy = User;
+                    scan.LocMasterId = MoveLocId;
+                    DataToSave.Add(scan);
+                }
             }
             catch(Exception)
             {
