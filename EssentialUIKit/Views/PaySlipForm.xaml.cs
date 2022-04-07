@@ -114,6 +114,7 @@ namespace EssentialUIKit.Views
                 });
             }
         }
+
         private void Year_select(object sender, Syncfusion.XForms.ComboBox.SelectionChangedEventArgs e)
         {
             var selected = (MyClass)YearPicker.SelectedItem;
@@ -127,6 +128,7 @@ namespace EssentialUIKit.Views
             Month = selected.ToString();
             ValidateFuncn(Month);
         }
+        
         void ValidateFuncn(string Month)
         {
            if(Month== "January")
@@ -199,7 +201,22 @@ namespace EssentialUIKit.Views
             {
                 if (MonthInNum != 0 && Year != null)
                 {
-                    await Navigation.PushAsync(new PaySlipGridForm(CompId,PlantId,EmpId,Year,MonthInNum,GroupId,EmpName,BaseLink));
+                    string Url = BaseLink + "/api/EmpUtility/CheckSalaryLock?Month=" + MonthInNum + "&EmpId=" + EmpId + "&Year=" + Year;
+                    var data = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
+                    var x = data.ToArray();
+                    if (x.Count() > 0)
+                    {
+                        await Navigation.PushAsync(new PaySlipGridForm(CompId, PlantId, EmpId, Year, MonthInNum, GroupId, EmpName, BaseLink));
+                    }
+                    else
+                    {
+
+                        string HiEmoji = new Emoji(0x1F917).ToString();
+                        Device.BeginInvokeOnMainThread(() =>
+                        {
+                            DisplayAlert("Hello " + HiEmoji, "Salary Not Locked Yet ...", "OK");
+                        });
+                    }
                 }
                 else
                 {
@@ -208,7 +225,6 @@ namespace EssentialUIKit.Views
                         DisplayAlert("Alert", "You have to choose required fields", "OK");
                     });
                 }
-
             }
             catch (Exception ex)
             {
@@ -218,6 +234,5 @@ namespace EssentialUIKit.Views
                 });
             }
         }
-
     }
 }
