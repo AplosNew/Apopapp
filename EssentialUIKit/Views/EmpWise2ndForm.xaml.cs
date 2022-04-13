@@ -247,7 +247,7 @@ namespace EssentialUIKit.Views
             try
             {
                 double Prev = Curr - 1;
-                var urlx = BaseLink + empurl + "BalanceChecker?ProdOrderId=" + productionorderid + "&ProcessId=" + ProcessId + "&Curr=" + Curr + "&Prev=" + Prev;
+                var urlx = BaseLink + empurl + "CheckBalance?ProdOrderId=" + productionorderid + "&ProcessId=" + ProcessId + "&Curr=" + Curr + "&Prev=" + Prev;
                 var data = await urlx.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
                 if (data.Count() > 0)
                 {
@@ -399,7 +399,8 @@ namespace EssentialUIKit.Views
                 try {
                     if (EmpId != null && OPId != null && ProdQnty != null && OrderPicker.SelectedValue != null)
                     {
-                        if (Convert.ToDouble(ProdQnty) > Balance)
+                        if (Convert.ToDouble(ProdQnty) > Balance && 
+                            Convert.ToDouble(Sequence)>1 )
                         {
                             Device.BeginInvokeOnMainThread(() =>
                             {
