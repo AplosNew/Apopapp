@@ -110,7 +110,7 @@
                                         FontFamily="{StaticResource Montserrat-SemiBold}"
                                         FontSize="13.5"
                                         HorizontalOptions="StartAndExpand"
-                                        Text="{Binding  POId}"
+                                        Text="{Binding  BuyerReferenceNo}"
                                         TextColor="{DynamicResource Gray-900}" />
 
 

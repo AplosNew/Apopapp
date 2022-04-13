@@ -151,7 +151,6 @@ namespace EssentialUIKit.ViewModels
                     {
                         foreach (EmpDescpModel prod in data)
                         {
-
                             this.EmpDescp.Add(new EmpDescpModel()
                             {
                                 Operation = "OP:- " + prod.Operation,
@@ -160,6 +159,7 @@ namespace EssentialUIKit.ViewModels
                                 Buyer = "Buyer:- " + prod.Buyer,
                                 Qty = "Qty:- " + prod.Qty.Split('.')[0],
                                 POId = "POId:-" + prod.POId,
+                                BuyerReferenceNo= "BuyerRefNo:-"+prod.BuyerReferenceNo,
                                 Id = prod.Id
                             });
 

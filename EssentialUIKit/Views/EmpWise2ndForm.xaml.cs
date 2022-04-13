@@ -22,10 +22,11 @@ namespace EssentialUIKit.Views
     {
         string ProcessId, PlantId, WkCenterId, CompanyGpId, BaseLink;
         int counter = 0,extraparam=0;
+        double Balance=0;
         string ProdQnty,EntityId, Remarks,CompanyId,Sequence, OperationMasterId;
         string productionorderid, EmpId,OPId,Cacheck="true";
         string produrl, ShiftId, empurl, UserName, ProName, WkCentername="";
-        string Period, PeriodId; 
+        string Period, PeriodId,EmpName; 
 
         public SQLiteConnection conn;
 
@@ -131,7 +132,7 @@ namespace EssentialUIKit.Views
                     url = BaseLink + "/api/EmpUtility/GetEmpCode?GpId=" + CompanyGpId + "&PlantId=" + PlantId + "&CompId=" + CompanyId;
                     var datax = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
                     EmployeePicker.DataSource = datax;
-                    EmployeePicker.DisplayMemberPath = "Text";
+                    EmployeePicker.DisplayMemberPath = "Code";
                     EmployeePicker.Margin = new Thickness(8, 3, 0, -3);
                     EmployeePicker.SelectionChanged += Emp_select;
                     EmployeePicker.HeightRequest = 40;
@@ -145,7 +146,7 @@ namespace EssentialUIKit.Views
                     SBorder.IsVisible = false;
                     Dborder.IsVisible = true;
                     DEmployeePicker.DataSource = data;
-                    DEmployeePicker.DisplayMemberPath = "Text";
+                    DEmployeePicker.DisplayMemberPath = "EmployeeCode";
                     DEmployeePicker.SelectionChanged += demployee_item_select;
                 }
                 else if (data.Count == 0 || Cacheck == "false")
@@ -155,7 +156,7 @@ namespace EssentialUIKit.Views
                     url = BaseLink + "/api/EmpUtility/GetEmpCode?GpId=" + CompanyGpId+ "&PlantId="+PlantId+ "&CompId=" + CompanyId;
                     var datax = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
                     EmployeePicker.DataSource = datax;
-                    EmployeePicker.DisplayMemberPath = "Text";
+                    EmployeePicker.DisplayMemberPath = "Code";
                     EmployeePicker.Margin = new Thickness(8, 3, 0, -3);
                     EmployeePicker.SelectionChanged += Emp_select;
                     EmployeePicker.HeightRequest = 40;
@@ -177,6 +178,8 @@ namespace EssentialUIKit.Views
         {
             var selected = (MyClass)DEmployeePicker.SelectedItem;
             EmpId = selected.Value;
+            EmpName = selected.Text;
+            NameEntry.Text = EmpName;
             extraparam = 1;
         }
 
@@ -184,7 +187,9 @@ namespace EssentialUIKit.Views
         {
             var selected = (MyClass)EmployeePicker.SelectedItem;
             var Id = selected.Value;
-            EmpId = Id;            
+            EmpId = Id; 
+            EmpName = selected.Text;
+            NameEntry.Text = EmpName;
         }      
     
         async void CallOperation()
@@ -229,8 +234,38 @@ namespace EssentialUIKit.Views
             OperationMasterId=selected.OperationMasterId;
             Sequence = selected.Sequence.ToString();
             SequenceEntry.Text = Sequence;
+            if(Convert.ToDouble(Sequence)>1)
+            {
+                CallBalance(Convert.ToDouble(Sequence));
+            }
             callEmpId();
 
+        }
+
+        async void CallBalance(double Curr)
+        {
+            try
+            {
+                double Prev = Curr - 1;
+                var urlx = BaseLink + empurl + "BalanceChecker?ProdOrderId=" + productionorderid + "&ProcessId=" + ProcessId + "&Curr=" + Curr + "&Prev=" + Prev;
+                var data = await urlx.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
+                if (data.Count() > 0)
+                {
+                    foreach (var item in data)
+                    {
+                        Balance = item.Balance;
+                    }
+                    BalanceQtyEntry.Text = Balance.ToString();
+                }
+
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
         }
 
         async void CallPeriod()
@@ -364,28 +399,38 @@ namespace EssentialUIKit.Views
                 try {
                     if (EmpId != null && OPId != null && ProdQnty != null && OrderPicker.SelectedValue != null)
                     {
-                       
-                        string url = BaseLink + empurl + "Create";
-                        var client = new HttpClient();
-                        client.BaseAddress = new Uri(url);
-                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
-
-                        StringContent content = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
-                        HttpResponseMessage response = await client.PostAsync(url, content);
-
-                        var result = await response.Content.ReadAsStringAsync();
-                        var MasterId = JsonConvert.DeserializeObject(result);
-
-                        if (MasterId.ToString().Contains("OP"))
-                        {
-                            await Navigation.PushAsync(new EmpWiseProdDetail());
-                        }
-                        else
+                        if (Convert.ToDouble(ProdQnty) > Balance)
                         {
                             Device.BeginInvokeOnMainThread(() =>
                             {
-                                DisplayAlert("Alert", MasterId.ToString(), "OK");
+                                DisplayAlert("Hey", "You cann't add more than Balance Qty ...", "OK");
                             });
+                        }
+                        else
+                        {
+
+                            string url = BaseLink + empurl + "Create";
+                            var client = new HttpClient();
+                            client.BaseAddress = new Uri(url);
+                            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
+
+                            StringContent content = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
+                            HttpResponseMessage response = await client.PostAsync(url, content);
+
+                            var result = await response.Content.ReadAsStringAsync();
+                            var MasterId = JsonConvert.DeserializeObject(result);
+
+                            if (MasterId.ToString().Contains("OP"))
+                            {
+                                await Navigation.PushAsync(new EmpWiseProdDetail());
+                            }
+                            else
+                            {
+                                Device.BeginInvokeOnMainThread(() =>
+                                {
+                                    DisplayAlert("Alert", MasterId.ToString(), "OK");
+                                });
+                            }
                         }
                     }
                     else

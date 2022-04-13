@@ -151,13 +151,13 @@
                 <Grid>
                     <Switch IsToggled="False"  Toggled="Switch_Toggled" WidthRequest="100" x:Name="Cache" OnColor="HotPink" />
 
-                    <!--EmployeeName-->
+                    <!--EmployeeCode-->
                     <Label Grid.Row="0"
                         FontFamily="{StaticResource Montserrat-Medium}"
                         Margin="0,24,0,4"
                         HeightRequest="18"
                         FontSize="12"
-                        Text="Employee Name *"
+                        Text="Employee Code *"
                         TextColor="{DynamicResource Gray-800}" />
 
                     <border:SfBorder Grid.Row="1" x:Name="SBorder" 
@@ -200,6 +200,45 @@
 
 
                 </Grid>
+
+                <!--Name  -->
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="Employee Name "
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder BorderColor="{Binding Source={x:Reference NameEntry},
+                    Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                    <controls:BorderlessEntry
+                            x:Name="NameEntry" IsReadOnly="True"                        
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding EmployeeName}"/>
+
+                </border:SfBorder>
+
+                <!--Balance -->
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="Balance Quantity *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder BorderColor="{Binding Source={x:Reference BalanceQtyEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                    <controls:BorderlessEntry
+                            x:Name="BalanceQtyEntry"
+                            Keyboard="Numeric" IsReadOnly="True"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Balance}"/>
+
+                </border:SfBorder>
+                
                 <!--Produced Quantity -->
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"

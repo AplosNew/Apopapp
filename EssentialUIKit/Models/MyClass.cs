@@ -7,6 +7,7 @@ namespace EssentialUIKit.Models
     public class MyClass
     {
         public string Value { get; set; }
+        public double Balance { get; set; }
         public string OperationMasterId { get; set; }
         public string WorkDate { get; set; }
         public string MasterId { get; set; }

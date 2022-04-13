@@ -83,7 +83,19 @@ namespace EssentialUIKit.Models
                 }
             }
         }
-        
+
+        public string BuyerReferenceNo
+        {
+            get { return buyerref; }
+            set
+            {
+                if (buyerref != value)
+                {
+                    buyerref = value;
+                    OnPropertyChanged8();
+                }
+            }
+        }
 
         private string emp = null;
         private string time = null;
@@ -91,6 +103,7 @@ namespace EssentialUIKit.Models
         private string quantity = null;
         private string op = null;
         private string pr = null;
+        private string buyerref = null;
 
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged2([CallerMemberName] string time = null)
@@ -116,6 +129,10 @@ namespace EssentialUIKit.Models
         protected void OnPropertyChanged7([CallerMemberName] string emp = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(emp));
+        }
+        protected void OnPropertyChanged8([CallerMemberName] string buyerref = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(buyerref));
         }
 
     }
