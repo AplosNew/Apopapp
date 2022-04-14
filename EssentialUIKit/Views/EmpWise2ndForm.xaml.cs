@@ -246,6 +246,8 @@ namespace EssentialUIKit.Views
         {
             try
             {
+                balancelbl.IsVisible = true;
+                balborder.IsVisible = true;
                 double Prev = Curr - 1;
                 var urlx = BaseLink + empurl + "CheckBalance?ProdOrderId=" + productionorderid + "&ProcessId=" + ProcessId + "&Curr=" + Curr + "&Prev=" + Prev;
                 var data = await urlx.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
@@ -327,38 +329,46 @@ namespace EssentialUIKit.Views
             CallOperation();
         }
      
-        private void LoadData()
+        private async void LoadData()
         {
             try
             {
-                var prod = new EmpWiseProd();
-
-                var Idm = (from y in conn.Table<EntityModel>() select y.ProductionDate).ToList();
-                string Date = Idm.SingleOrDefault();
-
-                var Ip = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
-
-                if (Ip != null)
-                {
-                    Ip.ToString();
+                if (Convert.ToDouble(ProdQnty) > Balance &&
+                            Convert.ToDouble(Sequence) > 1)
+                {                  
+                   await DisplayAlert("Hey", "You cann't add more than Balance Qty ...", "OK");
                 }
+                else
+                {
+                    var prod = new EmpWiseProd();
 
-                prod.AddedBy = UserName;
-                prod.AddedFromIP = Ip.ToString();
-                prod.AddedDate = DateTime.Now.ToString();
-                prod.ProcessId = ProcessId;
-                prod.Date = Date;
-                prod.PeriodId = PeriodId;
-                prod.ShiftId = ShiftId;
-                prod.EmployeeId = EmpId;
-                prod.Qty = ProdQnty;
-                prod.OperationVariationId = OPId;
-                prod.WorkCenterId = WkCenterId;
-                prod.ProductionOrderId = productionorderid;
-                prod.Remarks = Remarks;
-                prod.OperationSeq = Sequence;
-                prod.OperationMasterId = OperationMasterId;
-                DataToSave.Add(prod);
+                    var Idm = (from y in conn.Table<EntityModel>() select y.ProductionDate).ToList();
+                    string Date = Idm.SingleOrDefault();
+
+                    var Ip = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
+
+                    if (Ip != null)
+                    {
+                        Ip.ToString();
+                    }
+
+                    prod.AddedBy = UserName;
+                    prod.AddedFromIP = Ip.ToString();
+                    prod.AddedDate = DateTime.Now.ToString();
+                    prod.ProcessId = ProcessId;
+                    prod.Date = Date;
+                    prod.PeriodId = PeriodId;
+                    prod.ShiftId = ShiftId;
+                    prod.EmployeeId = EmpId;
+                    prod.Qty = ProdQnty;
+                    prod.OperationVariationId = OPId;
+                    prod.WorkCenterId = WkCenterId;
+                    prod.ProductionOrderId = productionorderid;
+                    prod.Remarks = Remarks;
+                    prod.OperationSeq = Sequence;
+                    prod.OperationMasterId = OperationMasterId;
+                    DataToSave.Add(prod);
+                }
             }
             catch (Exception ex)
             {
@@ -389,27 +399,17 @@ namespace EssentialUIKit.Views
         }
 
         private async void SfButton_Clicked(object sender, EventArgs e)
-        {
-            LoadData();
+        {           
 
             var current = Connectivity.NetworkAccess;
 
             if (current == NetworkAccess.Internet)
             {
-                try {
+                try 
+                {
                     if (EmpId != null && OPId != null && ProdQnty != null && OrderPicker.SelectedValue != null)
                     {
-                        if (Convert.ToDouble(ProdQnty) > Balance && 
-                            Convert.ToDouble(Sequence)>1 )
-                        {
-                            Device.BeginInvokeOnMainThread(() =>
-                            {
-                                DisplayAlert("Hey", "You cann't add more than Balance Qty ...", "OK");
-                            });
-                        }
-                        else
-                        {
-
+                            LoadData();
                             string url = BaseLink + empurl + "Create";
                             var client = new HttpClient();
                             client.BaseAddress = new Uri(url);
@@ -431,8 +431,7 @@ namespace EssentialUIKit.Views
                                 {
                                     DisplayAlert("Alert", MasterId.ToString(), "OK");
                                 });
-                            }
-                        }
+                            }                        
                     }
                     else
                     {
@@ -451,7 +450,6 @@ namespace EssentialUIKit.Views
                     });
                 }
             }
-
             else
             {
                 Device.BeginInvokeOnMainThread(() =>
@@ -461,5 +459,4 @@ namespace EssentialUIKit.Views
             }
         }
     }
-
 }
