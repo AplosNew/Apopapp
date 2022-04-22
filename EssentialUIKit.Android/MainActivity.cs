@@ -3,17 +3,14 @@ using Android.App;
 using Android.Content;
 using Android.Content.PM;
 using Android.OS;
-using Android.Runtime;
-using Android.Support.Design.Widget;
 using Android.Util;
 using Android.Views;
 using System;
 using Honeywell.AIDC.CrossPlatform;
 using Xamarin.Forms;
 using Xamarin.Forms.PlatformConfiguration.AndroidSpecific;
-using static Android.Icu.Text.CaseMap;
 using XamarinScanner;
-using EssentialUIKit.Views;
+
 
 namespace EssentialUIKit.Droid
 {
@@ -25,7 +22,6 @@ namespace EssentialUIKit.Droid
         const int RequestCamera = 101;
         public static IBarcodeInterface scanvar;
 		private BarcodeReader mSelectedReader { get; set; }
-		//public string scannedData { get; set; }
 		private bool mSoftOneShotScanStarted = false;
         public App LocalApplication;
        
@@ -39,6 +35,52 @@ namespace EssentialUIKit.Droid
         {
             Manifest.Permission.Camera,
         };
+        private void GetUpdate()
+        {
+            try
+            {
+                StartActivity(new Intent(Intent.ActionView, Android.Net.Uri.Parse("market://details?id=" + PackageName)));
+            }
+            catch (ActivityNotFoundException )
+            {
+                StartActivity(new Intent(Intent.ActionView, Android.Net.Uri.Parse("https://play.google.com/store/apps/details?id=" + PackageName)));
+            }
+        }
+        private void CheckUpdate(Action doIfUpToDate)
+        {
+            int result = NeedUpdate();
+            if (result==-1)
+            {
+                AlertDialog.Builder alert = new AlertDialog.Builder(this);
+                alert.SetTitle("New Update");
+                alert.SetMessage("You must download the newest version of apop.  Would you like to now?");
+                alert.SetCancelable(false);
+                alert.SetPositiveButton("Yes", new EventHandler<DialogClickEventArgs>((object sender, DialogClickEventArgs e) => GetUpdate()));
+                alert.SetNegativeButton("No", delegate { });
+                alert.Show();
+            }
+            else
+            {
+                doIfUpToDate.Invoke();
+            }
+        }
+        private int NeedUpdate()
+        {
+            try
+            {
+                var curVersion = PackageManager.GetPackageInfo(PackageName, 0).VersionName;
+                // New Released Version;
+                var newVersion = "1.8.6";
+
+                return Convert.ToInt32(String.Compare(curVersion, newVersion));
+                         
+            }
+            catch (Exception ex)
+            {
+                return 0;
+            }
+        }
+
 
         public async void StartSecondActivity(IBarcodeInterface scanform)
         {
@@ -225,10 +267,14 @@ namespace EssentialUIKit.Droid
                 Syncfusion.XForms.Android.PopupLayout.SfPopupLayoutRenderer.Init();
 
                 Syncfusion.XForms.Android.Core.Core.Init(this);
-
+               
+               
                 CallScannerSDK SdkFunction = StartSecondActivity;
                 LocalApplication = new App(SdkFunction);
                 this.LoadApplication(LocalApplication);
+               
+                Action doIfUpToDate = null;
+                CheckUpdate(doIfUpToDate);
 
                 // Change the status bar color
                 this.SetStatusBarColor(Android.Graphics.Color.Argb(255, 0, 0, 0));
