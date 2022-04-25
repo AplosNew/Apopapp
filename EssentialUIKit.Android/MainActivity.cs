@@ -10,7 +10,10 @@ using Honeywell.AIDC.CrossPlatform;
 using Xamarin.Forms;
 using Xamarin.Forms.PlatformConfiguration.AndroidSpecific;
 using XamarinScanner;
-
+using System.Net;
+using HtmlAgilityPack;
+using Org.Jsoup;
+using System.Threading;
 
 namespace EssentialUIKit.Droid
 {
@@ -21,10 +24,10 @@ namespace EssentialUIKit.Droid
         const int RequestLocationId = 0;
         const int RequestCamera = 101;
         public static IBarcodeInterface scanvar;
-		private BarcodeReader mSelectedReader { get; set; }
-		private bool mSoftOneShotScanStarted = false;
+        private BarcodeReader mSelectedReader { get; set; }
+        private bool mSoftOneShotScanStarted = false;
         public App LocalApplication;
-       
+
         readonly string[] LocationPermissions =
         {
             Manifest.Permission.AccessCoarseLocation,
@@ -41,7 +44,7 @@ namespace EssentialUIKit.Droid
             {
                 StartActivity(new Intent(Intent.ActionView, Android.Net.Uri.Parse("market://details?id=" + PackageName)));
             }
-            catch (ActivityNotFoundException )
+            catch (ActivityNotFoundException)
             {
                 StartActivity(new Intent(Intent.ActionView, Android.Net.Uri.Parse("https://play.google.com/store/apps/details?id=" + PackageName)));
             }
@@ -49,7 +52,7 @@ namespace EssentialUIKit.Droid
         private void CheckUpdate(Action doIfUpToDate)
         {
             int result = NeedUpdate();
-            if (result==-1)
+            if (result == -1)
             {
                 AlertDialog.Builder alert = new AlertDialog.Builder(this);
                 alert.SetTitle("New Update");
@@ -64,23 +67,60 @@ namespace EssentialUIKit.Droid
                 doIfUpToDate.Invoke();
             }
         }
-        private int NeedUpdate()
+
+
+        public void findversion(ref int result)
         {
             try
             {
                 var curVersion = PackageManager.GetPackageInfo(PackageName, 0).VersionName;
-                // New Released Version;
-                var newVersion = "1.8.6";
 
-                return Convert.ToInt32(String.Compare(curVersion, newVersion));
-                         
+                // var newVersion = Jsoup.Connect("https://play.google.com/store/apps/details?id=" + PackageName + "&hl=en")
+                //.Timeout(30000)
+                //.UserAgent("Mozilla/5.0 (Windows; U; WindowsNT 5.1; en-US; rv1.8.1.6) Gecko/20070725 Firefox/2.0.0.6")
+                //.Referrer("http://www.google.com")
+                //.Get()
+                //.Select("div.hAyfc:nth-child(4) > span:nth-child(2) > div:nth-child(1) > span:nth-child(1)")
+                //.First()
+                //.OwnText();
+
+               var newVersion = Jsoup.Connect("https://play.google.com/store/apps/details?id=" + PackageName + "&hl=en")
+               .Timeout(30000)
+               .UserAgent("Mozilla/5.0 (Windows; U; WindowsNT 5.1; en-US; rv1.8.1.6) Gecko/20070725 Firefox/2.0.0.6")
+               .Referrer("http://www.google.com")
+               .Get()
+               .Select(".hAyfc .htlgb")
+               .First()
+               .OwnText();
+
+
+                var xx = newVersion;
+                if (xx != null)
+                {
+                    result = Convert.ToInt32(String.Compare(curVersion, newVersion));
+                }
+                else
+                {
+                    result = 0;
+                }
+
             }
             catch (Exception ex)
             {
-                return 0;
+                result= 0;
             }
-        }
 
+
+        }
+        private int NeedUpdate()
+        {
+
+            int result = 0;
+            Thread thread = new Thread(() => findversion(ref result));
+            thread.Start();          
+            return result;
+        }
+          
 
         public async void StartSecondActivity(IBarcodeInterface scanform)
         {
