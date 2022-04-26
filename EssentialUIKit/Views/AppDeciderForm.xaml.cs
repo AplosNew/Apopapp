@@ -56,8 +56,7 @@ namespace EssentialUIKit.Views
                 {
                     var x = data.ToArray();
                     var y = x[0].Version;
-                    PlayStoreVersion = y;
-                    PlayStoreVersion = "1.8.7";
+                    PlayStoreVersion = y;                    
                 }
 
                 int result = Convert.ToInt32(String.Compare(currentVersion, PlayStoreVersion));
@@ -66,12 +65,12 @@ namespace EssentialUIKit.Views
                 {
                     Device.BeginInvokeOnMainThread(async () =>
                     {
-                        string Message = "You must download the newest version of apop.Would you like to do it now?";
+                        string Message = "Plz,download the newest version of apop.";
 
-                        string action = await DisplayActionSheet(Message, "No", "Yes");
+                        string action = await DisplayActionSheet(Message, "Later", "Yes");
                         if (action == "Yes")
                         {
-                            string uri = "https://docs.microsoft.com/en-us/xamarin/essentials/open-browser?tabs=android";
+                            string uri = "https://play.google.com/store/apps/details?id=com.xamarin.uikit";
                             await Browser.OpenAsync(uri, BrowserLaunchMode.SystemPreferred);
                         }
 
