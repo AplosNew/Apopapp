@@ -67,9 +67,6 @@
     <AndroidLinkTool>r8</AndroidLinkTool>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Jsoup">
-      <HintPath>..\EssentialUIKit\DataService\Jsoup.dll</HintPath>
-    </Reference>
     <Reference Include="Mono.Android" />
     <Reference Include="Mono.Android.Export" />
     <Reference Include="System" />
@@ -1329,7 +1326,7 @@
   </Target>
   <ProjectExtensions>
     <VisualStudio>
-      <UserProperties XamarinHotReloadUnhandledDeviceExceptionEssentialUIKitAndroidHideInfoBar="True" TriggeredFromHotReload="False" />
+      <UserProperties TriggeredFromHotReload="False" XamarinHotReloadUnhandledDeviceExceptionEssentialUIKitAndroidHideInfoBar="True" />
     </VisualStudio>
   </ProjectExtensions>
 </Project>

@@ -6,12 +6,16 @@ using Xamarin.Forms.Xaml;
 using SQLite;
 using System.Linq;
 using Plugin.Connectivity;
+using Flurl.Http;
+using System.Collections.Generic;
+using Xamarin.Essentials;
 
 namespace EssentialUIKit.Views
 {
     [XamlCompilation(XamlCompilationOptions.Compile)]
     public partial class AppDeciderForm
     {
+        string BaseLink = "",PlayStoreVersion="";
         public SQLiteConnection conn;
         Int64 CountVal1;
         public AppDeciderForm()
@@ -25,10 +29,70 @@ namespace EssentialUIKit.Views
                 return false;
             });
 
+            VersionTracking.Track();
+
             var count1 = (from y in conn.Table<AuthModel>() select y.Id).ToList();
             CountVal1 = count1.Count();
+
+            var countx = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
+            BaseLink = countx.SingleOrDefault();
             
+            if(CountVal1>0)
+            {
+                callVersionChecker();
+            }
+
         }
+
+        async void callVersionChecker()
+        {
+            try
+            {
+                var currentVersion = VersionTracking.CurrentVersion;
+
+                string url = BaseLink + "/api/MyTask/GetPlayStoreAppVersion";
+                var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<TestClass>>();
+                if(data.Count>0)
+                {
+                    var x = data.ToArray();
+                    var y = x[0].Version;
+                    PlayStoreVersion = y;
+                    PlayStoreVersion = "1.8.7";
+                }
+
+                int result = Convert.ToInt32(String.Compare(currentVersion, PlayStoreVersion));
+
+                if(result<0)
+                {
+                    Device.BeginInvokeOnMainThread(async () =>
+                    {
+                        string Message = "You must download the newest version of apop.Would you like to do it now?";
+
+                        string action = await DisplayActionSheet(Message, "No", "Yes");
+                        if (action == "Yes")
+                        {
+                            string uri = "https://docs.microsoft.com/en-us/xamarin/essentials/open-browser?tabs=android";
+                            await Browser.OpenAsync(uri, BrowserLaunchMode.SystemPreferred);
+                        }
+
+                        else
+                        {
+                            return;
+                        }
+                    });
+                    
+                }
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
+
+
         private void CheckConnection()
         {
             if (!CrossConnectivity.Current.IsConnected)
