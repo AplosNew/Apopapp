@@ -1,7 +1,6 @@
 ﻿using EssentialUIKit.Models;
 using System;
 using Xamarin.Forms;
-using Xamarin.Forms.Internals;
 using Xamarin.Forms.Xaml;
 using SQLite;
 using System.Linq;
