@@ -2,11 +2,7 @@
 using Plugin.Connectivity;
 using SQLite;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
 using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
 
@@ -45,11 +41,7 @@ namespace EssentialUIKit.Views
             {                             
                 case "Daily Attendance Verification":
                         await Navigation.PushAsync(new InOutSelectionPage());
-                        break;
-               
-                //case "Good Work Entry":
-                //        await Navigation.PushAsync(new GoodWorkEntry());
-                //        break;
+                        break;               
              }
 
           }
