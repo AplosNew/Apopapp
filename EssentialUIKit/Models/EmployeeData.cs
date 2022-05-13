@@ -6,7 +6,7 @@ using System.Runtime.CompilerServices;
 
 namespace EssentialUIKit.Models
 {
-   public class EmployeeData
+    public class EmployeeData
     {
         private string id = null;
         public string Id
@@ -192,4 +192,24 @@ namespace EssentialUIKit.Models
         }
 
     }
+
+    public class EmployeeFeedBackModel 
+    {
+      
+        public string Id { get; set; }
+        public string EmpSystemId { get; set; }
+        public string Date { get; set; }
+        public string ReasoningId { get; set; }
+        public string Action { get; set; }
+        public string Remarks { get; set; }
+
+        public string AddedBy { get; set; }
+        public string AddedDate { get; set; }
+        public string AddedFromIP { get; set; }
+        public string UpdatedBy { get; set; }
+        public string UpdatedDate { get; set; }
+        public string UpdatedFromIP { get; set; }
+
+    }
+
 }

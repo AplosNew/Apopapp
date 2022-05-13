@@ -132,7 +132,5 @@ namespace EssentialUIKit.Views
             }
         }
 
-
-
     }
 }
