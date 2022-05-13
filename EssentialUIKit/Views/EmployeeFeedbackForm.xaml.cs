@@ -1,11 +1,15 @@
 ﻿using EssentialUIKit.Models;
 using Flurl.Http;
+using Newtonsoft.Json;
 using Plugin.Connectivity;
 using SQLite;
 using Syncfusion.SfAutoComplete.XForms;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Text;
 using System.Threading.Tasks;
 using Xamarin.Essentials;
@@ -17,12 +21,15 @@ namespace EssentialUIKit.Views
     [XamlCompilation(XamlCompilationOptions.Compile)]
     public partial class EmployeeFeedbackForm : ContentPage
     {
-        string BaseLink, GpId, EmpCode, CId, PlntId;
+        string BaseLink, GpId, EmpCode, CId, PlntId, EmpId = "";
+        string Action = "", UserName, Remarks, SelectedDate, ReasonId = "";
+        List<EmployeeFeedBackModel> DataToSave = new List<EmployeeFeedBackModel>();
+        string URL = "/api/EmployeeData/";
         public SQLiteConnection conn;
 
         public EmployeeFeedbackForm()
         {
-            InitializeComponent(); 
+            InitializeComponent();
             conn = DependencyService.Get<Isqlite>().GetConnection();
             var seconds = TimeSpan.FromSeconds(1);
             Device.StartTimer(seconds, () =>
@@ -30,6 +37,8 @@ namespace EssentialUIKit.Views
                 CheckConnection();
                 return false;
             });
+            DateEntry.MinimumDate = DateTime.Now.AddDays(-1);
+            DateEntry.MaximumDate = DateTime.Now;
 
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = value.SingleOrDefault();
@@ -39,10 +48,60 @@ namespace EssentialUIKit.Views
             CId = IDx.SingleOrDefault();
             var IDy = (from y in conn.Table<EmpUtilityModel>() select y.PlantId).ToList();
             PlntId = IDy.SingleOrDefault();
+            var Info = (from y in conn.Table<EmpUserInfo>() select y.UserId).ToList();
+            UserName = Info.SingleOrDefault();
             var IDz = (from y in conn.Table<EmpUtilityModel>() select y.PlantName).ToList();
             Lbl.Text = IDz.SingleOrDefault();
+            ActionPicker.SelectionChanged += Action_select;
+            RemarksEntry.TextChanged += remarks_change;
             callEmpCode();
+            CallReason();
         }
+
+        async void CallReason()
+        {
+            try
+            {
+                string Urlx = BaseLink + URL + "GetReasoningMaster";
+                var data = await Urlx.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
+                ReasonPicker.DataSource = data;
+                ReasonPicker.DisplayMemberPath = "Text";
+                ReasonPicker.SelectionChanged += Reason_select;
+            }
+            catch (Exception e)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", e.Message, "OK");
+                });
+            }
+        }
+
+        private void Reason_select(object sender, Syncfusion.XForms.ComboBox.SelectionChangedEventArgs e)
+        {
+            var selected = (MyClass)ReasonPicker.SelectedItem;
+            ReasonId = selected.Value;
+        }
+
+        private void Action_select(object sender, Syncfusion.XForms.ComboBox.SelectionChangedEventArgs e)
+        {
+            var selected = ActionPicker.SelectedItem;
+            Action = selected.ToString();
+        }
+
+        private void DateEntry_DateSelected(object sender, Xamarin.Forms.DateChangedEventArgs e)
+        {
+            SelectedDate = e.OldDate.ToString("yyyy-MM-dd");
+            SelectedDate = e.NewDate.ToString("yyyy-MM-dd");
+        }
+
+        void remarks_change(object sender, TextChangedEventArgs e)
+        {
+            var oldText = e.OldTextValue;
+            var newText = e.NewTextValue;
+            Remarks = newText;
+        }
+
         async void callEmpCode()
         {
             try
@@ -70,11 +129,10 @@ namespace EssentialUIKit.Views
         private void Emp_select(object sender, EventArgs e)
         {
             var selected = (TestClass)EmployeePicker.SelectedItem;
-            var x = selected.Code;
-            var y = selected.Value;
-            EmpCode = x;
-           // EmpId = y;
-            //calldata(EmpCode);
+            EmpCode = selected.Code;
+            EmpId = selected.Value;
+            NameEntry.Text = selected.Text;
+            MobileNoEntry.Text = selected.CellPhnNo;
         }
 
         private void CheckConnection()
@@ -90,12 +148,77 @@ namespace EssentialUIKit.Views
                 return;
         }
 
+        private void LoadModel()
+        {
+            var _feedback = new EmployeeFeedBackModel();
+            var Ip = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
+            if (Ip != null)
+            {
+                Ip.ToString();
+            }
+            _feedback.AddedFromIP = Ip.ToString();
+            _feedback.AddedBy = UserName;
+            _feedback.AddedDate = DateTime.Now.ToString();
+            _feedback.EmpSystemId = EmpId;
+            _feedback.Action = Action;
+            _feedback.Remarks = Remarks;
+            _feedback.Date = SelectedDate;
+            _feedback.ReasoningId = ReasonId;
+            DataToSave.Add(_feedback);
+        }
+
         private async void SfButton_Clicked(object sender, EventArgs e)
         {
-            var current = Connectivity.NetworkAccess;
-            if (current == NetworkAccess.Internet)
+            try
             {
+                var current = Connectivity.NetworkAccess;
+                if (current == NetworkAccess.Internet)
+                {
+                    if (ReasonId != "" && Action != "" && EmpId != "")
+                    {
+                        LoadModel();
+                        string url = BaseLink + URL+ "SaveEmployeeFeedback";
 
+                        var client = new HttpClient();
+                        client.BaseAddress = new Uri(url);
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
+
+                        StringContent content = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
+                        HttpResponseMessage response = await client.PostAsync(url, content);
+
+                        var result = await response.Content.ReadAsStringAsync();
+
+                        var MasterId = JsonConvert.DeserializeObject(result);
+
+                        if (MasterId.ToString().Contains("EF"))
+                        {
+                            await Navigation.PushAsync(new EmpUtilityHomePage());
+                        }
+
+                    }
+                    else
+                    {
+                        Device.BeginInvokeOnMainThread(() =>
+                        {
+                            DisplayAlert("Alert", "You have to choose required fields", "OK");
+                        });
+
+                    }
+                }
+                else
+                {
+                    Device.BeginInvokeOnMainThread(() =>
+                    {
+                        DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
+                    });
+                }
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
             }
         }
     }

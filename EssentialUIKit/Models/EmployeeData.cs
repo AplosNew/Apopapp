@@ -202,7 +202,6 @@ namespace EssentialUIKit.Models
         public string ReasoningId { get; set; }
         public string Action { get; set; }
         public string Remarks { get; set; }
-
         public string AddedBy { get; set; }
         public string AddedDate { get; set; }
         public string AddedFromIP { get; set; }
