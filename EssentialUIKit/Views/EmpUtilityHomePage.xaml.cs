@@ -38,8 +38,7 @@ namespace EssentialUIKit.Views
         {
             try
             {
-                var x = e.ItemData as HomePageModel;
-         
+                var x = e.ItemData as HomePageModel;         
                 switch (x.EmployeeName)
             {
                 case "Shift Change":
@@ -62,14 +61,19 @@ namespace EssentialUIKit.Views
                     await Navigation.PushAsync(new GateInOutSelectionPage());
                     break;
 
-                }
-
-
-          }
-          catch (Exception)
-          {
+                case "Employee Feedback":
+                  {
+                      await Navigation.PushAsync(new EmployeeFeedbackForm());
+                      break;
+                  }
+                
+                
+               }
+            }
+            catch (Exception ex)
+            {
                 await DisplayAlert("Alert", "Please Choose Correct Service !!", "Ok");
-          }
+            }
         
         }
         private async void Iconexample_Activated(object sender, EventArgs e)

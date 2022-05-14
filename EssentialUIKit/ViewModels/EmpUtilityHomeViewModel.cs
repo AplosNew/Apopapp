@@ -3,7 +3,6 @@ using System.Linq;
 using EssentialUIKit.Models;
 using SQLite;
 using Xamarin.Forms;
-using Xamarin.Forms.Internals;
 
 namespace EssentialUIKit.ViewModels
 {
@@ -14,8 +13,11 @@ namespace EssentialUIKit.ViewModels
         private string productVersion;
 
         private string productIcon;
+        public SQLiteConnection conn;
 
         private string cardsTopImage;
+        private string BaseLink;
+
         public EmpUtilityHomeViewModel()
         {
             this.productDescription =
@@ -25,6 +27,12 @@ namespace EssentialUIKit.ViewModels
             this.productIcon = App.BaseImageUrl + "Icon.png";
             this.productVersion = "1.0";
             this.cardsTopImage = App.BaseImageUrl + "Mask.png";
+           
+            conn = DependencyService.Get<Isqlite>().GetConnection();
+
+            var xy = (from m in conn.Table<AuthModel>() select m.BaseLink).ToList();
+            BaseLink = xy.SingleOrDefault();
+
 
             this.EmployeeDetails = new ObservableCollection<HomePageModel>
             {
@@ -52,7 +60,14 @@ namespace EssentialUIKit.ViewModels
                 {
                     EmployeeName = "Visitor Verification",
                     Image= "visitor",
+                },
+                new HomePageModel
+                {
+                    EmployeeName = "Employee Feedback",
+                    Image = BaseLink+ "/POPResources/AppIcons/productionicon.jfif",
+
                 }
+
             };
 
             this.ItemSelectedCommand = new Command(this.ItemSelected);

@@ -11,6 +11,7 @@
     xmlns:converter="clr-namespace:EssentialUIKit.Converters"
     xmlns:ListCollection="clr-namespace:System.Collections.Generic;assembly=netstandard"
     xmlns:Model="clr-namespace:EssentialUIKit.Models"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
     BackgroundColor="{DynamicResource Gray-100}"
     NavigationPage.HasNavigationBar="True">
 
@@ -84,7 +85,7 @@
                             x:Name="NameEntry"
                             Keyboard="Text" 
                             Style="{StaticResource EntryTextBoxStyle}"
-                            Text="{Binding Name}" IsReadOnly="True"/>
+                            Text="{Binding EmpSystemId}" IsReadOnly="True"/>
 
                 </border:SfBorder>
 
@@ -116,7 +117,7 @@
                         TextColor="{DynamicResource Gray-800}" />
 
                 <border:SfBorder
-                        BorderColor="{Binding Source={x:Reference GradePicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        BorderColor="{Binding Source={x:Reference ActionPicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
                         Style="{StaticResource BusinessFormBorderStyle}">
                     <combobox:SfComboBox
                                 x:Name="ActionPicker"

@@ -21,7 +21,7 @@ namespace EssentialUIKit.Views
     [XamlCompilation(XamlCompilationOptions.Compile)]
     public partial class EmployeeFeedbackForm : ContentPage
     {
-        string BaseLink, GpId, EmpCode, CId, PlntId, EmpId = "";
+        string BaseLink, GpId, CId, PlntId, EmpId = "";
         string Action = "", UserName, Remarks, SelectedDate, ReasonId = "";
         List<EmployeeFeedBackModel> DataToSave = new List<EmployeeFeedBackModel>();
         string URL = "/api/EmployeeData/";
@@ -30,7 +30,6 @@ namespace EssentialUIKit.Views
         public EmployeeFeedbackForm()
         {
             InitializeComponent();
-            conn = DependencyService.Get<Isqlite>().GetConnection();
             var seconds = TimeSpan.FromSeconds(1);
             Device.StartTimer(seconds, () =>
             {
@@ -39,7 +38,10 @@ namespace EssentialUIKit.Views
             });
             DateEntry.MinimumDate = DateTime.Now.AddDays(-1);
             DateEntry.MaximumDate = DateTime.Now;
-
+           
+            SelectedDate = DateTime.Now.ToString("yyyy-MM-dd");
+            conn = DependencyService.Get<Isqlite>().GetConnection();
+            
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = value.SingleOrDefault();
             var ID = (from y in conn.Table<AuthModel>() select y.GroupId).ToList();
@@ -52,12 +54,17 @@ namespace EssentialUIKit.Views
             UserName = Info.SingleOrDefault();
             var IDz = (from y in conn.Table<EmpUtilityModel>() select y.PlantName).ToList();
             Lbl.Text = IDz.SingleOrDefault();
+           
+            PageLoad();
+        }
+
+        void PageLoad()
+        {
             ActionPicker.SelectionChanged += Action_select;
             RemarksEntry.TextChanged += remarks_change;
             callEmpCode();
             CallReason();
         }
-
         async void CallReason()
         {
             try
@@ -129,7 +136,6 @@ namespace EssentialUIKit.Views
         private void Emp_select(object sender, EventArgs e)
         {
             var selected = (TestClass)EmployeePicker.SelectedItem;
-            EmpCode = selected.Code;
             EmpId = selected.Value;
             NameEntry.Text = selected.Text;
             MobileNoEntry.Text = selected.CellPhnNo;
@@ -158,7 +164,6 @@ namespace EssentialUIKit.Views
             }
             _feedback.AddedFromIP = Ip.ToString();
             _feedback.AddedBy = UserName;
-            _feedback.AddedDate = DateTime.Now.ToString();
             _feedback.EmpSystemId = EmpId;
             _feedback.Action = Action;
             _feedback.Remarks = Remarks;
@@ -192,7 +197,20 @@ namespace EssentialUIKit.Views
 
                         if (MasterId.ToString().Contains("EF"))
                         {
+                            string HiEmoji = new Emoji(0x1F917).ToString();
+                            Device.BeginInvokeOnMainThread(() =>
+                            {
+                                DisplayAlert("Hello " + HiEmoji, "Saved Successfully ...", "OK");
+                            });
+
                             await Navigation.PushAsync(new EmpUtilityHomePage());
+                        }
+                        else
+                        {
+                            Device.BeginInvokeOnMainThread(() =>
+                            {
+                                DisplayAlert("Alert", MasterId.ToString(), "OK");
+                            });
                         }
 
                     }

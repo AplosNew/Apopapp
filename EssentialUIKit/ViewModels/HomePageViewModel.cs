@@ -1,13 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using Xamarin.Forms;
-using Xamarin.Forms.Internals;
 using EssentialUIKit.Models;
-using Xamarin.Essentials;
-using System.Windows.Input;
-using EssentialUIKit.Views;
 using SQLite;
 using System.Linq;
 
