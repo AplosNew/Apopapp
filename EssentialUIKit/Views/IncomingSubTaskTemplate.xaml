@@ -35,17 +35,7 @@
                         LineHeight="1.25"
                         Text="{Binding Message}"
                         TextColor="{DynamicResource Gray-900}"
-                        VerticalOptions="Fill" />
-
-                    <!--  Time  -->
-                    <!--<Label
-                        FontFamily="{StaticResource Montserrat-Medium}"
-                        FontSize="12"
-                        HorizontalOptions="End"
-                        LineHeight="1.25"
-                        Text="{Binding Time, StringFormat='{0:h:mm tt}'}"
-                        TextColor="{DynamicResource Gray-700}"
-                        VerticalOptions="Fill" />-->
+                        VerticalOptions="Fill" />                
 
                 </StackLayout>
             </cards:SfCardView.Content>

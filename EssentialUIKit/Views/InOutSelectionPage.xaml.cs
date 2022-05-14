@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using EssentialUIKit.Models.History;
 using Plugin.Connectivity;
 using Xamarin.Forms;
