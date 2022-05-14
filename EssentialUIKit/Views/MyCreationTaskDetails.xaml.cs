@@ -2,11 +2,7 @@
 using Plugin.Connectivity;
 using SQLite;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
 using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
 
@@ -64,12 +60,11 @@ namespace EssentialUIKit.Views
                 }
 
                 await Navigation.PushAsync(new UpdateTasksBottomNav());
-            }catch(Exception)
+            }
+            catch(Exception)
             {
 
-            }
-
-            
+            }            
         }
     
         private void CheckConnection()

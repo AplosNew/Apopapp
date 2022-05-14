@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using EssentialUIKit.Models;
 using Plugin.Connectivity;
 using Xamarin.Forms;
@@ -10,7 +8,6 @@ using Xamarin.Forms.Xaml;
 using SQLite;
 using Flurl.Http;
 using Xamarin.Essentials;
-using System.Net.Http;
 using Newtonsoft.Json;
 using RestSharp;
 
