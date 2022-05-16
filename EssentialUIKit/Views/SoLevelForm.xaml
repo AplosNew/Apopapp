@@ -10,9 +10,7 @@
     xmlns:controls="clr-namespace:EssentialUIKit.Controls"
     xmlns:converter="clr-namespace:EssentialUIKit.Converters"
     xmlns:ListCollection="clr-namespace:System.Collections.Generic;assembly=netstandard"
-    xmlns:viewModel="clr-namespace:EssentialUIKit.ViewModels"
     xmlns:Model="clr-namespace:EssentialUIKit.Models"
-    xmlns:behaviours="clr-namespace:EssentialUIKit.Behaviors"
     Title="SOLevel Form"
     BackgroundColor="{DynamicResource Gray-100}"
     NavigationPage.HasNavigationBar="True">

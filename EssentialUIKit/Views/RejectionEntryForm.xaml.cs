@@ -1,13 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Flurl.Http;
 using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
 using EssentialUIKit.Models;
-using Newtonsoft.Json;
 using Syncfusion.SfAutoComplete.XForms;
 using SQLite;
 using System.Net;

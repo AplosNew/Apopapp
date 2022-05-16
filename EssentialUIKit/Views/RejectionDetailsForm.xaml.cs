@@ -1,5 +1,4 @@
 ﻿using EssentialUIKit.Models;
-using Flurl.Http;
 using Newtonsoft.Json;
 using Plugin.Connectivity;
 using SQLite;
@@ -9,8 +8,6 @@ using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
-using System.Threading.Tasks;
-
 using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
 
