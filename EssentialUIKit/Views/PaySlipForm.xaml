@@ -10,7 +10,6 @@
     xmlns:converter="clr-namespace:EssentialUIKit.Converters"
     xmlns:model="clr-namespace:EssentialUIKit.Models"
     xmlns:autocomplete="clr-namespace:Syncfusion.SfAutoComplete.XForms;assembly=Syncfusion.SfAutoComplete.XForms"
-    xmlns:sys="clr-namespace:System;assembly=mscorlib"
     BackgroundColor="{DynamicResource Gray-100}"
     NavigationPage.HasNavigationBar="True">
 
