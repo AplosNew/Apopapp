@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using Flurl.Http;
 using EssentialUIKit.Models;
 using Xamarin.Forms;
@@ -10,7 +9,6 @@ using Xamarin.Forms.Xaml;
 using Syncfusion.SfAutoComplete.XForms;
 using SQLite;
 using Syncfusion.XForms.Buttons;
-using System.Net;
 using System.Net.Http;
 using Newtonsoft.Json;
 using Xamarin.Essentials;
