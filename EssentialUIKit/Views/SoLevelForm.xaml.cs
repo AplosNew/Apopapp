@@ -152,7 +152,7 @@ namespace EssentialUIKit.Views
                             var Id = JsonConvert.DeserializeObject(resultx);
                             if (Id != null)
                             {
-                                await Navigation.PushAsync(new HomePage("1"));
+                                await Navigation.PushAsync(new HomePage());
                             }
                         }
                     }

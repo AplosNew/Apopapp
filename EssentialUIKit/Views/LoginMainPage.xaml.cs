@@ -206,7 +206,7 @@ namespace EssentialUIKit.Views
 
                                 if (x == 1)
                                 {
-                                    await Navigation.PushAsync(new HomePage("0"));
+                                    await Navigation.PushAsync(new HomePage());
                                 }
                             }
                             else

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-    <ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:cards="clr-namespace:Syncfusion.XForms.Cards;assembly=Syncfusion.Cards.XForms"
              xmlns:viewModel="clr-namespace:EssentialUIKit.ViewModels"
@@ -8,177 +8,144 @@
              xmlns:controls="clr-namespace:EssentialUIKit.Controls"
              xmlns:listView="clr-namespace:Syncfusion.ListView.XForms;assembly=Syncfusion.SfListView.XForms"
              xmlns:core="clr-namespace:Syncfusion.XForms.Core;assembly=Syncfusion.Core.XForms"
-             xmlns:Templates="clr-namespace:EssentialUIKit.Views.Templates"
+             xmlns:Templates="clr-namespace:EssentialUIKit.Views.Templates" xmlns:behaviour="clr-namespace:EssentialUIKit.Behaviors"
              x:Name="articleCard"
-             BackgroundColor="{DynamicResource Gray-White}"
+             x:Class="EssentialUIKit.Views.AppDeciderForm"
              NavigationPage.HasNavigationBar="False"
-             x:Class="EssentialUIKit.Views.AppDeciderForm">
+             BackgroundColor="Black">
+    <ContentPage.BindingContext>
+        <viewModel:AppDeciderViewModel />
+    </ContentPage.BindingContext>
+    <StackLayout>
+        <StackLayout Orientation="Horizontal" Margin="0,10,0,0">
+            <Label x:Name="titletext"  FontFamily="{StaticResource Montserrat-Medium}" FontSize="16"
+                            HorizontalOptions="FillAndExpand" TextColor="White" LineBreakMode="NoWrap"
+                            Text=""  Margin="10,10,0,0" FontAttributes="Bold,Italic" />
+            <ImageButton Grid.Row="0" WidthRequest="40" HorizontalOptions="End" Margin="0,0,10,0" Source="logout3.png" VerticalOptions="CenterAndExpand" Clicked="ImageBtnClick" />
+        </StackLayout>
+        <StackLayout Margin="0,80,0,0">
+            <cards:SfCardView  VerticalOptions="Start" CornerRadius="20" Margin="0,0,0,-50" HeightRequest="800" >
+                <StackLayout Orientation="Vertical" VerticalOptions="FillAndExpand">
+                    <StackLayout>
+                        <cards:SfCardView CornerRadius="10" VerticalOptions="CenterAndExpand" HorizontalOptions="CenterAndExpand" Margin="20,20,20,20" x:Name="dashboard2" >
+                            <StackLayout Orientation="Vertical" x:Name="dashboard">
+                                <StackLayout Orientation="Horizontal" Margin="20,20,20,5" HorizontalOptions="CenterAndExpand" VerticalOptions="CenterAndExpand">
+                                    <StackLayout Orientation="Vertical" Margin="10,10,10,0">
+                                        <StackLayout Orientation="Horizontal">
+                                            <Label Text="Task:" HorizontalOptions="Center" VerticalOptions="EndAndExpand" 
+                                               TextColor="Black" FontSize="Small" x:Name="tasktext" LineBreakMode="TailTruncation"/>
+                                            <Label Text="0" HorizontalOptions="Center" VerticalOptions="EndAndExpand" 
+                                               TextColor="{DynamicResource Gray-700}" FontSize="Small" x:Name="task" LineBreakMode="TailTruncation"/>
+                                        </StackLayout>
+                                        <StackLayout Orientation="Horizontal">
+                                            <Label Text="Expenses:" HorizontalOptions="Center" VerticalOptions="EndAndExpand" 
+                                               TextColor="Black" FontSize="Small" x:Name="expensetext" LineBreakMode="TailTruncation"/>
+                                            <Label Text="0" HorizontalOptions="Center" VerticalOptions="EndAndExpand" 
+                                               TextColor="{DynamicResource Gray-700}" FontSize="Small" x:Name="expense" LineBreakMode="TailTruncation"/>
+                                        </StackLayout>
+                                        <StackLayout Orientation="Horizontal">
+                                            <Label Text="Leave:" HorizontalOptions="Center" VerticalOptions="EndAndExpand" 
+                                               TextColor="Black" FontSize="Small" x:Name="leavetext" LineBreakMode="TailTruncation"/>
+                                            <Label Text="0" HorizontalOptions="Center" VerticalOptions="EndAndExpand" 
+                                               TextColor="{DynamicResource Gray-700}" FontSize="Small" x:Name="leave" LineBreakMode="TailTruncation"/>
+                                        </StackLayout>
+                                        <StackLayout Orientation="Horizontal">
+                                            <Label Text="Advance:" HorizontalOptions="Center" VerticalOptions="EndAndExpand" 
+                                               TextColor="Black" FontSize="Small" x:Name="advancetext" LineBreakMode="NoWrap"/>
+                                            <Label Text="0" HorizontalOptions="Center" VerticalOptions="EndAndExpand" 
+                                               TextColor="{DynamicResource Gray-700}" FontSize="Small" x:Name="advance" LineBreakMode="TailTruncation"/>
+                                        </StackLayout>
+                                        <StackLayout Orientation="Horizontal">
+                                            <Label Text="PR:" HorizontalOptions="Center" VerticalOptions="EndAndExpand" 
+                                               TextColor="Black" FontSize="Small" x:Name="requisitiontext" LineBreakMode="TailTruncation"/>
+                                            <Label Text="0" HorizontalOptions="Center" VerticalOptions="EndAndExpand" 
+                                               TextColor="{DynamicResource Gray-700}" FontSize="Small" x:Name="requisition" LineBreakMode="TailTruncation"/>
+                                        </StackLayout>
+                                        <StackLayout Orientation="Horizontal">
+                                            <Label Text="PO:" HorizontalOptions="Center" VerticalOptions="EndAndExpand" 
+                                               TextColor="Black" FontSize="Small" x:Name="potext" LineBreakMode="TailTruncation"/>
+                                            <Label Text="0" HorizontalOptions="Center" VerticalOptions="EndAndExpand" 
+                                               TextColor="{DynamicResource Gray-700}" FontSize="Small" x:Name="po" LineBreakMode="TailTruncation"/>
+                                        </StackLayout>
+                                    </StackLayout>
 
-        <ContentPage.Resources>
-            <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries>
-                    <ResourceDictionary Source="Styles5.xaml"/>
-                </ResourceDictionary.MergedDictionaries>
-            </ResourceDictionary>
-        </ContentPage.Resources>
-
-        <ContentPage.BindingContext>
-            <viewModel:AppDeciderViewModel />
-        </ContentPage.BindingContext>
-
-        <ContentPage.Content>
-            <Grid RowSpacing="0">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
-
-                <StackLayout x:Name="TitleView"  Padding="8,8" Grid.Row="0" HeightRequest="48"
-                         BackgroundColor="{DynamicResource Gray-White}" Spacing="0"
-                         HorizontalOptions="FillAndExpand" Orientation="Horizontal">
-
-                    <StackLayout x:Name="Title" HorizontalOptions="FillAndExpand"  IsVisible="True"
-                             Orientation="Horizontal"  VerticalOptions="FillAndExpand"  Spacing="0">
-
-                        <!--  Back button command  -->
-                        <buttons:SfButton  x:Name="backButton" Clicked="backButton_Clicked" CornerRadius="4"
-                                       Style="{StaticResource IconButtonStyle}" Text="{StaticResource Back}"/>
-
-                        <!--   Article card page Title  -->
-                        <Label  Margin="16,0" FontFamily="{StaticResource Montserrat-Medium}" FontSize="16"
-                            HorizontalOptions="CenterAndExpand" TextColor="{DynamicResource Gray-900}"
-                            LineHeight="1.25"  Text="Decide your Task"  VerticalOptions="Center" VerticalTextAlignment="Center" />
-
+                                    <StackLayout Orientation="Vertical" Margin="50,10,0,0">
+                                        <StackLayout Orientation="Horizontal">
+                                            <Label Text="GRN:" HorizontalOptions="Center" VerticalOptions="EndAndExpand" 
+                                               TextColor="Black" FontSize="Small" x:Name="grntext" LineBreakMode="TailTruncation"/>
+                                            <Label Text="0" HorizontalOptions="Center" VerticalOptions="EndAndExpand" 
+                                               TextColor="{DynamicResource Gray-700}" FontSize="Small" x:Name="grn" LineBreakMode="TailTruncation"/>
+                                        </StackLayout>
+                                        <StackLayout Orientation="Horizontal">
+                                            <Label Text="Issue Slip:" HorizontalOptions="Center" VerticalOptions="EndAndExpand" 
+                                               TextColor="Black" FontSize="Small" x:Name="issuetext"/>
+                                            <Label Text="0" HorizontalOptions="Center" VerticalOptions="EndAndExpand" 
+                                               TextColor="{DynamicResource Gray-700}" FontSize="Small" x:Name="issue" LineBreakMode="TailTruncation"/>
+                                        </StackLayout>
+                                        <StackLayout Orientation="Horizontal">
+                                            <Label Text="Service PO:" HorizontalOptions="Center" VerticalOptions="EndAndExpand" 
+                                               TextColor="Black" FontSize="Small" x:Name="survicepotext" LineBreakMode="TailTruncation"/>
+                                            <Label Text="0" HorizontalOptions="Center" VerticalOptions="EndAndExpand" 
+                                               TextColor="{DynamicResource Gray-700}" FontSize="Small" x:Name="survicepo" LineBreakMode="TailTruncation"/>
+                                        </StackLayout>
+                                        <StackLayout Orientation="Horizontal">
+                                            <Label Text="Service Ack:" HorizontalOptions="Center" VerticalOptions="EndAndExpand" 
+                                               TextColor="Black" FontSize="Small" x:Name="surviceacktext" LineBreakMode="TailTruncation"/>
+                                            <Label Text="0" HorizontalOptions="Center" VerticalOptions="EndAndExpand" 
+                                               TextColor="{DynamicResource Gray-700}" FontSize="Small" x:Name="surviceacknowledgement" LineBreakMode="TailTruncation"/>
+                                        </StackLayout>
+                                        <StackLayout Orientation="Horizontal">
+                                            <Label Text="Gate Pass:" HorizontalOptions="Center" VerticalOptions="EndAndExpand" 
+                                               TextColor="Black" FontSize="Small" x:Name="gatepasstext" LineBreakMode="TailTruncation" />
+                                            <Label Text="0" HorizontalOptions="Center" VerticalOptions="EndAndExpand" 
+                                               TextColor="{DynamicResource Gray-700}" FontSize="Small" x:Name="gatepass" LineBreakMode="TailTruncation"/>
+                                        </StackLayout>
+                                    </StackLayout>
+                                </StackLayout>
+                                <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Margin="0,0,0,10">
+                                    <Label Text="Total Pending:" HorizontalOptions="Center" VerticalOptions="EndAndExpand" 
+                                               TextColor="Black" FontSize="Small" x:Name="totaltext" LineBreakMode="TailTruncation"/>
+                                    <Label Text="0" HorizontalOptions="Center" VerticalOptions="EndAndExpand" 
+                                               TextColor="{DynamicResource Gray-700}" FontSize="Small" x:Name="total" LineBreakMode="TailTruncation"/>
+                                </StackLayout>
+                            </StackLayout>
+                        </cards:SfCardView>
                     </StackLayout>
-
-                    <StackLayout  x:Name="Search" HorizontalOptions="EndAndExpand" IsVisible="False"
-                                Orientation="Horizontal" Spacing="0">
-
-                        <!--  Back to title layout  -->
-                        <buttons:SfButton x:Name="BackToTitle" Clicked="BackToTitle_Clicked"  Text="{StaticResource Back}"
-                                      Style="{StaticResource NavigationBarButtonStyle}" WidthRequest="38" HeightRequest="38"
-                                      CornerRadius="4" Padding="0"/>
-
-                        <!--  Rounded Search Entry  -->
-                        <border:SfBorder Style="{StaticResource SfBorderStyle}">
-                            <controls:BorderlessEntry x:Name="SearchEntry"  BindingContext="{x:Reference ArticlesCard}"
-                                                  Text="{Binding SearchText, Mode=TwoWay}" Placeholder="Search here"
-                                                  HorizontalOptions="FillAndExpand"  Style="{StaticResource SearchEntryStyle}"/>
-                        </border:SfBorder>
-                    </StackLayout>
-
-                    <!--  Search Button  -->
-                    <buttons:SfButton  x:Name="SearchButton" IsVisible="True" Clicked="SearchButton_Clicked" Style="{StaticResource IconButtonStyle }"
-                                   Text="{StaticResource Search}" />
+                    <ScrollView>
+                        <StackLayout Margin="0,0,0,50">
+                            <Label Text="Choose Service" HorizontalOptions="Center" VerticalOptions="CenterAndExpand" 
+                                               TextColor="{DynamicResource Gray-700}" FontSize="Body"/>
+                            <StackLayout Orientation="Horizontal" HorizontalOptions="CenterAndExpand"  Margin="10,0,20,10">
+                                <StackLayout Orientation="Vertical" Padding="15" x:Name="myappicon" >
+                                    <StackLayout.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                                    Tapped="Myapptap"/>
+                                    </StackLayout.GestureRecognizers>
+                                    <Image Aspect="AspectFill" Source="myappicon.jpg" WidthRequest="80" HeightRequest="80"/>
+                                    <Label Text="My App" HorizontalOptions="Center"  VerticalOptions="EndAndExpand" TextColor="Black" FontSize="Small"/>
+                                </StackLayout>
+                                <StackLayout Orientation="Vertical"  x:Name="utilitytab" Padding="15"  IsVisible="false">
+                                    <StackLayout.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                                    Tapped="utilitytap"/>
+                                    </StackLayout.GestureRecognizers>
+                                    <Image Aspect="AspectFill" Source="utilityicon.png" WidthRequest="80" HeightRequest="80"/>
+                                    <Label Text="HRMS" HorizontalOptions="Center"   TextColor="Black" FontSize="Small"/>
+                                </StackLayout>
+                                <StackLayout Orientation="Vertical" x:Name="operationtab" Padding="15" IsVisible="false">
+                                    <StackLayout.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                                Tapped="operationtap"/>
+                                    </StackLayout.GestureRecognizers>
+                                    <Image Aspect="AspectFill" Source="operationicon.png" WidthRequest="80" HeightRequest="80"/>
+                                    <Label Text="Operations" HorizontalOptions="Center" TextColor="Black" FontSize="Small"/>
+                                </StackLayout>
+                            </StackLayout>
+                        </StackLayout>
+                    </ScrollView>
                 </StackLayout>
-
-                <BoxView Grid.Row="1" HeightRequest="1" BackgroundColor="{DynamicResource Gray-200}"/>
-
-                <StackLayout Grid.Row="2" Spacing="0">
-                <!--  <Label Text="App Config" TextColor="Black" HorizontalOptions="StartAndExpand"/>-->
-               
-                    <buttons:SfButton
-                        HorizontalOptions="End"
-                        Margin="0,24,8,0" 
-                        Style="{StaticResource SfButtonStyle1}"
-                        Text="App Config" BackgroundColor="Black" Clicked="BtnClick" 
-                        WidthRequest="150"/>
-                    
-                <ScrollView Grid.Row="1">
-                        <controls:SearchableArticleList x:Name="ArticlesCard" IsScrollBarVisible="False"  AllowSwiping="True" 
-                                  AutoFitMode="Height" SelectionGesture="Tap"  SelectionMode="Single" ItemSpacing="16" 
-                                  VerticalOptions="FillAndExpand" SearchText="{Binding SearchText}" TapCommand="{Binding ItemTappedCommand}"
-                                  ItemsSource="{Binding Articles}"  SelectionBackgroundColor="Transparent">
-                            <controls:SearchableArticleList.ItemTemplate>
-                                <DataTemplate>
-                                    <ViewCell>
-                                        <controls:CustomShadowFrame CornerRadius="4" HasShadow="True"  BorderColor="{DynamicResource Gray-White}"  BackgroundColor="{DynamicResource Gray-White}"
-                                                                Margin="4" Padding="0" BorderWidth="1">
-                                            <controls:CustomShadowFrame.Content>
-                                                <Grid RowSpacing="0" ColumnSpacing="0">
-                                                    <Grid.RowDefinitions>
-                                                        <RowDefinition Height="*"/>
-                                                        <RowDefinition Height="Auto"/>
-                                                    </Grid.RowDefinitions>
-
-                                                <!--  Image of the Article  -->
-                                                <Image
-                                                Aspect="AspectFill"  Grid.Row="0"
-                                                
-                                                HeightRequest="{OnIdiom Phone=170,
-                                                                        Tablet=170,
-                                                                        Desktop=170}"
-                                                WidthRequest="{OnIdiom Phone=343,
-                                                                        Tablet=343,
-                                                                        Desktop=423}" Source="{Binding ImagePath}"/>
-
-
-                                                <!--  OverLay Effect  -->
-                                                    <Frame  CornerRadius="4" Opacity="0.35" BackgroundColor="{DynamicResource Gray-Black}" Grid.Row="0"/>
-
-                                                    <!-- Description of the Article  -->
-                                                    <StackLayout Grid.Row="0" Margin="16,70,16,0" Spacing="0" VerticalOptions="EndAndExpand">
-
-
-                                                    <Label Text="{Binding Name}"  Margin="0,8" FontSize="16" 
-                                                FontFamily="{StaticResource Montserrat-SemiBold}" LineBreakMode="WordWrap"
-                                                TextColor="{DynamicResource Gray-White}" VerticalOptions="End"  LineHeight="{OnPlatform Default=-1,Android=1.5}">
-                                                       
-                                                    </Label>
-                                                        
-                                                    <Label 
-                                                FontFamily="{StaticResource Montserrat-Medium}"
-                                                FontSize="12"
-                                                LineHeight="{OnPlatform Default=-1,
-                                                                        Android=1.5}"
-                                                Text="{Binding Author}"
-                                                TextColor="{DynamicResource Gray-White }"
-                                                VerticalOptions="End" />
-
-                                                      
-                                                        <Label 
-                                                Margin="0,0,0,8" Grid.Row="2" VerticalOptions="End"
-                                                FontFamily="{StaticResource Montserrat-Medium}"
-                                                FontSize="12"
-                                                LineHeight="{OnPlatform Default=-1,
-                                                                        Android=1.5}"
-                                                TextColor="{DynamicResource Gray-White }">
-                                                            <Label.FormattedText>
-                                                                <FormattedString>
-                                                                    <Span Text="{Binding Date}" />
-                                                                    <Span Text=" | " />
-                                                                    <Span Text="{Binding AverageReadingTime}" />
-                                                                </FormattedString>
-                                                            </Label.FormattedText>
-                                                        </Label>
-                                                    </StackLayout>
-
-                                                </Grid>
-                                            </controls:CustomShadowFrame.Content>
-                                        <controls:CustomShadowFrame.GestureRecognizers>
-                                            <TapGestureRecognizer Tapped="OnTap" CommandParameter="{Binding .}" />
-                                        </controls:CustomShadowFrame.GestureRecognizers>
-                                    </controls:CustomShadowFrame>
-                                    </ViewCell>
-                                </DataTemplate>
-                                
-                            </controls:SearchableArticleList.ItemTemplate>
-
-                      
-                        <!--  Layout to customize no. of columns in SfListView -->
-                        <controls:SearchableArticleList.LayoutManager>
-                                <listView:GridLayout SpanCount="{core:OnPlatformOrientationIntValue Desktop=3, PhonePortrait=1, PhoneLandscape=1, TabletPortrait=2, TabletLandscape=2}" />
-                            </controls:SearchableArticleList.LayoutManager>
-                      
-                    </controls:SearchableArticleList>
-                   
-                </ScrollView>
-              
-            </StackLayout>
-            
-        </Grid>
-       
-    </ContentPage.Content>
-    </ContentPage>
+            </cards:SfCardView>
+        </StackLayout>
+    </StackLayout>
+</ContentPage>
   

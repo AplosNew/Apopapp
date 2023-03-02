@@ -25,7 +25,7 @@ namespace EssentialUIKit.Views
             conn.CreateTable<EntityModel>();
             conn.CreateTable<ProdLevelModel>();
 
-            var ID = (from y in conn.Table<ButtonHiderCounter>() select y.PlantId).ToList();
+            var ID = (from y in conn.Table<EmpUtilityModel>() select y.PlantId).ToList();
             PlantId = ID.SingleOrDefault();
 
             Date = DateTime.Now.ToString("yyyy-MM-dd");
@@ -39,7 +39,7 @@ namespace EssentialUIKit.Views
             var valuey = (from y in conn.Table<UserInfo>() select y.IsSysAdmin).ToList();
             sysadmin = valuey.SingleOrDefault();
 
-            var valuez = (from y in conn.Table<ButtonHiderCounter>() select y.PlantName).ToList();
+            var valuez = (from y in conn.Table<EmpUtilityModel>() select y.PlantName).ToList();
             string Pname = valuez.SingleOrDefault();
 
             PlantLbl.Text = "Plant:- "+Pname;

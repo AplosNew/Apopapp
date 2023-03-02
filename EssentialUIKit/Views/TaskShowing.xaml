@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:cards="clr-namespace:Syncfusion.XForms.Cards;assembly=Syncfusion.Cards.XForms" xmlns:ListView="clr-namespace:Syncfusion.ListView.XForms;assembly=Syncfusion.SfListView.XForms" xmlns:gradient="clr-namespace:Syncfusion.XForms.Graphics;assembly=Syncfusion.Core.XForms" xmlns:ViewModel="clr-namespace:EssentialUIKit.ViewModels"
+             x:Class="EssentialUIKit.Views.TaskShowing"
+             BackgroundColor="{DynamicResource Gray-200}">
+    <NavigationPage.TitleView>
+        <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Margin="0,0,50,0" >
+            <Label  Margin="0" FontFamily="{StaticResource Montserrat-Medium}" FontSize="Small"  x:Name="show"
+                            HorizontalOptions="CenterAndExpand" FontAttributes="Bold"
+                            LineHeight="1.25"  Text=""  VerticalOptions="CenterAndExpand" VerticalTextAlignment="Center"/>
+        </StackLayout>
+    </NavigationPage.TitleView>
+    <ContentPage.BindingContext>
+        <ViewModel:TaskShowingViewModel/>
+    </ContentPage.BindingContext>
+    <ContentPage.Content>
+        <StackLayout>
+            <ListView
+            x:Name="EventListView"
+            RowHeight="150"
+            SeparatorVisibility="None"
+                Margin="10"
+                ItemSelected="OnItemTapped">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+
+                            <!--  CardView as its DataTemplate  -->
+                            <cards:SfCardView Padding="10" CornerRadius="20">
+                                <Grid HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand">
+                                    <StackLayout Orientation="Vertical">
+
+                                        <Label
+                                        Margin="10,10,0,0"
+                                        FontAttributes="Bold"
+                                        FontSize="13"
+                                        HorizontalOptions="Start"
+                                        LineBreakMode="NoWrap"
+                                        MaxLines="2"
+                                        Text="{Binding TaskDescription}"
+                                        TextColor="Black"
+                                        VerticalOptions="Center" />
+
+                                        <Label
+                                        Margin="10,10,0,0"
+                                        FontAttributes="Bold"
+                                        FontSize="13"
+                                        HorizontalOptions="Start"
+                                        LineBreakMode="NoWrap"
+                                        Text="{Binding TaskDetailDescription}"
+                                        TextColor="Gray"
+                                        MaxLines="2"
+                                        VerticalOptions="Center" />
+                                        <StackLayout Orientation="Horizontal" Margin="0,10,0,0">
+                                            <Label
+                                        Margin="10,0,0,0"
+                                        FontAttributes="Bold"
+                                        FontSize="13"
+                                        HorizontalOptions="Start"
+                                        LineBreakMode="NoWrap"
+                                        MaxLines="1"
+                                        Text="Assign:"
+                                        TextColor="Gray"
+                                        VerticalOptions="Center" />
+
+
+                                            <Label
+                                        FontAttributes="Bold"
+                                        FontSize="13"
+                                        HorizontalOptions="Start"
+                                        LineBreakMode="NoWrap"
+                                        MaxLines="1"
+                                        Text="{Binding AddedDate}"
+                                        TextColor="Gray"
+                                        VerticalOptions="Center" />
+
+                                            <Label
+                                        Margin="10,0,0,0"
+                                        FontAttributes="Bold"
+                                        FontSize="13"
+                                        HorizontalOptions="Start"
+                                        LineBreakMode="NoWrap"
+                                        MaxLines="1"
+                                        Text="Due:"
+                                        TextColor="Gray"
+                                        VerticalOptions="Center" />
+
+                                            <Label
+                                        FontAttributes="Bold"
+                                        FontSize="13"
+                                        HorizontalOptions="Start"
+                                        LineBreakMode="NoWrap"
+                                        MaxLines="1"
+                                        Text="{Binding DueDate}"
+                                        TextColor="Gray"
+                                        VerticalOptions="Center" />
+
+                                            <Label
+                                        Margin="10,0,0,0"
+                                        FontAttributes="Bold"
+                                        FontSize="13"
+                                        HorizontalOptions="Start"
+                                        LineBreakMode="NoWrap"
+                                        MaxLines="1"
+                                        Text="Commitment:"
+                                        TextColor="Gray"
+                                        VerticalOptions="Center" />
+
+                                            <Label
+                                        FontAttributes="Bold"
+                                        FontSize="13"
+                                        HorizontalOptions="Start"
+                                        LineBreakMode="NoWrap"
+                                        MaxLines="1"
+                                        Text="{Binding CommitmentDate}"
+                                        TextColor="Gray"
+                                        VerticalOptions="Center" />
+                                        </StackLayout>
+                                    </StackLayout>
+                                </Grid>
+                            </cards:SfCardView>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

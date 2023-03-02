@@ -3,7 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:views="clr-namespace:EssentialUIKit.AppLayout.Views;assembly=EssentialUIKit"
              x:Class="EssentialUIKit.AppLayout.AppShell" 
-             FlyoutBehavior="Disabled" BackgroundColor="#304088"
+             
+       BackgroundColor="#567df4"
              NavBarIsVisible="True">
     
     <views:HomePage/>

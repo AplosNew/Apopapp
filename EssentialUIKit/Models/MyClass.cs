@@ -135,6 +135,24 @@ namespace EssentialUIKit.Models
        
     }
 
+    public class ActiveList
+    {
+        public string Dated { get; set; }
+        public string Counted { get; set; }
+    }
+
+    public class Default
+    {
+        public string Text { get; set; } = "";
+        public string Value { get; set; } = "";
+    }
+
+    public class Default2
+    {
+        public string Name { get; set; } = "";
+        public string Value { get; set; } = "";
+    }
+
     public class Emoji
     {
         readonly int[] codes;
@@ -162,6 +180,8 @@ namespace EssentialUIKit.Models
             return sb.ToString();
         }
     }
+
+
 
     
 }

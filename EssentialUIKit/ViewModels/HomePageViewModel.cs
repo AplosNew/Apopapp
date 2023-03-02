@@ -22,19 +22,19 @@ namespace EssentialUIKit.ViewModels
         public HomePageViewModel()
         {
             conn = DependencyService.Get<Isqlite>().GetConnection();
-            var valx = (from yx in conn.Table<ButtonHiderCounter>() select yx.CompanyName).ToList();
-            Company = valx.SingleOrDefault();
+            /*var valx = (from yx in conn.Table<ButtonHiderCounter>() select yx.CompanyName).ToList();
+            Company = valx.SingleOrDefault();*/
             var xy = (from m in conn.Table<AuthModel>() select m.BaseLink).ToList();
             BaseLink= xy.SingleOrDefault();
 
             this.productDescription =
-                "Choose Plant ";
+                "Operations, a platform by Aplos Global Ltd, is an interactive " +
+                "application to manage Form, Scans, " +
+                " and various other services.";
             this.productIcon = App.BaseImageUrl + "Icon.png";
             this.productVersion = "1.0";
             this.cardsTopImage = App.BaseImageUrl + "Mask.png";
 
-            if (Company.Equals("Vasudha Swaraj Pvt. Ltd."))
-            {
                 this.EmployeeDetails = new ObservableCollection<HomePageModel>
             {
                 new HomePageModel
@@ -43,69 +43,7 @@ namespace EssentialUIKit.ViewModels
                     Image =BaseLink+ "/POPResources/AppIcons/productionicon.jfif",
 
                 },
-                new HomePageModel
-                {
-                    EmployeeName = "Inspection Form",
-                    Image = "inspectionicon.png"
-                },
-                new HomePageModel
-                {
-                    EmployeeName = "Rejection Form",
-                    Image = "rejectionicon.png"
-
-                },
-                new HomePageModel
-                {
-                     EmployeeName = "Order Control Status",
-                     Image=BaseLink+ "/POPResources/AppIcons/order.png"
-                },
-                new HomePageModel
-                {
-                     EmployeeName = "EmpWise Production",
-                     Image=BaseLink+ "/POPResources/AppIcons/empwiseprod.png"
-                },
-                new HomePageModel
-                {
-                    EmployeeName = "Sauda Booking",
-                    Image=BaseLink+ "/POPResources/AppIcons/farming.jpeg"
-                },
-                 new HomePageModel
-                {
-                    EmployeeName = "Packet Scan",
-                    Image= "barcode.png"
-                },
-                    
-                new HomePageModel
-                {
-                    EmployeeName = "Waste Entry",
-                    Image= "waste"
-                }
-
-            };
-            
-            }
-            else
-            {
-                this.EmployeeDetails = new ObservableCollection<HomePageModel>
-            {
-                new HomePageModel
-                {
-                    EmployeeName = "Production Form",
-                    Image =BaseLink+ "/POPResources/AppIcons/productionicon.jfif",
-
-                },
-                new HomePageModel
-                {
-                    EmployeeName = "Inspection Form",
-                    Image = "Inspectionicon.png"
-
-                },
-                new HomePageModel
-                {
-                    EmployeeName = "Rejection Form",
-                    Image = "rejectionicon.png"
-
-                },
+              
                 new HomePageModel
                 {
                      EmployeeName = "Order Control Status",
@@ -131,7 +69,7 @@ namespace EssentialUIKit.ViewModels
 
             };
 
-            }
+            
 
         }
 

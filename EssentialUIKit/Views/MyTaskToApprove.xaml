@@ -28,108 +28,118 @@
     <ContentPage.BindingContext>
         <viewModel:MyTaskApproveViewModel />
     </ContentPage.BindingContext>
-  
+
     <ContentPage.Content>
-        <ScrollView>
-            <StackLayout Padding="16" Spacing="16">
+        <StackLayout>
+            <ListView
+            x:Name="EventListView"
+            RowHeight="150"
+            SeparatorVisibility="None"
+                Margin="10"
+                ItemSelected="OnItemTapped">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
 
-                <!--  Header label  -->
-                <Label
-                    FontFamily="{StaticResource Montserrat-SemiBold}"
-                    FontSize="12"
-                    LineHeight="{OnPlatform Default=-1,
-                                            Android=1.25}"
-                    Text="Active Tasks"
-                    TextColor="{DynamicResource Gray-800}" />
+                            <!--  CardView as its DataTemplate  -->
+                            <cards:SfCardView Padding="10" CornerRadius="20">
+                                <Grid HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand">
+                                    <StackLayout Orientation="Vertical">
 
-                <!--<Rotator for featured blog stories>-->
-                <syncfusion:SfRotator
-                    x:Name="Rotator"
-                    BackgroundColor="{StaticResource Transparent}"
-                    DotPlacement="OutSide"
-                    DotsBorderColor="Transparent"
-                    HeightRequest="266"
-                    HorizontalOptions="StartAndExpand"
-                    ItemsSource="{Binding FeaturedStories}"
-                    NavigationDirection="Horizontal"
-                    NavigationStripMode="Dots"
-                    SelectedDotColor="{DynamicResource PrimaryColor}"
-                    UnselectedDotColor="{DynamicResource Gray-200}"
-                    VerticalOptions="Start" >
-                    <syncfusion:SfRotator.ItemTemplate>
+                                        <Label
+                                        Margin="10,10,0,0"
+                                        FontAttributes="Bold"
+                                        FontSize="13"
+                                        HorizontalOptions="Start"
+                                        LineBreakMode="NoWrap"
+                                        MaxLines="2"
+                                        Text="{Binding TaskDescription}"
+                                        TextColor="Black"
+                                        VerticalOptions="Center" />
 
-                        <DataTemplate>
-                            <StackLayout
-                                Margin="0"
-                                Padding="0"
-                                Spacing="0">
-                                <cards:SfCardView CornerRadius="4" HasShadow="True">
-                                    <cards:SfCardView.Content>
-                                        <StackLayout Spacing="0">
-                                            <!--  Image of the blog  -->
-                                            <Image
-                                                Aspect="AspectFill"
-                                                BackgroundColor="{DynamicResource Gray-200}" 
-                                                HeightRequest="160" Source="{Binding ImagePath}">
-
-                                            </Image>
-
-                                            <!--  Blog tile  -->
+                                        <Label
+                                        Margin="10,10,0,0"
+                                        FontAttributes="Bold"
+                                        FontSize="13"
+                                        HorizontalOptions="Start"
+                                        LineBreakMode="NoWrap"
+                                        Text="{Binding TaskDetailDescription}"
+                                        TextColor="Gray"
+                                        MaxLines="2"
+                                        VerticalOptions="Center" />
+                                        <StackLayout Orientation="Horizontal" Margin="0,10,0,0">
                                             <Label
-                                                helper:RTLHelper.Margin="16,16,0,8"
-                                                FontFamily="{StaticResource Montserrat-Bold}"
-                                                FontSize="16"
-                                                LineBreakMode="TailTruncation"
-                                                LineHeight="{OnPlatform Default=-1,
-                                                                        Android=1.25}"
-                                                MaxLines="1"
-                                                Text="{Binding Name}"
-                                                TextColor="{DynamicResource Gray-900}">
-                                                <Label.GestureRecognizers>
-                                                    <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped" CommandParameter="{Binding .}"/>
-                                                </Label.GestureRecognizers>
-                                            </Label>
+                                        Margin="10,0,0,0"
+                                        FontAttributes="Bold"
+                                        FontSize="13"
+                                        HorizontalOptions="Start"
+                                        LineBreakMode="NoWrap"
+                                        MaxLines="1"
+                                        Text="Assign:"
+                                        TextColor="Gray"
+                                        VerticalOptions="Center" />
 
-                                            <!--Published date and average reading time-->
+
                                             <Label
-                                                Margin="16,2,16,16"
-                                                FontFamily="{StaticResource Montserrat-Regular}"
-                                                FontSize="12"
-                                                LineHeight="{OnPlatform Default=-1,
-                                                                        Android=1.5}"
-                                                TextColor="{DynamicResource Gray-900}">
-                                                <Label.FormattedText>
-                                                    <FormattedString>
-                                                        <Span Text="{Binding AverageReadingTime}" />
-                                                    </FormattedString>
-                                                </Label.FormattedText>
-                                            </Label>
+                                        FontAttributes="Bold"
+                                        FontSize="13"
+                                        HorizontalOptions="Start"
+                                        LineBreakMode="NoWrap"
+                                        MaxLines="1"
+                                        Text="{Binding AddedDate}"
+                                        TextColor="Gray"
+                                        VerticalOptions="Center" />
+
+                                            <Label
+                                        Margin="10,0,0,0"
+                                        FontAttributes="Bold"
+                                        FontSize="13"
+                                        HorizontalOptions="Start"
+                                        LineBreakMode="NoWrap"
+                                        MaxLines="1"
+                                        Text="Due:"
+                                        TextColor="Gray"
+                                        VerticalOptions="Center" />
+
+                                            <Label
+                                        FontAttributes="Bold"
+                                        FontSize="13"
+                                        HorizontalOptions="Start"
+                                        LineBreakMode="NoWrap"
+                                        MaxLines="1"
+                                        Text="{Binding DueDate}"
+                                        TextColor="Gray"
+                                        VerticalOptions="Center" />
+
+                                            <Label
+                                        Margin="10,0,0,0"
+                                        FontAttributes="Bold"
+                                        FontSize="13"
+                                        HorizontalOptions="Start"
+                                        LineBreakMode="NoWrap"
+                                        MaxLines="1"
+                                        Text="Commitment:"
+                                        TextColor="Gray"
+                                        VerticalOptions="Center" />
+
+                                            <Label
+                                        FontAttributes="Bold"
+                                        FontSize="13"
+                                        HorizontalOptions="Start"
+                                        LineBreakMode="NoWrap"
+                                        MaxLines="1"
+                                        Text="{Binding CommitmentDate}"
+                                        TextColor="Gray"
+                                        VerticalOptions="Center" />
                                         </StackLayout>
-                                    </cards:SfCardView.Content>
-                                </cards:SfCardView>
-                            </StackLayout>
-                        </DataTemplate>
-                    </syncfusion:SfRotator.ItemTemplate>
-                </syncfusion:SfRotator>
-
-                <!--  Header label  -->
-                <Label
-                    FontFamily="{StaticResource Montserrat-SemiBold}"
-                    FontSize="12"
-                    LineHeight="{OnPlatform Default=-1,
-                                            Android=1.25}"
-                    Text="Closed Tasks"
-                    TextColor="{DynamicResource Gray-800}" />
-
-                <!--  Featured blog list  -->
-                <StackLayout BindableLayout.ItemsSource="{Binding LatestStories}" Spacing="16">
-                    <BindableLayout.ItemTemplate>
-                        <DataTemplate>
-                            <template:ArticleListTemplate ParentBindingContext="{Binding Path=BindingContext, Source={x:Reference articleList}}" />
-                        </DataTemplate>
-                    </BindableLayout.ItemTemplate>
-                </StackLayout>
-            </StackLayout>
-        </ScrollView>
+                                    </StackLayout>
+                                </Grid>
+                            </cards:SfCardView>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </StackLayout>
     </ContentPage.Content>
+
 </ContentPage>

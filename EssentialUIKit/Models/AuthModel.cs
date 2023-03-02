@@ -16,6 +16,7 @@ namespace EssentialUIKit.Models
         public string GroupId { get; set; }
 
         public string Company { get; set; }
+        public string CompanySameSave { get; set; }
     }
 }
 

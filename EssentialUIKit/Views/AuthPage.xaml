@@ -10,7 +10,14 @@
     xmlns:Model="clr-namespace:EssentialUIKit.Models"
     Title="Authentication Page"
     BackgroundColor="{DynamicResource Gray-100}"
-    NavigationPage.HasNavigationBar="False">
+    NavigationPage.HasBackButton="False">
+    <NavigationPage.TitleView>
+        <StackLayout Orientation="Horizontal" >
+            <Label  Margin="0" FontFamily="{StaticResource Montserrat-Medium}" FontSize="20"
+                            HorizontalOptions="FillAndExpand" TextColor="{DynamicResource Gray-900}"
+                            LineHeight="1.25"  Text="Login"  VerticalOptions="CenterAndExpand" VerticalTextAlignment="Center" HorizontalTextAlignment="Center" />
+        </StackLayout>
+    </NavigationPage.TitleView>
 
     <ContentPage.BindingContext>
         <Model:AuthModel/>
@@ -27,19 +34,19 @@
 
     <ContentPage.Content>
         <ScrollView>
-            <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
+            <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16">
                 <Grid>
                     <!--Base Link-->
                     <Label x:Name="BL"
                         FontFamily="{StaticResource Montserrat-Medium}"
-                        Margin="0,24,0,4"
+                        Margin="0,20,0,4"
                         HeightRequest="18"
                         FontSize="12"
                         Text="Base Link *" Grid.Row="0"
                         TextColor="{DynamicResource Gray-800}" />
 
                     <border:SfBorder Grid.Row="1" x:Name="BLB" BorderColor="{Binding Source={x:Reference BaseLinkEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
-                                 Style="{StaticResource BusinessFormBorderStyle}">
+                                 Style="{StaticResource BusinessFormBorderStyle}" Margin="0,-10,0,0">
                         <controls:BorderlessEntry
                             x:Name="BaseLinkEntry"
                             Placeholder="Enter Base Link" Keyboard="Text" 
@@ -51,14 +58,14 @@
                     <!--Authentication Token-->
                     <Label x:Name="AT" 
                         FontFamily="{StaticResource Montserrat-Medium}"
-                        Margin="0,24,0,4"
+                        Margin="0,10,0,4"
                         HeightRequest="18"
                         FontSize="12" Grid.Row="2"
                         Text="Authentication Token *"
                         TextColor="{DynamicResource Gray-800}" />
 
                     <border:SfBorder Grid.Row="3" x:Name="ATB" BorderColor="{Binding Source={x:Reference AuthenticationTokenEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
-                                 Style="{StaticResource BusinessFormBorderStyle}">
+                                 Style="{StaticResource BusinessFormBorderStyle}" Margin="0,-10,0,0">
                         <controls:BorderlessEntry
                             x:Name="AuthenticationTokenEntry"
                             Placeholder="Enter Token" Keyboard="Text" 
@@ -70,14 +77,14 @@
                     <!--GroupId-->
                     <Label x:Name="GI" Grid.Row="4"
                         FontFamily="{StaticResource Montserrat-Medium}"
-                        Margin="0,24,0,4"
+                        Margin="0,10,0,4"
                         HeightRequest="18"
                         FontSize="12"
                         Text="GroupId *"
                         TextColor="{DynamicResource Gray-800}" />
 
                     <border:SfBorder Grid.Row="5" x:Name="GIB" BorderColor="{Binding Source={x:Reference GroupIdEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
-                                 Style="{StaticResource BusinessFormBorderStyle}">
+                                 Style="{StaticResource BusinessFormBorderStyle}" Margin="0,-10,0,0">
                         <controls:BorderlessEntry
                             x:Name="GroupIdEntry"
                             Placeholder="Enter GroupId" Keyboard="Text"
@@ -85,12 +92,87 @@
                             Text="{Binding GroupId}"/>
 
                     </border:SfBorder>
+                    
+                    <!-- My App Id-->
+                    <Label Grid.Row="6"
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,10,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="MyApp ID *"
+                        TextColor="{DynamicResource Gray-800}" />
 
+                    <border:SfBorder Grid.Row="7" BorderColor="{Binding Source={x:Reference UserIdEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}" Margin="0,-10,0,0">
+                        <controls:BorderlessEntry
+                            x:Name="UserIdEntry"
+                            Placeholder="EmployeeId" Keyboard="Numeric"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding UserID}"/>
+
+                    </border:SfBorder>
+                    <Label Grid.Row="8"
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,10,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="PIN *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder Grid.Row="9" BorderColor="{Binding Source={x:Reference PasswordEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}" Margin="0,-10,0,0">
+                        <controls:BorderlessEntry
+                            x:Name="PasswordEntry"
+                            IsPassword="True"
+                            Placeholder="Pin" Keyboard="Numeric"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Password}"/>
+
+                    </border:SfBorder>
+                    
+                    <!-- Aplos Id-->
+
+                    <Label Grid.Row="10"
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,10,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="User ID *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder Grid.Row="11" BorderColor="{Binding Source={x:Reference UserIdEntry2}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}" Margin="0,-10,0,0">
+                        <controls:BorderlessEntry
+                            x:Name="UserIdEntry2"
+                            Placeholder="UserId" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding UserID2}"/>
+
+                    </border:SfBorder>
+                    <Label Grid.Row="12"
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,10,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="Password *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder Grid.Row="13" BorderColor="{Binding Source={x:Reference PasswordEntry2}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}" Margin="0,-10,0,0">
+                        <controls:BorderlessEntry
+                            x:Name="PasswordEntry2"
+                            IsPassword="True"
+                            Placeholder="Password" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Password2}"/>
+
+                    </border:SfBorder>
 
                     <!-- Submit Button -->
-                    <buttons:SfButton x:Name="First" Grid.Row="7"
+                    <buttons:SfButton x:Name="First" Grid.Row="14"
                         HorizontalOptions="Center"
-                        Margin="0,24,0,0"
+                        Margin="0,10,0,0"
+                        IsEnabled="True"
                         Style="{StaticResource SfButtonStyle}"
                         Text="SUBMIT" Clicked="SfButton_Clicked"
                         WidthRequest="200"/>

@@ -1,8 +1,11 @@
 ﻿using EssentialUIKit.Models;
+using Newtonsoft.Json;
 using Plugin.Connectivity;
 using SQLite;
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http;
 using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
 
@@ -12,7 +15,8 @@ namespace EssentialUIKit.Views
     public partial class MyTaskToCheck : ContentPage
     {
         public SQLiteConnection conn;
-        public MyTaskToCheck()
+        public string EmpId, BaseLink;
+        public MyTaskToCheck(string Param)
         {
             InitializeComponent(); 
             var seconds = TimeSpan.FromSeconds(2);
@@ -23,8 +27,96 @@ namespace EssentialUIKit.Views
             }); 
             conn = DependencyService.Get<Isqlite>().GetConnection();
             conn.CreateTable<PageDeciderDataModel>();
+            var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+            EmpId = valuex.SingleOrDefault();
+            var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
+            BaseLink = value.SingleOrDefault();
+            if (Param.Equals("Active"))
+            {
+                // Funcn();
+                callActiveTask();
+                toggleswitchModel ts = new toggleswitchModel();
+                int x = 0;
+                var xy = (from y in conn.Table<toggleswitchModel>() select y.Id).ToList();
+
+                if (xy.Count() == 0)
+                {
+                    ts.count = "1";
+                    x = conn.Insert(ts);
+                }
+                else
+                {
+                    var id = xy.SingleOrDefault();
+                    ts.count = "1";
+                    ts.Id = id;
+                    x = conn.Update(ts);
+                }
+            }
+            else
+            {
+                // ClosedFuncn();
+                callCloseTask();
+
+                toggleswitchModel ts = new toggleswitchModel();
+                int x = 0;
+                var xy = (from y in conn.Table<toggleswitchModel>() select y.Id).ToList();
+
+                if (xy.Count() == 0)
+                {
+                    ts.count = "0";
+                    x = conn.Insert(ts);
+                }
+                else
+                {
+                    var id = xy.SingleOrDefault();
+                    ts.count = "0";
+                    ts.Id = id;
+                    x = conn.Update(ts);
+                }
+            }
 
         }
+
+        async void callActiveTask()
+        {
+            try
+            {
+                HttpClient client = new HttpClient();
+                string Url = BaseLink + "/api/DetentionAPI/GetTocheckActive?UserId=" + EmpId;
+                var result = await client.GetStringAsync(Url);
+                var ResultList = JsonConvert.DeserializeObject<List<Tasks>>(result);
+                EventListView.ItemsSource = ResultList;
+
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
+
+        async void callCloseTask()
+        {
+            try
+            {
+                HttpClient client = new HttpClient();
+                string Url = BaseLink + "/api/DetentionAPI/GetTocheckClose?UserId=" + EmpId;
+                var result = await client.GetStringAsync(Url);
+                var ResultList = JsonConvert.DeserializeObject<List<Tasks>>(result);
+                EventListView.ItemsSource = ResultList;
+
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
+
         private void CheckConnection()
         {
             if (!CrossConnectivity.Current.IsConnected)
@@ -39,72 +131,44 @@ namespace EssentialUIKit.Views
                 return;
         }
 
-        private async void TapGestureRecognizer_Tapped(object sender, EventArgs e)
+        private async void OnItemTapped(object sender, SelectedItemChangedEventArgs e)
         {
+            var selected = e.SelectedItem as Tasks;
+            string id = selected.Id;
+            string TaskHeading = selected.TaskDescription;
+            string TaskDetail = selected.TaskDetailDescription;
+            string CreateDate = selected.AddedDate;
+            string DueDate = selected.DueDate;
+            string CommitmentDate = selected.CommitmentDate;
             try
             {
-                var x = (((TappedEventArgs)e).Parameter) as Article;
-                var y = x.Name;
-                PageDeciderDataModel pg = new PageDeciderDataModel();
-                int z = 0;
-                var xy = (from m in conn.Table<PageDeciderDataModel>() select m.Id).ToList();
+                var x = e.SelectedItem as Tasks;
+                var id1 = x.Id;
 
-                switch (y)
+                MasterIdFetchTable dp = new MasterIdFetchTable();
+                var ID = (from y in conn.Table<MasterIdFetchTable>() select y.Id).ToList();
+                var xz = ID.Count();
+                if (xz == 1)
                 {
-                    case "Actionable":
-                        if (xy.Count() == 0)
-                        {
-                            pg.Page = "Actionable Active";
-                            z = conn.Insert(pg);
-                        }
-                        else
-                        {
-                            var id = xy.SingleOrDefault();
-                            pg.Page = "Actionable Active";
-                            pg.Id = id;
-                            z = conn.Update(pg);
-                        }
-                        await Navigation.PushAsync(new ToCheckDetails());
-                        break;
-
-                    case "Non-Actionable":
-                        if (xy.Count() == 0)
-                        {
-                            pg.Page = "Non-Actionable Active";
-                            z = conn.Insert(pg);
-                        }
-                        else
-                        {
-                            var id = xy.SingleOrDefault();
-                            pg.Page = "Non-Actionable Active";
-                            pg.Id = id;
-                            z = conn.Update(pg);
-                        }
-                        await Navigation.PushAsync(new ToCheckDetails());
-                        break;
-
-                    case "Unread":
-                        if (xy.Count() == 0)
-                        {
-                            pg.Page = "Unread Active";
-                            z = conn.Insert(pg);
-                        }
-                        else
-                        {
-                            var id = xy.SingleOrDefault();
-                            pg.Page = "Unread Active";
-                            pg.Id = id;
-                            z = conn.Update(pg);
-                        }
-                        await Navigation.PushAsync(new ToCheckDetails());
-                        break;
+                    var val = ID.FirstOrDefault();
+                    dp.MasterId = id1;
+                    dp.Id = val;
+                    conn.Update(dp);
                 }
-            }catch(Exception)
+
+                else
+                {
+                    dp.MasterId = id1;
+                    conn.Insert(dp);
+                }
+            }
+            catch (Exception)
             {
 
             }
 
-        }          
+            await Navigation.PushAsync(new TaskShowingDetails(id, TaskHeading, TaskDetail, CreateDate, DueDate, CommitmentDate));
+        }
 
-      }
+    }
 }

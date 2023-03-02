@@ -1,4 +1,5 @@
 ﻿using EssentialUIKit.Models;
+using Flurl.Http;
 using Plugin.Connectivity;
 using SQLite;
 using System;
@@ -13,10 +14,12 @@ using Xamarin.Forms.Xaml;
 namespace EssentialUIKit.Views
 {
     [XamlCompilation(XamlCompilationOptions.Compile)]
+
+
     public partial class EmpUtilityHomePage : ContentPage
     {
         public SQLiteConnection conn;
-        string EmpId,Plant;
+        string EmpId, Plant, BaseLink;
         public EmpUtilityHomePage()
         {
             InitializeComponent();
@@ -27,60 +30,178 @@ namespace EssentialUIKit.Views
                 CheckConnection();
                 return false;
             });
+            var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
+            BaseLink = value.SingleOrDefault();
             var valuex = (from y in conn.Table<EmpUserInfo>() select y.UserId).ToList();
             EmpId = valuex.SingleOrDefault();
             var valuey = (from y in conn.Table<EmpUtilityModel>() select y.PlantName).ToList();
             Plant = valuey.SingleOrDefault();
-            Plntlbl.Text = Plant;
+
+            #region lable text
+            shiftchangelabel.Text = "Shift\nchange";
+            goodworklabel.Text = "Good Work\nEntry";
+            budgetcodelabel.Text = "Budget\ncode";
+            employeeservicelabel.Text = "Employee\nService";
+            visitorlabel.Text = "Visitor\nVerification";
+            employeefeedbacklabel.Text = "Employee\nFeedback";
+            dailyattendancelabel.Text = "Daily\nAttendance\nVerification";
+            #endregion lable text
+
+            // Plntlbl.Text = Plant;
             UserLbl.Text = "UserId : " + EmpId;
+            callshiftchange();
+            callgoodwork();
+            callbudgetcode();
+            callemployeeservice();
+            callvisitorverification();
+            callemployeefeedback();
+            calldailyattendance();
+
+
         }
-        private async void Myview_ItemTapped(object sender, Syncfusion.ListView.XForms.ItemTappedEventArgs e)
+
+        #region visible
+
+        async void callgoodwork()
         {
-            try
-            {
-                var x = e.ItemData as HomePageModel;         
-                switch (x.EmployeeName)
-            {
-                case "Shift Change":
-                    await Navigation.PushAsync(new ShiftChangeForm());
-                    break;
 
-                case "Good Work Entry":
-                    await Navigation.PushAsync(new PhysicalVerifyForm());
-                    break;
+            string url8 = BaseLink + "/api/DetentionAPI/getmyappicon?userid=" + EmpId + "&Iconid=" + 8;
+            var data8 = await url8.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Authentication>>();
+            foreach (var item in data8)
+            {
+                if (item.Active == true)
+                {
+                    goodwork.IsVisible = true;
+                }
+                
+            }
 
-                case "Budget Code":
-                    await Navigation.PushAsync(new BudgetCodeForm());
-                    break;
+        }
+
+        async void callbudgetcode()
+        {
+            string url9 = BaseLink + "/api/DetentionAPI/getmyappicon?userid=" + EmpId + "&Iconid=" + 9;
+            var data9 = await url9.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Authentication>>();
+            foreach (var item in data9)
+            {
+                if (item.Active == true)
+                {
+                    budgetcode.IsVisible = true;
+                }
                
-                case "Employee Services":
-                    await Navigation.PushAsync(new ServicesDetailForm());
-                    break;
-
-                case "Visitor Verification":
-                    await Navigation.PushAsync(new GateInOutSelectionPage());
-                    break;
-
-                case "Employee Feedback":
-                  {
-                      await Navigation.PushAsync(new EmployeeFeedbackForm());
-                      break;
-                  }
-                
-                
-               }
             }
-            catch (Exception ex)
-            {
-                await DisplayAlert("Alert", "Please Choose Correct Service !!", "Ok");
-            }
-        
+
         }
-        private async void Iconexample_Activated(object sender, EventArgs e)
+
+        async void callemployeeservice()
         {
-            conn.Execute("delete from EmpUtilityModel");
-            await Navigation.PushAsync(new AppDeciderForm());
+            string url10 = BaseLink + "/api/DetentionAPI/getmyappicon?userid=" + EmpId + "&Iconid=" + 10;
+            var data10 = await url10.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Authentication>>();
+            foreach (var item in data10)
+            {
+                if (item.Active == true)
+                {
+                    employeeservice.IsVisible = true;
+                }
+                
+            }
         }
+
+        async void callvisitorverification()
+        {
+            string url13 = BaseLink + "/api/DetentionAPI/getmyappicon?userid=" + EmpId + "&Iconid=" + 13;
+            var data13 = await url13.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Authentication>>();
+            foreach (var item in data13)
+            {
+                if (item.Active == true)
+                {
+                    visitor.IsVisible = true;
+                }
+                
+            }
+        }
+        async void callemployeefeedback()
+        {
+            string url11 = BaseLink + "/api/DetentionAPI/getmyappicon?userid=" + EmpId + "&Iconid=" + 11;
+            var data11 = await url11.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Authentication>>();
+            foreach (var item in data11)
+            {
+                if (item.Active == true)
+                {
+                    employeefeedback.IsVisible = true;
+                }
+                
+            }
+        }
+
+        async void calldailyattendance()
+        {
+            string url12 = BaseLink + "/api/DetentionAPI/getmyappicon?userid=" + EmpId + "&Iconid=" + 12;
+            var data12 = await url12.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Authentication>>();
+            foreach (var item in data12)
+            {
+                if (item.Active == true)
+                {
+                    dailyattendance.IsVisible = true;
+                }
+                 
+            }
+
+        }
+        async void callshiftchange()
+        {
+            string url7 = BaseLink + "/api/DetentionAPI/getmyappicon?userid=" + EmpId + "&Iconid=" + 7;
+            var data7 = await url7.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Authentication>>();
+            foreach (var item in data7)
+            {
+                if (item.Active == true)
+                {
+                    shiftchange.IsVisible = true;
+                } 
+            }
+
+        }
+        #endregion visible
+        
+
+        #region naviagtion
+        private async void Shifychange(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new ShiftChangeForm());
+        }
+
+        private async void Goodwork(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new PhysicalVerifyForm());
+        }
+
+        private async void Budgetcode(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new BudgetCodeForm());
+        }
+
+        private async void Employeeservice(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new ServicesDetailForm());
+        }
+        private async void visitorverification(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new EmployeeFeedbackForm());
+        }
+
+        private async void Employeefeedback(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new EmployeeFeedbackForm());
+        }
+
+        private async void Dailyattendance(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new InOutSelectionPage());
+        }
+
+
+
+        #endregion naviagtion
         private void CheckConnection()
         {
             if (!CrossConnectivity.Current.IsConnected)

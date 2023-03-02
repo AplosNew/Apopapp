@@ -1,6 +1,9 @@
 ﻿using System.Collections.ObjectModel;
 using System.Linq;
+using System.Net.Http;
+using System.Net.Http.Headers;
 using EssentialUIKit.Models;
+using Newtonsoft.Json;
 using SQLite;
 using Xamarin.Forms;
 using Xamarin.Forms.Internals;
@@ -25,9 +28,10 @@ namespace EssentialUIKit.ViewModels
             this.productIcon = App.BaseImageUrl + "Icon.png";
             this.productVersion = "1.0";
             this.cardsTopImage = App.BaseImageUrl + "Mask.png";
-
+            
             this.EmployeeDetails = new ObservableCollection<HomePageModel>
             {
+                
                 new HomePageModel
                 {
                     EmployeeName = "Task Manager",
@@ -43,12 +47,8 @@ namespace EssentialUIKit.ViewModels
                     EmployeeName = "Attendance System",
                     Image = "attend",
                 },
+               
                 new HomePageModel
-                {
-                    EmployeeName = "My Deduction",
-                    Image = "deductn",
-                },
-                 new HomePageModel
                 {
                     EmployeeName = "Attendance Status",
                     Image = "statuschk",
@@ -61,13 +61,14 @@ namespace EssentialUIKit.ViewModels
                 new HomePageModel
                 {
                     EmployeeName = "Visitor Details",
-                    Image = "visitor",
-                }
+                    Image = "verification",
+                },
+                
             };
 
             this.ItemSelectedCommand = new Command(this.ItemSelected);
         }
-
+        
         public string CardsTopImage
         {
             get

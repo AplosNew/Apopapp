@@ -16,9 +16,9 @@ namespace EssentialUIKit.ViewModels
     {
         private ObservableCollection<Model> featuredStories;
         private Command notificationCommand;
-        string EmpId, val, valx,valf,BaseLink;
-        string vald,vale;
-               
+        public string EmpId, val, valx, valf, BaseLink;
+        public string vald, vale;
+
         public ObservableCollection<Model> FeaturedStories
         {
             get
@@ -41,13 +41,13 @@ namespace EssentialUIKit.ViewModels
         public MyTaskHomeViewModel()
         {
             conn = DependencyService.Get<Isqlite>().GetConnection();
-            var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();           
+            var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
             EmpId = valuex.SingleOrDefault();
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = value.SingleOrDefault();
 
 
-            string url =BaseLink+ "/api/MyTask/GetMenu?EmpId=" + EmpId + "&taskstatus=Active";
+            string url = BaseLink + "/api/MyTask/GetMenu?EmpId=" + EmpId + "&taskstatus=Active";
             this.FeaturedStories = new ObservableCollection<Model>
             {
                 new Model
@@ -84,10 +84,10 @@ namespace EssentialUIKit.ViewModels
                     Name = "To Approve",
                      Author=valf,
                 },
-         
+
               };
 
-            callfuncn(url);            
+            callfuncn(url);
         }
 
         async void callfuncn(string url)
@@ -98,11 +98,11 @@ namespace EssentialUIKit.ViewModels
                 if (data != null)
                 {
                     var x = data.ToArray();
-                    for(int i=0;i<x.Count();i++)
-                    { 
-                        if(x[i].TaskType== "CrossCheckBy")
+                    for (int i = 0; i < x.Count(); i++)
+                    {
+                        if (x[i].TaskType == "CrossCheckBy")
                         {
-                            vale = "(" + x[i].NoOfTasks + ")";                            
+                            vale = "(" + x[i].NoOfTasks + ")";
                         }
                         if (x[i].TaskType == "CheckBy")
                         {
@@ -163,8 +163,8 @@ namespace EssentialUIKit.ViewModels
                     ImagePath = "approve.png",
                     Name = "To Approve",
                     Author=valf,
-                },              
-              
+                },
+
             };
 
         }
@@ -172,7 +172,7 @@ namespace EssentialUIKit.ViewModels
         {
             get { return notificationCommand ?? (notificationCommand = new Command(this.NotificationClicked)); }
         }
-             
+
         private async void NotificationClicked(object obj)
         {
             await Application.Current.MainPage.Navigation.PushAsync(new TaskNotificationPage());

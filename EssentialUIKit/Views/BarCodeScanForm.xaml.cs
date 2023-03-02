@@ -228,6 +228,7 @@ namespace EssentialUIKit.Views
                 Device.BeginInvokeOnMainThread(() =>
                 {
                     DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
+                    sub.IsVisible = true;
                 });
             }
         }

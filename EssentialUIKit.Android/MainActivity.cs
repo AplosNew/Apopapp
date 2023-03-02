@@ -9,6 +9,7 @@ using Honeywell.AIDC.CrossPlatform;
 using Xamarin.Forms;
 using Xamarin.Forms.PlatformConfiguration.AndroidSpecific;
 using XamarinScanner;
+using Parse;
 
 namespace EssentialUIKit.Droid
 {
@@ -219,22 +220,30 @@ namespace EssentialUIKit.Droid
                 Syncfusion.XForms.Android.PopupLayout.SfPopupLayoutRenderer.Init();
 
                 Syncfusion.XForms.Android.Core.Core.Init(this);
-               
-               
+
+
+                
                 CallScannerSDK SdkFunction = StartSecondActivity;
                 LocalApplication = new App(SdkFunction);
                 this.LoadApplication(LocalApplication);
                            
                 // Change the status bar color
-                this.SetStatusBarColor(Android.Graphics.Color.Argb(255, 0, 0, 0));
+                this.SetStatusBarColor(Android.Graphics.Color.Argb(255,0,0,0));
 
                 // Enable scrolling to the page when the keyboard is enabled
                 Xamarin.Forms.Application.Current.On<Xamarin.Forms.PlatformConfiguration.Android>().UseWindowSoftInputModeAdjust(WindowSoftInputModeAdjust.Resize);
+
+
+
+              
+
             }
-            catch(Exception)
+            catch (Exception)
             {
 
             }
+
+           
         }
 
         protected override void OnResume()

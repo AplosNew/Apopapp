@@ -1,6 +1,8 @@
-﻿using System.Collections.ObjectModel;
+﻿using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using EssentialUIKit.Models;
+using Flurl.Http;
 using SQLite;
 using Xamarin.Forms;
 
@@ -12,7 +14,7 @@ namespace EssentialUIKit.ViewModels
 
         private string productVersion;
 
-        private string productIcon;
+        private string productIcon, EmpId;
         public SQLiteConnection conn;
 
         private string cardsTopImage;
@@ -21,58 +23,22 @@ namespace EssentialUIKit.ViewModels
         public EmpUtilityHomeViewModel()
         {
             this.productDescription =
-                "Employee Utility, a platform by Aplos Global Ltd, is an interactive " +
+                "HRMS, a platform by Aplos Global Ltd, is an interactive " +
                 "application to manage employees's Physical Verification,Shift & Attendance, " +
                 "Budget Code Change and various other services.";
             this.productIcon = App.BaseImageUrl + "Icon.png";
             this.productVersion = "1.0";
             this.cardsTopImage = App.BaseImageUrl + "Mask.png";
-           
+
             conn = DependencyService.Get<Isqlite>().GetConnection();
 
             var xy = (from m in conn.Table<AuthModel>() select m.BaseLink).ToList();
             BaseLink = xy.SingleOrDefault();
+            var valuex = (from y in conn.Table<EmpUserInfo>() select y.UserId).ToList();
+            EmpId = valuex.SingleOrDefault();
 
-
-            this.EmployeeDetails = new ObservableCollection<HomePageModel>
-            {
-                new HomePageModel
-                {
-                    EmployeeName = "Shift Change",
-                    Image ="attend.png",
-                },
-                new HomePageModel
-                {
-                    EmployeeName = "Good Work Entry",
-                    Image= "verify.png",
-                },              
-                new HomePageModel
-                {
-                    EmployeeName = "Budget Code",
-                    Image = "budget.png",
-                },
-                new HomePageModel
-                {
-                    EmployeeName = "Employee Services",
-                    Image= "billemp",
-                },
-                 new HomePageModel
-                {
-                    EmployeeName = "Visitor Verification",
-                    Image= "visitor",
-                },
-                new HomePageModel
-                {
-                    EmployeeName = "Employee Feedback",
-                    Image = BaseLink+ "/POPResources/AppIcons/productionicon.jfif",
-
-                }
-
-            };
-
-            this.ItemSelectedCommand = new Command(this.ItemSelected);
+            //callvisible();
         }
-
         public string CardsTopImage
         {
             get

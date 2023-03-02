@@ -1,0 +1,265 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:cards="clr-namespace:Syncfusion.XForms.Cards;assembly=Syncfusion.Cards.XForms" xmlns:syncfusion="clr-namespace:Syncfusion.ListView.XForms;assembly=Syncfusion.SfListView.XForms" xmlns:buttons="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"
+             x:Class="EssentialUIKit.Views.TaskShowingDetails"
+             BackgroundColor="Black"
+             NavigationPage.HasBackButton="True"
+             NavigationPage.HasNavigationBar="False">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <!--<converter:BooleanToColorConverter x:Key="ColorConverter" />-->
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles1.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+
+    <StackLayout>
+        <StackLayout Orientation="Horizontal" Margin="0,10,0,0">
+            <Label
+                            FontFamily="{StaticResource Montserrat-Bold}"
+                            FontSize="16"
+                            TextColor="White"
+                            Text="Task"
+                            Margin="50,10,0,0"
+                HorizontalOptions="CenterAndExpand"
+                            Style="{StaticResource HeaderLabelStyle}"
+                             />
+
+            <buttons:SfButton x:Name="toopenorclose"
+                        HorizontalOptions="End"
+                        Margin="0,0,10,0"
+                              TextColor="White"
+                              BackgroundColor="Black"
+                              Clicked="ForOpenORClose" 
+                        WidthRequest="100"/>
+           
+        </StackLayout>
+
+        <StackLayout Margin="0,50,0,0">
+            <cards:SfCardView  VerticalOptions="Start" CornerRadius="20" Margin="0,0,0,-50" HeightRequest="800" >
+
+                <StackLayout Orientation="Vertical" Margin="20,20,20,0" >
+                    <Label
+                                Margin="10"
+                                FontSize="13"
+                        x:Name="Heading"
+                        HorizontalOptions="StartAndExpand"
+                                Style="{StaticResource HeaderLabelStyle}"
+                                TextColor="{DynamicResource Gray-Black}" />
+                    <Label
+                                Margin="10"
+                                FontSize="13"
+                            x:Name="Discription"
+                        HorizontalOptions="StartAndExpand"
+                                Style="{StaticResource HeaderLabelStyle}"
+                                TextColor="{DynamicResource Gray-Black}" />
+
+
+
+                    <!--  To display the team member's details  -->
+                    <ScrollView>
+                        <StackLayout Margin="0,10,0,600" Orientation="Vertical">
+                            <StackLayout Orientation="Vertical">
+                                <Label
+                                Margin="10,0,0,0"
+                                FontSize="15"
+                                    Text="Team Members"
+                                    HorizontalOptions="StartAndExpand"
+                                Style="{StaticResource HeaderLabelStyle}"
+                                TextColor="{DynamicResource Gray-Black}" />
+                                <ScrollView Orientation="Horizontal">
+                                    <StackLayout Orientation="Horizontal" Margin="10,0,10,0">
+                                        <StackLayout.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="popteamlist" />
+                                        </StackLayout.GestureRecognizers>
+                                        <StackLayout Orientation="Vertical" >
+                                            <Frame Grid.Row="0" IsVisible="false"
+                                           x:Name="createframe"
+                                             Grid.Column="1"
+                                             Grid.ColumnSpan="2"
+                                             Padding="0"
+                                             HorizontalOptions="StartAndExpand"
+                                               VerticalOptions="Center"
+                                               CornerRadius="150"
+                                               IsClippedToBounds="True"
+                                               HeightRequest="50"
+                                               WidthRequest="50">
+                                                <Image Source=""
+                                               x:Name="createimage"
+                                               VerticalOptions="FillAndExpand"
+                                               HorizontalOptions="FillAndExpand" />
+                                            </Frame>
+                                            <Label
+                                FontSize="13"
+                                    x:Name="createby"
+                                    HorizontalOptions="CenterAndExpand"
+                                TextColor="{DynamicResource Gray-Black}" />
+                                        </StackLayout>
+
+                                        <StackLayout Orientation="Vertical" Margin="5,0,0,0">
+                                            <Frame Grid.Row="0" IsVisible="false"
+                                           x:Name="assignframe"
+                                             Grid.Column="1"
+                                             Grid.ColumnSpan="2"
+                                             Padding="0"
+                                             HorizontalOptions="StartAndExpand"
+                                               VerticalOptions="Center"
+                                               CornerRadius="150"
+                                               IsClippedToBounds="True"
+                                               HeightRequest="50"
+                                               WidthRequest="50">
+                                                <Image Source=""
+                                               x:Name="assignimage"
+                                               VerticalOptions="FillAndExpand"
+                                               HorizontalOptions="FillAndExpand" />
+                                            </Frame>
+                                            <Label
+                                FontSize="13"
+                                    x:Name="assignto"
+                                    HorizontalOptions="CenterAndExpand"
+                                TextColor="{DynamicResource Gray-Black}" />
+                                        </StackLayout>
+
+                                        <StackLayout Orientation="Vertical" Margin="5,0,0,0">
+                                            <Frame Grid.Row="0" IsVisible="false"
+                                           x:Name="checkframe"
+                                             Grid.Column="1"
+                                             Grid.ColumnSpan="2"
+                                             Padding="0"
+                                             HorizontalOptions="StartAndExpand"
+                                               VerticalOptions="Center"
+                                               CornerRadius="150"
+                                               IsClippedToBounds="True"
+                                               HeightRequest="50"
+                                               WidthRequest="50">
+                                                <Image Source=""
+                                               x:Name="checkimage"
+                                               VerticalOptions="FillAndExpand"
+                                               HorizontalOptions="FillAndExpand" />
+                                            </Frame>
+                                            <Label
+                                FontSize="13"
+                                    x:Name="checkby"
+                                    HorizontalOptions="CenterAndExpand"
+                                TextColor="{DynamicResource Gray-Black}" />
+                                        </StackLayout>
+
+                                        <StackLayout Orientation="Vertical" Margin="5,0,0,0">
+                                            <Frame Grid.Row="0" IsVisible="false"
+                                           x:Name="crosscheckframe"
+                                             Grid.Column="1"
+                                             Grid.ColumnSpan="2"
+                                             Padding="0"
+                                             HorizontalOptions="StartAndExpand"
+                                               VerticalOptions="Center"
+                                               CornerRadius="150"
+                                               IsClippedToBounds="True"
+                                               HeightRequest="50"
+                                               WidthRequest="50">
+                                                <Image Source=""
+                                               x:Name="crosscheckimage"
+                                               VerticalOptions="FillAndExpand"
+                                               HorizontalOptions="FillAndExpand" />
+                                            </Frame>
+                                            <Label
+                                FontSize="13"
+                                    x:Name="crosscheckby"
+                                    HorizontalOptions="CenterAndExpand"
+                                TextColor="{DynamicResource Gray-Black}" />
+                                        </StackLayout>
+
+                                        <StackLayout Orientation="Vertical" Margin="5,0,0,0">
+                                            <Frame Grid.Row="0" IsVisible="false"
+                                           x:Name="approvframe"
+                                             Grid.Column="1"
+                                             Grid.ColumnSpan="2"
+                                             Padding="0"
+                                             HorizontalOptions="StartAndExpand"
+                                               VerticalOptions="Center"
+                                               CornerRadius="150"
+                                               IsClippedToBounds="True"
+                                               HeightRequest="50"
+                                               WidthRequest="50">
+                                                <Image Source=""
+                                               x:Name="approvimage"
+                                               VerticalOptions="FillAndExpand"
+                                               HorizontalOptions="FillAndExpand" />
+                                            </Frame>
+                                            <Label
+                                FontSize="13"
+                                    x:Name="approved"
+                                    HorizontalOptions="CenterAndExpand"
+                                TextColor="{DynamicResource Gray-Black}" />
+                                        </StackLayout>
+                                    </StackLayout>
+                                </ScrollView>
+                                <Label
+                                Margin="10,0,0,5"
+                                FontSize="15"
+                                    Text="Massages"
+                                Style="{StaticResource HeaderLabelStyle}"
+                                    HorizontalOptions="StartAndExpand"
+                                TextColor="{DynamicResource Gray-Black}" />
+
+                                <cards:SfCardView CornerRadius="20" Margin="5,0,0,5">
+                                    <ListView
+                                        x:Name="EventListView"
+                                        RowHeight="50"
+                                        Margin="10,10,10,10"
+                                        HeightRequest="350"
+                                         SeparatorVisibility="None"
+                                        SelectionMode="None">
+                                        <ListView.ItemTemplate>
+                                            <DataTemplate>
+                                                <ViewCell>
+                                                    <StackLayout Orientation="Vertical">
+                                                        <Label
+                                                    Text="{Binding EmployeeName}"
+                                                    HorizontalOptions="StartAndExpand"
+                                                    TextColor="{DynamicResource Gray-Black}" 
+                                                    Margin="10,10,0,0"/>
+
+                                                        <Label
+                                                        Margin="10,0,0,10"
+                                                        FontSize="10"
+                                                            LineBreakMode="CharacterWrap"
+                                                            LineHeight="1.25"
+                                                        Text="{Binding CommentText}"
+                                                        HorizontalOptions="StartAndExpand"
+                                                        TextColor="{DynamicResource Gray-Black}" />
+                                                    </StackLayout>
+                                                </ViewCell>
+                                            </DataTemplate>
+                                        </ListView.ItemTemplate>
+                                    </ListView>
+                                </cards:SfCardView>
+
+                                <StackLayout Orientation="Horizontal" VerticalOptions="StartAndExpand" Margin="10,0,0,10">
+                                    <Label
+                                Margin="0,0,0,5"
+                                FontSize="13"
+                                    x:Name="createdate"
+                                TextColor="{DynamicResource Gray-Black}" />
+                                    <Label
+                                Margin="10,0,0,5"
+                                FontSize="13"
+                                    x:Name="duedate"
+                                TextColor="{DynamicResource Gray-Black}" />
+                                    <Label
+                                Margin="10,0,0,5"
+                                FontSize="13"
+                                    x:Name="commited"
+                                TextColor="{DynamicResource Gray-Black}" />
+                                </StackLayout>
+                            </StackLayout>
+
+                        </StackLayout>
+                    </ScrollView>
+                </StackLayout>
+
+            </cards:SfCardView>
+        </StackLayout>
+    </StackLayout>
+</ContentPage>

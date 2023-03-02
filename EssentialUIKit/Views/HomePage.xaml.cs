@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
 using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
 using EssentialUIKit.Models;
@@ -18,13 +17,13 @@ namespace EssentialUIKit.Views
     public partial class HomePage : ContentPage
     {
         string CompanyId, CompanyName;
-        string PlantId, PlantName, BaseLink,PlntParam;
+        string PlantId, PlantName, BaseLink, PlntParam, EmpId, Plant;
         public SQLiteConnection conn;
-        public HomePage(string param)
+        public HomePage()
         {
             InitializeComponent();
-            PlntParam = param;
-
+            // PlntParam = param;
+            
             var seconds = TimeSpan.FromSeconds(1);
             Device.StartTimer(seconds, () =>
             {
@@ -34,39 +33,39 @@ namespace EssentialUIKit.Views
 
             conn = DependencyService.Get<Isqlite>().GetConnection();
 
-            var valx = (from y in conn.Table<ButtonHiderCounter>() select y.CompanyId).ToList();
+            var valx = (from y in conn.Table<EmpUtilityModel>() select y.CompanyId).ToList();
             CompanyId = valx.SingleOrDefault();
 
-            var val = (from y in conn.Table<ButtonHiderCounter>() select y.CompanyName).ToList();
+            var val = (from y in conn.Table<EmpUtilityModel>() select y.CompanyName).ToList();
             CompanyName = val.SingleOrDefault();
 
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = value.SingleOrDefault();
 
-            var valuex = (from y in conn.Table<UserInfo>() select y.UserId).ToList();
-            string Uid = valuex.SingleOrDefault();
+            var valuex = (from y in conn.Table<EmpUserInfo>() select y.UserId).ToList();
+            EmpId = valuex.SingleOrDefault();
 
-            CompanyLabel.Text = CompanyName;
-            UserLbl.Text = "User:- " + Uid;
+            var valuey = (from y in conn.Table<EmpUtilityModel>() select y.PlantName).ToList();
+            Plant = valuey.SingleOrDefault();
+           // Plntlbl.Text = Plant;
+            // CompanyLabel.Text = CompanyName;
+            UserLbl.Text = "User:- " + EmpId;
 
-            if (PlntParam.Equals("1"))
-            {
-               var valy = (from y in conn.Table<ButtonHiderCounter>() select y.PlantName).ToList();
-               string PlantParm = valy.SingleOrDefault();
+            #region label text
+            productionlabel.Text = "Production\nForm";
+            ordercontrollabel.Text = "Order Control\nStatus";
+            empwiseproductionlabel.Text = "EmpWise\nProduction";
+            packetscanlabel.Text = "Packet Scan";
+            wasteentrylabel.Text = "Waste Entry";
+            #endregion label text
 
-                var valz = (from y in conn.Table<ButtonHiderCounter>() select y.PlantId).ToList();
-                string TempPId = valz.SingleOrDefault();
-
-                PlantPicker.Text = PlantParm;
-                PlantId = TempPId;
-                CallPlant(CompanyId);
-            }
-            else
-            {
-                CallPlant(CompanyId);
-            }
+            callproduction();
+            callordercontrol();
+            callempwise();
+            callpacketscan();
+            callwasteentry();
         }
-    
+
 
         private void CheckConnection()
         {
@@ -81,134 +80,107 @@ namespace EssentialUIKit.Views
             else
                 return;
         }
-        async void CallPlant(string CompanyId)
+
+
+        #region visible
+
+        async void callproduction()
         {
-            try
+
+            string url8 = BaseLink + "/api/DetentionAPI/getmyappicon?userid=" + EmpId + "&Iconid=" + 14;
+            var data8 = await url8.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Authentication>>();
+            foreach (var item in data8)
             {
-                var Value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
-                string BaseLinkVal = Value.SingleOrDefault();
-                string url = BaseLinkVal + "/api/Organization/GetPlantList?companyId=" + CompanyId;
-                var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
-                PlantPicker.DataSource = data;
-                PlantPicker.DisplayMemberPath = "Text";
-                PlantPicker.SelectionChanged += PlantPickerSelect;
-            }
-            catch (Exception ex)
-            {
-                Device.BeginInvokeOnMainThread(() =>
+                if (item.Active == true)
                 {
-                    DisplayAlert("Alert", ex.Message, "OK");
-                });
-            }
-        }
-
-        protected void PlantPickerSelect(object sender, Syncfusion.XForms.ComboBox.SelectionChangedEventArgs e)
-        {
-            var item = (MyClass)PlantPicker.SelectedItem;
-            var x = item.Value;
-            var y = item.Text;
-            PlantId = x;
-            PlantName = y;
-
-            if (PlantName != null && PlantId != null)
-            {
-                PlntSave.IsVisible = true;
+                    production.IsVisible = true;
+                } 
             }
 
         }
 
-        private void PlntSave_Clicked(object sender, EventArgs e)
+        async void callordercontrol()
         {
-            try
+            string url9 = BaseLink + "/api/DetentionAPI/getmyappicon?userid=" + EmpId + "&Iconid=" + 15;
+            var data9 = await url9.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Authentication>>();
+            foreach (var item in data9)
             {
-                var valx = (from y in conn.Table<ButtonHiderCounter>() select y.Id).ToList();
-                var id = valx.SingleOrDefault();
-                ButtonHiderCounter data = new ButtonHiderCounter();
+                if (item.Active == true)
+                {
+                    ordercontrol.IsVisible = true;
+                } 
+            }
 
-                data.Id = id;
-                data.CompanyId = CompanyId;
-                data.CompanyName = CompanyName;
-                data.PlantId = PlantId;
-                data.PlantName = PlantName;
-                int z = 0;
-                try
-                {
-                    z = conn.Update(data);
-                }
-                catch (Exception ex)
-                {
-                    throw ex;
-                }
-                if (z == 1)
-                {
-                    Device.BeginInvokeOnMainThread(async () =>
-                    {
-                        await DisplayAlert("Alert", "You have been LoggedIn Plant", "Ok");
-                    });
-                }
-                PlntSave.IsVisible = false;
-            }catch(Exception)
+        }
+
+        async void callempwise()
+        {
+            string url10 = BaseLink + "/api/DetentionAPI/getmyappicon?userid=" + EmpId + "&Iconid=" + 16;
+            var data10 = await url10.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Authentication>>();
+            foreach (var item in data10)
             {
-
+                if (item.Active == true)
+                {
+                    empwise.IsVisible = true;
+                } 
             }
         }
 
-        private async void Myview_ItemTapped(object sender, Syncfusion.ListView.XForms.ItemTappedEventArgs e)
+        async void callpacketscan()
         {
-            try
+            string url13 = BaseLink + "/api/DetentionAPI/getmyappicon?userid=" + EmpId + "&Iconid=" + 18;
+            var data13 = await url13.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Authentication>>();
+           foreach (var item in data13)
+           {
+               if (item.Active == true)
+               {
+                    packetscan.IsVisible = true;
+               } 
+           }
+        }
+        async void callwasteentry()
+        {
+            string url11 = BaseLink + "/api/DetentionAPI/getmyappicon?userid=" + EmpId + "&Iconid=" + 17;
+            var data11 = await url11.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Authentication>>();
+            foreach (var item in data11)
             {
-                var x = e.ItemData as HomePageModel;
-                if (PlantId != null)
+                if (item.Active == true)
                 {
-                    switch (x.EmployeeName)
-                    {
-                        case "Production Form":
-                            await Navigation.PushAsync(new ProductionBookingForm());
-                            break;
-
-                        //case "Inspection Form":
-                        //    await Navigation.PushAsync(new InspectionDetailsForm());
-                        //    break;
-
-                        //case "Rejection Form":
-                        //    await Navigation.PushAsync(new RejectionDetailsForm());
-                        //    break;
-
-                        case "Order Control Status":
-                            await Navigation.PushAsync(new OrderControlStatusPage());
-                            break;
-
-                        case "EmpWise Production":
-                            await Navigation.PushAsync(new EmpWiseProduction());
-                            break;
-
-                        case "Sauda Booking":
-                            await Navigation.PushAsync(new FarmingSauda());
-                            break;
-
-                        case "Packet Scan":
-                            await Navigation.PushAsync(new ScanningChoosePage());
-                            break;
-
-                        case "Waste Entry":
-                            await Navigation.PushAsync(new WasteTransactionForm());
-                            break;
-
-                    }
-                }
-                else
-                {
-                    Device.BeginInvokeOnMainThread(async () =>
-                    {
-                        await DisplayAlert("Alert", "Please choose your Plant !", "Ok");
-                    });
-                }
-            }catch(Exception)
-            {
-
+                    wasteentry.IsVisible = true;
+                } 
             }
         }
 
+        #endregion visible
+
+        #region naviagtion
+        private async void Production(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new ProductionBookingForm());
+        }
+
+        private async void OrderControl(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new OrderControlStatusPage());
+        }
+
+        private async void EmpWise(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new EmpWiseProduction());
+        }
+
+        private async void PacketScan(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new ScanningChoosePage());
+        }
+        private async void WasteEntry(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new WasteTransactionForm());
+        }
+
+        #endregion naviagtion
+
+      
         private async void Iconexample_Activated(object sender, EventArgs e)
         {
             conn.Execute("delete from ButtonHiderCounter");

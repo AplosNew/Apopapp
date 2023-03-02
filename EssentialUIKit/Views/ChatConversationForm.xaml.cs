@@ -81,7 +81,7 @@ namespace EssentialUIKit.Views
             catch(Exception)
             {
 
-            }            
+            }
         }
 
     }

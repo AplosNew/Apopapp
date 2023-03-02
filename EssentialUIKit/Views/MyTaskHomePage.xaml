@@ -11,7 +11,28 @@
     xmlns:viewModel="clr-namespace:EssentialUIKit.ViewModels"
     x:Name="categoryPage"
     BackgroundColor="{DynamicResource Gray-White}"
-    NavigationPage.HasNavigationBar="False">
+    NavigationPage.HasNavigationBar="True">
+
+    <NavigationPage.TitleView>
+        <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Margin="0,0,50,0">
+            <Label  Margin="0" FontFamily="{StaticResource Montserrat-Medium}" FontSize="20" Padding="5"
+                            HorizontalOptions="FillAndExpand" TextColor="DarkGreen" FontAttributes="Bold"
+                            LineHeight="1.25"  Text="Active"  VerticalOptions="CenterAndExpand" VerticalTextAlignment="Center"  />
+
+            <Label  Margin="0" FontFamily="{StaticResource Montserrat-Medium}" FontSize="20"
+                            HorizontalOptions="FillAndExpand" TextColor="{DynamicResource Gray-700}"
+                            LineHeight="1.25"  Text="Close"  VerticalOptions="CenterAndExpand" VerticalTextAlignment="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="close"/>
+                </Label.GestureRecognizers>
+            </Label>
+
+            
+            <!-- <Switch OnColor="HotPink" Toggled="switch_Toggled" x:Name="switch" /> -->
+
+        </StackLayout>
+    </NavigationPage.TitleView>
+
 
     <ContentPage.Resources>
         <ResourceDictionary>
@@ -20,136 +41,185 @@
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </ContentPage.Resources>
-    
+
     <ContentPage.BindingContext>
         <viewModel:MyTaskHomeViewModel/>
     </ContentPage.BindingContext>
-    
+
     <ContentPage.Content>
+        <StackLayout Orientation="Vertical">
+            <StackLayout Orientation="Horizontal" Margin="10,10,10,10">
+                <Frame CornerRadius="10" Margin="10,10,10,10" Padding="10" IsClippedToBounds="True" WidthRequest="100">
+                    <StackLayout Orientation="Vertical">
+                        <StackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="mycreationicon" />
+                        </StackLayout.GestureRecognizers>
+                        <Label Text="" HorizontalOptions="Center" x:Name="creation"
+                               VerticalOptions="CenterAndExpand" TextColor="Black" FontSize="35"/>
 
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
-            </Grid.RowDefinitions>
-
-            <!--  Title View  -->
-            <controls:TitleView HorizontalOptions="Start" Title="Active" Grid.Row="0">
-                <controls:TitleView.LeadingView>
-                    <buttons:SfButton
-                        x:Name="backButton" Clicked="BackButton_Clicked"
-                        CornerRadius="4"
-                        Style="{StaticResource IconButtonStyle}"
-                        Text="{StaticResource Back}" />
-                   
-                  
-                </controls:TitleView.LeadingView>
-                
-                <controls:TitleView.TrailingView>
-                    <StackLayout HorizontalOptions="StartAndExpand" Orientation="Horizontal">
-
-                       
-                            <Switch OnColor="HotPink" Toggled="switch_Toggled" x:Name="switch" />
-
-                            <Image x:Name="bd1" WidthRequest="25" Source="chat.png" IsVisible="false">
-                                <Image.GestureRecognizers>
-                                    <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped"></TapGestureRecognizer>
-                                </Image.GestureRecognizers>
-                            </Image>
-
-                         <buttons:SfButton IsVisible="false" x:Name="bd2"
-                            Command="{Binding BindingContext.NotificationCommand, Source={x:Reference CategoryTile}}"
-                            CornerRadius="3"
-                            Style="{StaticResource IconButtonStyle}"
-                            Text="{StaticResource Bell}" />
-                        
-                        <Image IsVisible="false" x:Name="bd3" Source="message.png" WidthRequest="25">
-                            <Image.GestureRecognizers>
-                                <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped"/>
-                            </Image.GestureRecognizers>
-                        </Image>
-
-                        <Image x:Name="bd4" Source="bell.png" IsVisible="false" WidthRequest="25">
-                            <Image.GestureRecognizers>
-                                <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped_1"/>
-                            </Image.GestureRecognizers>
-                        </Image>
-
+                        <Label Text="My Creation" HorizontalOptions="Center" 
+                               VerticalOptions="CenterAndExpand" TextColor="Black" 
+                                            FontSize="Small" LineBreakMode="TailTruncation"/>
                     </StackLayout>
-                </controls:TitleView.TrailingView>
-            </controls:TitleView>               
-            
-            <!--  ListView for Category -->
-            <listView:SfListView
-                x:Name="CategoryTile"
-                Grid.Row="1"
-                Padding="8"
-                AutoFitMode="Height"
-                HorizontalOptions="FillAndExpand"
-                ItemSpacing="6"
-                ItemsSource="{Binding FeaturedStories}" TapCommandParameter="{Binding FeaturedStories}"
-                Style="{StaticResource SfListViewStyle}" ItemTapped="Myview_ItemTapped">
-               
-                
-                <listView:SfListView.ItemTemplate>
-                    <DataTemplate>
-                        <Grid RowSpacing="8">
+                   
+                </Frame>
 
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="Auto" />
-                            </Grid.RowDefinitions>
+                <Frame CornerRadius="10" Margin="10,10,10,10" Padding="10" IsClippedToBounds="True" WidthRequest="100">
+                    <StackLayout Orientation="Vertical">
+                        <StackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="mytask" />
+                        </StackLayout.GestureRecognizers>
+                        <Label Text="" HorizontalOptions="Center" x:Name="task"
+                               VerticalOptions="CenterAndExpand" TextColor="Black" FontSize="35"/>
 
-                            <!--  Category Image  -->
-                            <Image Source="{Binding ImagePath}"
-                                Grid.Row="0"
-                                Aspect="AspectFit"
-                                BackgroundColor="Black"
-                                HeightRequest="{OnIdiom Phone=120,
-                                                        Tablet=220,
-                                                        Desktop=100}"
-                                WidthRequest="{OnIdiom Phone=130,
-                                                       Tablet=224,
-                                                       Desktop=200}">
-                               
-                            </Image>
+                        <Label Text="My Task" HorizontalOptions="Center"
+                               VerticalOptions="CenterAndExpand" TextColor="Black" 
+                                            FontSize="Small" LineBreakMode="TailTruncation"/>
+                    </StackLayout>
+                </Frame>
 
-                            <!-- Category Name -->
-                            <Label
-                                Grid.Row="1"
-                                Margin="0,0,0,8"
-                                FontFamily="{StaticResource Montserrat-SemiBold}"
-                                FontSize="14"
-                                HorizontalOptions="StartAndExpand"
-                                HorizontalTextAlignment="Start"
-                                LineHeight="{OnPlatform Default=-1,
-                                                        Android=1.5}"
-                                Text="{Binding Name}"
-                                TextColor="{DynamicResource Gray-900}" />
-                            <Label
-                                Grid.Row="1"
-                                Margin="0,0,0,8"
-                                FontFamily="{StaticResource Montserrat-SemiBold}"
-                                FontSize="14"
-                                HorizontalOptions="End"
-                                HorizontalTextAlignment="End"
-                                LineHeight="{OnPlatform Default=-1,
-                                                        Android=1.5}"
-                                Text="{Binding Author}"
-                                TextColor="{DynamicResource Gray-900}" />
+                <Frame CornerRadius="10" Margin="10,10,10,10" Padding="10" IsClippedToBounds="True" WidthRequest="100">
+                    <StackLayout Orientation="Vertical">
+                        <StackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="tocheck" />
+                        </StackLayout.GestureRecognizers>
+                        <Label Text="" HorizontalOptions="Center" x:Name="check"
+                               VerticalOptions="CenterAndExpand" TextColor="Black" FontSize="35"/>
 
-                        </Grid>
-                    </DataTemplate>
-                </listView:SfListView.ItemTemplate>
+                        <Label Text="To Check" HorizontalOptions="Center"
+                               VerticalOptions="CenterAndExpand" TextColor="Black" 
+                                            FontSize="Small" LineBreakMode="TailTruncation"/>
+                    </StackLayout>
+                </Frame>
+            </StackLayout>
 
-                <!--  Layout to customize no. of columns in SfListView  -->
-                <listView:SfListView.LayoutManager>
-                    <listView:GridLayout SpanCount="{core:OnPlatformOrientationIntValue Desktop=4, PhonePortrait=2, PhoneLandscape=3, TabletPortrait=3, TabletLandscape=4}" />
-                </listView:SfListView.LayoutManager>
+            <StackLayout Orientation="Horizontal" Margin="10,0,10,10" HorizontalOptions="Center" >
+                <Frame CornerRadius="10" Margin="10,10,10,10" Padding="10" IsClippedToBounds="True" WidthRequest="90">
+                    <StackLayout Orientation="Vertical">
+                        <StackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="tocrosscheck" />
+                        </StackLayout.GestureRecognizers>
+                        <Label Text="" HorizontalOptions="Center" x:Name="crosscheck"
+                               VerticalOptions="CenterAndExpand" TextColor="Black" FontSize="35"/>
 
-            </listView:SfListView>
+                        <Label Text="To CrossCheck" HorizontalOptions="Center"
+                               VerticalOptions="CenterAndExpand" TextColor="Black" 
+                                            FontSize="Small" LineBreakMode="TailTruncation"/>
+                    </StackLayout>
+                </Frame>
 
-        </Grid>
+                <Frame CornerRadius="10" Margin="10,10,10,10" Padding="10" IsClippedToBounds="True" WidthRequest="90">
+                    <StackLayout Orientation="Vertical">
+                        <StackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="toapproved" />
+                        </StackLayout.GestureRecognizers>
+                        <Label Text="" HorizontalOptions="Center" x:Name="approved"
+                               VerticalOptions="CenterAndExpand" TextColor="Black" FontSize="35"/>
+
+                        <Label Text="To Approved" HorizontalOptions="Center"
+                               VerticalOptions="CenterAndExpand" TextColor="Black" 
+                                            FontSize="Small" LineBreakMode="TailTruncation"/>
+                    </StackLayout>
+                </Frame>
+            </StackLayout>
+            <StackLayout Orientation="Vertical">
+                <StackLayout Orientation="Horizontal" Margin ="20,0,0,0">
+                    <StackLayout Orientation="Vertical" Margin="0,20,0,0">
+                        <Label   FontFamily="{StaticResource Montserrat-Medium}"
+                                 FontSize="15"  x:Name="mycreationtext"
+                                 FontAttributes="Bold"
+                                 HorizontalOptions="FillAndExpand" 
+                                 TextColor="{DynamicResource Gray-Black}"
+                                 LineHeight="1.25"  Text="Assigned" 
+                                 VerticalOptions="CenterAndExpand" 
+                                 VerticalTextAlignment="Center">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="mycreation"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <BoxView WidthRequest="10" HeightRequest="2" x:Name="mycreationbox" Color="Black"/>
+                    </StackLayout>
+                    <StackLayout Orientation="Vertical" Margin="20,20,0,0">
+                        <Label   FontFamily="{StaticResource Montserrat-Medium}"
+                        FontSize="15" x:Name="assignedtasktext"
+                                 FontAttributes="Bold"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="#808080"
+                            LineHeight="1.25"  Text="My Creation" 
+                        VerticalOptions="CenterAndExpand" 
+                        VerticalTextAlignment="Center" >
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="assignedtask"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <BoxView WidthRequest="10" x:Name="assigntaskbox" IsVisible="false" HeightRequest="2" Color="Black"/>
+                    </StackLayout>
+                </StackLayout>
+                <ScrollView Orientation="Vertical">
+                    <StackLayout Orientation="Vertical">
+                        <Frame Margin="20,20,20,0" CornerRadius="5">
+                            <StackLayout Orientation="Horizontal">
+                                <Image Source="Green.png" WidthRequest="10" HeightRequest="10" Margin="0,3,0,0"/>
+                                <Label Text="Today" HorizontalOptions="Start" Margin="5,0,0,0" FontAttributes="Bold"
+                               VerticalOptions="CenterAndExpand" TextColor="Black" 
+                                            FontSize="Small" LineBreakMode="TailTruncation"/>
+                                <Label Text="" HorizontalOptions="EndAndExpand" Margin="50,0,0,0" x:Name="today"
+                               VerticalOptions="CenterAndExpand" TextColor="#808080" 
+                                            FontSize="Small" LineBreakMode="TailTruncation"/>
+                                <StackLayout.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="todaytask1"/>
+                                </StackLayout.GestureRecognizers>
+                            </StackLayout>
+                        </Frame>
+
+                        <Frame Margin="20,20,20,0" CornerRadius="5">
+                            <StackLayout Orientation="Horizontal">
+                                <Image Source="Red.jpg" WidthRequest="10" HeightRequest="10" Margin="0,3,0,0"/>
+                                <Label Text="Over Due" HorizontalOptions="Start" Margin="5,0,0,0" FontAttributes="Bold"
+                               VerticalOptions="CenterAndExpand" TextColor="Black" 
+                                            FontSize="Small" LineBreakMode="TailTruncation"/>
+                                <Label Text="" HorizontalOptions="EndAndExpand" Margin="50,0,5,0" x:Name="overdue"
+                               VerticalOptions="CenterAndExpand" TextColor="#808080" 
+                                            FontSize="Small" LineBreakMode="TailTruncation"/>
+                                <StackLayout.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="overduetask1"/>
+                                </StackLayout.GestureRecognizers>
+                            </StackLayout>
+                        </Frame>
+
+                        <Frame Margin="20,20,20,0" CornerRadius="5">
+                            <StackLayout Orientation="Horizontal">
+                                <Image Source="Orange.jpg" WidthRequest="10" HeightRequest="10" Margin="0,3,0,0"/>
+                                <Label Text="Next Weak" HorizontalOptions="Start" Margin="5,0,0,0" FontAttributes="Bold"
+                               VerticalOptions="CenterAndExpand" TextColor="Black" 
+                                            FontSize="Small" LineBreakMode="TailTruncation"/>
+                                <Label Text="" HorizontalOptions="EndAndExpand" Margin="50,0,5,0" x:Name="nextweak"
+                               VerticalOptions="CenterAndExpand" TextColor="#808080" 
+                                            FontSize="Small" LineBreakMode="TailTruncation"/>
+                                <StackLayout.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="nextweaktask1"/>
+                                </StackLayout.GestureRecognizers>
+                            </StackLayout>
+                        </Frame>
+
+                        <Frame Margin="20,20,20,20" CornerRadius="5">
+                            <StackLayout Orientation="Horizontal">
+                                <Image Source="Voilet.png" WidthRequest="10" HeightRequest="10" Margin="0,3,0,0"/>
+                                <Label Text="Future Tasks" HorizontalOptions="Start" Margin="5,0,0,0" FontAttributes="Bold"
+                               VerticalOptions="CenterAndExpand" TextColor="Black" LineBreakMode="TailTruncation" 
+                                            FontSize="Small"/>
+                                <Label Text="" HorizontalOptions="EndAndExpand" Margin="50,0,5,0" x:Name="futuretask"
+                               VerticalOptions="CenterAndExpand" TextColor="#808080" LineBreakMode="TailTruncation" 
+                                            FontSize="Small"/>
+                                <StackLayout.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="futuretask1"/>
+                                </StackLayout.GestureRecognizers>
+                            </StackLayout>
+                        </Frame>
+                    </StackLayout>
+                </ScrollView>
+            </StackLayout>
+        </StackLayout>
     </ContentPage.Content>
 
 </ContentPage>

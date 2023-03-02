@@ -96,7 +96,7 @@ namespace EssentialUIKit.Views
 
         private async void Iconexample_Activated(object sender, EventArgs e)
         {
-            await Navigation.PushAsync(new HomePage("1"));
+            await Navigation.PushAsync(new HomePage());
         }
 
     }

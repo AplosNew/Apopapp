@@ -43,50 +43,29 @@ namespace EssentialUIKit
             conn.CreateTable<DailyAttendanceModel>();
             conn.CreateTable<DailyAttndUserInfo>();
 
-            var count = (from y in conn.Table<ButtonHiderCounter>() select y.Id).ToList();
-            Int64 CountVal = count.Count();
-            var count1 = (from y in conn.Table<AuthModel>() select y.Id).ToList();
-            Int64 CountVal1 = count1.Count();
-            var count2 = (from y in conn.Table<UserInfo>() select y.Id).ToList();
-            Int64 CountVal2 = count2.Count();
-            var count3 = (from y in conn.Table<MyAppUserInfo>() select y.Id).ToList();
-            Int64 CountVal3 = count3.Count();
-            var count4 = (from y in conn.Table<EmpUtilityModel>() select y.Id).ToList();
-            Int64 CountVal4 = count4.Count();
-            var count5 = (from y in conn.Table<EmpUserInfo>() select y.Id).ToList();
-            Int64 CountVal5 = count5.Count();
-            var count6 = (from y in conn.Table<DailyAttendanceModel>() select y.Id).ToList();
-            Int64 CountVal6 = count6.Count();
-            var count7 = (from y in conn.Table<DailyAttndUserInfo>() select y.Id).ToList();
-            Int64 CountVal7 = count7.Count();
-
-
-            if (CountVal == 1 && CountVal1 == 1 && CountVal2 == 1 && CountVal3 != 1
-                && CountVal5 != 1 && CountVal4 != 1 && CountVal6 != 1 && CountVal7 != 1)
+            var x = (from a in conn.Table<AuthModel>() select a.BaseLink).ToList();
+            string bl = x.SingleOrDefault();
+            var z = (from c in conn.Table<AuthModel>() select c.GroupId).ToList();
+            string gp = z.SingleOrDefault();
+            var xy = (from e in conn.Table<MyAppUserInfo>() select e.UserId).ToList();
+            string ui = xy.SingleOrDefault();
+            var A = (from f in conn.Table<EmpUserInfo>() select f.UserId).ToList();
+            string ui1 = A.SingleOrDefault();
+            if (bl != null && gp != null)
             {
-                MainPage = new NavigationPage(new HomePage("0"));
-            }
-            else if (CountVal1 == 1 && CountVal3 == 1 && CountVal2 != 1 && CountVal5 != 1
-                && CountVal != 1 && CountVal4 != 1 && CountVal6 != 1 && CountVal7 != 1)
-            {
-                MainPage = new NavigationPage(new MyAppHomePage());
-            }
-            else if (CountVal1 == 1 && CountVal5 == 1 && CountVal4 == 1 && CountVal2 != 1
-                && CountVal != 1 && CountVal3 != 1 && CountVal6 != 1 && CountVal7 != 1)
-            {
-                MainPage = new NavigationPage(new EmpUtilityHomePage());
-            }
-            else if (CountVal1 == 1 && CountVal6 == 1 && CountVal7 == 1 &&
-                CountVal5 != 1 && CountVal4 != 1 && CountVal2 != 1
-                && CountVal != 1 && CountVal3 != 1)
-            {
-                MainPage = new NavigationPage(new DailyAttendanceHomePage());
+                if (ui != null || ui1 != null)
+                {
+                    MainPage = new NavigationPage(new AppDeciderForm());
+                }
+                else
+                {
+                    MainPage = new NavigationPage(new AuthPage());
+                }
             }
             else
             {
-                MainPage = new NavigationPage(new AppDeciderForm());
+                MainPage = new NavigationPage(new AuthPage());
             }
-            
         }
 
         public void GetBarcodeData(string Barcode)
@@ -98,11 +77,13 @@ namespace EssentialUIKit
         public static string BaseImageUrl { get; } = "https://cdn.syncfusion.com/essential-ui-kit-for-xamarin.forms/common/uikitimages/";
 
         #endregion
+        
 
         protected override void OnStart()
         {
             AppCenter.Start("android=244229c1-ca22-44f3-8f0b-61b0f94ee966;",
                   typeof(Analytics), typeof(Crashes));
+
         }
 
         protected override void OnSleep()
