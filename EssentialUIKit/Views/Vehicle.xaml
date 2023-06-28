@@ -1,0 +1,1862 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EssentialUIKit.Views.Vehicle"
+             xmlns:border="clr-namespace:Syncfusion.XForms.Border;assembly=Syncfusion.Core.XForms"
+    xmlns:buttons="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"
+    xmlns:combobox="clr-namespace:Syncfusion.XForms.ComboBox;assembly=Syncfusion.SfComboBox.XForms"
+    xmlns:converter="clr-namespace:EssentialUIKit.Converters"
+    xmlns:viewModel="clr-namespace:EssentialUIKit.ViewModels"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:controls="clr-namespace:EssentialUIKit.Controls" 
+             xmlns:autocomplete="clr-namespace:Syncfusion.SfAutoComplete.XForms;assembly=Syncfusion.SfAutoComplete.XForms"
+             xmlns:syncfusion="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"
+             BackgroundColor="{DynamicResource Gray-100}"
+    NavigationPage.HasNavigationBar="True">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converter:BooleanToColorConverter x:Key="ColorConverter" />
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
+
+                <Frame CornerRadius="5"  
+       OutlineColor="Gray"
+       Padding="10" Margin="0,0,0,10" >
+                <StackLayout>
+
+                    <!-- From Location -->
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="From Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference LocationPicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="LocationPicker"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+
+                <!-- To Location -->
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="To Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference ToLocationPicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="ToLocationPicker"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+              <!-- Person -->
+                    <syncfusion:SfCheckBox x:Name="withoutpassenger" Text="IsWithoutPassenger" />
+               
+                    <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,5,0,4"
+                        FontSize="12"
+                        Text="Remarks"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder BorderColor="{Binding Source={x:Reference remarks}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                        <controls:BorderlessEntry
+                            x:Name="remarks"
+                        HorizontalOptions="FillAndExpand"
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                    </border:SfBorder>
+            </StackLayout>
+                </Frame>
+
+                <Frame CornerRadius="5"  
+       OutlineColor="Gray" 
+       Padding="10" Margin="0,0,0,10" >
+                    <StackLayout>
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="From Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference LocationPicker1}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="LocationPicker1"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+
+                    <!-- To Location -->
+                    <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="To Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference ToLocationPicker1}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="ToLocationPicker1"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+                    <!-- Person -->
+                    <syncfusion:SfCheckBox x:Name="withoutpassenger1" Text="IsWithoutPassenger"/>
+
+                    <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,5,0,4"
+                        FontSize="12"
+                        Text="Remarks"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder BorderColor="{Binding Source={x:Reference remarks1}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                        <controls:BorderlessEntry
+                            x:Name="remarks1"
+                        HorizontalOptions="FillAndExpand"
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                    </border:SfBorder>
+                    </StackLayout>
+                </Frame>
+
+                <Frame CornerRadius="5"  
+       OutlineColor="Gray" 
+       Padding="10" Margin="0,0,0,10" x:Name="Fview2" IsVisible="false" >
+                    <StackLayout x:Name="view2" IsVisible="false">
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="From Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference LocationPicker2}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="LocationPicker2"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+
+                        <!-- To Location -->
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="To Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference ToLocationPicker2}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="ToLocationPicker2"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+                        <!-- Person -->
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger2" Text="IsWithoutPassenger"/>
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Remarks"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder BorderColor="{Binding Source={x:Reference remarks2}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                            <controls:BorderlessEntry
+                            x:Name="remarks2"
+                        HorizontalOptions="FillAndExpand"
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                        </border:SfBorder>
+
+                    </StackLayout>
+                </Frame>
+
+                <Frame CornerRadius="5"  
+       OutlineColor="Gray" 
+       Padding="10" Margin="0,0,0,10" x:Name="Fview3" IsVisible="false" >
+
+                    <StackLayout x:Name="view3" IsVisible="false">
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="From Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference LocationPicker3}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="LocationPicker3"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+
+                        <!-- To Location -->
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="To Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference ToLocationPicker3}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="ToLocationPicker3"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+                        <!-- Person -->
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger3" Text="IsWithoutPassenger"/>
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Remarks"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder BorderColor="{Binding Source={x:Reference remarks2}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                            <controls:BorderlessEntry
+                            x:Name="remarks3"
+                        HorizontalOptions="FillAndExpand"
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                        </border:SfBorder>
+
+                    </StackLayout>
+                </Frame>
+
+                <Frame CornerRadius="5"  
+       OutlineColor="Gray" 
+       Padding="10" Margin="0,0,0,10" x:Name="Fview4" IsVisible="false" >
+                    <StackLayout x:Name="view4" IsVisible="false">
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="From Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference LocationPicker4}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="LocationPicker4"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+
+                        <!-- To Location -->
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="To Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference ToLocationPicker4}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="ToLocationPicker4"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+                        <!-- Person -->
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger4" Text="IsWithoutPassenger"/>
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Remarks"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder BorderColor="{Binding Source={x:Reference remarks4}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                            <controls:BorderlessEntry
+                            x:Name="remarks4"
+                        HorizontalOptions="FillAndExpand"
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                        </border:SfBorder>
+
+                    </StackLayout>
+
+
+                </Frame>
+
+                <Frame CornerRadius="5"  
+       OutlineColor="Gray" 
+       Padding="10" Margin="0,0,0,10" x:Name="Fview5" IsVisible="false" >
+
+                    <StackLayout x:Name="view5" IsVisible="false">
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="From Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference LocationPicker5}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="LocationPicker5"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+
+                        <!-- To Location -->
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="To Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference ToLocationPicker5}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="ToLocationPicker5"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+                        <!-- Person -->
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger5" Text="IsWithoutPassenger"/>
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Remarks"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder BorderColor="{Binding Source={x:Reference remarks5}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                            <controls:BorderlessEntry
+                            x:Name="remarks5"
+                        HorizontalOptions="FillAndExpand"
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                        </border:SfBorder>
+
+                    </StackLayout>
+
+                </Frame>
+
+
+                <Frame CornerRadius="5"  
+       OutlineColor="Gray" 
+       Padding="10" Margin="0,0,0,10" x:Name="Fview6" IsVisible="false" >
+
+
+
+                    <StackLayout x:Name="view6" IsVisible="false">
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="From Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference LocationPicker6}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="LocationPicker6"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+
+                        <!-- To Location -->
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="To Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference ToLocationPicker6}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="ToLocationPicker6"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+                        <!-- Person -->
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger6" Text="IsWithoutPassenger"/>
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Remarks"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder BorderColor="{Binding Source={x:Reference remarks6}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                            <controls:BorderlessEntry
+                            x:Name="remarks6"
+                        HorizontalOptions="FillAndExpand"
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                        </border:SfBorder>
+
+                    </StackLayout>
+                </Frame>
+
+                <Frame CornerRadius="5"  
+       OutlineColor="Gray" 
+       Padding="10" Margin="0,0,0,10" x:Name="Fview7" IsVisible="false" >
+
+                    <StackLayout x:Name="view7" IsVisible="false">
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="From Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference LocationPicker7}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="LocationPicker7"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+
+                        <!-- To Location -->
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="To Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference ToLocationPicker7}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="ToLocationPicker7"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+                        <!-- Person -->
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger7" Text="IsWithoutPassenger"/>
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Remarks"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder BorderColor="{Binding Source={x:Reference remarks7}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                            <controls:BorderlessEntry
+                            x:Name="remarks7"
+                        HorizontalOptions="FillAndExpand"
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                        </border:SfBorder>
+
+                    </StackLayout>
+
+                </Frame>
+
+                <Frame CornerRadius="5"  
+       OutlineColor="Gray" 
+       Padding="10" Margin="0,0,0,10" x:Name="Fview8" IsVisible="false" >
+
+
+                    <StackLayout x:Name="view8" IsVisible="false">
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="From Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference LocationPicker8}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="LocationPicker8"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+
+                        <!-- To Location -->
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="To Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference ToLocationPicker8}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="ToLocationPicker8"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+                        <!-- Person -->
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger8" Text="IsWithoutPassenger"/>
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Remarks"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder BorderColor="{Binding Source={x:Reference remarks8}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                            <controls:BorderlessEntry
+                            x:Name="remarks8"
+                        HorizontalOptions="FillAndExpand"
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                        </border:SfBorder>
+
+                    </StackLayout>
+
+                </Frame>
+
+                <Frame CornerRadius="5"  
+       OutlineColor="Gray" 
+       Padding="10" Margin="0,0,0,10" x:Name="Fview9" IsVisible="false" >
+                    <StackLayout x:Name="view9" IsVisible="false">
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="From Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference LocationPicker9}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="LocationPicker9"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+
+                        <!-- To Location -->
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="To Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference ToLocationPicker9}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="ToLocationPicker9"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+                        <!-- Person -->
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger9" Text="IsWithoutPassenger"/>
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Remarks"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder BorderColor="{Binding Source={x:Reference remarks9}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                            <controls:BorderlessEntry
+                            x:Name="remarks9"
+                        HorizontalOptions="FillAndExpand"
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                        </border:SfBorder>
+
+                    </StackLayout>
+
+                </Frame>
+
+                <Frame CornerRadius="5"  
+       OutlineColor="Gray" 
+       Padding="10" Margin="0,0,0,10" x:Name="Fview10" IsVisible="false" >
+
+                    <StackLayout x:Name="view10" IsVisible="false">
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="From Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference LocationPicker10}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="LocationPicker10"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+
+                        <!-- To Location -->
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="To Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference ToLocationPicker10}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="ToLocationPicker10"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+                        <!-- Person -->
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger10" Text="IsWithoutPassenger"/>
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Remarks"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder BorderColor="{Binding Source={x:Reference remarks10}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                            <controls:BorderlessEntry
+                            x:Name="remarks10"
+                        HorizontalOptions="FillAndExpand"
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                        </border:SfBorder>
+
+                    </StackLayout>
+                </Frame>
+
+                <Frame CornerRadius="5"  
+       OutlineColor="Gray" 
+       Padding="10" Margin="0,0,0,10" x:Name="Fview11" IsVisible="false" >
+                    <StackLayout x:Name="view11" IsVisible="false">
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="From Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference LocationPicker11}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="LocationPicker11"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+
+                        <!-- To Location -->
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="To Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference ToLocationPicker11}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="ToLocationPicker11"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+                        <!-- Person -->
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger11" Text="IsWithoutPassenger"/>
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Remarks"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder BorderColor="{Binding Source={x:Reference remarks11}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                            <controls:BorderlessEntry
+                            x:Name="remarks11"
+                        HorizontalOptions="FillAndExpand"
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                        </border:SfBorder>
+
+                    </StackLayout>
+
+                </Frame>
+
+                <Frame CornerRadius="5"  
+       OutlineColor="Gray" 
+      Padding="10" Margin="0,0,0,10" x:Name="Fview12" IsVisible="false" >
+
+                    <StackLayout x:Name="view12" IsVisible="false">
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="From Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference LocationPicker12}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="LocationPicker12"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+
+                        <!-- To Location -->
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="To Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference ToLocationPicker12}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="ToLocationPicker12"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+                        <!-- Person -->
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger12" Text="IsWithoutPassenger"/>
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Remarks"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder BorderColor="{Binding Source={x:Reference remarks12}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                            <controls:BorderlessEntry
+                            x:Name="remarks12"
+                        HorizontalOptions="FillAndExpand"
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                        </border:SfBorder>
+
+                    </StackLayout>
+                </Frame>
+
+                <Frame CornerRadius="5"  
+       OutlineColor="Gray" 
+       Padding="10" Margin="0,0,0,10" x:Name="Fview13" IsVisible="false" >
+
+                    <StackLayout x:Name="view13" IsVisible="false">
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="From Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference LocationPicker13}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="LocationPicker13"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+
+                        <!-- To Location -->
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="To Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference ToLocationPicker13}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="ToLocationPicker13"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+                        <!-- Person -->
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger13" Text="IsWithoutPassenger"/>
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Remarks"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder BorderColor="{Binding Source={x:Reference remarks13}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                            <controls:BorderlessEntry
+                            x:Name="remarks13"
+                        HorizontalOptions="FillAndExpand"
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                        </border:SfBorder>
+
+                    </StackLayout>
+                </Frame>
+
+
+
+
+
+
+
+                <Frame CornerRadius="5"  
+       OutlineColor="Gray" 
+       Padding="10" Margin="0,0,0,10" x:Name="Fview14" IsVisible="false" >
+                    <StackLayout x:Name="view14" IsVisible="false">
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="From Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference LocationPicker14}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="LocationPicker14"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+
+                        <!-- To Location -->
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="To Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference ToLocationPicker14}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="ToLocationPicker14"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+                        <!-- Person -->
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger14" Text="IsWithoutPassenger"/>
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Remarks"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder BorderColor="{Binding Source={x:Reference remarks14}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                            <controls:BorderlessEntry
+                            x:Name="remarks14"
+                        HorizontalOptions="FillAndExpand"
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                        </border:SfBorder>
+
+                    </StackLayout>
+                </Frame>
+
+                <Frame CornerRadius="5"  
+       OutlineColor="Gray" 
+       Padding="10" Margin="0,0,0,10" x:Name="Fview15" IsVisible="false" >
+
+                    <StackLayout x:Name="view15" IsVisible="false">
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="From Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference LocationPicker15}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="LocationPicker15"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+
+                        <!-- To Location -->
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="To Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference ToLocationPicker15}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="ToLocationPicker15"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+                        <!-- Person -->
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger15" Text="IsWithoutPassenger"/>
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Remarks"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder BorderColor="{Binding Source={x:Reference remarks15}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                            <controls:BorderlessEntry
+                            x:Name="remarks15"
+                        HorizontalOptions="FillAndExpand"
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                        </border:SfBorder>
+
+                    </StackLayout>
+                </Frame>
+
+                <Frame CornerRadius="5"  
+       OutlineColor="Gray" 
+       Padding="10" Margin="0,0,0,10" x:Name="Fview16" IsVisible="false" >
+                    <StackLayout x:Name="view16" IsVisible="false">
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="From Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference LocationPicker16}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="LocationPicker16"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+
+                        <!-- To Location -->
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="To Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference ToLocationPicker16}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="ToLocationPicker16"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+                        <!-- Person -->
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger16" Text="IsWithoutPassenger"/>
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Remarks"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder BorderColor="{Binding Source={x:Reference remarks16}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                            <controls:BorderlessEntry
+                            x:Name="remarks16"
+                        HorizontalOptions="FillAndExpand"
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                        </border:SfBorder>
+
+                    </StackLayout>
+
+
+                </Frame>
+
+                <Frame CornerRadius="5"  
+       OutlineColor="Gray" 
+       Padding="10" Margin="0,0,0,10" x:Name="Fview17" IsVisible="false" >
+
+                    <StackLayout x:Name="view17" IsVisible="false">
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="From Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference LocationPicker17}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="LocationPicker17"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+
+                        <!-- To Location -->
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="To Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference ToLocationPicker17}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="ToLocationPicker17"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+                        <!-- Person -->
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger17" Text="IsWithoutPassenger"/>
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Remarks"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder BorderColor="{Binding Source={x:Reference remarks17}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                            <controls:BorderlessEntry
+                            x:Name="remarks17"
+                        HorizontalOptions="FillAndExpand"
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                        </border:SfBorder>
+
+                    </StackLayout>
+
+                </Frame>
+
+
+                <Frame CornerRadius="5"  
+       OutlineColor="Gray" 
+       Padding="10" Margin="0,0,0,10" x:Name="Fview18" IsVisible="false" >
+
+
+
+                    <StackLayout x:Name="view18" IsVisible="false">
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="From Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference LocationPicker18}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="LocationPicker18"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+
+                        <!-- To Location -->
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="To Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference ToLocationPicker18}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="ToLocationPicker18"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+                        <!-- Person -->
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger18" Text="IsWithoutPassenger"/>
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Remarks"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder BorderColor="{Binding Source={x:Reference remarks18}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                            <controls:BorderlessEntry
+                            x:Name="remarks18"
+                        HorizontalOptions="FillAndExpand"
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                        </border:SfBorder>
+
+                    </StackLayout>
+                </Frame>
+
+                <Frame CornerRadius="5"  
+       OutlineColor="Gray" 
+       Padding="10" Margin="0,0,0,10" x:Name="Fview19" IsVisible="false" >
+
+                    <StackLayout x:Name="view19" IsVisible="false">
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="From Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference LocationPicker19}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="LocationPicker19"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+
+                        <!-- To Location -->
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="To Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference ToLocationPicker19}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="ToLocationPicker19"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+                        <!-- Person -->
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger19" Text="IsWithoutPassenger"/>
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Remarks"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder BorderColor="{Binding Source={x:Reference remarks19}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                            <controls:BorderlessEntry
+                            x:Name="remarks19"
+                        HorizontalOptions="FillAndExpand"
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                        </border:SfBorder>
+
+                    </StackLayout>
+
+                </Frame>
+
+                <Frame CornerRadius="5"  
+       OutlineColor="Gray" 
+       Padding="10" Margin="0,0,0,10" x:Name="Fview20" IsVisible="false" >
+
+
+                    <StackLayout x:Name="view20" IsVisible="false">
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="From Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference LocationPicker20}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="LocationPicker20"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+
+                        <!-- To Location -->
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="To Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference ToLocationPicker20}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="ToLocationPicker20"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+                        <!-- Person -->
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger20" Text="IsWithoutPassenger"/>
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Remarks"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder BorderColor="{Binding Source={x:Reference remarks20}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                            <controls:BorderlessEntry
+                            x:Name="remarks20"
+                        HorizontalOptions="FillAndExpand"
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                        </border:SfBorder>
+
+                    </StackLayout>
+
+                </Frame>
+
+                <Frame CornerRadius="5"  
+       OutlineColor="Gray" 
+       Padding="10" Margin="0,0,0,10" x:Name="Fview21" IsVisible="false" >
+                    <StackLayout x:Name="view21" IsVisible="false">
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="From Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference LocationPicker21}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="LocationPicker21"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+
+                        <!-- To Location -->
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="To Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference ToLocationPicker21}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="ToLocationPicker21"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+                        <!-- Person -->
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger21" Text="IsWithoutPassenger"/>
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Remarks"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder BorderColor="{Binding Source={x:Reference remarks21}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                            <controls:BorderlessEntry
+                            x:Name="remarks21"
+                        HorizontalOptions="FillAndExpand"
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                        </border:SfBorder>
+
+                    </StackLayout>
+
+                </Frame>
+
+                <Frame CornerRadius="5"  
+       OutlineColor="Gray" 
+       Padding="10" Margin="0,0,0,10" x:Name="Fview22" IsVisible="false" >
+
+                    <StackLayout x:Name="view22" IsVisible="false">
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="From Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference LocationPicker22}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="LocationPicker22"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+
+                        <!-- To Location -->
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="To Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference ToLocationPicker22}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="ToLocationPicker22"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+                        <!-- Person -->
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger22" Text="IsWithoutPassenger"/>
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Remarks"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder BorderColor="{Binding Source={x:Reference remarks22}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                            <controls:BorderlessEntry
+                            x:Name="remarks22"
+                        HorizontalOptions="FillAndExpand"
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                        </border:SfBorder>
+
+                    </StackLayout>
+                </Frame>
+
+                <Frame CornerRadius="5"  
+       OutlineColor="Gray" 
+       Padding="10" Margin="0,0,0,10" x:Name="Fview23" IsVisible="false" >
+                    <StackLayout x:Name="view23" IsVisible="false">
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="From Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference LocationPicker23}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="LocationPicker23"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+
+                        <!-- To Location -->
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="To Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference ToLocationPicker23}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="ToLocationPicker23"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+                        <!-- Person -->
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger23" Text="IsWithoutPassenger"/>
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Remarks"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder BorderColor="{Binding Source={x:Reference remarks23}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                            <controls:BorderlessEntry
+                            x:Name="remarks23"
+                        HorizontalOptions="FillAndExpand"
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                        </border:SfBorder>
+
+                    </StackLayout>
+
+                </Frame>
+
+                <Frame CornerRadius="5"  
+       OutlineColor="Gray" 
+      Padding="10" Margin="0,0,0,10" x:Name="Fview24" IsVisible="false" >
+
+                    <StackLayout x:Name="view24" IsVisible="false">
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="From Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference LocationPicker24}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="LocationPicker24"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+
+                        <!-- To Location -->
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="To Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference ToLocationPicker24}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="ToLocationPicker24"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+                        <!-- Person -->
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger24" Text="IsWithoutPassenger"/>
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Remarks"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder BorderColor="{Binding Source={x:Reference remarks24}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                            <controls:BorderlessEntry
+                            x:Name="remarks24"
+                        HorizontalOptions="FillAndExpand"
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                        </border:SfBorder>
+
+                    </StackLayout>
+                </Frame>
+
+                <Frame CornerRadius="5"  
+       OutlineColor="Gray" 
+       Padding="10" Margin="0,0,0,10" x:Name="Fview25" IsVisible="false" >
+
+                    <StackLayout x:Name="view25" IsVisible="false">
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="From Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference LocationPicker25}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="LocationPicker25"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+
+                        <!-- To Location -->
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="To Location *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference ToLocationPicker25}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                            <autocomplete:SfAutoComplete x:Name="ToLocationPicker25"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Search Location"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+                        <!-- Person -->
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger25" Text="IsWithoutPassenger"/>
+
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Remarks"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder BorderColor="{Binding Source={x:Reference remarks25}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                            <controls:BorderlessEntry
+                            x:Name="remarks25"
+                        HorizontalOptions="FillAndExpand"
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                        </border:SfBorder>
+
+                    </StackLayout>
+                </Frame>
+                <!-- Plus Icon -->
+                <ImageButton Source="addbtn.png" x:Name="createTask" 
+                          HorizontalOptions="End" HeightRequest="50" WidthRequest="40" Clicked="ImageButton_Clicked"/>
+                <!-- Submit Button -->
+                <buttons:SfButton
+                        HorizontalOptions="Center"
+                        Margin="0,24,0,0"
+                        x:Name="submit"
+                        Style="{StaticResource SfButtonStyle}"
+                        Text="SUBMIT" 
+                    Clicked="Submit_clicked"
+                        WidthRequest="200"/>
+
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+    <NavigationPage.TitleView>
+
+        <Label
+                            FontFamily="{StaticResource Montserrat-Bold}"
+                            FontSize="16"
+                            Style="{StaticResource HeaderLabelStyle}"
+                            x:Name="PlantLbl" HorizontalOptions="Start"/>
+
+    </NavigationPage.TitleView>
+</ContentPage>

@@ -44,8 +44,9 @@ namespace EssentialUIKit.Views
             {
                 CheckConnection();
                 return false;
-            });           
-
+            });
+            FromDateEntry.MinimumDate = DateTime.Now.AddDays(-1);
+            ToDateEntry.MinimumDate = DateTime.Now.AddDays(-1);
             ReasonEntry.TextChanged += Reason_Text;
             FDate = DateTime.Now.ToString("yyyy-MM-dd");
             TDate = DateTime.Now.ToString("yyyy-MM-dd");

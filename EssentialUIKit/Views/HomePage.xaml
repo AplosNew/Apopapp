@@ -136,10 +136,60 @@
                                     Style="{StaticResource DescriptionLabelStyle}"/>
                                         </StackLayout>
 
-                                        <StackLayout Orientation="Vertical"   IsVisible="false">
-                                            <Image Source=""  WidthRequest="50" HeightRequest="50"  Style="{StaticResource AboutUsImageStyle}"/>
-                                            <Label Text="" 
-                                       LineBreakMode="CharacterWrap"
+                                        <StackLayout Orientation="Vertical" x:Name="productionservice"  IsVisible="false" Margin="0,0,20,0">
+                                            <StackLayout.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="salesreturntapped" />
+                                            </StackLayout.GestureRecognizers>
+                                            <Image Source="salesreturn.png"  WidthRequest="80" HeightRequest="60"  Style="{StaticResource AboutUsImageStyle}"/>
+                                            <Label 
+                                                x:Name="salesreturn"
+                                        TextColor="Black"
+                                       LineBreakMode="WordWrap"
+                                   FontFamily="{StaticResource Montserrat-SemiBold}"
+                                    HorizontalTextAlignment="Center"
+                                    Style="{StaticResource DescriptionLabelStyle}"/>
+                                        </StackLayout>
+                                    </StackLayout>
+
+                                    <StackLayout Orientation="Horizontal" Margin="0,30,0,0">
+
+                                        <StackLayout Orientation="Vertical" x:Name="powisestatus"  Margin="0,0,50,0" IsVisible="false">
+                                            <StackLayout.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="postatus" />
+                                            </StackLayout.GestureRecognizers>
+                                            <Image Source="POStatus.png" Style="{StaticResource AboutUsImageStyle}"/>
+                                            <Label  
+                                                Text="Po Status"
+                                       TextColor="Black"
+                                       LineBreakMode="WordWrap"
+                                   FontFamily="{StaticResource Montserrat-SemiBold}"
+                                    HorizontalTextAlignment="Center"
+                                    Style="{StaticResource DescriptionLabelStyle}"/>
+                                        </StackLayout>
+
+                                        <StackLayout Orientation="Vertical" x:Name="detentionbook"  Margin="0,0,50,0" IsVisible="false">
+                                            <StackLayout.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="Detention" />
+                                            </StackLayout.GestureRecognizers>
+                                            <Image Source="DetentionBook.png"  Style="{StaticResource AboutUsImageStyle}"/>
+                                            <Label 
+                                                Text="Detention Book"
+                                       TextColor="Black"
+                                       LineBreakMode="WordWrap"
+                                   FontFamily="{StaticResource Montserrat-SemiBold}"
+                                    HorizontalTextAlignment="Center"
+                                    Style="{StaticResource DescriptionLabelStyle}"/>
+                                        </StackLayout>
+
+                                        <StackLayout Orientation="Vertical" x:Name="vehicleinoutvisible"  IsVisible="false" Margin="0,0,20,0" >
+                                            <StackLayout.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="VehicleinOut" />
+                                            </StackLayout.GestureRecognizers>
+                                            <Image Source="vehiclein.png"  WidthRequest="80" HeightRequest="60"  Style="{StaticResource AboutUsImageStyle}"/>
+                                            <Label 
+                                                Text="Vehicle InOut"
+                                        TextColor="Black"
+                                       LineBreakMode="WordWrap"
                                    FontFamily="{StaticResource Montserrat-SemiBold}"
                                     HorizontalTextAlignment="Center"
                                     Style="{StaticResource DescriptionLabelStyle}"/>

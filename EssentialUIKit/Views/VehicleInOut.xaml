@@ -1,0 +1,115 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EssentialUIKit.Views.VehicleInOut"
+             xmlns:border="clr-namespace:Syncfusion.XForms.Border;assembly=Syncfusion.Core.XForms"
+    xmlns:buttons="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"
+    xmlns:combobox="clr-namespace:Syncfusion.XForms.ComboBox;assembly=Syncfusion.SfComboBox.XForms"
+    xmlns:converter="clr-namespace:EssentialUIKit.Converters"
+    xmlns:viewModel="clr-namespace:EssentialUIKit.ViewModels"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:controls="clr-namespace:EssentialUIKit.Controls" 
+             xmlns:autocomplete="clr-namespace:Syncfusion.SfAutoComplete.XForms;assembly=Syncfusion.SfAutoComplete.XForms" xmlns:syncfusion="clr-namespace:Syncfusion.SfDataGrid.XForms;assembly=Syncfusion.SfDataGrid.XForms"
+             BackgroundColor="{DynamicResource Gray-100}"
+    NavigationPage.HasNavigationBar="True">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converter:BooleanToColorConverter x:Key="ColorConverter" />
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
+                <Grid>
+                    <buttons:SfButton
+                        HorizontalOptions="StartAndExpand"
+                        Margin="0,5,0,0"  
+                            Grid.Row="0"
+                        Text="To Start" 
+                        x:Name="start"
+                        TextColor="LightGreen"
+                        Clicked="Start_Clicked"
+                        Style="{StaticResource BlackButtonStyle}"
+                        WidthRequest="150"/>
+                    <buttons:SfButton
+                        HorizontalOptions="EndAndExpand"
+                        Margin="0,5,0,0" 
+                        Grid.Row="0"
+                        Text="To End"
+                        x:Name="End"
+                        Style="{StaticResource BlackButtonStyle}"
+                        Clicked="End_Clicked"
+                        WidthRequest="150"/>
+                   
+                </Grid>
+
+                <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Auto" x:Name="Startlist" IsVisible="true" 
+                                      AutoGenerateColumns="False" ScrollingMode="Pixel"
+                                       SelectionMode="Single"
+                                       NavigationMode="Cell">
+
+                    <syncfusion:SfDataGrid.GridStyle>
+                        <syncfusion:DefaultStyle AlternatingRowColor="LightBlue"/>
+                    </syncfusion:SfDataGrid.GridStyle>
+
+                    <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
+                        <syncfusion:GridTextColumn HeaderText="FromDate" 
+                                   MappingName="FromDate" />
+                        <syncfusion:GridTextColumn HeaderText="ToDate" 
+                                   MappingName="ToDate" />
+                        <syncfusion:GridTextColumn HeaderText="FromTime" MappingName="FromTime" />
+                        <syncfusion:GridTextColumn HeaderText="ToTime"
+                                   MappingName="ToTime" />
+
+                        <syncfusion:GridTextColumn HeaderText="VehicleNumber"
+                                   MappingName="VehicleNumber" />
+
+                        <syncfusion:GridTextColumn HeaderText="DriverName"
+                                   MappingName="DriverName" />
+                    </syncfusion:SfDataGrid.Columns>
+
+                </syncfusion:SfDataGrid>
+
+
+                <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Auto" x:Name="Endlist" IsVisible="false" 
+                                      AutoGenerateColumns="False" ScrollingMode="Pixel"
+                                       SelectionMode="Single"
+                                       NavigationMode="Cell">
+
+                    <syncfusion:SfDataGrid.GridStyle>
+                        <syncfusion:DefaultStyle AlternatingRowColor="LightBlue"/>
+                    </syncfusion:SfDataGrid.GridStyle>
+
+                    <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
+                        <syncfusion:GridTextColumn HeaderText="FromDate" 
+                                   MappingName="FromDate" />
+                        <syncfusion:GridTextColumn HeaderText="ToDate" 
+                                   MappingName="ToDate" />
+                        <syncfusion:GridTextColumn HeaderText="FromTime" MappingName="FromTime" />
+                        <syncfusion:GridTextColumn HeaderText="ToTime"
+                                   MappingName="ToTime" />
+
+                        <syncfusion:GridTextColumn HeaderText="VehicleNumber"
+                                   MappingName="VehicleNumber" />
+
+                        <syncfusion:GridTextColumn HeaderText="DriverName"
+                                   MappingName="DriverName" />
+                    </syncfusion:SfDataGrid.Columns>
+
+                </syncfusion:SfDataGrid>
+
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+    <NavigationPage.TitleView>
+        <Label
+                            FontFamily="{StaticResource Montserrat-Bold}"
+                            FontSize="16"
+                            Style="{StaticResource HeaderLabelStyle}"
+                            x:Name="PlantLbl" HorizontalOptions="Start"/>
+
+    </NavigationPage.TitleView>
+</ContentPage>

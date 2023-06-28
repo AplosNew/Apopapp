@@ -46,4 +46,20 @@ namespace EssentialUIKit.Models
         public string IsSysAdmin { get; set; }
 
     }
+
+
+    public class Plantcontrol
+    {
+        public string Id { get; set; }
+        public string EmployeeCode { get; set; }
+        public string Date { get; set; }
+        public string Time { get; set; }
+        public string InandOut { get; set; }
+        public string AddedBy { get; set; }
+        public DateTime AddedDate { get; set; }
+        public string AddedFromIP { get; set; }
+        public string UpdatedBy { get; set; }
+        public DateTime? UpdatedDate { get; set; }
+        public string UpdatedFromIP { get; set; }
+    }
 }

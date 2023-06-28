@@ -1,0 +1,115 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EssentialUIKit.Views.SalesReturnScan"
+             xmlns:ListCollection="clr-namespace:System.Collections.Generic;assembly=netstandard"
+    xmlns:border="clr-namespace:Syncfusion.XForms.Border;assembly=Syncfusion.Core.XForms"
+    xmlns:buttons="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"
+    xmlns:combobox="clr-namespace:Syncfusion.XForms.ComboBox;assembly=Syncfusion.SfComboBox.XForms"
+    xmlns:autocomplete="clr-namespace:Syncfusion.SfAutoComplete.XForms;assembly=Syncfusion.SfAutoComplete.XForms"
+    xmlns:controls="clr-namespace:EssentialUIKit.Controls"
+    xmlns:converter="clr-namespace:EssentialUIKit.Converters"
+    xmlns:Model="clr-namespace:EssentialUIKit.Models"
+    xmlns:syncfusion="clr-namespace:Syncfusion.SfDataGrid.XForms;assembly=Syncfusion.SfDataGrid.XForms" 
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    xmlns:syncfusion1="clr-namespace:Syncfusion.XForms.Pickers;assembly=Syncfusion.SfPicker.XForms"
+    xmlns:behaviours="clr-namespace:EssentialUIKit.Behaviors"
+    Title="Scan-BarCode"
+    BackgroundColor="{DynamicResource Gray-100}"
+    NavigationPage.HasNavigationBar="True">
+
+    <ContentPage.BindingContext>
+        <Model:ItemScanChildData/>
+    </ContentPage.BindingContext>
+
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converter:BooleanToColorConverter x:Key="ColorConverter" />
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
+
+                <Grid>
+                    <!-- Scan Button -->
+                    <buttons:SfButton
+                        HorizontalOptions="StartAndExpand"
+                        Margin="0,24,0,0"  Grid.Row="0"
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="Scanner" 
+                        Clicked="Scanner_Clicked"
+                        WidthRequest="120"/>
+
+                    <buttons:SfButton
+                        HorizontalOptions="EndAndExpand"
+                        Margin="0,24,0,0" Grid.Row="0"
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="Camera" 
+                        Clicked="MobileScanner_Clicked"
+                        WidthRequest="120"/>
+                </Grid>
+
+                <ScrollView>
+                    <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Star" x:Name="dataGrid" IsVisible="false" 
+                        AllowEditing="True"
+                                       SelectionMode="Single"
+                                       EditTapAction="OnDoubleTap"
+                                       NavigationMode="Cell"
+                        AutoGenerateColumns="False" ScrollingMode="Pixel">
+
+                        <syncfusion:SfDataGrid.GridStyle>
+                            <syncfusion:DefaultStyle AlternatingRowColor="Gray"/>
+                        </syncfusion:SfDataGrid.GridStyle>
+
+                        <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
+                            <syncfusion:GridTextColumn HeaderText="Product  Code" 
+                                                   AllowEditing="False"
+                                                   IsHidden="True"
+                                   MappingName="ProductCode" />
+                            <syncfusion:GridTextColumn HeaderText="PO" 
+                                                    AllowEditing="False"
+                                   MappingName="PO" />
+                            <syncfusion:GridTextColumn HeaderText="LotNo."  AllowEditing="False" MappingName="LOTNO" />
+                            <syncfusion:GridTextColumn HeaderText="RefNo." 
+                                   MappingName="RefNo" 
+                                                    AllowEditing="False"/>
+                            <syncfusion:GridTextColumn HeaderText="NetWeight."
+                                   MappingName="NetWeight" 
+                                                   AllowEditing="True"
+                                                   />
+                            <syncfusion:GridTextColumn HeaderText="GroundWeight." 
+                                   MappingName="GroundWeight" 
+                                                   IsHidden="True"
+                                                    AllowEditing="False"/>
+                            <syncfusion:GridTextColumn HeaderText="PacketBy." 
+                                   MappingName="PacketBy" 
+                                                   IsHidden="True"
+                                                    AllowEditing="False"/>
+
+                            <syncfusion:GridTextColumn HeaderText="Update." 
+                                   MappingName="Update" 
+                                                    AllowEditing="False"/>
+
+
+                        </syncfusion:SfDataGrid.Columns>
+
+                    </syncfusion:SfDataGrid>
+                </ScrollView>
+                <!-- Submit Button -->
+                <buttons:SfButton
+                        HorizontalOptions="CenterAndExpand"
+                        Margin="0,24,0,0" IsVisible="false"
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="Submit" BackgroundColor="Black"
+                        Clicked="SfButton_Clicked" x:Name="sub"
+                        WidthRequest="200"/>
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

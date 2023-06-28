@@ -41,7 +41,7 @@
 
                     
 
-                    <StackLayout Orientation="Vertical" Margin="10,20,10,0" >
+                    <StackLayout Orientation="Vertical" Margin="10,20,10,50">
                         
 
                         <!--  To display the team member's details  -->
@@ -162,24 +162,76 @@
                                     Style="{StaticResource DescriptionLabelStyle}"/>
 
                                     </StackLayout>
-                                    <StackLayout Orientation="Vertical"  Margin="20" >
-                                        <Image Source="" WidthRequest="80" HeightRequest="80" Style="{StaticResource AboutUsImageStyle}"/>
-                                        <Label Text="" 
-                                       LineBreakMode="TailTruncation"
+                                        <StackLayout Orientation="Vertical"  Margin="20,20,20,0" x:Name="incontrol" IsVisible="false">
+                                            <StackLayout.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="Incontrol" />
+                                            </StackLayout.GestureRecognizers>
+                                            <Image Source="att.png" WidthRequest="50" HeightRequest="50" Style="{StaticResource AboutUsImageStyle}"/>
+                                        <Label Text="Emp In Control" 
+                                               TextColor="Black"
+                                       LineBreakMode="WordWrap"
                                    FontFamily="{StaticResource Montserrat-SemiBold}"
                                     HorizontalTextAlignment="Center"
                                     Style="{StaticResource DescriptionLabelStyle}"/>
                                     </StackLayout>
 
-                                    <StackLayout Orientation="Vertical"  >
-                                        <Image Source="" WidthRequest="80" HeightRequest="80" Style="{StaticResource AboutUsImageStyle}"/>
-                                        <Label Text="" 
+                                        <StackLayout Orientation="Vertical"  x:Name="checkattendance" Margin="20,30,20,0" IsVisible="false" >
+                                            <StackLayout.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="Checkattendance" />
+                                            </StackLayout.GestureRecognizers>
+                                            <Image Source="sevenattendance.png" WidthRequest="50" HeightRequest="50" Style="{StaticResource AboutUsImageStyle}"/>
+                                        <Label Text="Plant In/Out Control" 
                                    FontFamily="{StaticResource Montserrat-SemiBold}"
                                     HorizontalTextAlignment="Center"
+                                               TextColor="Black"
+                                       LineBreakMode="WordWrap"
                                     Style="{StaticResource DescriptionLabelStyle}"/>
                                     </StackLayout>
                                 </StackLayout>
-                            </StackLayout>
+
+                                    <StackLayout Orientation="Horizontal">
+                                        <StackLayout Orientation="Vertical" x:Name="checkattdn" Margin="20,20,20,0" IsVisible="false" >
+                                            <StackLayout.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="checkattdnce" />
+                                            </StackLayout.GestureRecognizers>
+                                            <Image Source="sevenattendance.png"  WidthRequest="50" HeightRequest="50"  Style="{StaticResource AboutUsImageStyle}"/>
+
+                                            <Label
+                                   FontFamily="{StaticResource Montserrat-SemiBold}"
+                                       HorizontalTextAlignment="Center"
+                                    TextColor="Black"
+                                            FontSize="Small"
+                                                Text="Check Attdn" 
+                                            LineBreakMode="WordWrap"
+                                    Style="{StaticResource DescriptionLabelStyle}"/>
+
+                                        </StackLayout>
+                                        <StackLayout Orientation="Vertical" x:Name="barcodescan"  Margin="20,20,20,0"  IsVisible="false">
+                                            <StackLayout.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="scanbarcode" />
+                                            </StackLayout.GestureRecognizers>
+                                            <Image Source="barcodescan.png" WidthRequest="50" HeightRequest="50" Style="{StaticResource AboutUsImageStyle}"/>
+                                            <Label 
+                                               TextColor="Black"
+                                       LineBreakMode="WordWrap"
+                                            FontSize="Small"
+                                                Text="Scan Barcode" 
+                                   FontFamily="{StaticResource Montserrat-SemiBold}"
+                                    HorizontalTextAlignment="Center"
+                                    Style="{StaticResource DescriptionLabelStyle}"/>
+                                        </StackLayout>
+
+                                        <StackLayout Orientation="Vertical"  Margin="20,30,20,0" IsVisible="false" >
+                                            <Image Source="" WidthRequest="50" HeightRequest="50" Style="{StaticResource AboutUsImageStyle}"/>
+                                            <Label 
+                                   FontFamily="{StaticResource Montserrat-SemiBold}"
+                                    HorizontalTextAlignment="Center"
+                                               TextColor="Black"
+                                       LineBreakMode="WordWrap"
+                                    Style="{StaticResource DescriptionLabelStyle}"/>
+                                        </StackLayout>
+                                    </StackLayout>
+                                </StackLayout>
                             </StackLayout>
                         </ScrollView>
                     </StackLayout>

@@ -1,0 +1,263 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EssentialUIKit.Views.DetentionBookChild"
+              xmlns:border="clr-namespace:Syncfusion.XForms.Border;assembly=Syncfusion.Core.XForms"
+    xmlns:buttons="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"
+    xmlns:combobox="clr-namespace:Syncfusion.XForms.ComboBox;assembly=Syncfusion.SfComboBox.XForms"
+    xmlns:controls="clr-namespace:EssentialUIKit.Controls"
+    xmlns:converter="clr-namespace:EssentialUIKit.Converters"
+    xmlns:model="clr-namespace:EssentialUIKit.Models"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:autocomplete="clr-namespace:Syncfusion.SfAutoComplete.XForms;assembly=Syncfusion.SfAutoComplete.XForms"
+             NavigationPage.HasNavigationBar="True"  
+    BackgroundColor="{DynamicResource Gray-100}">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converter:BooleanToColorConverter x:Key="ColorConverter" />
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout >
+
+                <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
+
+                    <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,10,0,4"
+                        FontSize="12"
+                        Text="WorkCenter *"
+                        TextColor="{DynamicResource Gray-800}" />
+                    <border:SfBorder Grid.Row="1" x:Name="bd3"
+                                                 HorizontalOptions="FillAndExpand"
+                        BorderColor="{Binding Source={x:Reference WorkCenterPicker}, Path=IsFocused,
+                    Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+
+                        <autocomplete:SfAutoComplete x:Name="WorkCenterPicker"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Choose Employee"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                    </border:SfBorder>
+
+
+                    <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Remark"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder BorderColor="{Binding Source={x:Reference remark}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                        <controls:BorderlessEntry
+                            x:Name="remark"
+                        HorizontalOptions="FillAndExpand"
+                            Placeholder="Remark" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                    </border:SfBorder>
+
+                    <StackLayout Orientation="Horizontal"
+                            HorizontalOptions="FillAndExpand">
+                        <StackLayout Orientation="Vertical" 
+                            HorizontalOptions="FillAndExpand">
+                            <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                            HorizontalOptions="FillAndExpand"
+                        Text="Detention"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                            <border:SfBorder BorderColor="{Binding Source={x:Reference reason1}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                                <combobox:SfComboBox
+                                x:Name="reason1"
+                                SelectedValue="{Binding Process, Mode=TwoWay}"
+                                Style="{StaticResource ComboBoxStyle}"
+                                Watermark="Choose Reason1"
+                                VerticalOptions="CenterAndExpand">
+                                    <combobox:SfComboBox.ComboBoxSource>
+                                    </combobox:SfComboBox.ComboBoxSource>
+                                    <combobox:SfComboBox.DropDownButtonSettings>
+                                        <combobox:DropDownButtonSettings>
+                                            <combobox:DropDownButtonSettings.View>
+                                                <Label
+                                                    FontFamily="{StaticResource FontIcons}"
+                                                    FontSize="25"
+                                                    HorizontalTextAlignment="Center"
+                                                    Text="{StaticResource DropDownButtonIcon}"
+                                                    TextColor="{DynamicResource Gray-600}"
+                                                    VerticalTextAlignment="Center" />
+                                            </combobox:DropDownButtonSettings.View>
+                                        </combobox:DropDownButtonSettings>
+                                    </combobox:SfComboBox.DropDownButtonSettings>
+                                </combobox:SfComboBox>
+                            </border:SfBorder>
+
+                            <border:SfBorder BorderColor="{Binding Source={x:Reference reason2}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                                <combobox:SfComboBox
+                                x:Name="reason2"
+                                SelectedValue="{Binding Process, Mode=TwoWay}"
+                                Style="{StaticResource ComboBoxStyle}"
+                                Watermark="Choose Reason2"
+                                VerticalOptions="CenterAndExpand">
+                                    <combobox:SfComboBox.ComboBoxSource>
+                                    </combobox:SfComboBox.ComboBoxSource>
+                                    <combobox:SfComboBox.DropDownButtonSettings>
+                                        <combobox:DropDownButtonSettings>
+                                            <combobox:DropDownButtonSettings.View>
+                                                <Label
+                                                    FontFamily="{StaticResource FontIcons}"
+                                                    FontSize="25"
+                                                    HorizontalTextAlignment="Center"
+                                                    Text="{StaticResource DropDownButtonIcon}"
+                                                    TextColor="{DynamicResource Gray-600}"
+                                                    VerticalTextAlignment="Center" />
+                                            </combobox:DropDownButtonSettings.View>
+                                        </combobox:DropDownButtonSettings>
+                                    </combobox:SfComboBox.DropDownButtonSettings>
+                                </combobox:SfComboBox>
+                            </border:SfBorder>
+
+                            <border:SfBorder BorderColor="{Binding Source={x:Reference reason3}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                                <combobox:SfComboBox
+                                x:Name="reason3"
+                                SelectedValue="{Binding Process, Mode=TwoWay}"
+                                Style="{StaticResource ComboBoxStyle}"
+                                Watermark="Choose Reason3"
+                                VerticalOptions="CenterAndExpand">
+                                    <combobox:SfComboBox.ComboBoxSource>
+                                    </combobox:SfComboBox.ComboBoxSource>
+                                    <combobox:SfComboBox.DropDownButtonSettings>
+                                        <combobox:DropDownButtonSettings>
+                                            <combobox:DropDownButtonSettings.View>
+                                                <Label
+                                                    FontFamily="{StaticResource FontIcons}"
+                                                    FontSize="25"
+                                                    HorizontalTextAlignment="Center"
+                                                    Text="{StaticResource DropDownButtonIcon}"
+                                                    TextColor="{DynamicResource Gray-600}"
+                                                    VerticalTextAlignment="Center" />
+                                            </combobox:DropDownButtonSettings.View>
+                                        </combobox:DropDownButtonSettings>
+                                    </combobox:SfComboBox.DropDownButtonSettings>
+                                </combobox:SfComboBox>
+                            </border:SfBorder>
+
+                            <border:SfBorder BorderColor="{Binding Source={x:Reference reason4}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                                <combobox:SfComboBox
+                                x:Name="reason4"
+                                SelectedValue="{Binding Process, Mode=TwoWay}"
+                                Style="{StaticResource ComboBoxStyle}"
+                                Watermark="Choose Reason4"
+                                VerticalOptions="CenterAndExpand">
+                                    <combobox:SfComboBox.ComboBoxSource>
+                                    </combobox:SfComboBox.ComboBoxSource>
+                                    <combobox:SfComboBox.DropDownButtonSettings>
+                                        <combobox:DropDownButtonSettings>
+                                            <combobox:DropDownButtonSettings.View>
+                                                <Label
+                                                    FontFamily="{StaticResource FontIcons}"
+                                                    FontSize="25"
+                                                    HorizontalTextAlignment="Center"
+                                                    Text="{StaticResource DropDownButtonIcon}"
+                                                    TextColor="{DynamicResource Gray-600}"
+                                                    VerticalTextAlignment="Center" />
+                                            </combobox:DropDownButtonSettings.View>
+                                        </combobox:DropDownButtonSettings>
+                                    </combobox:SfComboBox.DropDownButtonSettings>
+                                </combobox:SfComboBox>
+                            </border:SfBorder>
+
+                        </StackLayout>
+
+                        <StackLayout Orientation="Vertical"
+                            HorizontalOptions="FillAndExpand">
+                            <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Time(Min)"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                            <border:SfBorder BorderColor="{Binding Source={x:Reference reason1time}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                                <controls:BorderlessEntry
+                            x:Name="reason1time"
+                        HorizontalOptions="StartAndExpand"
+                            Placeholder="Enter Time" Keyboard="Numeric"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                            </border:SfBorder>
+                            <border:SfBorder BorderColor="{Binding Source={x:Reference reason2time}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                                <controls:BorderlessEntry
+                            x:Name="reason2time"
+                        HorizontalOptions="StartAndExpand"
+                            Placeholder="Enter Time" Keyboard="Numeric"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                            </border:SfBorder>
+                            <border:SfBorder BorderColor="{Binding Source={x:Reference reason3time}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                                <controls:BorderlessEntry
+                            x:Name="reason3time"
+                        HorizontalOptions="StartAndExpand"
+                            Placeholder="Enter Time" Keyboard="Numeric"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                            </border:SfBorder>
+                            <border:SfBorder BorderColor="{Binding Source={x:Reference reason4time}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand">
+                                <controls:BorderlessEntry
+                            x:Name="reason4time"
+                        HorizontalOptions="StartAndExpand"
+                            Placeholder="Enter Time" Keyboard="Numeric"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                            </border:SfBorder>
+                        </StackLayout>
+                    </StackLayout>
+                    <buttons:SfButton
+                        HorizontalOptions="Center"
+                        Margin="0,24,0,0"
+                    x:Name="submit"
+                        Style="{StaticResource SfButtonStyle}"
+                        Text="SUBMIT"  Clicked="Button_Click" 
+                        WidthRequest="200"/>
+                   
+                </StackLayout>
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+
+    <NavigationPage.TitleView>
+
+        <Label
+                            FontFamily="{StaticResource Montserrat-Bold}"
+                            FontSize="16"
+                            Style="{StaticResource HeaderLabelStyle}"
+                            x:Name="PlantLbl" HorizontalOptions="Start"/>
+
+    </NavigationPage.TitleView>
+</ContentPage>

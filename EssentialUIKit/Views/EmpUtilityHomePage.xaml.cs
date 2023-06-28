@@ -56,8 +56,10 @@ namespace EssentialUIKit.Views
             callvisitorverification();
             callemployeefeedback();
             calldailyattendance();
-
-
+            callEmpInControll();
+            callAttendanceCheck();
+            callChheckAttdn();
+            callScanBarcode();
         }
 
         #region visible
@@ -161,8 +163,68 @@ namespace EssentialUIKit.Views
             }
 
         }
+
+        async void callEmpInControll()
+        {
+            string url12 = BaseLink + "/api/DetentionAPI/getmyappicon?userid=" + EmpId + "&Iconid=" + 22;
+            var data12 = await url12.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Authentication>>();
+            foreach (var item in data12)
+            {
+                if (item.Active == true)
+                {
+                    incontrol.IsVisible = true;
+                }
+
+            }
+
+        }
+
+        async void callAttendanceCheck()
+        {
+            string url12 = BaseLink + "/api/DetentionAPI/getmyappicon?userid=" + EmpId + "&Iconid=" + 23;
+            var data12 = await url12.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Authentication>>();
+            foreach (var item in data12)
+            {
+                if (item.Active == true)
+                {
+                    checkattendance.IsVisible = true;
+                }
+
+            }
+
+        }
+
+        async void callChheckAttdn()
+        {
+            string url12 = BaseLink + "/api/DetentionAPI/getmyappicon?userid=" + EmpId + "&Iconid=" + 24;
+            var data12 = await url12.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Authentication>>();
+            foreach (var item in data12)
+            {
+                if (item.Active == true)
+                {
+                    checkattdn.IsVisible = true;
+                }
+
+            }
+
+        }
+
+        async void callScanBarcode()
+        {
+            string url12 = BaseLink + "/api/DetentionAPI/getmyappicon?userid=" + EmpId + "&Iconid=" + 25;
+            var data12 = await url12.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Authentication>>();
+            foreach (var item in data12)
+            {
+                if (item.Active == true)
+                {
+                    barcodescan.IsVisible = true;
+                }
+
+            }
+
+        }
         #endregion visible
-        
+
 
         #region naviagtion
         private async void Shifychange(object sender, EventArgs e)
@@ -186,7 +248,7 @@ namespace EssentialUIKit.Views
         }
         private async void visitorverification(object sender, EventArgs e)
         {
-            await Navigation.PushAsync(new EmployeeFeedbackForm());
+            await Navigation.PushAsync(new GateInOutSelectionPage());
         }
 
         private async void Employeefeedback(object sender, EventArgs e)
@@ -199,6 +261,25 @@ namespace EssentialUIKit.Views
             await Navigation.PushAsync(new InOutSelectionPage());
         }
 
+        private async void Incontrol(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new InControl());
+        }
+
+        private async void Checkattendance(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new SevenDaysAttendance());
+        }
+
+        private async void checkattdnce(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new CheckAttdance());
+        }
+
+        private async void scanbarcode(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new ScanData());
+        }
 
 
         #endregion naviagtion

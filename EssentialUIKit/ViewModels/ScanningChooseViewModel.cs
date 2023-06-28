@@ -21,7 +21,11 @@ namespace EssentialUIKit.ViewModels
                 new Transactions
                 {
                      CustomerName = "Booking",
-                }               
+                },
+                new Transactions
+                {
+                     CustomerName = "Sales Return",
+                }
             };
 
             this.ItemSelectedCommand = new Command(this.ItemSelected);

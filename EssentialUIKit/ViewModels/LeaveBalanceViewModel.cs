@@ -53,11 +53,11 @@ namespace EssentialUIKit.ViewModels
                             {
                                 Id = emp.Id,
                                 LeaveName = emp.LeaveName,
-                                OpeningBalance= "Opening : " + (Convert.ToDecimal(emp.CarryForwardOpeningBalance) + Convert.ToDecimal(emp.BroughtForward)).ToString("F2"),
+                                OpeningBalance= "Opening : " + Convert.ToDecimal(emp.BroughtForward).ToString("F2"),
                                 AvailedDays = "Availed : " + Convert.ToDecimal(emp.AvailedDays).ToString("F2"),
                                 AppliedLeave = "Applied : " + Convert.ToDecimal(emp.AppliedLeave).ToString("F2"),
                                 CurrentYearAllocation = "Allocation : " + Convert.ToDecimal(emp.CurrentYearAllocation).ToString("F2"),
-                                ClosingBalance= "Closing : "+ (Convert.ToDecimal(emp.CarryForwardOpeningBalance)+ Convert.ToDecimal(emp.BroughtForward)+ Convert.ToDecimal(emp.CurrentYearAllocation)- Convert.ToDecimal(emp.AvailedDays)).ToString("F2"),
+                                ClosingBalance= "Closing : "+ Convert.ToDecimal(emp.ClosingBalance).ToString("F2"),
                                 BackgroundGradientStart = "#d54381",
                                 BackgroundGradientEnd = "#7644ad",
                                 CardTypeIcon = "Visa.png"

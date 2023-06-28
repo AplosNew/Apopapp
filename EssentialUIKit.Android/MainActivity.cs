@@ -10,6 +10,7 @@ using Xamarin.Forms;
 using Xamarin.Forms.PlatformConfiguration.AndroidSpecific;
 using XamarinScanner;
 using Parse;
+using Syncfusion.SfDataGrid.XForms;
 
 namespace EssentialUIKit.Droid
 {
@@ -221,6 +222,7 @@ namespace EssentialUIKit.Droid
 
                 Syncfusion.XForms.Android.Core.Core.Init(this);
 
+                Rg.Plugins.Popup.Popup.Init(this, savedInstanceState);
 
                 
                 CallScannerSDK SdkFunction = StartSecondActivity;
@@ -232,11 +234,7 @@ namespace EssentialUIKit.Droid
 
                 // Enable scrolling to the page when the keyboard is enabled
                 Xamarin.Forms.Application.Current.On<Xamarin.Forms.PlatformConfiguration.Android>().UseWindowSoftInputModeAdjust(WindowSoftInputModeAdjust.Resize);
-
-
-
-              
-
+               
             }
             catch (Exception)
             {

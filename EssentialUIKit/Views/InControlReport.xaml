@@ -1,0 +1,161 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EssentialUIKit.Views.InControlReport"
+              xmlns:border="clr-namespace:Syncfusion.XForms.Border;assembly=Syncfusion.Core.XForms"
+    xmlns:buttons="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"
+    xmlns:combobox="clr-namespace:Syncfusion.XForms.ComboBox;assembly=Syncfusion.SfComboBox.XForms"
+    xmlns:converter="clr-namespace:EssentialUIKit.Converters"
+    xmlns:viewModel="clr-namespace:EssentialUIKit.ViewModels"
+             xmlns:autocomplete="clr-namespace:Syncfusion.SfAutoComplete.XForms;assembly=Syncfusion.SfAutoComplete.XForms" 
+             xmlns:controls="clr-namespace:EssentialUIKit.Controls" 
+             xmlns:syncfusion="clr-namespace:Syncfusion.SfDataGrid.XForms;assembly=Syncfusion.SfDataGrid.XForms"
+             BackgroundColor="{DynamicResource Gray-100}"
+    NavigationPage.HasNavigationBar="True">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converter:BooleanToColorConverter x:Key="ColorConverter" />
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
+
+                <StackLayout Orientation="Vertical">
+                    <Label  Margin="0" FontFamily="{StaticResource Montserrat-Medium}" FontSize="20" 
+                            HorizontalOptions="CenterAndExpand"  TextColor="Black"
+                            LineHeight="1.25"  Text="Please Choose"  VerticalOptions="CenterAndExpand" VerticalTextAlignment="Center" >
+                    </Label>
+                    <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Margin="10,0,10,0" >
+                       
+                        <border:SfBorder Margin='0,0,10,0' BorderColor="{Binding Source={x:Reference inmissing}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}" x:Name="inmissing">
+                            <Label Margin="5"  FontFamily="{StaticResource Montserrat-Medium}" FontSize="20"  Padding="5" 
+                            HorizontalOptions="FillAndExpand"  TextColor="{DynamicResource Gray-700}" FontAttributes="Bold"
+                            LineHeight="1.25"  Text="In Missing"  VerticalOptions="CenterAndExpand" VerticalTextAlignment="Center">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="Inmissing"/>
+                                </Label.GestureRecognizers>
+
+                            </Label>
+                        </border:SfBorder>
+                        <border:SfBorder Margin='0,0,10,0'  BorderColor="{Binding Source={x:Reference weeklyoff}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}" x:Name="weeklyoff">
+                            <Label Margin="5" FontFamily="{StaticResource Montserrat-Medium}" FontSize="20"  Padding="5"
+                            HorizontalOptions="FillAndExpand"  TextColor="{DynamicResource Gray-700}" FontAttributes="Bold"
+                            LineHeight="1.25"  Text="Weekly Off"  VerticalOptions="CenterAndExpand" VerticalTextAlignment="Center">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="Weekoff"/>
+                                </Label.GestureRecognizers>
+
+                            </Label>
+                        </border:SfBorder>
+                        <border:SfBorder BorderColor="{Binding Source={x:Reference instatus}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}" x:Name="instatus">
+                            <Label Margin="7" FontFamily="{StaticResource Montserrat-Medium}" FontSize="20" 
+                            HorizontalOptions="FillAndExpand"  TextColor="{DynamicResource Gray-700}"
+                            LineHeight="1.25"  Text="In"  VerticalOptions="CenterAndExpand" VerticalTextAlignment="Center" >
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="Instatus"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </border:SfBorder>
+                    </StackLayout>
+
+
+                    <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Margin="0,5,0,0">
+
+                        <syncfusion:SfDataGrid ColumnSizer="Auto" x:Name="dataGrid" IsVisible="false"
+                             AutoGenerateColumns="False" ScrollingMode="Pixel" HeightRequest="450">
+
+                         <!--   <syncfusion:SfDataGrid.GridStyle>
+                                <syncfusion:DefaultStyle AlternatingRowColor="LightBlue"/>
+                            </syncfusion:SfDataGrid.GridStyle> -->
+
+                            <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
+                                
+                                <syncfusion:GridTextColumn HeaderText="Sr.No" 
+                                   MappingName="SrNo" />
+                                
+                                <syncfusion:GridTextColumn HeaderText="Diffenence" 
+                                   MappingName="Diffenence" />
+
+                                <syncfusion:GridTextColumn HeaderText="EMPCode" 
+                                   MappingName="EMPCode" />
+
+                                <syncfusion:GridTextColumn HeaderText="EmployeeName" 
+                                MappingName="EmployeeName" />
+
+                                <syncfusion:GridTextColumn HeaderText="InTime" 
+                                   MappingName="InTime" />
+                                
+                                <syncfusion:GridTextColumn HeaderText="InVerificationTime" 
+                                   MappingName="InVerificationTime" />
+
+                                <syncfusion:GridTextColumn HeaderText="LeaveCode" 
+                                   MappingName="LeaveCode" />
+
+                                <syncfusion:GridTextColumn HeaderText="WeeklyStatus" 
+                                   MappingName="WeeklyStatus" />
+
+                                <syncfusion:GridTextColumn HeaderText="Designation" 
+                                   MappingName="Designation" />
+
+                                <syncfusion:GridTextColumn HeaderText="Activity" 
+                                   MappingName="Activity" />
+
+                                <syncfusion:GridTextColumn HeaderText="SubSection" 
+                                   MappingName="SubSection" />
+
+                                <syncfusion:GridTextColumn HeaderText="Section" 
+                                   MappingName="Section" />
+
+                                <syncfusion:GridTextColumn HeaderText="MobileNo" 
+                                   MappingName="MobileNo" />
+
+                                <syncfusion:GridTextColumn HeaderText="Residence" 
+                                   MappingName="Residence" />
+
+                                <syncfusion:GridTextColumn HeaderText="Location" 
+                                   MappingName="Location" />
+                                
+                                <syncfusion:GridTextColumn HeaderText="Transport" 
+                                   MappingName="Transport" />
+
+                                <syncfusion:GridTextColumn HeaderText="CurrentStatus" 
+                                   MappingName="CurrentStatus" />
+
+                                <syncfusion:GridTextColumn HeaderText="BudgetCode" 
+                                   MappingName="BudgetCode" />
+
+                                <syncfusion:GridTextColumn HeaderText="Deployment" 
+                                   MappingName="Deployment" />
+
+                                <syncfusion:GridTextColumn HeaderText="ToDayIN" 
+                                   MappingName="ToDayIN" />
+
+                               
+                            </syncfusion:SfDataGrid.Columns>
+
+                        </syncfusion:SfDataGrid>
+                    </StackLayout>
+                </StackLayout>
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+
+    <NavigationPage.TitleView>
+
+        <Label
+                            FontFamily="{StaticResource Montserrat-Bold}"
+                            FontSize="16"
+                            Style="{StaticResource HeaderLabelStyle}"
+                            x:Name="PlantLbl" HorizontalOptions="Start"/>
+
+    </NavigationPage.TitleView>
+</ContentPage>

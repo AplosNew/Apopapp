@@ -34,7 +34,7 @@
         <ScrollView>
             <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
 
-                <maps:Map x:Name="mapx" IsShowingUser="True" MoveToLastRegionOnLayoutChange="False"  MapType="Hybrid" />
+                <maps:Map x:Name="mapx" IsShowingUser="True" HeightRequest="200" MoveToLastRegionOnLayoutChange="False"  MapType="Hybrid" />
 
                 <Grid>
            
@@ -48,16 +48,36 @@
 
                 </border:SfBorder>
 
+                    <!-- Date -->
+                    
+                    <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,10,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="Date" Grid.Row="1"
+                        TextColor="{DynamicResource Gray-800}" />
+                    <border:SfBorder Grid.Row="2" BorderColor="{Binding Source={x:Reference DateEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                        <controls:BorderlessEntry
+                            x:Name="DateEntry"
+                            Keyboard="Text" 
+                            IsEnabled="False"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Location}" IsReadOnly="True"/>
+
+                    </border:SfBorder>
+
                     <!--Type-->
                     <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
-                        Margin="0,24,0,4"
+                        Margin="0,10,0,4"
                         HeightRequest="18"
                         FontSize="12"
-                        Text="Type *" Grid.Row="1"
+                        Text="Type *" Grid.Row="3"
                         TextColor="{DynamicResource Gray-800}" />
 
-                    <border:SfBorder Grid.Row="2"
+                    <border:SfBorder Grid.Row="4"
                         BorderColor="{Binding Source={x:Reference TypePicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
                         Style="{StaticResource BusinessFormBorderStyle}">
                         <combobox:SfComboBox
@@ -89,15 +109,15 @@
                     </border:SfBorder>
 
 
-                    <Label Grid.Row="3"
+                    <Label Grid.Row="5"
                         FontFamily="{StaticResource Montserrat-Medium}"
-                        Margin="0,24,0,4"
+                        Margin="0,10,0,4"
                         HeightRequest="18"
                         FontSize="12"
                         Text="Comment "
                         TextColor="{DynamicResource Gray-800}" />
 
-                    <border:SfBorder Grid.Row="4" BorderColor="{Binding Source={x:Reference CommentEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                    <border:SfBorder Grid.Row="6" BorderColor="{Binding Source={x:Reference CommentEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
                                  Style="{StaticResource BusinessFormBorderStyle}">
                         <controls:BorderlessEntry
                             x:Name="CommentEntry"
@@ -108,17 +128,17 @@
                     </border:SfBorder>
 
                     <!-- Submit Button -->
-                    <buttons:SfButton Grid.Row="5"
+                    <buttons:SfButton Grid.Row="7"
                         HorizontalOptions="Start"
-                        Margin="0,24,0,0"
+                        Margin="0,15,0,0"
                         Style="{StaticResource SfButtonStyle}"
                         Text="IN" 
                         Clicked="InClick"
                         WidthRequest="150"/>
 
-                    <buttons:SfButton Grid.Row="5"
+                    <buttons:SfButton Grid.Row="7"
                         HorizontalOptions="End"
-                        Margin="0,24,0,0"
+                        Margin="0,15,0,0"
                         Style="{StaticResource SfButtonStyle}"
                         Text="OUT" 
                         Clicked="OutClick"

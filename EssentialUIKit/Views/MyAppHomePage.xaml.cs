@@ -81,6 +81,12 @@ namespace EssentialUIKit.Views
                             break;
                         }
 
+                    case "Vehicle Requisition":
+                        {
+                            await Navigation.PushAsync(new VehicleCreationandStatus());
+                            break;
+                        }
+
 
                 }
             }
@@ -102,6 +108,16 @@ namespace EssentialUIKit.Views
             }
             else
                 return;
+        }
+
+        protected override bool OnBackButtonPressed()
+        {
+            Device.BeginInvokeOnMainThread(async () =>
+            {
+                await Navigation.PushAsync(new AppDeciderForm());
+
+            });
+            return true;
         }
 
     }

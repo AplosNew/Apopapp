@@ -1,0 +1,115 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EssentialUIKit.Views.VehicleCreationandStatus"
+              xmlns:border="clr-namespace:Syncfusion.XForms.Border;assembly=Syncfusion.Core.XForms"
+    xmlns:buttons="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"
+    xmlns:combobox="clr-namespace:Syncfusion.XForms.ComboBox;assembly=Syncfusion.SfComboBox.XForms"
+    xmlns:converter="clr-namespace:EssentialUIKit.Converters"
+    xmlns:viewModel="clr-namespace:EssentialUIKit.ViewModels"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:controls="clr-namespace:EssentialUIKit.Controls" 
+             xmlns:autocomplete="clr-namespace:Syncfusion.SfAutoComplete.XForms;assembly=Syncfusion.SfAutoComplete.XForms" xmlns:syncfusion="clr-namespace:Syncfusion.SfDataGrid.XForms;assembly=Syncfusion.SfDataGrid.XForms"
+             BackgroundColor="{DynamicResource Gray-100}"
+    NavigationPage.HasNavigationBar="True">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converter:BooleanToColorConverter x:Key="ColorConverter" />
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
+                <Grid>
+                    <buttons:SfButton
+                        HorizontalOptions="StartAndExpand"
+                        Margin="0,5,0,0"  Grid.Row="0"
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="Creation" 
+                        x:Name="creations"
+                        TextColor="LightGreen"
+                        Clicked="Creation_Clicked"
+                        WidthRequest="120"/>
+
+                    <buttons:SfButton
+                        HorizontalOptions="EndAndExpand"
+                        Margin="0,5,0,0" Grid.Row="0"
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="Status"
+                        x:Name="status"
+                        Clicked="Status_Clicked"
+                        WidthRequest="120"/>
+                </Grid>
+
+                <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Auto" x:Name="Creationlist" IsVisible="true" 
+                                      AutoGenerateColumns="False" ScrollingMode="Pixel"
+                                       SelectionMode="Single"
+                                       NavigationMode="Cell">
+
+                    <syncfusion:SfDataGrid.GridStyle>
+                        <syncfusion:DefaultStyle AlternatingRowColor="LightBlue"/>
+                    </syncfusion:SfDataGrid.GridStyle>
+
+                    <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
+                        <syncfusion:GridTextColumn HeaderText="FromDate" 
+                                   MappingName="FromDate" />
+                        <syncfusion:GridTextColumn HeaderText="ToDate" 
+                                   MappingName="ToDate" />
+                        <syncfusion:GridTextColumn HeaderText="FromTime" MappingName="FromTime" />
+                        <syncfusion:GridTextColumn HeaderText="ToTime"
+                                   MappingName="ToTime" />
+
+                        <syncfusion:GridTextColumn HeaderText="PersonalOfficial"
+                                   MappingName="PersonalOfficial" />
+
+                        <syncfusion:GridTextColumn HeaderText="Purpose"
+                                   MappingName="Purpose" />
+
+                        <syncfusion:GridTextColumn HeaderText="EmployeeName"
+                                   MappingName="EmployeeName" />
+
+                        <syncfusion:GridTextColumn HeaderText="NumberOfPassengers"
+                                   MappingName="NumberOfPassengers" />
+                    </syncfusion:SfDataGrid.Columns>
+
+                </syncfusion:SfDataGrid>
+
+
+                <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Auto" x:Name="Statuslist" IsVisible="false" 
+                                      AutoGenerateColumns="False" ScrollingMode="Pixel" >
+
+                    <syncfusion:SfDataGrid.GridStyle>
+                        <syncfusion:DefaultStyle AlternatingRowColor="LightBlue"/>
+                    </syncfusion:SfDataGrid.GridStyle>
+
+                    <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
+                        <syncfusion:GridTextColumn HeaderText="FromDate" 
+                                   MappingName="FromDate" />
+                        <syncfusion:GridTextColumn HeaderText="ToDate" 
+                                   MappingName="ToDate" />
+                        <syncfusion:GridTextColumn HeaderText="FromTime" MappingName="FromTime" />
+                        <syncfusion:GridTextColumn HeaderText="ToTime"
+                                   MappingName="ToTime" />
+
+                        <syncfusion:GridTextColumn HeaderText="RequisitionStatus" 
+                                   MappingName="RequisitionStatus" />
+                        <syncfusion:GridTextColumn HeaderText="ApprovedBy" 
+                                   MappingName="ApprovedBy" />
+                        <syncfusion:GridTextColumn HeaderText="RejectBy" MappingName="RejectBy" />
+                    </syncfusion:SfDataGrid.Columns>
+
+                </syncfusion:SfDataGrid>
+
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+    <NavigationPage.TitleView>
+       
+            <ImageButton Source="addbtn.png" x:Name="createTask" 
+                          BackgroundColor="White" HorizontalOptions="End" HeightRequest="70" WidthRequest="60" Clicked="ImageButton_Clicked"/>
+       
+    </NavigationPage.TitleView>
+</ContentPage>

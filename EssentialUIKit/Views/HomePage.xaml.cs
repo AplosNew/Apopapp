@@ -57,6 +57,7 @@ namespace EssentialUIKit.Views
             empwiseproductionlabel.Text = "EmpWise\nProduction";
             packetscanlabel.Text = "Packet Scan";
             wasteentrylabel.Text = "Waste Entry";
+            salesreturn.Text = "Production Service";
             #endregion label text
 
             callproduction();
@@ -64,6 +65,9 @@ namespace EssentialUIKit.Views
             callempwise();
             callpacketscan();
             callwasteentry();
+            callProductionservice();
+            callPoWiseReport();
+            callVehicleInout();
         }
 
 
@@ -151,6 +155,45 @@ namespace EssentialUIKit.Views
             }
         }
 
+        async void callProductionservice()
+        {
+            string url11 = BaseLink + "/api/DetentionAPI/getmyappicon?userid=" + EmpId + "&Iconid=" + 20;
+            var data11 = await url11.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Authentication>>();
+            foreach (var item in data11)
+            {
+                if (item.Active == true)
+                {
+                    productionservice.IsVisible = true;
+                }
+            }
+        }
+
+
+        async void callPoWiseReport()
+        {
+            string url11 = BaseLink + "/api/DetentionAPI/getmyappicon?userid=" + EmpId + "&Iconid=" + 21;
+            var data11 = await url11.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Authentication>>();
+            foreach (var item in data11)
+            {
+                if (item.Active == true)
+                {
+                    powisestatus.IsVisible = true;
+                }
+            }
+        }
+
+        async void callVehicleInout()
+        {
+            string url11 = BaseLink + "/api/DetentionAPI/getmyappicon?userid=" + EmpId + "&Iconid=" + 26;
+            var data11 = await url11.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Authentication>>();
+            foreach (var item in data11)
+            {
+                if (item.Active == true)
+                {
+                    vehicleinoutvisible.IsVisible = true;
+                }
+            }
+        }
         #endregion visible
 
         #region naviagtion
@@ -178,13 +221,40 @@ namespace EssentialUIKit.Views
             await Navigation.PushAsync(new WasteTransactionForm());
         }
 
+        private async void salesreturntapped(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new ProductionServiceForm());
+        }
+        private async void postatus(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new POWiseReport());
+        }
+
+        private async void Detention(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new DetentionBook());
+        }
+        private async void VehicleinOut(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new VehicleInOut());
+        }
         #endregion naviagtion
 
-      
+
         private async void Iconexample_Activated(object sender, EventArgs e)
         {
             conn.Execute("delete from ButtonHiderCounter");
             await Navigation.PushAsync(new AppDeciderForm());
+        }
+
+        protected override bool OnBackButtonPressed()
+        {
+            Device.BeginInvokeOnMainThread(async () =>
+            {
+                await Navigation.PushAsync(new AppDeciderForm());
+
+            });
+            return true;
         }
     }
 }

@@ -36,4 +36,29 @@ namespace EssentialUIKit.Models
         public string DesignationId { get; set; }
 
     }
+
+
+    public class Updatebudgetcode
+    {
+        public string EmpSystemID { get; set; }
+        public string BudgetId { get; set; }
+        public string UpdatedBy { get; set; }
+        public DateTime? DateUpdated { get; set; }
+
+    }
+
+    public class TempBudgetCode
+    {
+        public string Id { get; set; }
+        public string EmpSystemId { get; set; }
+        public string ExistingBudgetId { get; set; }
+        public string NewBudgetId { get; set; }
+        public string WorkDate { get; set; }
+        public string Remarks { get; set; }
+        public string AddedBy { get; set; }
+        public string AddedDate { get; set; }
+        public string UpdatedBy { get; set; }
+        public string UpdatedDate { get; set; }
+    }
+
 }

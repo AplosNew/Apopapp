@@ -102,11 +102,6 @@
     </Style>
 
 
-
-
-
-
-
     <!--  Common style for flat buttons  -->
     <Style x:Key="SfFlatButtonStyle" TargetType="buttons:SfButton">
         <Setter Property="BackgroundColor" Value="Transparent" />
@@ -224,6 +219,8 @@
         <Setter Property="FontFamily" Value="{StaticResource FontIcons}"/>
         <Setter Property="TextColor" Value="{DynamicResource Gray-White}"/>
     </Style>
+
+  
 
 </ResourceDictionary>
     

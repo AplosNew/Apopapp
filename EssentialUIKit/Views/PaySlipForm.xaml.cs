@@ -39,6 +39,12 @@ namespace EssentialUIKit.Views
                 return false;
             });
             Function();
+            string currentYear = DateTime.Now.Year.ToString();
+            string previousMonth = DateTime.Now.AddMonths(-1).ToString("MMMM");
+            Year = currentYear;
+            MonthPicker.Text = previousMonth;
+            YearPicker.Text = currentYear;
+            ValidateFuncn(previousMonth);
         }
 
         public async void Function()

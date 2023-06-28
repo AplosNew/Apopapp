@@ -41,6 +41,8 @@ namespace EssentialUIKit.Views
             PlantId = ID.SingleOrDefault();
             
             Date = DateTime.Now.ToString("yyyy-MM-dd");
+            DateEntry.MinimumDate = DateTime.Now.AddDays(-1);
+            DateEntry.MaximumDate = DateTime.Now;
             TimeEntry.Time = DateTime.Now.TimeOfDay;
 
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();

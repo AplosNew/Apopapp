@@ -47,9 +47,9 @@ namespace EssentialUIKit.Views
 
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = value.SingleOrDefault();
-            var valuex = (from y in conn.Table<DailyAttndUserInfo>() select y.UserId).ToList();
+            var valuex = (from y in conn.Table<EmpUserInfo>() select y.UserId).ToList();
             UserId = valuex.SingleOrDefault();
-            var IDy = (from y in conn.Table<DailyAttendanceModel>() select y.PlantId).ToList();
+            var IDy = (from y in conn.Table<EmpUtilityModel>() select y.PlantId).ToList();
             PlntId = IDy.SingleOrDefault();
             Function();
          
@@ -266,7 +266,7 @@ namespace EssentialUIKit.Views
                                 });
                                 DataToSave.Clear();
                                 empInfo.Clear();
-                                await Navigation.PushAsync(new DailyAttendanceHomePage());
+                                await Navigation.PushAsync(new EmpUtilityHomePage());
 
                             }
                             else
@@ -301,7 +301,7 @@ namespace EssentialUIKit.Views
                                 });
                                 data.Clear();
                                 empInfo.Clear();
-                                await Navigation.PushAsync(new DailyAttendanceHomePage());
+                                await Navigation.PushAsync(new EmpUtilityHomePage());
 
                             }
                             else

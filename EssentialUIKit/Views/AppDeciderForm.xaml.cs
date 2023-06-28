@@ -84,7 +84,7 @@ namespace EssentialUIKit.Views
                 titletext.Text = cp;
             }
             CallDashboard();
-            callTaskAlert();
+           // callTaskAlert();
             
         }
 
@@ -421,7 +421,7 @@ namespace EssentialUIKit.Views
          }*/
         #endregion mail
 
-        async void callTaskAlert()
+       /* async void callTaskAlert()
         {
             string url = BaseLink + "/api/MyTask/GetUnreadTasks?EmpId=" + EmpId;
             var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Model>>();
@@ -430,7 +430,7 @@ namespace EssentialUIKit.Views
                 await DisplayAlert("Alert", "You Have a New Task Assigned", "OK");
             }
             
-        }
+        }*/
 
         protected override bool OnBackButtonPressed()
         {

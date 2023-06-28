@@ -40,6 +40,7 @@ namespace EssentialUIKit.Views
             InitializeComponent();
             conn = DependencyService.Get<Isqlite>().GetConnection();
 
+
            
             var seconds = TimeSpan.FromSeconds(1);
             Device.StartTimer(seconds, () =>
@@ -159,6 +160,7 @@ namespace EssentialUIKit.Views
                     scan.AddedBy = User;
                     scan.UpdatedBy = User;
                     scan.LocMasterId = MoveLocId;
+                    scan.ReturnNetWeight = "0.000";
                     DataToSave.Add(scan);
                 }
             }

@@ -20,11 +20,13 @@ namespace EssentialUIKit.Views
     [XamlCompilation(XamlCompilationOptions.Compile)]
     public partial class BudgetCodeForm : ContentPage
     {
-        string BaseLink, GpId, EmpCode, CId, PlntId, Desgn, Dep, Name, BCode, NewBcode, EmpType;
-        string PrevDesgId,PrevLegalId,NewDesg,Posn,DepId, NewDep,PrevBudgetId,NewBudgetId, EmpId;
-        string SubDivisionId, SubSectionId, PosnId, DivisionId, SectionId,UnitId, DesgnSysId, DesgGpId;
+        string BaseLink, GpId, EmpCode, CId, Date, PlntId, Desgn, Dep, Name, BCode, NewBcode, EmpType;
+        string PrevDesgId, PrevLegalId, NewDesg, Posn, DepId, NewDep, PrevBudgetId, NewBudgetId, EmpId;
+        string SubDivisionId, SubSectionId, PosnId, DivisionId, SectionId, UnitId, DesgnSysId, DesgGpId, Remarks;
         string EmpGpId, LineId;
-        List<EmployeeInformationViewModel> DataToSave = new List<EmployeeInformationViewModel>();
+        // List<Updatebudgetcode> DataToSave = new List<Updatebudgetcode>();
+        List<TempBudgetCode> DataToSave = new List<TempBudgetCode>();
+
 
         public SQLiteConnection conn;
         public BudgetCodeForm()
@@ -40,14 +42,27 @@ namespace EssentialUIKit.Views
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = value.SingleOrDefault();
             var ID = (from y in conn.Table<AuthModel>() select y.GroupId).ToList();
-            GpId = ID.SingleOrDefault(); 
+            GpId = ID.SingleOrDefault();
             var IDx = (from y in conn.Table<EmpUtilityModel>() select y.CompanyId).ToList();
             CId = IDx.SingleOrDefault();
             var IDy = (from y in conn.Table<EmpUtilityModel>() select y.PlantId).ToList();
             PlntId = IDy.SingleOrDefault();
             var IDz = (from y in conn.Table<EmpUtilityModel>() select y.PlantName).ToList();
             Lbl.Text = IDz.SingleOrDefault();
-            callEmpCode(); 
+
+            save.Text = "SAVE";
+            Date = DateTime.Now.ToString("yyyy-MM-dd");
+            DateEntry.Date = DateTime.Now;
+            DateEntry.MinimumDate = DateTime.Now.AddDays(-2);
+            DateEntry.MaximumDate = DateTime.Now.AddDays(5);
+            RemarksEntry.TextChanged += Remarks_Change;
+            callEmpCode();
+        }
+
+        private void DateEntry_DateSelected(object sender, DateChangedEventArgs e)
+        {
+            Date = e.OldDate.ToString("yyyy-MM-dd");
+            Date = e.NewDate.ToString("yyyy-MM-dd");
         }
         async void callEmpCode()
         {
@@ -81,7 +96,41 @@ namespace EssentialUIKit.Views
             EmpCode = x;
             EmpId = y;
             calldata(EmpCode);
+            callUpdateBudgetCodeonSameDate(EmpId, Date);
         }
+
+        async void callUpdateBudgetCodeonSameDate(string EmpId, string Date)
+        {
+            try
+            {
+                string urlx = BaseLink + "/api/DetentionAPI/GetNewBudgetCode?EmpsysId=" + EmpId + "&WorkDate=" + Date;
+                var datax = await urlx.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<TempBudgetCode>>();
+                if (datax != null)
+                {
+                    foreach (TempBudgetCode emp in datax)
+                    {
+                        string WorkDate = emp.WorkDate;
+                        if (WorkDate != null)
+                        {
+                            save.Text = "UPDATE";
+                        }
+                        else
+                        {
+                            save.Text = "SAVE";
+                        }
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
+
         async void calldata(string Emp)
         {
             try
@@ -257,50 +306,112 @@ namespace EssentialUIKit.Views
                 return;
         }
 
+        void Remarks_Change(object sender, TextChangedEventArgs e)
+        {
+            var newText = e.NewTextValue;
+            Remarks = newText;
+        }
+
+        #region Commt
+
+        /*  void LoadData()
+          {
+              try
+              {
+                  var Ip = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
+                  if (Ip != null)
+                  {
+                      Ip.ToString();
+                  }
+                  var IDy = (from y in conn.Table<EmpUserInfo>() select y.UserId).ToList();
+                  string UserId = IDy.SingleOrDefault();
+                  var emp = new Updatebudgetcode();
+                  emp.UpdatedBy = UserId;
+                  emp.BudgetId = NewBudgetId;
+                  DataToSave.Add(emp);
+              }
+              catch(Exception exp)
+              {
+                  Device.BeginInvokeOnMainThread(() =>
+                  {
+                      DisplayAlert("Alert", exp.Message, "OK");
+                  });
+              }
+          }*/
+
+
+        /*   void LoadData()
+           {
+               try
+               {
+                   var Ip = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
+                   if (Ip != null)
+                   {
+                       Ip.ToString();
+                   }
+                   var IDy = (from y in conn.Table<EmpUserInfo>() select y.UserId).ToList();
+                   string UserId = IDy.SingleOrDefault();
+                   var emp = new EmployeeInformationViewModel();
+                   emp.AddedFromIP = Ip.ToString();
+                   emp.AddedBy = UserId;
+                   emp.UpdatedBy = UserId;
+                   emp.SystemId = EmpId;
+                   emp.BudgetCode = NewBudgetId;
+                   emp.prevbudgetCode = PrevBudgetId;
+                   emp.DepartmentId = DepId;
+                   emp.UnitId = UnitId;
+                   emp.DivisionId = DivisionId;
+                   emp.SectionId = SectionId;
+                   emp.SubDivisionId = SubDivisionId;
+                   emp.SubSectionId = SubSectionId;
+                   emp.LegalDesignationId = PrevLegalId;
+                   emp.prevdesgnId = PrevDesgId;
+                   emp.PositionID = PosnId;
+                   emp.DesignationSystemID = DesgnSysId;
+                   emp.DesignationGroupId = DesgGpId;
+                   if (EmpType != null)
+                   {
+                       emp.EmploymentType = EmpType;
+                   }
+                   if (EmpGpId != null)
+                   {
+                       emp.EmployeeGroupSystemID = EmpGpId;
+                   }
+                   if (LineId != null)
+                   {
+                       emp.LineId = LineId;
+                   }
+                   DataToSave.Add(emp);
+               }
+               catch (Exception exp)
+               {
+                   Device.BeginInvokeOnMainThread(() =>
+                   {
+                       DisplayAlert("Alert", exp.Message, "OK");
+                   });
+               }
+           }*/
+
+        #endregion Commt
+
         void LoadData()
         {
             try
             {
-                var Ip = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
-                if (Ip != null)
-                {
-                    Ip.ToString();
-                }
-                var IDy = (from y in conn.Table<EmpUserInfo>() select y.UserId).ToList();
+
+                var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
                 string UserId = IDy.SingleOrDefault();
-                var emp = new EmployeeInformationViewModel();
-                emp.AddedFromIP = Ip.ToString();
+                var emp = new TempBudgetCode();
                 emp.AddedBy = UserId;
-                emp.UpdatedBy = UserId;
-                emp.SystemId = EmpId;
-                emp.BudgetCode = NewBudgetId;
-                emp.prevbudgetCode = PrevBudgetId;
-                emp.DepartmentId = DepId;
-                emp.UnitId = UnitId;
-                emp.DivisionId = DivisionId;
-                emp.SectionId = SectionId;
-                emp.SubDivisionId = SubDivisionId;
-                emp.SubSectionId = SubSectionId;
-                emp.LegalDesignationId = PrevLegalId;
-                emp.prevdesgnId = PrevDesgId;
-                emp.PositionID = PosnId;
-                emp.DesignationSystemID = DesgnSysId;
-                emp.DesignationGroupId = DesgGpId;
-                if (EmpType != null)
-                {
-                    emp.EmploymentType = EmpType;
-                }
-                if (EmpGpId != null)
-                {
-                    emp.EmployeeGroupSystemID = EmpGpId;
-                }
-                if (LineId != null)
-                {
-                    emp.LineId = LineId;
-                }
+                emp.EmpSystemId = EmpId;
+                emp.NewBudgetId = NewBudgetId;
+                emp.ExistingBudgetId = "1381"; //PrevBudgetId;
+                emp.Remarks = Remarks;
+                emp.WorkDate = Date;
+
                 DataToSave.Add(emp);
             }
-            catch(Exception exp)
+            catch (Exception exp)
             {
                 Device.BeginInvokeOnMainThread(() =>
                 {
@@ -308,6 +419,33 @@ namespace EssentialUIKit.Views
                 });
             }
         }
+
+        void LoadDataUpdated()
+        {
+            try
+            {
+
+                var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                string UserId = IDy.SingleOrDefault();
+                var emp = new TempBudgetCode();
+                emp.UpdatedBy = UserId;
+                emp.EmpSystemId = EmpId;
+                emp.NewBudgetId = NewBudgetId;
+                emp.ExistingBudgetId = "1381";  //PrevBudgetId;
+                emp.Remarks = Remarks;
+                emp.WorkDate = Date;
+
+                DataToSave.Add(emp);
+            }
+            catch (Exception exp)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", exp.Message, "OK");
+                });
+            }
+        }
+
         private async void SfButton_Clicked(object sender, EventArgs e)
         {
             var current = Connectivity.NetworkAccess;
@@ -315,23 +453,193 @@ namespace EssentialUIKit.Views
             {
                 if (NewBcode != null && EmpId != null)
                 {
-                    LoadData();
-                    try
+                    if (save.Text == "SAVE")
                     {
-                        string url = BaseLink + "/api/EmpUtility/UpdateBudgetCode";
-
-                        var client = new HttpClient();
-                        client.BaseAddress = new Uri(url);
-                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
-                        StringContent content = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
-                        HttpResponseMessage response = await client.PostAsync(url, content);
-                        var result = await response.Content.ReadAsStringAsync();
-                        var MasterId = JsonConvert.DeserializeObject(result);
-
-                        if (MasterId != null)
+                        LoadData();
+                        try
                         {
-                            DataToSave.Clear();
-                            await Navigation.PushAsync(new BudgetCodeSummaryPage(EmpCode));
+                            //  string url = BaseLink + "/api/EmpUtility/UpdateBudgetCode?Empsystemid=" + EmpId;
+                            // string url = BaseLink + "/api/EmpUtility/PostBudgetCodeChange";
+                            string url = BaseLink + "/api/DetentionAPI/PostChangeBudgetCode";
+                            var client = new HttpClient();
+                            client.BaseAddress = new Uri(url);
+                            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
+                            StringContent content = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
+                            HttpResponseMessage response = await client.PostAsync(url, content);
+                            var result = await response.Content.ReadAsStringAsync();
+                            var MasterId = JsonConvert.DeserializeObject(result);
+
+                            if (Convert.ToInt32(MasterId) > 0)
+                            {
+                                DataToSave.Clear();
+                                Device.BeginInvokeOnMainThread(() =>
+                                {
+                                    DisplayAlert("Budget Code Updated", "Budget Code Update Successfully!!", "OK");
+
+                                });
+                                // await Navigation.PushAsync(new BudgetCodeSummaryPage(EmpCode));
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            Device.BeginInvokeOnMainThread(() =>
+                            {
+                                DisplayAlert("Alert", ex.Message, "OK");
+                            });
+                        }
+                    }
+                    else
+                    {
+                        
+                        LoadDataUpdated();
+                        try
+                        {
+                            //  string url = BaseLink + "/api/EmpUtility/UpdateBudgetCode?Empsystemid=" + EmpId;
+                            // string url = BaseLink + "/api/EmpUtility/PostBudgetCodeChange";
+                            string url = BaseLink + "/api/DetentionAPI/PostUpdateBudgetCodeChange?EmpsysId=" + EmpId + "&WorkDate=" + Date;
+                            var client = new HttpClient();
+                            client.BaseAddress = new Uri(url);
+                            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
+                            StringContent content = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
+                            HttpResponseMessage response = await client.PostAsync(url, content);
+                            var result = await response.Content.ReadAsStringAsync();
+                            var MasterId = JsonConvert.DeserializeObject(result);
+
+                            if (MasterId != null)
+                            {
+                                DataToSave.Clear();
+                                Device.BeginInvokeOnMainThread(() =>
+                                {
+                                    DisplayAlert("Budget Code Updated", "Budget Code Update Successfully!!", "OK");
+
+                                });
+                                // await Navigation.PushAsync(new BudgetCodeSummaryPage(EmpCode));
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            Device.BeginInvokeOnMainThread(() =>
+                            {
+                                DisplayAlert("Alert", ex.Message, "OK");
+                            });
+                        }
+                    }
+
+                    #region Commt
+                    /*try
+                    {
+
+                        string urlx = BaseLink + "/api/DetentionAPI/GetNewBudgetCode?EmpsysId=" + EmpId + "&WorkDate=" + Date;
+                        var datax = await urlx.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<TempBudgetCode>>();
+                        if (datax != null)
+                        {
+                            foreach (TempBudgetCode emp in datax)
+                            {
+                                string WorkDate = emp.WorkDate;
+                                if (WorkDate != null)
+                                {
+                                    LoadDataUpdated();
+                                    try
+                                    {
+                                        string url = BaseLink + "/api/DetentionAPI/PostUpdateBudgetCodeChange?EmpsysId=" + EmpId + "&WorkDate=" + Date;
+                                        var client = new HttpClient();
+                                        client.BaseAddress = new Uri(url);
+                                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
+                                        StringContent content = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
+                                        HttpResponseMessage response = await client.PostAsync(url, content);
+                                        var result = await response.Content.ReadAsStringAsync();
+                                        var MasterId = JsonConvert.DeserializeObject(result);
+
+                                        if (Convert.ToInt32(MasterId) > 0)
+                                        {
+                                            DataToSave.Clear();
+                                            Device.BeginInvokeOnMainThread(() =>
+                                            {
+                                                DisplayAlert("Budget Code Updated", "Budget Code Update Successfully!!", "OK");
+
+                                            });
+                                            // await Navigation.PushAsync(new BudgetCodeSummaryPage(EmpCode));
+                                        }
+                                    }
+                                    catch (Exception ex)
+                                    {
+                                        Device.BeginInvokeOnMainThread(() =>
+                                        {
+                                            DisplayAlert("Alert", ex.Message, "OK");
+                                        });
+                                    }
+                                }
+                                else
+                                {
+                                    LoadData();
+                                    try
+                                    {
+                                        //  string url = BaseLink + "/api/EmpUtility/UpdateBudgetCode?Empsystemid=" + EmpId;
+                                        // string url = BaseLink + "/api/EmpUtility/PostBudgetCodeChange";
+                                        string url = BaseLink + "/api/DetentionAPI/PostBudgetCodeChange";
+                                        var client = new HttpClient();
+                                        client.BaseAddress = new Uri(url);
+                                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
+                                        StringContent content = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
+                                        HttpResponseMessage response = await client.PostAsync(url, content);
+                                        var result = await response.Content.ReadAsStringAsync();
+                                        var MasterId = JsonConvert.DeserializeObject(result);
+
+                                        if (Convert.ToInt32(MasterId) > 0)
+                                        {
+                                            DataToSave.Clear();
+                                            Device.BeginInvokeOnMainThread(() =>
+                                            {
+                                                DisplayAlert("Budget Code Updated", "Budget Code Update Successfully!!", "OK");
+
+                                            });
+                                            // await Navigation.PushAsync(new BudgetCodeSummaryPage(EmpCode));
+                                        }
+                                    }
+                                    catch (Exception ex)
+                                    {
+                                        Device.BeginInvokeOnMainThread(() =>
+                                        {
+                                            DisplayAlert("Alert", ex.Message, "OK");
+                                        });
+                                    }
+                                }
+                            }
+                        }
+                        else
+                        {
+                            LoadData();
+                            try
+                            {
+                                //  string url = BaseLink + "/api/EmpUtility/UpdateBudgetCode?Empsystemid=" + EmpId;
+                                // string url = BaseLink + "/api/EmpUtility/PostBudgetCodeChange";
+                                string url = BaseLink + "/api/DetentionAPI/PostBudgetCodeChange";
+                                var client = new HttpClient();
+                                client.BaseAddress = new Uri(url);
+                                client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
+                                StringContent content = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
+                                HttpResponseMessage response = await client.PostAsync(url, content);
+                                var result = await response.Content.ReadAsStringAsync();
+                                var MasterId = JsonConvert.DeserializeObject(result);
+
+                                if (Convert.ToInt32(MasterId) > 0)
+                                {
+                                    DataToSave.Clear();
+                                    Device.BeginInvokeOnMainThread(() =>
+                                    {
+                                        DisplayAlert("Budget Code Updated", "Budget Code Update Successfully!!", "OK");
+
+                                    });
+                                    // await Navigation.PushAsync(new BudgetCodeSummaryPage(EmpCode));
+                                }
+                            }
+                            catch (Exception ex)
+                            {
+                                Device.BeginInvokeOnMainThread(() =>
+                                {
+                                    DisplayAlert("Alert", ex.Message, "OK");
+                                });
+                            }
                         }
                     }
                     catch (Exception ex)
@@ -340,7 +648,10 @@ namespace EssentialUIKit.Views
                         {
                             DisplayAlert("Alert", ex.Message, "OK");
                         });
-                    }
+                    }*/
+
+
+                    #endregion Commt
                 }
                 else
                 {

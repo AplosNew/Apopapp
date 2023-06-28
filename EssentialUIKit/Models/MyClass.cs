@@ -182,6 +182,13 @@ namespace EssentialUIKit.Models
     }
 
 
+    public class Default3
+    {
+        public string Name { get; set; } = "";
+        public string Value { get; set; } = "";
+        public string SystemId { get; set; } = "";
+    }
 
-    
+
+
 }

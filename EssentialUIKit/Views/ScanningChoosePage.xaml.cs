@@ -45,9 +45,13 @@ namespace EssentialUIKit.Views
                 {
                     await Navigation.PushAsync(new BarCodeMainForm());
                 }
-                else
+                if (b == "Booking")
                 {
                     await Navigation.PushAsync(new BarcodeDespatchForm());
+                }
+                if (b == "Sales Return")
+                {
+                    await Navigation.PushAsync(new SalesReturnMain());
                 }
             }
             catch(Exception)

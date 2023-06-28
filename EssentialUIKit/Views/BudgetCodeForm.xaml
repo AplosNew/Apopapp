@@ -33,6 +33,25 @@
         <ScrollView>
             <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
 
+                <!-- Date -->
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="Date *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder BorderColor="{Binding Source={x:Reference DateEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+
+
+                    <DatePicker x:Name="DateEntry" 
+                                 Format="yyyy-MMM-dd" FontSize="16" 
+                                DateSelected="DateEntry_DateSelected"/>
+
+
+                </border:SfBorder>
                 <!--Emp Code-->
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -198,12 +217,31 @@
                 </border:SfBorder>
 
 
+                <!--Remarks -->
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="Remarks"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder BorderColor="{Binding Source={x:Reference RemarksEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                    <controls:BorderlessEntry
+                            x:Name="RemarksEntry"
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+
+                </border:SfBorder>
+
                 <!-- Submit Button -->
                 <buttons:SfButton
                         HorizontalOptions="Center"
                         Margin="0,24,0,0"
+                    x:Name="save"
                         Style="{StaticResource SfButtonStyle}"
-                        Text="SUBMIT" 
                         Clicked="SfButton_Clicked"
                         WidthRequest="200"/>
 
