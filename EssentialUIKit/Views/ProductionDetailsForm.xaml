@@ -28,9 +28,15 @@
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
+            <StackLayout>
+            <!--  Add Card button command  -->
+            <buttons:SfButton x:Name="addCardButton" Style="{StaticResource MagentaButtonStyle}" 
+                   Text="Add New Entry" 
+                   Clicked="button_click" 
+                   HorizontalOptions="FillAndExpand" VerticalOptions="EndAndExpand" HeightRequest="40"/>
 
             <!--  ListView displaying saved cards  -->
-            <ListView:SfListView x:Name="myCards" AutoFitMode="Height" IsScrollBarVisible="False" ItemSpacing="16,24,16,0" 
+            <ListView:SfListView x:Name="myCards"  AutoFitMode="Height" IsScrollBarVisible="False" ItemSpacing="16,24,16,0" 
                                  SelectionGesture="Tap" SelectionBackgroundColor="Transparent" 
                                  SelectionMode="Single" AllowSwiping="True" TapCommandParameter="{Binding ProdDetails}"
                                ItemTapped="MyCards_tapped" ItemsSource="{Binding ProdDetails}">
@@ -97,13 +103,8 @@
                     </DataTemplate>
                 </ListView:SfListView.ItemTemplate>
             </ListView:SfListView>
+            </StackLayout>
 
-            <!--  Add Card button command  -->
-            <buttons:SfButton x:Name="addCardButton" Style="{StaticResource MagentaButtonStyle}" 
-                              Text="Add New Entry" 
-                              Clicked="button_click" 
-                              Grid.Row="1"
-                              HorizontalOptions="FillAndExpand" VerticalOptions="EndAndExpand" HeightRequest="40"/>
         </Grid>
     </ContentPage.Content>
     <!--<ContentPage.ToolbarItems>

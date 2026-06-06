@@ -135,6 +135,7 @@
                                 <x:String>Govt Offical</x:String>
                                 <x:String>Guest</x:String>
                                 <x:String>Other</x:String>
+                                <x:String>Service Enggineer/Erector</x:String>
                             </ListCollection:List>
                         </combobox:SfComboBox.ComboBoxSource>
                         <combobox:SfComboBox.DropDownButtonSettings>
@@ -271,7 +272,7 @@
                 <!-- Submit Button -->
                 <buttons:SfButton
                         HorizontalOptions="Center"
-                        Margin="0,24,0,0"
+                        Margin="0,24,0,500"
                         Style="{StaticResource SfButtonStyle}"
                         Text="SUBMIT" Clicked="SfButton_Clicked" 
                         WidthRequest="200"/>

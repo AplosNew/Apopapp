@@ -1,0 +1,640 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EssentialUIKit.Views.StitchMaster"
+              xmlns:ListCollection="clr-namespace:System.Collections.Generic;assembly=netstandard"
+            xmlns:border="clr-namespace:Syncfusion.XForms.Border;assembly=Syncfusion.Core.XForms"
+            xmlns:buttons="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"
+             xmlns:combobox="clr-namespace:Syncfusion.XForms.ComboBox;assembly=Syncfusion.SfComboBox.XForms"
+            xmlns:controls="clr-namespace:EssentialUIKit.Controls"
+             xmlns:converter="clr-namespace:EssentialUIKit.Converters"
+                xmlns:model="clr-namespace:EssentialUIKit.Models"
+            xmlns:sys="clr-namespace:System;assembly=mscorlib"
+            BackgroundColor="{DynamicResource Gray-100}"
+            NavigationPage.HasNavigationBar="False">
+
+    <ContentPage.BindingContext>
+        <model:ItemScanData />
+    </ContentPage.BindingContext>
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converter:BooleanToColorConverter x:Key="ColorConverter" />
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout Spacing="0">
+
+                <!-- Header Section -->
+                <StackLayout BackgroundColor="#2196F3">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label Text="APLOS" Grid.Column="0" Grid.Row="0"
+                       TextColor="White" 
+                       FontSize="20" 
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"/>
+
+                        <Label Text="Last Sync: "  Grid.Column="1" Grid.Row="0"
+                       TextColor="White" 
+                       FontSize="12"
+                       HorizontalOptions="Center"
+                       Margin="0,5,0,0"/>
+
+                        <ImageButton Source="refresh.png"  HeightRequest="20" Grid.Column="2" Grid.Row="0" />
+                    </Grid>
+                </StackLayout>
+
+                <!-- Shift Info -->
+                <!--  <Frame BackgroundColor="#E3F2FD" 
+                   CornerRadius="0" 
+                   Padding="20,10" 
+                   Margin="0,0,0,5">
+                    <Label Text="P6 · DAY SHIFT" 
+                       FontSize="16" 
+                       FontAttributes="Bold"
+                       TextColor="#1976D2"
+                       HorizontalOptions="Center"/>
+                </Frame> -->
+
+                <!-- Main Content -->
+                <StackLayout Padding="20" Spacing="15" Orientation="Vertical">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <!-- Line Info -->
+                        <StackLayout Grid.Row="0"  Grid.Column="0" >
+
+                            <Frame BackgroundColor="White" 
+                                    Padding="5" 
+                                    HasShadow="False"
+                                    CornerRadius="0">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid>
+                                        <border:SfBorder BackgroundColor ="#F5F5F5" Padding="16" CornerRadius="8">
+                                            <StackLayout Orientation="Horizontal" Spacing="12">
+                                                <!-- Shift -->
+                                                <border:SfBorder
+                                                    BorderColor="{Binding Source={x:Reference ShiftPicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                                                    Style="{StaticResource BusinessFormBorderStyle}">
+                                                    <combobox:SfComboBox
+                                                            x:Name="ShiftPicker"
+                                                            SelectedValue="{Binding Shift, Mode=TwoWay}"
+                                                            Style="{StaticResource ComboBoxStyle}"
+                                                            Watermark="Choose Shift  "
+                                                            VerticalOptions="CenterAndExpand">
+                                                        <combobox:SfComboBox.ComboBoxSource>
+
+                                                        </combobox:SfComboBox.ComboBoxSource>
+                                                        <combobox:SfComboBox.DropDownButtonSettings>
+                                                            <combobox:DropDownButtonSettings>
+                                                                <combobox:DropDownButtonSettings.View>
+                                                                    <Label
+                                                                        FontFamily="{StaticResource FontIcons}"
+                                                                        FontSize="25"
+                                                                        HorizontalTextAlignment="Center"                                              
+                                                                        Text="{StaticResource DropDownButtonIcon}"
+                                                                        TextColor="{DynamicResource Gray-600}"
+                                                                        VerticalTextAlignment="Center" />
+                                                                </combobox:DropDownButtonSettings.View>
+                                                            </combobox:DropDownButtonSettings>
+                                                        </combobox:SfComboBox.DropDownButtonSettings>
+                                                    </combobox:SfComboBox>
+                                                </border:SfBorder>
+
+                                                <!-- Line -->
+
+                                                <border:SfBorder
+                                                BorderColor="{Binding Source={x:Reference LinePicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                                                Style="{StaticResource BusinessFormBorderStyle}">
+                                                    <combobox:SfComboBox
+                                                    x:Name="LinePicker"
+                                                    SelectedValue="{Binding Shift, Mode=TwoWay}"
+                                                    Style="{StaticResource ComboBoxStyle}"
+                                                    Watermark="Choose WC  "
+                                                    VerticalOptions="CenterAndExpand">
+                                                        <combobox:SfComboBox.ComboBoxSource>
+
+                                                        </combobox:SfComboBox.ComboBoxSource>
+                                                        <combobox:SfComboBox.DropDownButtonSettings>
+                                                            <combobox:DropDownButtonSettings>
+                                                                <combobox:DropDownButtonSettings.View>
+                                                                    <Label
+                                                                FontFamily="{StaticResource FontIcons}"
+                                                                FontSize="25"
+                                                                HorizontalTextAlignment="Center"
+                                                                Text="{StaticResource DropDownButtonIcon}"
+                                                                TextColor="{DynamicResource Gray-600}"
+                                                                VerticalTextAlignment="Center" />
+                                                                </combobox:DropDownButtonSettings.View>
+                                                            </combobox:DropDownButtonSettings>
+                                                        </combobox:SfComboBox.DropDownButtonSettings>
+                                                    </combobox:SfComboBox>
+                                                </border:SfBorder>
+
+                                                <!--Production order-->
+
+                                                <border:SfBorder
+                                                BorderColor="{Binding Source={x:Reference POPicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                                                Style="{StaticResource BusinessFormBorderStyle}">
+                                                    <combobox:SfComboBox
+                                                    x:Name="POPicker"
+                                                    SelectedValue="{Binding Shift, Mode=TwoWay}"
+                                                    Style="{StaticResource ComboBoxStyle}"
+                                                    Watermark="Choose PO  "
+                                                    VerticalOptions="CenterAndExpand">
+                                                        <combobox:SfComboBox.ComboBoxSource>
+
+                                                        </combobox:SfComboBox.ComboBoxSource>
+                                                        <combobox:SfComboBox.DropDownButtonSettings>
+                                                            <combobox:DropDownButtonSettings>
+                                                                <combobox:DropDownButtonSettings.View>
+                                                                    <Label
+                                                                        FontFamily="{StaticResource FontIcons}"
+                                                                        FontSize="25"
+                                                                        HorizontalTextAlignment="Center"
+                                                                        Text="{StaticResource DropDownButtonIcon}"
+                                                                        TextColor="{DynamicResource Gray-600}"
+                                                                        VerticalTextAlignment="Center" />
+                                                                </combobox:DropDownButtonSettings.View>
+                                                            </combobox:DropDownButtonSettings>
+                                                        </combobox:SfComboBox.DropDownButtonSettings>
+                                                    </combobox:SfComboBox>
+                                                </border:SfBorder>
+
+                                                <!--SO-->
+
+                                                <border:SfBorder
+                                                BorderColor="{Binding Source={x:Reference SOPicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                                                Style="{StaticResource BusinessFormBorderStyle}">
+                                                    <combobox:SfComboBox
+                                                    x:Name="SOPicker"
+                                                    SelectedValue="{Binding Shift, Mode=TwoWay}"
+                                                    Style="{StaticResource ComboBoxStyle}"
+                                                    Watermark="Choose SO  "
+                                                    VerticalOptions="CenterAndExpand">
+                                                        <combobox:SfComboBox.ComboBoxSource>
+
+                                                        </combobox:SfComboBox.ComboBoxSource>
+                                                        <combobox:SfComboBox.DropDownButtonSettings>
+                                                            <combobox:DropDownButtonSettings>
+                                                                <combobox:DropDownButtonSettings.View>
+                                                                    <Label
+                                                                        FontFamily="{StaticResource FontIcons}"
+                                                                        FontSize="25"
+                                                                        HorizontalTextAlignment="Center"
+                                                                        Text="{StaticResource DropDownButtonIcon}"
+                                                                        TextColor="{DynamicResource Gray-600}"
+                                                                        VerticalTextAlignment="Center" />
+                                                                </combobox:DropDownButtonSettings.View>
+                                                            </combobox:DropDownButtonSettings>
+                                                        </combobox:SfComboBox.DropDownButtonSettings>
+                                                    </combobox:SfComboBox>
+                                                </border:SfBorder>
+                                            </StackLayout>
+                                        </border:SfBorder>
+
+                                    </Grid>
+
+                                </Grid>
+                            </Frame>
+                        </StackLayout>
+                        <StackLayout Grid.Row="1"  Grid.Column="0">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Inspection Status -->
+                                <!--  <Frame BackgroundColor="#4CAF50" 
+                                        CornerRadius="5" 
+                                        Padding="15"
+                                        Margin="0,10,0,0">
+                                <Label Text="Inspection Is ON" 
+                            TextColor="White" 
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            HorizontalOptions="Center"/>
+                            </Frame> -->
+
+                                <!-- Action Buttons -->
+                                <StackLayout Orientation="Vertical" Grid.Row="0"  Grid.Column="0">
+                                    <StackLayout Orientation="Horizontal"  
+                                            HorizontalOptions="Center"
+                                            Spacing="20"
+                                            Margin="0,20,0,0">
+
+                                        <Button Text="PASS AND MEASURE" 
+                                            BackgroundColor="#81C784" 
+                                            TextColor="White"
+                                            FontAttributes="Bold"
+                                                x:Name="PassButton"
+                                            CornerRadius="5"
+                                            WidthRequest="150"
+                                            HeightRequest="50"/>
+
+                                        <Button Text="REJECT" 
+                                            BackgroundColor="#EF9A9A" 
+                                            TextColor="White"
+                                            FontAttributes="Bold"
+                                            CornerRadius="5"
+                                            WidthRequest="100"
+                                            HeightRequest="50"/>
+
+                                        <Button Text="ALTER" 
+                                            BackgroundColor="#FFCC80" 
+                                            TextColor="White"
+                                            FontAttributes="Bold"
+                                            CornerRadius="5"
+                                            WidthRequest="100"
+                                            HeightRequest="50"/>
+                                    </StackLayout>
+                                    <StackLayout >
+
+                                        <!-- Statistics -->
+                                        <Grid Margin="0,30,0,0">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <StackLayout Grid.Row="0" Grid.Column="0">
+                                                <Label Text="Instrument" 
+                                                FontSize="12" 
+                                                TextColor="#666"/>
+                                                <Label Text="54" 
+                                                FontSize="20" 
+                                                FontAttributes="Bold"
+                                                TextColor="#333"/>
+                                            </StackLayout>
+
+                                            <StackLayout Grid.Row="0" Grid.Column="1">
+                                                <Label Text="Passed" 
+                                                FontSize="12" 
+                                                TextColor="#666"/>
+                                                <Label Text="52" 
+                                                FontSize="20" 
+                                                FontAttributes="Bold"
+                                                TextColor="#4CAF50"/>
+                                            </StackLayout>
+
+                                            <StackLayout Grid.Row="0" Grid.Column="2">
+                                                <Label Text="Defective" 
+                                                FontSize="12" 
+                                                TextColor="#666"/>
+                                                <Label Text="2" 
+                                                FontSize="20" 
+                                                FontAttributes="Bold"
+                                                TextColor="#FF9800"/>
+                                            </StackLayout>
+
+                                            <StackLayout Grid.Row="0" Grid.Column="3">
+                                                <Label Text="Rejected" 
+                                                FontSize="12" 
+                                                TextColor="#666"/>
+                                                <Label Text="00" 
+                                                FontSize="20" 
+                                                FontAttributes="Bold"
+                                                TextColor="#F44336"/>
+                                            </StackLayout>
+
+                                            <!-- DHU -->
+                                            <!-- <StackLayout Grid.Row="1" Grid.ColumnSpan="4" 
+                                            HorizontalOptions="Center"
+                                            Margin="0,20,0,0">
+                                            <Label Text="DHU, 3.70%" 
+                                            FontSize="16" 
+                                            FontAttributes="Bold"
+                                            TextColor="#333"/>
+                                        </StackLayout> -->
+                                        </Grid>
+
+                                    </StackLayout>
+
+                                </StackLayout>
+                                <StackLayout Grid.Row="0" WidthRequest="300" Grid.Column="1">
+                                    <Frame BackgroundColor="White" 
+                                            Padding="5" 
+                                            HasShadow="False"
+                                            CornerRadius="0" >
+                                        <StackLayout  >
+                                            <!-- Select Color -->
+                                            <!-- <StackLayout >
+                                                <Label Text="Select Color" 
+FontSize="16" 
+FontAttributes="Bold"
+TextColor="#333"/>
+
+                                                <FlexLayout Wrap="Wrap" 
+     JustifyContent="SpaceBetween"
+     Margin="0,10,0,0">
+
+                                                    <Frame BackgroundColor="#FF5252" 
+    CornerRadius="5" 
+    Padding="15,10"
+    HeightRequest="40">
+                                                        <Label Text="208 RED DELIC..." 
+        TextColor="White" 
+        FontSize="14"
+        FontAttributes="Bold"/>
+                                                    </Frame>
+
+                                                    <Frame BackgroundColor="#795548" 
+    CornerRadius="5" 
+    Padding="15,10"
+    HeightRequest="40">
+                                                        <Label Text="288 ARMY JAC..." 
+        TextColor="White" 
+        FontSize="14"
+        FontAttributes="Bold"/>
+                                                    </Frame>
+
+                                                    <Frame BackgroundColor="#448AFF" 
+    CornerRadius="5" 
+    Padding="15,10"
+    HeightRequest="40">
+                                                        <Label Text="655 BLUE IRIS-NY" 
+        TextColor="White" 
+        FontSize="14"
+        FontAttributes="Bold"/>
+                                                    </Frame>
+
+                                                    <Frame BackgroundColor="#212121" 
+    CornerRadius="5" 
+    Padding="15,10"
+    HeightRequest="40">
+                                                        <Label Text="BBS ANTHRA M..." 
+        TextColor="White" 
+        FontSize="14"
+        FontAttributes="Bold"/>
+                                                    </Frame>
+                                                </FlexLayout>
+                                            </StackLayout> -->
+
+                                            <Label Text="Select Color" 
+                                                    FontSize="16" 
+                                                    FontAttributes="Bold"
+                                                    TextColor="#333"/>
+                                            <CollectionView 
+                                                            SelectionMode="Single" x:Name="colorlist"
+                                                            HorizontalOptions="Center"
+                                                            HeightRequest="120">
+
+                                                <CollectionView.ItemsLayout>
+                                                    <GridItemsLayout Orientation="Vertical"
+                                                                    Span="3" />
+                                                    <!-- 4 items per row -->
+                                                </CollectionView.ItemsLayout>
+
+                                                <CollectionView.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Frame Padding="5"
+                                                            Margin="10"
+                                                            CornerRadius="0"
+                                                            HasShadow="True"
+                                                            BorderColor="Transparent">
+
+                                                            <!-- Triggers for selection state -->
+                                                            <VisualStateManager.VisualStateGroups>
+                                                                <VisualStateGroup x:Name="CommonStates">
+                                                                    <VisualState x:Name="Normal">
+                                                                        <VisualState.Setters>
+                                                                            <Setter Property="BorderColor" Value="Transparent" />
+                                                                            <Setter Property="BackgroundColor" Value="Transparent" />
+                                                                        </VisualState.Setters>
+                                                                    </VisualState>
+                                                                    <VisualState x:Name="Selected">
+                                                                        <VisualState.Setters>
+                                                                            <Setter Property="BorderColor" Value="Blue" />
+                                                                            <Setter Property="BackgroundColor" Value="#E6F0FF" />
+                                                                        </VisualState.Setters>
+                                                                    </VisualState>
+                                                                </VisualStateGroup>
+                                                            </VisualStateManager.VisualStateGroups>
+
+                                                            <!--  <Frame.GestureRecognizers>
+                                                                <TapGestureRecognizer Tapped="Color_Tapped"/>
+                                                            </Frame.GestureRecognizers> -->
+
+                                                            <Label Text="{Binding Name}"
+                                                                TextColor="{Binding TextColor}"
+                                                                FontSize="Medium"
+                                                                FontAttributes="Bold"
+                                                                HorizontalTextAlignment="Center"
+                                                                VerticalTextAlignment="Center" />
+
+                                                        </Frame>
+                                                    </DataTemplate>
+                                                </CollectionView.ItemTemplate>
+
+                                            </CollectionView>
+
+                                            <!-- Select Size -->
+                                            <StackLayout >
+                                                <Label Text="Select Size" 
+                                                        FontSize="16" 
+                                                        FontAttributes="Bold"
+                                                        TextColor="#333"/>
+
+                                                <Grid Margin="0,10,0,0">
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="Auto"/>
+                                                        <RowDefinition Height="Auto"/>
+                                                    </Grid.RowDefinitions>
+
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <Frame Grid.Row="0" Grid.Column="0" 
+    BackgroundColor="#E0E0E0" 
+    CornerRadius="5" 
+    Padding="20,15"
+    Margin="5">
+                                                        <Label Text="S" 
+        FontSize="18" 
+        FontAttributes="Bold"
+        HorizontalOptions="Center"/>
+                                                    </Frame>
+
+                                                    <Frame Grid.Row="0" Grid.Column="1" 
+    BackgroundColor="#4CAF50" 
+    CornerRadius="5" 
+    Padding="20,15"
+    Margin="5">
+                                                        <Label Text="M" 
+        FontSize="18" 
+        FontAttributes="Bold"
+        TextColor="White"
+        HorizontalOptions="Center"/>
+                                                    </Frame>
+
+                                                    <Frame Grid.Row="0" Grid.Column="2" 
+    BackgroundColor="#E0E0E0" 
+    CornerRadius="5" 
+    Padding="20,15"
+    Margin="5">
+                                                        <Label Text="L" 
+        FontSize="18" 
+        FontAttributes="Bold"
+        HorizontalOptions="Center"/>
+                                                    </Frame>
+
+                                                    <Frame Grid.Row="1" Grid.Column="0" 
+    BackgroundColor="#E0E0E0" 
+    CornerRadius="5" 
+    Padding="20,15"
+    Margin="5">
+                                                        <Label Text="XS" 
+        FontSize="18" 
+        FontAttributes="Bold"
+        HorizontalOptions="Center"/>
+                                                    </Frame>
+
+                                                    <Frame Grid.Row="1" Grid.Column="1" 
+    BackgroundColor="#E0E0E0" 
+    CornerRadius="5" 
+    Padding="20,15"
+    Margin="5">
+                                                        <Label Text="XL" 
+        FontSize="18" 
+        FontAttributes="Bold"
+        HorizontalOptions="Center"/>
+                                                    </Frame>
+
+                                                    <Frame Grid.Row="1" Grid.Column="2" 
+    BackgroundColor="#E0E0E0" 
+    CornerRadius="5" 
+    Padding="20,15"
+    Margin="5">
+                                                        <Label Text="XXL" 
+        FontSize="18" 
+        FontAttributes="Bold"
+        HorizontalOptions="Center"/>
+                                                    </Frame>
+                                                </Grid>
+                                            </StackLayout>
+                                            <StackLayout>
+                                                <Button Text="     PASS     " 
+                                                    BackgroundColor="#4CAF50" 
+                                                    TextColor="White"
+                                                    HorizontalOptions="CenterAndExpand"
+                                                    VerticalOptions="CenterAndExpand"
+                                                    FontSize="18"
+                                                    FontAttributes="Bold"
+                                                    CornerRadius="5"
+                                                    HeightRequest="60"
+                                                    Margin="0,30,0,20"/>
+                                            </StackLayout>
+                                        </StackLayout>
+                                    </Frame>
+                                </StackLayout>
+                            </Grid>
+                        </StackLayout>
+
+                        <!-- Please To be Symbol -->
+                        <!--  <StackLayout HorizontalOptions="Center" 
+                             Margin="0,20,0,0">
+                            <Label Text="Please To be Symbol:" 
+                           FontSize="14" 
+                           TextColor="#666"/>
+                            <Label Text="0" 
+                           FontSize="24" 
+                           FontAttributes="Bold"
+                           TextColor="#2196F3"/>
+                        </StackLayout> -->
+
+                        <!-- Footer Info -->
+                        <!--  <Grid Margin="0,30,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackLayout Grid.Row="0" Grid.Column="0">
+                                <Label Text="LST: 09:07:42 am | 11 Sep, 2025" 
+                               FontSize="12" 
+                               TextColor="#666"/>
+                            </StackLayout>
+
+                            <StackLayout Grid.Row="0" Grid.Column="1" 
+                                 HorizontalOptions="End">
+                                <Label Text="74/154 Produced" 
+                               FontSize="12" 
+                               TextColor="#666"/>
+                            </StackLayout>
+
+                            <StackLayout Grid.Row="1" Grid.ColumnSpan="2" 
+                                 HorizontalOptions="Center"
+                                 Margin="0,10,0,0">
+                                <Label Text="Previous OP Produced: 145" 
+                               FontSize="14" 
+                               FontAttributes="Bold"
+                               TextColor="#333"/>
+                            </StackLayout>
+                        </Grid> -->
+
+                        <!-- PASS Button -->
+                        <!--  <Button Text="PASS" 
+                        BackgroundColor="#4CAF50" 
+                        TextColor="White"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        CornerRadius="5"
+                        HeightRequest="60"
+                        Margin="0,30,0,20"/> -->
+                    </Grid>
+                </StackLayout>
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

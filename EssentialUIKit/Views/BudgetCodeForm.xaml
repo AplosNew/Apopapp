@@ -33,10 +33,31 @@
         <ScrollView>
             <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
 
+                <Grid>
+                    <buttons:SfButton
+                        HorizontalOptions="StartAndExpand"
+                        Margin="0,5,0,0"  Grid.Row="0"
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="Temporarily" 
+                        x:Name="temporarily"
+                        TextColor="LightGreen"
+                        Clicked="temporarily_Clicked"
+                        WidthRequest="120"/>
+
+                    <buttons:SfButton
+                        HorizontalOptions="EndAndExpand"
+                        Margin="0,5,0,0" Grid.Row="0"
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="Permanent" IsVisible="false"
+                        x:Name="permanent"
+                        Clicked="permanent_Clicked"
+                        WidthRequest="120"/>
+                </Grid>
+                
                 <!-- Date -->
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
-                        Margin="0,24,0,4"
+                        Margin="0,14,0,4"
                         HeightRequest="18"
                         FontSize="12"
                         Text="Date *"
@@ -46,7 +67,7 @@
                                  Style="{StaticResource BusinessFormBorderStyle}">
 
 
-                    <DatePicker x:Name="DateEntry" 
+                    <DatePicker x:Name="DateEntry"  IsEnabled="False"
                                  Format="yyyy-MMM-dd" FontSize="16" 
                                 DateSelected="DateEntry_DateSelected"/>
 
@@ -55,25 +76,40 @@
                 <!--Emp Code-->
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
-                        Margin="0,24,0,4"
+                        Margin="0,14,0,4"
                         HeightRequest="18"
                         FontSize="12"
                         Text="Employee Code *"
                         TextColor="{DynamicResource Gray-800}" />
 
-                <border:SfBorder
+                <Grid>
+
+
+                    <border:SfBorder HorizontalOptions="StartAndExpand" Grid.Column="0"
                         BorderColor="{Binding Source={x:Reference EmployeePicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
                         Style="{StaticResource BusinessFormBorderStyle}">
 
-                    <autocomplete:SfAutoComplete x:Name="EmployeePicker" MaximumSuggestion="3"  
+                        <autocomplete:SfAutoComplete x:Name="EmployeePicker" MaximumSuggestion="3"   WidthRequest="200"
                              Watermark = "Search Code"  Style="{StaticResource ComboBoxStyle }" VerticalOptions="CenterAndExpand" />
 
-                </border:SfBorder>
+                    </border:SfBorder>
+
+                    <buttons:SfButton Grid.Column="1"
+                        HorizontalOptions="EndAndExpand"
+                        Margin="0,14,0,0" 
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="Scan" 
+                        Clicked="Scan_Clicked"
+                        WidthRequest="100"/>
+
+                </Grid>
+
+            
 
                 <!--EmpName -->
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
-                        Margin="0,24,0,4"
+                        Margin="0,14,0,4"
                         HeightRequest="18"
                         FontSize="12"
                         Text="EmpName"
@@ -92,7 +128,7 @@
                 <!--BudgetCode-->
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
-                        Margin="0,24,0,4"
+                        Margin="0,14,0,4"
                         HeightRequest="18"
                         FontSize="12"
                         Text="BudgetCode "
@@ -110,7 +146,7 @@
                 <!--Department-->
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
-                        Margin="0,24,0,4"
+                        Margin="0,14,0,4"
                         HeightRequest="18"
                         FontSize="12"
                         Text="Department "
@@ -128,7 +164,7 @@
                 <!--Designation-->
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
-                        Margin="0,24,0,4"
+                        Margin="0,14,0,4"
                         HeightRequest="18"
                         FontSize="12"
                         Text="Designation "
@@ -142,12 +178,83 @@
                             Style="{StaticResource EntryTextBoxStyle}"/>
 
                 </border:SfBorder>
-                
-               
+<!-- Section-->
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,14,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="Section "
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder BorderColor="{Binding Source={x:Reference SecPicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                    <controls:BorderlessEntry
+                            x:Name="SecPicker"
+                            Keyboard="Text" IsReadOnly="True"
+                            Style="{StaticResource EntryTextBoxStyle}"/>
+
+                </border:SfBorder>
+
+                <!-- SubSection-->
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,14,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="Sub Section "
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder BorderColor="{Binding Source={x:Reference SubSecPicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                    <controls:BorderlessEntry
+                            x:Name="SubSecPicker"
+                            Keyboard="Text" IsReadOnly="True"
+                            Style="{StaticResource EntryTextBoxStyle}"/>
+
+                </border:SfBorder>
+
+                <!-- Shift-->
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,14,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="Shift "
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder BorderColor="{Binding Source={x:Reference ShiftPicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                    <controls:BorderlessEntry
+                            x:Name="ShiftPicker"
+                            Keyboard="Text" IsReadOnly="True"
+                            Style="{StaticResource EntryTextBoxStyle}"/>
+
+                </border:SfBorder>
+
+                <!-- Line-->
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,14,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="Line "
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder BorderColor="{Binding Source={x:Reference LinePicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                    <controls:BorderlessEntry
+                            x:Name="LinePicker"
+                            Keyboard="Text" IsReadOnly="True"
+                            Style="{StaticResource EntryTextBoxStyle}"/>
+
+                </border:SfBorder>
+
+
                 <!--NewCode-->
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
-                        Margin="0,24,0,4"
+                        Margin="0,14,0,4"
                         HeightRequest="18" x:Name="newcode"
                         FontSize="12" IsVisible="false"
                         Text="New BudgetCode *"
@@ -165,7 +272,7 @@
                 <!--New Position-->
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
-                        Margin="0,24,0,4"
+                        Margin="0,14,0,4"
                         HeightRequest="18" x:Name="lbl2"
                         FontSize="12" IsVisible="false"
                         Text="Position "
@@ -183,7 +290,7 @@
                 <!--New Department-->
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
-                        Margin="0,24,0,4"
+                        Margin="0,14,0,4"
                         HeightRequest="18" x:Name="lbl3"
                         FontSize="12" IsVisible="false"
                         Text="Department "
@@ -201,7 +308,7 @@
                 <!--New Designation-->
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
-                        Margin="0,24,0,4"
+                        Margin="0,14,0,4"
                         HeightRequest="18" x:Name="lbl1"
                         FontSize="12" IsVisible="false"
                         Text="Designation "
@@ -216,11 +323,82 @@
 
                 </border:SfBorder>
 
+                <!-- Section-->
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,14,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="New Section "
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder BorderColor="{Binding Source={x:Reference NewSecPicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                    <controls:BorderlessEntry
+                            x:Name="NewSecPicker"
+                            Keyboard="Text" IsReadOnly="True"
+                            Style="{StaticResource EntryTextBoxStyle}"/>
+
+                </border:SfBorder>
+
+                <!-- SubSection-->
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,14,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="New Sub Section "
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder BorderColor="{Binding Source={x:Reference NewSubSecPicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                    <controls:BorderlessEntry
+                            x:Name="NewSubSecPicker"
+                            Keyboard="Text" IsReadOnly="True"
+                            Style="{StaticResource EntryTextBoxStyle}"/>
+
+                </border:SfBorder>
+
+                <!-- Shift-->
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,14,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="New Shift "
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder BorderColor="{Binding Source={x:Reference NewShiftPicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                    <controls:BorderlessEntry
+                            x:Name="NewShiftPicker"
+                            Keyboard="Text" IsReadOnly="True"
+                            Style="{StaticResource EntryTextBoxStyle}"/>
+
+                </border:SfBorder>
+
+                <!-- Line-->
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,14,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="New Line "
+                        TextColor="{DynamicResource Gray-800}" />
+
+                <border:SfBorder BorderColor="{Binding Source={x:Reference NewLinePicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+                    <controls:BorderlessEntry
+                            x:Name="NewLinePicker"
+                            Keyboard="Text" IsReadOnly="True"
+                            Style="{StaticResource EntryTextBoxStyle}"/>
+
+                </border:SfBorder>
 
                 <!--Remarks -->
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
-                        Margin="0,24,0,4"
+                        Margin="0,14,0,4"
                         HeightRequest="18"
                         FontSize="12"
                         Text="Remarks"
@@ -239,10 +417,19 @@
                 <!-- Submit Button -->
                 <buttons:SfButton
                         HorizontalOptions="Center"
-                        Margin="0,24,0,0"
+                        Margin="0,14,0,0"
                     x:Name="save"
                         Style="{StaticResource SfButtonStyle}"
                         Clicked="SfButton_Clicked"
+                        WidthRequest="200"/>
+
+                <buttons:SfButton
+                        HorizontalOptions="Center"
+                        Margin="0,14,0,0" IsVisible="false"
+                    Text="Save"
+                    x:Name="Parsave"
+                        Style="{StaticResource SfButtonStyle}"
+                        Clicked="ParSfButton_Clicked"
                         WidthRequest="200"/>
 
             </StackLayout>

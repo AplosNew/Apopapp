@@ -1,23 +1,24 @@
 ﻿using EssentialUIKit.Models;
+using EssentialUIKit.ViewModels;
 using Flurl.Http;
 using Newtonsoft.Json;
 using Plugin.Connectivity;
+using Rg.Plugins.Popup.Services;
 using SQLite;
 using Syncfusion.SfAutoComplete.XForms;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Net.Http.Headers;
+using System.Net;
 using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Text;
+using Telegram.Bot.Types;
 using Xamarin.Essentials;
 using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
 using static EssentialUIKit.Models.EmpOTInfo;
-using System.Net;
-using Rg.Plugins.Popup.Services;
-using EssentialUIKit.ViewModels;
 
 namespace EssentialUIKit.Views
 {
@@ -70,7 +71,7 @@ namespace EssentialUIKit.Views
                 return false;
             });
 
-            Callshift();
+           
             callGroupId();
            // CallAssignedTo();
            // CallIDSelect();
@@ -142,11 +143,11 @@ namespace EssentialUIKit.Views
             EntityName = selected.UserName;
         }
 
-        async void Callshift()
+        async void Callshift(string Group)
         {
             try
             {
-                string Url = BaseLink + "/api/DetentionAPI/GetShift";
+                string Url = BaseLink + "/api/DetentionAPI/GetShift?GroupId=" + Group;
                 var data = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Default2>>();
                 ShiftPicker.DataSource = data;
                 ShiftPicker.DisplayMemberPath = "Name";
@@ -226,6 +227,7 @@ namespace EssentialUIKit.Views
             var selected = (Default2)group.SelectedItem;
             GroupId = selected.Value;
             GroupName = selected.Name;
+            Callshift(GroupId);
 
         }
         #region Responsible Person

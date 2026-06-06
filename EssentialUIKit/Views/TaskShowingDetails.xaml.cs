@@ -40,11 +40,11 @@ namespace EssentialUIKit.Views
             idx = xyz.SingleOrDefault();
             if (idx.Equals("0"))
             {
-                toopenorclose.Text = "Open Task ?";
+                toopenorclose.Text = "Task Detail";
             }
             else
             {
-                toopenorclose.Text = "Close Task ?";
+                toopenorclose.Text = "Task Detail";
             }
 
             callpersonInTask(id);

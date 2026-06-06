@@ -23,8 +23,15 @@ namespace EssentialUIKit.Views
     [XamlCompilation(XamlCompilationOptions.Compile)]
     public partial class ScanData : ContentPage, IBarcodeInterface
     {
-        private ObservableCollection<Barcode> scanInfo;
-        public ObservableCollection<Barcode> ScanInfoCollection
+        private ObservableCollection<ScanInfo> scanInfo;
+        // private ObservableCollection<Barcode> scanInfo;
+        /* public ObservableCollection<Barcode> ScanInfoCollection
+         {
+             get { return scanInfo; }
+             set { this.scanInfo = value; }
+         }*/
+
+        public ObservableCollection<ScanInfo> ScanInfoCollection
         {
             get { return scanInfo; }
             set { this.scanInfo = value; }
@@ -49,7 +56,7 @@ namespace EssentialUIKit.Views
                 return false;
             });
 
-            scanInfo = new ObservableCollection<Barcode>();
+            scanInfo = new ObservableCollection<ScanInfo>();
 
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = value.SingleOrDefault();
@@ -154,42 +161,38 @@ namespace EssentialUIKit.Views
 
         async void LoadData(string data)
         {
-            
+
             if (LocationId != null)
             {
-                dataGrid.IsVisible = true;
-                string field1 = data.Split('#')[0].ToString();
-                string field2 = data.Split('#')[1].ToString();
-                string field3 = data.Split('#')[2].ToString();
-                string field4 = data.Split('#')[3].ToString();
-                string field5 = data.Split('#')[4].ToString();
-                string field6 = data.Split('#')[5].ToString();
-                string field7 = data.Split('#')[6].ToString();
-                string field8 = data.Split('#')[7].ToString();
-                string field9 = data.Split('#')[8].ToString();
-                string field10 = data.Split('#')[9].ToString();
+
+
                 try
                 {
                     sub.IsVisible = true;
                     dataGrid.IsVisible = true;
-                    scanInfo.Add(new Barcode(field1, field2, field3, field4, field5, field6, field7, field8, field9, field10));
+                    string PCode = data.Split('#')[0].ToString();
+                    string Po = data.Split('#')[1].ToString();
+                    string LNo = data.Split('#')[2].ToString();
+                    string Refnumber = data.Split('#')[3].ToString();
+
+                    scanInfo.Add(new ScanInfo(PCode, Po, LNo, Refnumber));
                     dataGrid.ItemsSource = ScanInfoCollection;
 
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<UserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new BarcodeScan();
-                    scan.LocMasterId = LocationId;
-                    scan.SubLocation = Sublocation;
-                    scan.ProductCode = data.Split('#')[0].ToString();
-                    scan.POId = data.Split('#')[1].ToString();
-                    scan.LotNo = data.Split('#')[2].ToString();
-                    scan.RefNo = data.Split('#')[3].ToString();
+                    scan.ProductCode = PCode;
+                    scan.POId = Po;
+                    scan.LotNo = LNo;
+                    scan.RefNo = Refnumber;
                     scan.Cones = data.Split('#')[4].ToString();
                     scan.NetWeight = data.Split('#')[5].ToString();
                     scan.GWeight = data.Split('#')[6].ToString();
                     scan.PackedBy = data.Split('#')[7].ToString();
                     scan.Shade = data.Split('#')[8].ToString();
                     scan.AddedBy = UserId;
+                    scan.LocMasterId = LocationId;
+                    scan.SubLocation = Sublocation;
                     DataToSave.Add(scan);
 
                 }
@@ -200,18 +203,13 @@ namespace EssentialUIKit.Views
                         DisplayAlert("Alert", ex.Message, "OK");
                     });
                 }
+
             }
-            else
-            {
-                Device.BeginInvokeOnMainThread(() =>
-                {
-                    DisplayAlert("Alert", "You have to choose required fields", "OK");
-                });
-            }
+          
 
         }
 
-        
+
 
         #region commt
 

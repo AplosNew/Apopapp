@@ -2,9 +2,13 @@
 using Flurl.Http;
 using Newtonsoft.Json;
 using Plugin.Connectivity;
+using SQLite;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Net.Http;
+using Xamarin.Essentials;
 using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
 
@@ -52,6 +56,8 @@ namespace EssentialUIKit.Views
             set { this.leavemasterInfo = value; }
         }
 
+        string  EmpSysId;
+        public SQLiteConnection conn;
 
         public PaySlipGridForm(string C,string P,string E,string Y,int M,string G,string Ex,string B)
         {
@@ -70,6 +76,13 @@ namespace EssentialUIKit.Views
             basicInfo = new ObservableCollection<DataGridBasic>();
             leavemasterInfo = new ObservableCollection<DataGridLeaveMaster>();
             Function();
+
+
+            conn = DependencyService.Get<Isqlite>().GetConnection();
+            conn.CreateTable<MasterIdFetchTable>();
+            var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+            EmpSysId = valuex.SingleOrDefault();
+            callempbankdetail(EmpSysId);
         }
         private void CheckConnection()
         {
@@ -83,6 +96,39 @@ namespace EssentialUIKit.Views
             else
                 return;
         }
+        async void callempbankdetail(string EmpCode)
+        {
+            var current = Connectivity.NetworkAccess;
+
+            if (current == NetworkAccess.Internet)
+            {
+                try
+                {
+                    HttpClient client = new HttpClient();
+                    string Url = BaseLink + "/api/DetentionAPI/GetEmployeeBankDetail?EmpSysId=" + EmpCode;
+                    var result = await client.GetStringAsync(Url);
+                    var ResultList = JsonConvert.DeserializeObject<List<Default2>>(result);
+                    Empinfodetail.IsVisible = true;
+                    Empinfodetail.ItemsSource = ResultList;
+                    Label5.IsVisible = true;
+                }
+                catch (Exception ex)
+                {
+                    Device.BeginInvokeOnMainThread(() =>
+                    {
+                        DisplayAlert("Alert", ex.Message, "OK");
+                    });
+                }
+            }
+            else
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
+
+                });
+            }
+        }
         public async void Function()
         {
             try
@@ -94,6 +140,7 @@ namespace EssentialUIKit.Views
                 if (model != null)
                 {
                     double netpay = model.NetPay;
+                    double CTC = model.StrCTC;
                     double totalded = model.TotalDeduction;
                     double totalearn = model.TotalEarning;
                     string empcode = model.EmployeeCode;
@@ -192,6 +239,16 @@ namespace EssentialUIKit.Views
                     DisplayAlert("Alert", ex.Message, "OK");
                 });
             }
+        }
+
+        protected override bool OnBackButtonPressed()
+        {
+            Device.BeginInvokeOnMainThread(async () =>
+            {
+                await Navigation.PushAsync(new MyAppHomePage());
+
+            });
+            return true;
         }
     }
 }

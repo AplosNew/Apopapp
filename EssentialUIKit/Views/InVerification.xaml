@@ -35,17 +35,18 @@
                     <!-- Date -->
                     <Label Grid.Row="0"
                         FontFamily="{StaticResource Montserrat-Medium}"
-                        Margin="0,24,0,4"
+                        Margin="0,10,0,4" HorizontalOptions="StartAndExpand"
                         HeightRequest="18"
                         FontSize="12"
                         Text="WorkDate *"
                         TextColor="{DynamicResource Gray-800}" />
 
-                    <border:SfBorder Grid.Row="1" BorderColor="{Binding Source={x:Reference DateEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
-                                 Style="{StaticResource BusinessFormBorderStyle}">
+                    <border:SfBorder Grid.Row="0" BorderColor="{Binding Source={x:Reference DateEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"  HorizontalOptions="EndAndExpand"
+                                WidthRequest="200"
+                                     Style="{StaticResource BusinessFormBorderStyle}">
 
 
-                        <DatePicker x:Name="DateEntry" 
+                        <DatePicker x:Name="DateEntry"  WidthRequest="200"
                                  Format="yyyy-MMM-dd" FontSize="16"  
                                DateSelected="DateEntry_DateSelected" />
 
@@ -53,17 +54,145 @@
                     </border:SfBorder>
 
 
-                    <buttons:SfButton Grid.Row="2"
+                    <!-- Entity -->
+                    <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,10,0,4" Grid.Row="1"
+                        HeightRequest="18"  HorizontalOptions="StartAndExpand"
+                        FontSize="12"
+                        Text="Entity *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference EntityPicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" HorizontalOptions="EndAndExpand" WidthRequest="200" Grid.Row="1"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                        <combobox:SfComboBox
+                                x:Name="EntityPicker"
+                                SelectedValue="{Binding Entity, Mode=TwoWay}"
+                                Style="{StaticResource ComboBoxStyle}"
+                                Watermark="Choose Entity"
+                                VerticalOptions="CenterAndExpand">
+                            <combobox:SfComboBox.ComboBoxSource>
+
+                            </combobox:SfComboBox.ComboBoxSource>
+                            <combobox:SfComboBox.DropDownButtonSettings>
+                                <combobox:DropDownButtonSettings>
+                                    <combobox:DropDownButtonSettings.View>
+                                        <Label
+                                                    FontFamily="{StaticResource FontIcons}"
+                                                    FontSize="25"
+                                                    HorizontalTextAlignment="Center"
+                                                    Text="{StaticResource DropDownButtonIcon}"
+                                                    TextColor="{DynamicResource Gray-600}"
+                                                    VerticalTextAlignment="Center" />
+                                    </combobox:DropDownButtonSettings.View>
+                                </combobox:DropDownButtonSettings>
+                            </combobox:SfComboBox.DropDownButtonSettings>
+                        </combobox:SfComboBox>
+                    </border:SfBorder>
+
+                    <Label
+         FontFamily="{StaticResource Montserrat-Medium}"
+         Margin="0,10,0,4"
+         HeightRequest="18" x:Name="shftlbl"
+         FontSize="12" HorizontalOptions="StartAndExpand"
+         Text="Shift *" Grid.Row="2"
+         TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder  x:Name="shftbd" Grid.Row="2"
+         BorderColor="{Binding Source={x:Reference ShiftPicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" HorizontalOptions="EndAndExpand" WidthRequest="200"
+         Style="{StaticResource BusinessFormBorderStyle}">
+                        <combobox:SfComboBox
+                 x:Name="ShiftPicker"
+                 SelectedValue="{Binding Shift, Mode=TwoWay}"
+                 Style="{StaticResource ComboBoxStyle}"
+                 Watermark="Choose Shift" 
+                 VerticalOptions="EndAndExpand">
+                            <combobox:SfComboBox.ComboBoxSource>
+
+                            </combobox:SfComboBox.ComboBoxSource>
+                            <combobox:SfComboBox.DropDownButtonSettings>
+                                <combobox:DropDownButtonSettings>
+                                    <combobox:DropDownButtonSettings.View>
+                                        <Label
+                                     FontFamily="{StaticResource FontIcons}"
+                                     FontSize="25"
+                                     HorizontalTextAlignment="Center"
+                                     Text="{StaticResource DropDownButtonIcon}"
+                                     TextColor="{DynamicResource Gray-600}"
+                                     VerticalTextAlignment="Center" />
+                                    </combobox:DropDownButtonSettings.View>
+                                </combobox:DropDownButtonSettings>
+                            </combobox:SfComboBox.DropDownButtonSettings>
+                        </combobox:SfComboBox>
+                    </border:SfBorder>
+
+                   <Label
+          FontFamily="{StaticResource Montserrat-Medium}"
+          Margin="0,24,0,4"
+          FontSize="12"
+          Text="Line No*" Grid.Row="3" 
+              HorizontalOptions="StartAndExpand"
+          TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder BorderColor="{Binding Source={x:Reference remarks}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"  Grid.Row="3" HorizontalOptions="EndAndExpand" WidthRequest="200"
+                   Style="{StaticResource BusinessFormBorderStyle}">
+                        <controls:BorderlessEntry
+              x:Name="remarks"
+          HorizontalOptions="FillAndExpand"
+              Placeholder="Enter Line No" Keyboard="Text"
+              Style="{StaticResource EntryTextBoxStyle}"
+              Text="{Binding Remarks}"/>
+                    </border:SfBorder>
+
+                    <Label
+          FontFamily="{StaticResource Montserrat-Medium}"
+          Margin="0,24,0,4"
+          FontSize="12" HorizontalOptions="StartAndExpand"
+          Text="Supervisor*"  Grid.Row="4"
+          TextColor="{DynamicResource Gray-800}" />
+                    <border:SfBorder Grid.Row="4" x:Name="bd3" HorizontalOptions="EndAndExpand" WidthRequest="200"
+          BorderColor="{Binding Source={x:Reference EmployeePicker}, Path=IsFocused, 
+      Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+          Style="{StaticResource BusinessFormBorderStyle}">
+
+                        <autocomplete:SfAutoComplete x:Name="EmployeePicker"
+                                   SuggestionMode="Contains"
+                      Style="{StaticResource ComboBoxStyle}"
+                       Watermark="Choose Employee"    
+                       VerticalOptions="CenterAndExpand"/>
+                    </border:SfBorder> 
+
+
+                    <buttons:SfButton Grid.Row="5"
                         HorizontalOptions="StartAndExpand"
-                        Margin="0,24,0,0" 
+                        Margin="0,10,0,0" 
                         Style="{StaticResource BlackButtonStyle}"
-                        Text="Scan" 
+                        Text="Camera" 
                         Clicked="Scan_Clicked"
-                        WidthRequest="80"/>
+                        WidthRequest="120"/>
+
+                    <buttons:SfButton Grid.Row="5"
+                        HorizontalOptions="EndAndExpand"
+                        Margin="0,10,0,0"  
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="Scanner" 
+                        Clicked="Scanner_Clicked"
+                        WidthRequest="120"/>
+
+                    <!-- Submit Button -->
+                    <buttons:SfButton   Grid.Row="6"
+                        HorizontalOptions="Center" IsVisible="false"
+                        Margin="0,10,0,0" x:Name="sub"
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="SUBMIT" Clicked="Button_Click" 
+                        WidthRequest="200"/>
 
                 </Grid>
-                
-                <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Star" x:Name="dataGrid" IsVisible="false" 
+
+               
+
+                <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Star" x:Name="dataGrid" IsVisible="false"  HeightRequest="600"
                                       AutoGenerateColumns="False" ScrollingMode="PixelLine" >
 
                     <syncfusion:SfDataGrid.GridStyle>
@@ -141,13 +270,7 @@
 
 
 
-                    <!-- Submit Button -->
-                    <buttons:SfButton 
-                        HorizontalOptions="Center" IsVisible="false"
-                        Margin="0,24,0,0" x:Name="sub"
-                        Style="{StaticResource BlackButtonStyle}"
-                        Text="SUBMIT" Clicked="Button_Click" 
-                        WidthRequest="200"/>
+                  
                 
                 
             </StackLayout>

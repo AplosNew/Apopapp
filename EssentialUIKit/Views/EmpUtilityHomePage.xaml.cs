@@ -44,7 +44,7 @@ namespace EssentialUIKit.Views
             employeeservicelabel.Text = "Employee\nService";
             visitorlabel.Text = "Visitor\nVerification";
             employeefeedbacklabel.Text = "Employee\nFeedback";
-            dailyattendancelabel.Text = "Daily\nAttendance\nVerification";
+            dailyattendancelabel.Text = "Daily Att\nVerfi";
             #endregion lable text
 
             // Plntlbl.Text = Plant;
@@ -60,6 +60,8 @@ namespace EssentialUIKit.Views
             callAttendanceCheck();
             callChheckAttdn();
             callScanBarcode();
+            callVehicleApprove();
+            callBusVerification();
         }
 
         #region visible
@@ -223,6 +225,36 @@ namespace EssentialUIKit.Views
             }
 
         }
+
+        async void callVehicleApprove()
+        {
+            string url12 = BaseLink + "/api/DetentionAPI/getmyappicon?userid=" + EmpId + "&Iconid=" + 29;
+            var data12 = await url12.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Authentication>>();
+            foreach (var item in data12)
+            {
+                if (item.Active == true)
+                {
+                    //VehicleApprove.IsVisible = true;
+                }
+
+            }
+
+        }
+
+        async void callBusVerification()
+        {
+            string url12 = BaseLink + "/api/DetentionAPI/getmyappicon?userid=" + EmpId + "&Iconid=" + 41;
+            var data12 = await url12.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Authentication>>();
+            foreach (var item in data12)
+            {
+                if (item.Active == true)
+                {
+                    busverfy.IsVisible = true;
+                }
+
+            }
+
+        }
         #endregion visible
 
 
@@ -281,6 +313,26 @@ namespace EssentialUIKit.Views
             await Navigation.PushAsync(new ScanData());
         }
 
+        private async void vehicleapprove(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new VehicleApprove());
+        }
+
+        private async void adavncetap(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new Advance());
+        }
+
+        private async void BusVerfyTap(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new TransportInOutSelectionPage());
+        }
+
+        private async void BudgetchangeTap(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new BudgetCodeChange());
+        }
+
 
         #endregion naviagtion
         private void CheckConnection()
@@ -296,6 +348,14 @@ namespace EssentialUIKit.Views
             else
                 return;
         }
+        protected override bool OnBackButtonPressed()
+        {
+            Device.BeginInvokeOnMainThread(async () =>
+            {
+                await Navigation.PushAsync(new AppDeciderForm());
 
+            });
+            return true;
+        }
     }
 }

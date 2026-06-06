@@ -23,12 +23,12 @@ namespace EssentialUIKit.Views
     public partial class VehicleCreation : ContentPage
     {
         public SQLiteConnection conn;
-        string BaseLink, produrl, Userid, sysadmin, ProcessName, shiftname, EntityName, Date , Name, ToDate, ResponsiblePersonId, PurposeId , Remarks , Passengers , PersonalOfficial;
+        string BaseLink, produrl, Userid, sysadmin, ProcessName, shiftname, EntityName, Date , Name, ToDate, ResponsiblePersonId, PurposeId , Remarks , Passengers , PersonalOfficial, ApproveById;
         string MasterId;
         List<Vehicles> DataToSave = new List<Vehicles>();
         List<Vehicles> UpdateDataToSave = new List<Vehicles>();
         List<Vehicles> cancelDataToSave = new List<Vehicles>();
-        public VehicleCreation(string Id , string FromDate , string ToDate , string FromTime , string ToTime, string PersonalOfficial, string Name, string NumberOfPassengers, string PurposeId, string Purpose, string EmployeeName, string ResponsiblePersonCode, string Remark)
+        public VehicleCreation(string Id , string FromDate , string ToDate , string FromTime , string ToTime, string PersonalOfficial, string Name, string NumberOfPassengers, string PurposeId, string Purpose, string EmployeeName, string ResponsiblePersonCode, string Remark ,string SelectedApprovePerson,string PurposeResponsibleId)
         {
             InitializeComponent();
 
@@ -39,6 +39,16 @@ namespace EssentialUIKit.Views
                 CheckConnection();
                 return false;
             });
+
+            var valuez = (from y in conn.Table<EmpUtilityModel>() select y.PlantName).ToList();
+            string Pname = valuez.SingleOrDefault();
+
+            var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
+            BaseLink = value.SingleOrDefault();
+
+
+            var valuex = (from y in conn.Table<UserInfo>() select y.UserId).ToList();
+            Userid = valuex.SingleOrDefault();
 
             if (Id != null)
             {
@@ -51,6 +61,7 @@ namespace EssentialUIKit.Views
                 this.ToDate = ToDate;
                 this.PersonalOfficial = PersonalOfficial;
                 this.PurposeId = PurposeId;
+                this.ApproveById = PurposeResponsibleId;
                 this.Name = Name;
                 this.ResponsiblePersonId = ResponsiblePersonCode;
                 this.Passengers = NumberOfPassengers;
@@ -67,16 +78,19 @@ namespace EssentialUIKit.Views
                 FromDateEntry.Date = DateTime.Parse(FromDate);
                 ToDateEntry.Date = DateTime.Parse(ToDate);
                 personalPicker.Text = PersonalOfficial;
+                ApprovePicker.Text = SelectedApprovePerson;
                 name.Text = Name;
                 PassengersPicker.Text = NumberOfPassengers;
                 PurposePicker.Text = Purpose;
-                IDPicker.Text = ResponsiblePersonCode;
                 EmployeePicker.Text = EmployeeName;
                 remarks.Text = Remark;
 
             }
             else
             {
+                var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                string UserId = IDy.SingleOrDefault();
+                calluserinfo(UserId);
                 submit.Text = "SUBMIT";
                 cancel.IsVisible = false;
 
@@ -86,21 +100,13 @@ namespace EssentialUIKit.Views
                 ToTimeEntry.Time = DateTime.Now.TimeOfDay;
                 FromDateEntry.MinimumDate = DateTime.Now;
                 ToDateEntry.MinimumDate = DateTime.Now;
+                
             }
 
-            var valuez = (from y in conn.Table<EmpUtilityModel>() select y.PlantName).ToList();
-            string Pname = valuez.SingleOrDefault();
-
-            var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
-            BaseLink = value.SingleOrDefault();
-
-
-            var valuex = (from y in conn.Table<UserInfo>() select y.UserId).ToList();
-            Userid = valuex.SingleOrDefault();
+           
 
            
             PlantLbl.Text = "Plant:- " + Pname;
-            CallIDSelect();
             CallAssignedTo();
             CallPurpose();
             remarks.TextChanged += Remarks_Change;
@@ -120,13 +126,40 @@ namespace EssentialUIKit.Views
             else
                 return;
         }
+        async void calluserinfo(string UsersysId)
+        {
+            try
+            {
+                var currentVersion = VersionTracking.CurrentVersion;
+
+                string url = BaseLink + "/api/DetentionAPI/GetEmployeedetails?EmployeeSysId=" + UsersysId;
+                var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<EmployeeInfo>>();
+                if (data.Count > 0)
+                {
+                    var x = data.ToArray();
+                    var y = x[0].EmployeeCode;
+                    var z = x[0].EmployeeName;
+                    var w = x[0].SystemID;
+                    ResponsiblePersonId = w;
+                    EmployeePicker.Text = z;
+                }
+
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
 
         async void CallAssignedTo()
         {
             try
             {
-                string url = BaseLink + "/api/DetentionAPI/GetEmployee";
-                var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Default3>>();
+                string url = BaseLink + "/api/DetentionAPI/GetEmployeeInColumn";
+                var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Default2>>();
                 EmployeePicker.DataSource = data;
                 EmployeePicker.DisplayMemberPath = "Name";
                 EmployeePicker.Margin = new Thickness(8, 3, 0, -3);
@@ -135,7 +168,6 @@ namespace EssentialUIKit.Views
                 EmployeePicker.TextSize = 16;
                 EmployeePicker.ShowBorder = true;
                 EmployeePicker.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
-
 
             }
             catch (Exception ex)
@@ -149,47 +181,15 @@ namespace EssentialUIKit.Views
 
         private void Assigned_select(object sender, Syncfusion.SfAutoComplete.XForms.SelectionChangedEventArgs e)
         {
-            var selected = (Default3)EmployeePicker.SelectedItem;
+            var selected = (Default2)EmployeePicker.SelectedItem;
             var Id = selected.Value;
             var name = selected.Name;
-            IDPicker.Text = Id;
-            ResponsiblePersonId = selected.SystemId;
+            ResponsiblePersonId = Id;
         }
 
-        async void CallIDSelect()
-        {
-            try
-            {
-                string url = BaseLink + "/api/DetentionAPI/GetEmployeeSystem";
-                var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Default3>>();
+       
 
-                IDPicker.DataSource = data;
-                IDPicker.DisplayMemberPath = "Value";
-                IDPicker.Margin = new Thickness(8, 3, 0, -3);
-                IDPicker.SelectionChanged += ID_select;
-                IDPicker.HeightRequest = 40;
-                IDPicker.TextSize = 16;
-                IDPicker.ShowBorder = true;
-                IDPicker.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
-
-            }
-            catch (Exception ex)
-            {
-                Device.BeginInvokeOnMainThread(() =>
-                {
-                    DisplayAlert("Alert", ex.Message, "OK");
-                });
-            }
-        }
-
-        private void ID_select(object sender, Syncfusion.SfAutoComplete.XForms.SelectionChangedEventArgs e)
-        {
-            var selected = (Default3)IDPicker.SelectedItem;
-            var Id = selected.Value;
-            var name = selected.Name;
-            EmployeePicker.Text = name;
-            ResponsiblePersonId = selected.SystemId;
-        }
+       
 
         async void CallPurpose()
         {
@@ -214,6 +214,46 @@ namespace EssentialUIKit.Views
         {
             var selected = (Default2)PurposePicker.SelectedItem;
             PurposeId = selected.Value;
+            CallApproveBy(PurposeId);
+        }
+
+        async void CallApproveBy(string Id)
+        {
+            try
+            {
+                var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                string UserId = valuex.SingleOrDefault();
+                string Url = BaseLink + "/api/DetentionAPI/GetPurposeResponsible?PurposeId=" + Id;
+                var data = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Default3>>();
+                if (data != null)
+                {
+                    var x = data.ToArray();
+                    for (int i = 0; i < x.Count(); i++)
+                    {
+                        if (x[i].SystemId == UserId)
+                        {
+                            ApprovePicker.Text = x[i].Name;
+                            ApproveById = x[i].SystemId;
+                        }
+                    }
+                }
+                ApprovePicker.DataSource = data;
+                ApprovePicker.DisplayMemberPath = "Name";
+                ApprovePicker.SelectionChanged += Approve_item_select;
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
+
+        private void Approve_item_select(object sender, Syncfusion.XForms.ComboBox.SelectionChangedEventArgs e)
+        {
+            var selected = (Default3)ApprovePicker.SelectedItem;
+            ApproveById = selected.SystemId;
 
         }
 
@@ -267,18 +307,18 @@ namespace EssentialUIKit.Views
         }
 
 
-        async void LoadData()
+        void LoadData()
         {
 
-            if (Date != null && ToDate != null)
+            if (Date != null && ToDate != null && FromTimeEntry.Time < ToTimeEntry.Time)
             {
               
                 try
                 {
                     var IpAddress = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
                     string ip = IpAddress.ToString();
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new Vehicles();
                     scan.FromDate = Date;
                     scan.ToDate = ToDate;
@@ -291,6 +331,7 @@ namespace EssentialUIKit.Views
                     scan.Name = Name;
                     scan.EmpSystemId = ResponsiblePersonId;
                     scan.NumberOfPassengers = Passengers;
+                    scan.VehiclePurposeResponsiblePersonId = ApproveById;
                     scan.Remarks = Remarks;
                     scan.AddedBy = UserId;
                     scan.AddedFromIp = ip;
@@ -315,7 +356,7 @@ namespace EssentialUIKit.Views
 
         }
 
-        async void UpdateLoadData()
+        void UpdateLoadData()
         {
 
             if (Date != null && ToDate != null)
@@ -325,31 +366,39 @@ namespace EssentialUIKit.Views
                 {
                     var IpAddress = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
                     string ip = IpAddress.ToString();
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new Vehicles();
                     scan.FromDate = Date;
                     scan.ToDate = ToDate;
                     if(fromtimeset.IsVisible == true)
                     {
                         string FromTime = Date + " " + fromtimeset.Text;
-                        string ToTime = ToDate + " " + totimeset.Text;
                         scan.FromTime = FromTime;
-                        scan.ToTime = ToTime;
                     }
                     else
                     {
                         string FromTime = Date + " " + FromTimeEntry.Time.ToString(@"hh\:mm");
-                        string ToTime = ToDate + " " + ToTimeEntry.Time.ToString(@"hh\:mm");
                         scan.FromTime = FromTime;
+                    }
+
+                    if (totimeset.IsVisible == true)
+                    {
+                        string ToTime = ToDate + " " + totimeset.Text;
                         scan.ToTime = ToTime;
                     }
-                   
+                    else
+                    {
+                        string ToTime = ToDate + " " + ToTimeEntry.Time.ToString(@"hh\:mm");
+                        scan.ToTime = ToTime;
+                    }
+
                     scan.PersonalOfficial = PersonalOfficial;
                     scan.PurposeId = PurposeId;
                     scan.Name = Name;
                     scan.EmpSystemId = ResponsiblePersonId;
                     scan.NumberOfPassengers = Passengers;
+                    scan.VehiclePurposeResponsiblePersonId = ApproveById;
                     scan.Remarks = Remarks;
                     scan.UpdatedBy = UserId;
                     UpdateDataToSave.Add(scan);
@@ -373,7 +422,7 @@ namespace EssentialUIKit.Views
 
         }
 
-        async void CancelLoadData()
+        void CancelLoadData()
         {
 
             if (Date != null && ToDate != null)
@@ -383,8 +432,8 @@ namespace EssentialUIKit.Views
                 {
                     var IpAddress = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
                     string ip = IpAddress.ToString();
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new Vehicles();
                     scan.FromDate = Date;
                     scan.ToDate = ToDate;
@@ -457,7 +506,7 @@ namespace EssentialUIKit.Views
                             if (Convert.ToInt32(Md) > 0)
                             {
                                 DataToSave.Clear();
-                                await Navigation.PushAsync(new Vehicle(Md.ToString()));
+                                await Navigation.PushAsync(new Vehicle(Md.ToString() , Passengers));
                                 /*Device.BeginInvokeOnMainThread(() =>
                                 {
                                     DisplayAlert("Alert", "Saved Successfully !!", "OK");

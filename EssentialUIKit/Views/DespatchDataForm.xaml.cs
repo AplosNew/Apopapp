@@ -174,12 +174,12 @@ namespace EssentialUIKit.Views
         {
             sub.IsVisible = true;
             dataGrid.IsVisible = true;
-            string PCode = data.Split('#')[0].ToString();
-            string Pox = data.Split('#')[1].ToString();
-            string LNo = data.Split('#')[2].ToString();
-            string Refnumber = data.Split('#')[3].ToString();
-            string Netweight= data.Split('#')[5].ToString();
-
+            string PCode = data.Split('#')[0].ToString().Replace(" ", "");
+            string Pox = data.Split('#')[1].ToString().Replace(" ", "");
+            string LNo = data.Split('#')[2].ToString().Replace(" ","");
+            string Refnumber = data.Split('#')[3].ToString().Replace(" ", "");
+            string Netweight= data.Split('#')[5].ToString().Replace(" ", "");
+            
             if (StrRefNo.Contains(Refnumber))
             {
 
@@ -212,7 +212,7 @@ namespace EssentialUIKit.Views
                         scan.RefNo = Refnumber;
                         scan.NetWeight = Netweight;
                         scan.GWeight = data.Split('#')[6].ToString();
-                        scan.PackedBy = data.Split('#')[7].ToString();
+                        scan.PackedBy = null;
                         scan.UpdatedBy = User;
                         scan.PackingId = PackingId;
                         DataToSave.Add(scan);

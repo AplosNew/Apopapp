@@ -161,7 +161,7 @@ namespace EssentialUIKit.Models
             }
         }
              
-        public string LeaveDaysAllowed { get; set; }
+        public string LeaveDays { get; set; }
         public string OpeningBalance { get; set; }
         public string ClosingBalance { get; set; }
 

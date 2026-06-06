@@ -16,7 +16,10 @@ namespace EssentialUIKit.Models
         public string Name { get; set; }
         public string EmpSystemId { get; set; }
         public string NumberOfPassengers { get; set; }
+        public string VehiclePurposeResponsiblePersonId { get; set; }
         public string Remarks { get; set; }
+        public string AppliedId { get; set; }
+        public string IsReject { get; set; }
         public string isCancel { get; set; }
         public string AddedBy { get; set; }
         public string AddedDate { get; set; }
@@ -57,6 +60,8 @@ namespace EssentialUIKit.Models
         public string EmployeeName { get; set; }
         public string ResponsiblePersonCode { get; set; }
         public string NumberOfPassengers { get; set; }
+        public string SelectedApprovePerson { get; set; }
+        public string PurposeResponsibleId { get; set; }
     }
 
     public class VehicleStatus
@@ -81,7 +86,13 @@ namespace EssentialUIKit.Models
 
     public class VehicleOutin
     {
+        public string FromLocation { get; set; }
+        public string ToLocation { get; set; }
+        public string RequisitionBy { get; set; }
+        public string Purpose { get; set; }
+        public string Department { get; set; }
         public string Id { get; set; }
+        public string MasterId { get; set; }
         public string TripNumber { get; set; }
         public string TripId { get; set; }
         public string AppliedId { get; set; }
@@ -117,4 +128,30 @@ namespace EssentialUIKit.Models
         public string UpdatedFromIP { get; set; }
     }
 
+
+    public class Vehiclecreationdetails
+    {
+        public string FromLocation { get; set; }
+        public string ToLocation { get; set; }
+        public string RequisitionBy { get; set; }
+        public string Purpose { get; set; }
+        public string Department { get; set; }
+
+    }
+
+
+    public class VehicleApproveList
+    {
+        public string Id { get; set; }
+        public string FromDate { get; set; }
+        public string ToDate { get; set; }
+        public string FromTime { get; set; }
+        public string ToTime { get; set; }
+        public string AddedBy { get; set; }
+        public string AddedDate { get; set; }
+        public string AddedFromIP { get; set; }
+        public string UpdatedBy { get; set; }
+        public string UpdatedDate { get; set; }
+        public string UpdatedFromIP { get; set; }
+    }
 }

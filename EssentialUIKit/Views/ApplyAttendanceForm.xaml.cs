@@ -38,6 +38,8 @@ namespace EssentialUIKit.Views
             var valuey = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = valuey.SingleOrDefault();
             DateEntry.Text = DateTime.Now.ToString("yyyy-MMM-dd");
+            TypePicker.Text = "OnDuty";
+            AttndType = "OnDuty";
             TypePicker.SelectionChanged += Type_select;
             Func();
         }

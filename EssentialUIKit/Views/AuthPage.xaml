@@ -33,9 +33,10 @@
     </ContentPage.Resources>
 
     <ContentPage.Content>
-        <ScrollView>
+        <ScrollView Orientation="Vertical">
             <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16">
                 <Grid>
+                    <StackLayout Orientation="Vertical">
                     <!--Base Link-->
                     <Label x:Name="BL"
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -171,11 +172,12 @@
                     <!-- Submit Button -->
                     <buttons:SfButton x:Name="First" Grid.Row="14"
                         HorizontalOptions="Center"
-                        Margin="0,10,0,0"
+                        Margin="0,10,0,500"
                         IsEnabled="True"
                         Style="{StaticResource SfButtonStyle}"
                         Text="SUBMIT" Clicked="SfButton_Clicked"
                         WidthRequest="200"/>
+                    </StackLayout>
                 </Grid>
             </StackLayout>
         </ScrollView>

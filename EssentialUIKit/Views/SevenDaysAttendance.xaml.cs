@@ -92,8 +92,7 @@ namespace EssentialUIKit.Views
                 if (result != null)
                 {
                     string datax = result.Text;
-                    LoadData(datax);
-                    submitData(datax);
+                    callLastEntryOut(datax);
                 }
                 else
                 {
@@ -106,6 +105,62 @@ namespace EssentialUIKit.Views
                 Device.BeginInvokeOnMainThread(() =>
                 {
                     DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
+
+        async void callLastEntryOut(string datax)
+        {
+            var current = Connectivity.NetworkAccess;
+
+            if (current == NetworkAccess.Internet)
+            {
+                try
+                {
+                    string empsystemId = datax.Split('#')[0].ToString();
+                    string EmpCode = datax.Split('#')[1].ToString();
+                    string Name = datax.Split('#')[2].ToString();
+
+                    string url11 = BaseLink + "/api/DetentionAPI/GetLastOut?EmpSysId=" + empsystemId;
+                    var data11 = await url11.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Plantcontrol>>();
+                    if(data11.Count > 0)
+                    {
+                        var x = data11.ToArray();
+                        if (x[0].InandOut == "OUT")
+                        {
+                            submitData(datax);
+                        }
+                        else
+                        {
+                            Device.BeginInvokeOnMainThread(() =>
+                            {
+                                DisplayAlert("Alert", "This Employee Is Not 'OUT' !!", "OK");
+                            });
+                        }
+                    }
+                    else
+                    {
+                        Device.BeginInvokeOnMainThread(() =>
+                        {
+                            DisplayAlert("Alert", "This Employee Card Is Not Scan !!", "OK");
+                        });
+                    }
+
+                }
+                catch (Exception ex)
+                {
+                    Device.BeginInvokeOnMainThread(() =>
+                    {
+                        DisplayAlert("Alert", ex.Message, "OK");
+                    });
+                }
+            }
+            else
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
+
                 });
             }
         }
@@ -136,8 +191,8 @@ namespace EssentialUIKit.Views
                 if (result != null)
                 {
                     string datax = result.Text;
-                    LoadData(datax);
-                    submitData2(datax);
+                    callLastEntryIn(datax);
+                    
 
                 }
                 else
@@ -155,6 +210,60 @@ namespace EssentialUIKit.Views
             }
         }
 
+        async void callLastEntryIn(string datax)
+        {
+            var current = Connectivity.NetworkAccess;
+
+            if (current == NetworkAccess.Internet)
+            {
+                try
+                {
+                    string empsystemId = datax.Split('#')[0].ToString();
+                    string EmpCode = datax.Split('#')[1].ToString();
+                    string Name = datax.Split('#')[2].ToString();
+
+                    string url11 = BaseLink + "/api/DetentionAPI/GetLastOut?EmpSysId=" + empsystemId;
+                    var data11 = await url11.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Plantcontrol>>();
+                    if (data11.Count > 0)
+                    {
+                        var x = data11.ToArray();
+                        if (x[0].InandOut == "IN")
+                        {
+                            submitData2(datax);
+                        }
+                        else
+                        {
+                            Device.BeginInvokeOnMainThread(() =>
+                            {
+                                DisplayAlert("Alert", "This Employee Is Not 'IN' !!", "OK");
+                            });
+                        }
+                    }
+                    else
+                    {
+                        submitData2(datax);
+                    }
+
+
+
+                }
+                catch (Exception ex)
+                {
+                    Device.BeginInvokeOnMainThread(() =>
+                    {
+                        DisplayAlert("Alert", ex.Message, "OK");
+                    });
+                }
+            }
+            else
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
+
+                });
+            }
+        }
 
         private async void Scan_Clicked(object sender, EventArgs e)
         {
@@ -261,7 +370,7 @@ namespace EssentialUIKit.Views
                     HttpClient client = new HttpClient();
                     string Url = BaseLink + "/api/DetentionAPI/GetSevenDaysAttendance?Empcode=" + EmpCode;
                     var result = await client.GetStringAsync(Url);
-                    var ResultList = JsonConvert.DeserializeObject<List<Default2>>(result);
+                    var ResultList = JsonConvert.DeserializeObject<List<SevenDaysAttdn>>(result);
                     dataGrid1.ItemsSource = ResultList;
                     dataGrid1.IsVisible = true;
                 }
@@ -303,8 +412,8 @@ namespace EssentialUIKit.Views
                     {
                         Ip.ToString();
                     }
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<UserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var emp = new Plantcontrol();
                     emp.EmployeeCode = empsystemId;
                     emp.Date = DateTime.Now.ToString("dd-MM-yyyy");
@@ -325,9 +434,17 @@ namespace EssentialUIKit.Views
                     var result = await response.Content.ReadAsStringAsync();
                     var MasterId = JsonConvert.DeserializeObject(result);
 
-                    if (MasterId != null)
+                    if (Convert.ToInt32(MasterId) > 0)
                     {
-                       
+                        DataToSave.Clear();
+                        LoadData(datax);
+                    }
+                    else
+                    {
+                        Device.BeginInvokeOnMainThread(() =>
+                        {
+                            DisplayAlert("Alert", "Data is Not Saved!!", "OK");
+                        });
                     }
 
 
@@ -366,8 +483,8 @@ namespace EssentialUIKit.Views
                     {
                         Ip.ToString();
                     }
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<UserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var emp = new Plantcontrol();
                     emp.EmployeeCode = empsystemId;
                     emp.Date = DateTime.Now.ToString("dd-MM-yyyy");
@@ -388,9 +505,17 @@ namespace EssentialUIKit.Views
                     var result = await response.Content.ReadAsStringAsync();
                     var MasterId = JsonConvert.DeserializeObject(result);
 
-                    if (MasterId != null)
+                    if (Convert.ToInt32(MasterId) > 0)
                     {
-
+                        DataToSave.Clear();
+                        LoadData(datax);
+                    }
+                    else
+                    {
+                        Device.BeginInvokeOnMainThread(() =>
+                        {
+                            DisplayAlert("Alert", "Data is Not Saved!!", "OK");
+                        });
                     }
 
 

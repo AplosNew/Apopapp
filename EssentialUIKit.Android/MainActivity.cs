@@ -14,7 +14,7 @@ using Syncfusion.SfDataGrid.XForms;
 
 namespace EssentialUIKit.Droid
 {
-    [Activity(Label = "Essential UI Kit", Icon = "@mipmap/newicon", Theme = "@style/MainTheme", MainLauncher = false, ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation)]
+    [Activity(Label = "Essential UI Kit", Icon = "@mipmap/newicon", Theme = "@style/MainTheme", MainLauncher = false, ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation, ScreenOrientation = ScreenOrientation.Portrait)]
 
     public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompatActivity
     {
@@ -132,18 +132,18 @@ namespace EssentialUIKit.Droid
 
             }
         }
-     
+
         protected override void OnStart()
         {
             base.OnStart();
 
             if ((int)Build.VERSION.SdkInt >= 23)
             {
-               if (CheckSelfPermission(Manifest.Permission.AccessFineLocation) != Permission.Granted )
-               {
+                if (CheckSelfPermission(Manifest.Permission.AccessFineLocation) != Permission.Granted)
+                {
                     RequestPermissions(LocationPermissions, RequestLocationId);
-               }
-             
+                }
+
             }
         }
 
@@ -200,6 +200,9 @@ namespace EssentialUIKit.Droid
         }
         protected override void OnCreate(Bundle savedInstanceState)
         {
+
+            Window.AddFlags(WindowManagerFlags.Fullscreen);
+            Window.AddFlags(WindowManagerFlags.KeepScreenOn);
             try
             {
                 Xamarin.Essentials.Platform.Init(this, savedInstanceState);

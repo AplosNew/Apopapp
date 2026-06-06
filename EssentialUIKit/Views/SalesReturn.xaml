@@ -119,7 +119,7 @@
                             x:Name="value2"
                                 TextChanged="value_textchnage"
                         HorizontalOptions="FillAndExpand"
-                            Placeholder="Production In KG" Keyboard="Numeric"
+                            Placeholder="Enter Production" Keyboard="Numeric"
                             Style="{StaticResource EntryTextBoxStyle}"
                             Text="{Binding Remarks}"/>
                         </StackLayout>
@@ -142,7 +142,9 @@
                             Text="{Binding Remarks}"/>
                     </border:SfBorder>
 
-                    <StackLayout Orientation="Horizontal"
+                    
+                    
+                  <!--  <StackLayout Orientation="Horizontal"
                             HorizontalOptions="FillAndExpand">
                         <StackLayout Orientation="Vertical" 
                             HorizontalOptions="FillAndExpand">
@@ -315,14 +317,14 @@
                             Text="{Binding Remarks}"/>
                             </border:SfBorder>
                         </StackLayout>
-                    </StackLayout>
+                    </StackLayout> -->
                     <buttons:SfButton
                         HorizontalOptions="Center"
                         Margin="0,24,0,0"
                     x:Name="submit"
                         Style="{StaticResource SfButtonStyle}"
                         Text="SUBMIT"  Clicked="Button_Click" 
-                        WidthRequest="200"/>
+                        WidthRequest="200"/> 
                             <!--  <buttons:SfButton
                         HorizontalOptions="Center"
                         Margin="0,24,10,0"

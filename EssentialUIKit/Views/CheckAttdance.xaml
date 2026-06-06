@@ -25,7 +25,7 @@
     <ContentPage.Content>
         <ScrollView>
             <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
-                
+                <StackLayout Orientation="Vertical">
                 <buttons:SfButton
                         HorizontalOptions="FillAndExpand"
                         Margin="0,10,0,0"
@@ -33,6 +33,25 @@
                         Text="Check" 
                         Clicked="Scan_Clicked"/>
 
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="EmployeeCode/Name"
+                        TextColor="{DynamicResource Gray-800}" />
+                <border:SfBorder Grid.Row="1" x:Name="bd3"
+                                                 HorizontalOptions="FillAndExpand"
+                        BorderColor="{Binding Source={x:Reference ResponsiblePicker}, Path=IsFocused,
+                    Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+
+                    <autocomplete:SfAutoComplete x:Name="ResponsiblePicker"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Choose Employee"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                </border:SfBorder>
+                </StackLayout>
 
                 <StackLayout HeightRequest="100">
                     <syncfusion:SfDataGrid Margin="0,10,0,0" ColumnSizer="Auto" x:Name="dataGrid" IsVisible="false" 
@@ -76,9 +95,13 @@
 
                     <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
                         <syncfusion:GridTextColumn HeaderText="Date" 
-                                   MappingName="Value" />
+                                   MappingName="Date" />
                         <syncfusion:GridTextColumn HeaderText="DaysStatus" 
-                                   MappingName="Name" />
+                                   MappingName="DayStatus" />
+                        <syncfusion:GridTextColumn HeaderText="InTime" 
+                                   MappingName="InTime" />
+                        <syncfusion:GridTextColumn HeaderText="OutTime" 
+                                   MappingName="OutTime" />
 
 
 

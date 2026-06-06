@@ -44,6 +44,7 @@ namespace EssentialUIKit.Models
         public double TotalDeduction { get; set; }
         public double TotalEarning { get; set; }
         public double NetPay { get; set; }
+        public double StrCTC { get; set; }
         public string EmployeeStatus { get; set; }
         public string EmployeeCode { get; set; }
         public string DOJ { get; set; }

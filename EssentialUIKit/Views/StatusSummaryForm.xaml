@@ -115,9 +115,25 @@
                                         Text="{Binding Shift}"
                                         TextColor="{DynamicResource Gray-900}" />
                                 </StackLayout>
-                               
+
                                 <StackLayout
                                     Grid.Row="3"
+                                    Grid.Column="1"
+                                    Padding="0"
+                                    helper:RTLHelper.Margin="0,0,16,0"
+                                    Orientation="Horizontal"
+                                    Spacing="0">
+
+                                    <Label
+                                        FontFamily="{StaticResource Montserrat-SemiBold}"
+                                        FontSize="13"
+                                        HorizontalOptions="StartAndExpand"
+                                        Text="{Binding Department}"
+                                        TextColor="{DynamicResource Gray-900}" />
+                                </StackLayout>
+
+                                <StackLayout
+                                    Grid.Row="4"
                                     Grid.Column="1"
                                     Padding="0"
                                     helper:RTLHelper.Margin="0,0,16,0"

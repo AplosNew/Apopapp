@@ -135,4 +135,68 @@ namespace EssentialUIKit.ViewModels
 
     }
 
+    public class TransportInOutSelectionViewModel
+    {
+        public TransportInOutSelectionViewModel()
+        {
+            var randomNum = new Random(0123456789);
+            this.TransactionDetails = new ObservableCollection<Transactions>()
+            {
+                new Transactions
+                {
+                     CustomerName = "Bus In Verification",
+                },
+                new Transactions
+                {
+                     CustomerName = "Bus Out Verification",
+                }
+            };
+
+            this.ItemSelectedCommand = new Command(this.ItemSelected);
+        }
+
+        public ObservableCollection<Transactions> TransactionDetails { get; set; }
+
+        public Command ItemSelectedCommand { get; set; }
+
+
+        private void ItemSelected(object selectedItem)
+        {
+
+        }
+
+    }
+
+    public class VehicleSelectionModeForms
+    {
+        public VehicleSelectionModeForms()
+        {
+            var randomNum = new Random(0123456789);
+            this.TransactionDetails = new ObservableCollection<Transactions>()
+            {
+                new Transactions
+                {
+                     CustomerName = "Vehicle Requisition",
+                },
+                new Transactions
+                {
+                     CustomerName = "Vehicle Approve",
+                }
+            };
+
+            this.ItemSelectedCommand = new Command(this.ItemSelected);
+        }
+
+        public ObservableCollection<Transactions> TransactionDetails { get; set; }
+
+        public Command ItemSelectedCommand { get; set; }
+
+
+        private void ItemSelected(object selectedItem)
+        {
+            // Do something
+        }
+
+    }
+
 }

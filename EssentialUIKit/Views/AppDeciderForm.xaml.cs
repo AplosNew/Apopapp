@@ -39,6 +39,14 @@ namespace EssentialUIKit.Views
                 return false;
             });
 
+            /*var startTimeSpan = TimeSpan.Zero;
+            var periodTimeSpan = TimeSpan.FromSeconds(1);
+
+            var timer = new System.Threading.Timer((e) =>
+            {
+                callVersionChecker();
+            }, null, startTimeSpan, periodTimeSpan);*/
+
             VersionTracking.Track();
 
             var count1 = (from y in conn.Table<AuthModel>() select y.Id).ToList();
@@ -52,6 +60,8 @@ namespace EssentialUIKit.Views
             EmpId = valuey.SingleOrDefault();
             var A = (from f in conn.Table<EmpUserInfo>() select f.UserId).ToList();
             string ui1 = A.SingleOrDefault();
+
+            callEmployeeCheck();
             if (EmpId == null)
             {
                 myappicon.IsVisible = false;
@@ -63,6 +73,8 @@ namespace EssentialUIKit.Views
             {
                 callHRMSvisibleapi();
                 callOperationvisibleapi();
+                callTransectionvisibleapi();
+                callCheckApproveapi();
             }
             else
             {
@@ -86,6 +98,26 @@ namespace EssentialUIKit.Views
             CallDashboard();
            // callTaskAlert();
             
+        }
+
+        async void callEmployeeCheck()
+        {
+            string Url = BaseLink + "/api/DetentionAPI/GetActiveEmployee?EmpSysId=" + EmpId;
+            var dataxz = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Default2>>();
+            if (dataxz.Count > 0)
+            {
+                var x = dataxz.ToArray();
+                if (x[0].Value == "Active")
+                {
+
+                }
+                else
+                {
+                    System.Diagnostics.Process.GetCurrentProcess().CloseMainWindow();
+                }
+            }
+
+
         }
 
         async void CallDashboard()
@@ -199,7 +231,7 @@ namespace EssentialUIKit.Views
                         if (x[i].Name == "ServiceAckCount")
                         {
                             surviceacknowledgement.Text = x[i].Value;
-                            if (task.Text != "0")
+                            if (surviceacknowledgement.Text != "0")
                             {
                                 surviceacknowledgement.TextColor = Color.Red;
                                 surviceacktext.TextColor = Color.Red;
@@ -208,10 +240,19 @@ namespace EssentialUIKit.Views
                         if (x[i].Name == "GatePassCount")
                         {
                             gatepass.Text = x[i].Value;
-                            if (task.Text != "0")
+                            if (gatepass.Text != "0")
                             {
                                 gatepass.TextColor = Color.Red;
                                 gatepasstext.TextColor = Color.Red;
+                            }
+                        }
+                        if (x[i].Name == "InvoiceRemarks")
+                        {
+                            invoiceremarks.Text = x[i].Value;
+                            if (invoiceremarks.Text != "0")
+                            {
+                                invoiceremarks.TextColor = Color.Red;
+                                invtext.TextColor = Color.Red;
                             }
                         }
                         #region total
@@ -226,8 +267,9 @@ namespace EssentialUIKit.Views
                         int val10 = int.Parse(surviceacknowledgement.Text);
                         int val11 = int.Parse(po.Text);
                         int val12 = int.Parse(gatepass.Text);
+                        int val13 = int.Parse(invoiceremarks.Text);
 
-                        int Ttl = val1 + val2 + val3 + val4 + val5 + val7 + val8 + val9 + val10 + val11 + val12;
+                        int Ttl = val1 + val2 + val3 + val4 + val5 + val7 + val8 + val9 + val10 + val11 + val12 + val13;
                         total.Text = Ttl.ToString();
                         if (total.Text != "0")
                         {
@@ -277,7 +319,6 @@ namespace EssentialUIKit.Views
                     utilitytab.IsVisible = true;
                 }
                
-               // utilitytab.IsVisible = list.Count() > 0;
             }
         }
         async void callOperationvisibleapi()
@@ -295,13 +336,53 @@ namespace EssentialUIKit.Views
                         operationtab.IsVisible = true;
                     }
                    
-                   // operationtab.IsVisible = list.Count() > 0;
                 }
             }
 
 
         }
 
+        async void callTransectionvisibleapi()
+        {
+            List<Authentication> list = new List<Authentication>();
+            string url4 = BaseLink + "/api/DetentionAPI/getModuleaccess?userid=" + Uid + "&Moduleid=" + 22;
+            var data14 = await url4.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Authentication>>();
+            if (data14 != null)
+            {
+                foreach (var item in data14)
+                {
+                    list.Add(item);
+                    if (list.Count() > 0)
+                    {
+                        transectiontab.IsVisible = true;
+                    }
+
+                }
+            }
+
+
+        }
+
+        async void callCheckApproveapi()
+        {
+            List<Authentication> list = new List<Authentication>();
+            string url4 = BaseLink + "/api/DetentionAPI/getModuleaccess?userid=" + Uid + "&Moduleid=" + 23;
+            var data14 = await url4.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Authentication>>();
+            if (data14 != null)
+            {
+                foreach (var item in data14)
+                {
+                    list.Add(item);
+                    if (list.Count() > 0)
+                    {
+                        checkingtab.IsVisible = true;
+                    }
+
+                }
+            }
+
+
+        }
 
         async void callVersionChecker()
         {
@@ -322,23 +403,43 @@ namespace EssentialUIKit.Views
 
                 if (result < 0)
                 {
-                    Device.BeginInvokeOnMainThread(async () =>
+                    bool isActionSelected = false;
+                    while (!isActionSelected)
                     {
                         string Message = "Plz,download the newest version of apop.";
 
-                        string action = await DisplayActionSheet(Message, "Later", "Yes");
-                        if (action == "Yes")
+                        string action = await DisplayActionSheet(Message, "", "Update");
+                        if (action == "Update")
                         {
+                            isActionSelected = true;
                             string uri = "https://play.google.com/store/apps/details?id=com.xamarin.uikit";
                             await Browser.OpenAsync(uri, BrowserLaunchMode.SystemPreferred);
                         }
-
+                        
                         else
                         {
-                            return;
+                            isActionSelected = false;
                         }
-                    });
+                    }
+                    #region Commt
+                    /* Device.BeginInvokeOnMainThread(async () =>
+                     {
+                         string Message = "Plz,download the newest version of apop.";
 
+                         string action = await DisplayActionSheet(Message, "", "Update");
+                         if (action == "Update")
+                         {
+                             string uri = "https://play.google.com/store/apps/details?id=com.xamarin.uikit";
+                             await Browser.OpenAsync(uri, BrowserLaunchMode.SystemPreferred);
+                         }
+
+                         else
+                         {
+                             return;
+                         }
+                     });
+                    */
+                    #endregion Commt
                 }
             }
             catch (Exception ex)
@@ -365,7 +466,23 @@ namespace EssentialUIKit.Views
                 return;
         }
 
-       
+        #region Dashboard Click
+        private async void Invremarkstap(object sender, EventArgs e)
+        {
+            if(transectiontab.IsVisible)
+            {
+                await Navigation.PushAsync(new InvoiceRemarks());
+            }
+            else
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", "You don't have Permission.", "OK");
+                });
+            }
+        }
+        #endregion Dashboard Click
+
         private async void ImageBtnClick(object sender, EventArgs e)
         {
             // Application.Current.Properties["IsLoggedIn"] = Boolean.FalseString;
@@ -386,11 +503,20 @@ namespace EssentialUIKit.Views
         {
             await Navigation.PushAsync(new HomePage());
         }
-        /*
-                private async void salestap(object sender, EventArgs e)
-                {
-                    await Navigation.PushAsync(new Sales());
-                }*/
+
+        private async void transectiontap(object sender, EventArgs e)
+        {
+           await Navigation.PushAsync(new Transection());
+        }
+
+        private async void checkingtap(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new CheckApprove());
+        }
+        private async void stitchtap(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new StitchMaster());
+        }
 
         #region mail
 
@@ -421,16 +547,16 @@ namespace EssentialUIKit.Views
          }*/
         #endregion mail
 
-       /* async void callTaskAlert()
-        {
-            string url = BaseLink + "/api/MyTask/GetUnreadTasks?EmpId=" + EmpId;
-            var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Model>>();
-            if (data.Count > 0)
-            {
-                await DisplayAlert("Alert", "You Have a New Task Assigned", "OK");
-            }
-            
-        }*/
+        /* async void callTaskAlert()
+         {
+             string url = BaseLink + "/api/MyTask/GetUnreadTasks?EmpId=" + EmpId;
+             var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Model>>();
+             if (data.Count > 0)
+             {
+                 await DisplayAlert("Alert", "You Have a New Task Assigned", "OK");
+             }
+
+         }*/
 
         protected override bool OnBackButtonPressed()
         {

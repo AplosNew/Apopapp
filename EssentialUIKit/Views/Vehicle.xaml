@@ -70,7 +70,7 @@
                         </border:SfBorder>
 
               <!-- Person -->
-                    <syncfusion:SfCheckBox x:Name="withoutpassenger" Text="IsWithoutPassenger" />
+                    <syncfusion:SfCheckBox x:Name="withoutpassenger" Text="IsWithoutPassenger" IsVisible="false" />
                
                     <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -136,7 +136,7 @@
                         </border:SfBorder>
 
                     <!-- Person -->
-                    <syncfusion:SfCheckBox x:Name="withoutpassenger1" Text="IsWithoutPassenger"/>
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger1" Text="IsWithoutPassenger" IsVisible="false"/>
 
                     <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -203,7 +203,7 @@
                         </border:SfBorder>
 
                         <!-- Person -->
-                        <syncfusion:SfCheckBox x:Name="withoutpassenger2" Text="IsWithoutPassenger"/>
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger2" Text="IsWithoutPassenger" IsVisible="false"/>
 
                         <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -272,7 +272,7 @@
                         </border:SfBorder>
 
                         <!-- Person -->
-                        <syncfusion:SfCheckBox x:Name="withoutpassenger3" Text="IsWithoutPassenger"/>
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger3" Text="IsWithoutPassenger" IsVisible="false"/>
 
                         <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -340,7 +340,7 @@
                         </border:SfBorder>
 
                         <!-- Person -->
-                        <syncfusion:SfCheckBox x:Name="withoutpassenger4" Text="IsWithoutPassenger"/>
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger4" Text="IsWithoutPassenger" IsVisible="false"/>
 
                         <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -411,7 +411,7 @@
                         </border:SfBorder>
 
                         <!-- Person -->
-                        <syncfusion:SfCheckBox x:Name="withoutpassenger5" Text="IsWithoutPassenger"/>
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger5" Text="IsWithoutPassenger" IsVisible="false"/>
 
                         <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -484,7 +484,7 @@
                         </border:SfBorder>
 
                         <!-- Person -->
-                        <syncfusion:SfCheckBox x:Name="withoutpassenger6" Text="IsWithoutPassenger"/>
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger6" Text="IsWithoutPassenger" IsVisible="false"/>
 
                         <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -553,7 +553,7 @@
                         </border:SfBorder>
 
                         <!-- Person -->
-                        <syncfusion:SfCheckBox x:Name="withoutpassenger7" Text="IsWithoutPassenger"/>
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger7" Text="IsWithoutPassenger" IsVisible="false"/>
 
                         <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -624,7 +624,7 @@
                         </border:SfBorder>
 
                         <!-- Person -->
-                        <syncfusion:SfCheckBox x:Name="withoutpassenger8" Text="IsWithoutPassenger"/>
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger8" Text="IsWithoutPassenger" IsVisible="false"/>
 
                         <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -693,7 +693,7 @@
                         </border:SfBorder>
 
                         <!-- Person -->
-                        <syncfusion:SfCheckBox x:Name="withoutpassenger9" Text="IsWithoutPassenger"/>
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger9" Text="IsWithoutPassenger" IsVisible="false"/>
 
                         <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -763,7 +763,7 @@
                         </border:SfBorder>
 
                         <!-- Person -->
-                        <syncfusion:SfCheckBox x:Name="withoutpassenger10" Text="IsWithoutPassenger"/>
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger10" Text="IsWithoutPassenger" IsVisible="false" />
 
                         <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -831,7 +831,7 @@
                         </border:SfBorder>
 
                         <!-- Person -->
-                        <syncfusion:SfCheckBox x:Name="withoutpassenger11" Text="IsWithoutPassenger"/>
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger11" Text="IsWithoutPassenger" IsVisible="false"/>
 
                         <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -901,7 +901,7 @@
                         </border:SfBorder>
 
                         <!-- Person -->
-                        <syncfusion:SfCheckBox x:Name="withoutpassenger12" Text="IsWithoutPassenger"/>
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger12" Text="IsWithoutPassenger" IsVisible="false"/>
 
                         <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -970,7 +970,7 @@
                         </border:SfBorder>
 
                         <!-- Person -->
-                        <syncfusion:SfCheckBox x:Name="withoutpassenger13" Text="IsWithoutPassenger"/>
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger13" Text="IsWithoutPassenger" IsVisible="false"/>
 
                         <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -1044,7 +1044,7 @@
                         </border:SfBorder>
 
                         <!-- Person -->
-                        <syncfusion:SfCheckBox x:Name="withoutpassenger14" Text="IsWithoutPassenger"/>
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger14" Text="IsWithoutPassenger" IsVisible="false"/>
 
                         <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -1113,7 +1113,7 @@
                         </border:SfBorder>
 
                         <!-- Person -->
-                        <syncfusion:SfCheckBox x:Name="withoutpassenger15" Text="IsWithoutPassenger"/>
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger15" Text="IsWithoutPassenger" IsVisible="false"/>
 
                         <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -1181,7 +1181,7 @@
                         </border:SfBorder>
 
                         <!-- Person -->
-                        <syncfusion:SfCheckBox x:Name="withoutpassenger16" Text="IsWithoutPassenger"/>
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger16" Text="IsWithoutPassenger" IsVisible="false"/>
 
                         <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -1252,7 +1252,7 @@
                         </border:SfBorder>
 
                         <!-- Person -->
-                        <syncfusion:SfCheckBox x:Name="withoutpassenger17" Text="IsWithoutPassenger"/>
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger17" Text="IsWithoutPassenger" IsVisible="false"/>
 
                         <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -1325,7 +1325,7 @@
                         </border:SfBorder>
 
                         <!-- Person -->
-                        <syncfusion:SfCheckBox x:Name="withoutpassenger18" Text="IsWithoutPassenger"/>
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger18" Text="IsWithoutPassenger" IsVisible="false"/>
 
                         <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -1394,7 +1394,7 @@
                         </border:SfBorder>
 
                         <!-- Person -->
-                        <syncfusion:SfCheckBox x:Name="withoutpassenger19" Text="IsWithoutPassenger"/>
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger19" Text="IsWithoutPassenger" IsVisible="false"/>
 
                         <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -1465,7 +1465,7 @@
                         </border:SfBorder>
 
                         <!-- Person -->
-                        <syncfusion:SfCheckBox x:Name="withoutpassenger20" Text="IsWithoutPassenger"/>
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger20" Text="IsWithoutPassenger" IsVisible="false"/>
 
                         <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -1534,7 +1534,7 @@
                         </border:SfBorder>
 
                         <!-- Person -->
-                        <syncfusion:SfCheckBox x:Name="withoutpassenger21" Text="IsWithoutPassenger"/>
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger21" Text="IsWithoutPassenger" IsVisible="false"/>
 
                         <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -1604,7 +1604,7 @@
                         </border:SfBorder>
 
                         <!-- Person -->
-                        <syncfusion:SfCheckBox x:Name="withoutpassenger22" Text="IsWithoutPassenger"/>
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger22" Text="IsWithoutPassenger" IsVisible="false"/>
 
                         <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -1672,7 +1672,7 @@
                         </border:SfBorder>
 
                         <!-- Person -->
-                        <syncfusion:SfCheckBox x:Name="withoutpassenger23" Text="IsWithoutPassenger"/>
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger23" Text="IsWithoutPassenger" IsVisible="false"/>
 
                         <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -1742,7 +1742,7 @@
                         </border:SfBorder>
 
                         <!-- Person -->
-                        <syncfusion:SfCheckBox x:Name="withoutpassenger24" Text="IsWithoutPassenger"/>
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger24" Text="IsWithoutPassenger" IsVisible="false"/>
 
                         <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -1811,7 +1811,7 @@
                         </border:SfBorder>
 
                         <!-- Person -->
-                        <syncfusion:SfCheckBox x:Name="withoutpassenger25" Text="IsWithoutPassenger"/>
+                        <syncfusion:SfCheckBox x:Name="withoutpassenger25" Text="IsWithoutPassenger" IsVisible="false"/>
 
                         <Label
                         FontFamily="{StaticResource Montserrat-Medium}"

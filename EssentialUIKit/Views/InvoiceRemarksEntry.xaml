@@ -1,0 +1,237 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EssentialUIKit.Views.InvoiceRemarksEntry"
+             xmlns:border="clr-namespace:Syncfusion.XForms.Border;assembly=Syncfusion.Core.XForms"
+    xmlns:buttons="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"
+    xmlns:combobox="clr-namespace:Syncfusion.XForms.ComboBox;assembly=Syncfusion.SfComboBox.XForms"
+    xmlns:converter="clr-namespace:EssentialUIKit.Converters"
+    xmlns:viewModel="clr-namespace:EssentialUIKit.ViewModels"
+                xmlns:ListCollection="clr-namespace:System.Collections.Generic;assembly=netstandard"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:controls="clr-namespace:EssentialUIKit.Controls"
+             xmlns:autocomplete="clr-namespace:Syncfusion.SfAutoComplete.XForms;assembly=Syncfusion.SfAutoComplete.XForms"
+             xmlns:syncfusion="clr-namespace:Syncfusion.SfDataGrid.XForms;assembly=Syncfusion.SfDataGrid.XForms"
+             BackgroundColor="{DynamicResource Gray-100}"
+    NavigationPage.HasNavigationBar="True">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converter:BooleanToColorConverter x:Key="ColorConverter" />
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
+
+                <buttons:SfButton
+                        HorizontalOptions="EndAndExpand"
+                        Margin="0,5,0,0"  Grid.Row="0"
+                        x:Name="add"
+                    Text="Add Remark" IsVisible="true"
+                    Clicked="Add_clicked"
+                        Style="{StaticResource SfButtonStyle}"
+                        WidthRequest="120"/>
+
+                <StackLayout Orientation="Vertical" IsVisible="false" x:Name="Entryfiels">
+
+                    <!--Date-->
+                    <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,12,0,4"
+                        FontSize="12"
+                        Text="Date *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder BorderColor="{Binding Source={x:Reference ReqiredDateEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+
+                        <DatePicker x:Name="ReqiredDateEntry" 
+                                 Format="yyyy-MMM-dd" FontSize="16"  
+                                 Date="{Binding Source={x:Static sys:DateTime.Now}}" 
+                                DateSelected="DateEntry_DateSelected"/>
+
+                    </border:SfBorder>
+
+                    <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Action To Be Taken By *"
+                        TextColor="{DynamicResource Gray-800}" />
+                    <border:SfBorder Grid.Row="1" x:Name="bd3"
+                                                 HorizontalOptions="FillAndExpand"
+                        BorderColor="{Binding Source={x:Reference EmployeePicker}, Path=IsFocused,
+                    Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+
+                        <autocomplete:SfAutoComplete x:Name="EmployeePicker"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Choose Employee"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                    </border:SfBorder>
+
+
+                    <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="status"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference statusPicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                        <combobox:SfComboBox
+                                x:Name="statusPicker"
+                                SelectedValue="{Binding Grade, Mode=TwoWay}"
+                                Style="{StaticResource ComboBoxStyle}"
+                                Watermark="Choose status"
+                                VerticalOptions="CenterAndExpand">
+                            <combobox:SfComboBox.ComboBoxSource>
+                                <ListCollection:List x:TypeArguments="x:String">
+                                    <x:String>Normal</x:String>
+                                    <x:String>Important</x:String>
+                                    <x:String>Critical</x:String>
+                                </ListCollection:List>
+                            </combobox:SfComboBox.ComboBoxSource>
+                            <combobox:SfComboBox.DropDownButtonSettings>
+                                <combobox:DropDownButtonSettings>
+                                    <combobox:DropDownButtonSettings.View>
+                                        <Label
+                                                    FontFamily="{StaticResource FontIcons}"
+                                                    FontSize="25"
+                                                    HorizontalTextAlignment="Center"
+                                                    Text="{StaticResource DropDownButtonIcon}"
+                                                    TextColor="{DynamicResource Gray-600}"
+                                                    VerticalTextAlignment="Center" />
+                                    </combobox:DropDownButtonSettings.View>
+                                </combobox:DropDownButtonSettings>
+                            </combobox:SfComboBox.DropDownButtonSettings>
+                        </combobox:SfComboBox>
+                    </border:SfBorder>
+
+                    <!-- remark -->
+
+                    <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Remarks"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder BorderColor="{Binding Source={x:Reference remarks}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand" HeightRequest="100">
+                        <controls:BorderlessEntry
+                            x:Name="remarks" 
+                        HorizontalOptions="FillAndExpand"  VerticalOptions="StartAndExpand" 
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                    </border:SfBorder>
+                    <StackLayout Orientation="Vertical" x:Name="cloingrem" IsVisible="false">
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Closing Remarks"
+                            HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                        <border:SfBorder BorderColor="{Binding Source={x:Reference closingremarks}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand" HeightRequest="100">
+                            <controls:BorderlessEntry
+                            x:Name="closingremarks" 
+                        HorizontalOptions="FillAndExpand"  VerticalOptions="StartAndExpand" 
+                            Placeholder="Enter Remarks" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                        </border:SfBorder>
+                    </StackLayout>
+                    <Grid>
+                        <buttons:SfButton
+                        HorizontalOptions="StartAndExpand"
+                        Margin="0,5,0,0"  Grid.Row="0"
+                        x:Name="submit"
+                    Text="Submit"
+                    Clicked="Submit_clicked"
+                        Style="{StaticResource SfButtonStyle}"
+                        WidthRequest="120"/>
+
+                        <buttons:SfButton
+                        HorizontalOptions="EndAndExpand"
+                        Margin="0,5,0,0"  Grid.Row="0"
+                        x:Name="close"
+                    Text="Close" IsVisible="false"
+                    Clicked="Close_clicked"
+                        Style="{StaticResource SfButtonStyle}"
+                        WidthRequest="120"/>
+                    </Grid>
+
+                </StackLayout>
+
+                <StackLayout Orientation="Vertical" x:Name="Griffiled" IsVisible="true">
+
+
+                    <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Auto" x:Name="Invoiceremarks" 
+                                 AutoGenerateColumns="False" SelectionUnit="Row" ScrollingMode="Pixel" SelectionMode="Single"
+                                       NavigationMode="Cell">
+
+                        <syncfusion:SfDataGrid.GridStyle>
+                            <syncfusion:DataGridStyle AlternatingRowColor="White"/>
+                        </syncfusion:SfDataGrid.GridStyle>
+
+                        <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
+                            <syncfusion:GridTextColumn HeaderText="Invoice No" 
+                                   MappingName="InvoiceNo" />
+                            <syncfusion:GridTextColumn HeaderText="Status"  
+                                   MappingName="Status" />
+                            <syncfusion:GridTextColumn HeaderText="ActionToBeTakenByName"  
+                                   MappingName="ActionToBeTakenByName" />
+                            <syncfusion:GridTextColumn HeaderText="Remarks"  
+                                   MappingName="Remarks" />
+                            <syncfusion:GridTextColumn HeaderText="CloseStatus"  
+                                   MappingName="CloseStatus" />
+                            <syncfusion:GridTextColumn HeaderText="AddedBy"  
+                                   MappingName="AddedBy" />
+                            <syncfusion:GridTextColumn HeaderText="Remarks Added Date"  
+                                   MappingName="InvoiceRemarksADDDT" />
+
+                            <syncfusion:GridTextColumn HeaderText="Customer"  
+                                   MappingName="Customer" />
+                            <syncfusion:GridTextColumn HeaderText="Responsible Person" MappingName="ResponsiblePerson"  />
+                            <syncfusion:GridTextColumn HeaderText="Domestic/Export" 
+                                   MappingName="CustomerType" />
+                            <syncfusion:GridTextColumn HeaderText="InvoiceDate" MappingName="InvoiceDate"  />
+                            <syncfusion:GridTextColumn HeaderText="ShipmentDate" MappingName="ShipmentDate"  />
+                            <syncfusion:GridTextColumn HeaderText="DocReceiveDate" MappingName="DocReceivedate"  />
+                            <syncfusion:GridTextColumn HeaderText="DocsubDate" MappingName="DocSubDate"  />
+                            <syncfusion:GridTextColumn HeaderText="DocAccpDate" MappingName="DocAccpDate"  />
+                            <syncfusion:GridTextColumn HeaderText="PayAdbisNo" MappingName="PayAdbisNo"  />
+                            <syncfusion:GridTextColumn HeaderText="PayResDate" MappingName="PayResDate"  />
+                            <syncfusion:GridTextColumn HeaderText="InvoiceAmount" MappingName="InvoiceAmount"  />
+                        </syncfusion:SfDataGrid.Columns>
+
+                    </syncfusion:SfDataGrid>
+                </StackLayout>
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+    <NavigationPage.TitleView>
+
+
+        <Label
+                            FontFamily="{StaticResource Montserrat-Bold}"
+                            FontSize="16"
+                            Style="{StaticResource HeaderLabelStyle}"
+                            x:Name="PlantLbl" HorizontalOptions="Start"/>
+
+    </NavigationPage.TitleView>
+</ContentPage>

@@ -68,12 +68,12 @@ namespace EssentialUIKit.Views
             
             workcenter.TextChanged += WorkCenter_Chnage;
             remark.TextChanged += Remarks_Change;
-            reason1time.TextChanged += reason1time_Change;
+            /*reason1time.TextChanged += reason1time_Change;
             reason2time.TextChanged += reason2time_Change;
             reason3time.TextChanged += reason3time_Change;
-            reason4time.TextChanged += reason4time_Change;
+            reason4time.TextChanged += reason4time_Change;*/
             ponumber.TextChanged += ponumber_Change;
-            callReasons();
+           // callReasons();
             callValueKg(ProcessId, EntityId);
         }
         void ponumber_Change(object sender, TextChangedEventArgs e)
@@ -101,11 +101,13 @@ namespace EssentialUIKit.Views
                     {
                         value2.IsVisible = false;
                         savepopup.IsVisible = true;
+                        submit.IsVisible = false;
                     }
                     else
                     {
                         value2.IsVisible = true;
                         savepopup.IsVisible = false;
+                        submit.IsVisible = true;
                     }
 
                 }
@@ -158,7 +160,8 @@ namespace EssentialUIKit.Views
             var newText = e.NewTextValue;
             Remarks = newText;
         }
-        void reason1_Change(object sender, Syncfusion.XForms.ComboBox.SelectionChangedEventArgs e)
+        #region Commt
+        /*void reason1_Change(object sender, Syncfusion.XForms.ComboBox.SelectionChangedEventArgs e)
         {
             var selected = (Default2)reason1.SelectedItem;
             reasion1id = selected.Value;
@@ -201,7 +204,8 @@ namespace EssentialUIKit.Views
         {
             var newText = e.NewTextValue;
             reasion4time = newText;
-        }
+        }*/
+        #endregion commt
         private void DateEntry_DateSelected(object sender, DateChangedEventArgs e)
         {
             Date = e.OldDate.ToString("yyyy-MM-dd");
@@ -221,7 +225,8 @@ namespace EssentialUIKit.Views
             else
                 return;
         }
-        async void callReasons()
+        #region Commt
+        /*async void callReasons()
         {
             try
             {
@@ -247,8 +252,8 @@ namespace EssentialUIKit.Views
                     DisplayAlert("Alert", ex.Message, "OK");
                 });
             }
-        }
-
+        }*/
+        #endregion Commt
         [Obsolete]
         private async void popupopen(object sender, EventArgs e)
         {

@@ -1,43 +1,55 @@
 ﻿using EssentialUIKit.Models;
+using Flurl.Http;
+using Newtonsoft.Json;
+using Plugin.Connectivity;
 using SQLite;
+using Syncfusion.SfAutoComplete.XForms;
+using Syncfusion.XForms.Buttons;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Text;
-using Flurl.Http;
+using Xamarin.Essentials;
 using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
-using Syncfusion.SfAutoComplete.XForms;
-using System.Net.Http;
-using Newtonsoft.Json;
-using Syncfusion.XForms.Buttons;
-using Xamarin.Essentials;
-using Plugin.Connectivity;
-using System.Net.Http.Headers;
 using ZXing.Mobile;
+using System.Linq;
 
 namespace EssentialUIKit.Views
 {
     [XamlCompilation(XamlCompilationOptions.Compile)]
     public partial class QuantityForm : ContentPage
     {
-        string EmpID, CompanyGpId, PrtVal="", chrg, Qnty,Service,BaseLink, Ecode, CompanyId,SelectionMode;
+        string EmpID, CompanyGpId, PrtVal="", chrg, Qnty,Service,BaseLink, Ecode, CompanyId,SelectionMode,model;
         public SQLiteConnection conn;
         List<EmployeeData> DataToSave = new List<EmployeeData>();
+        List<EmployeeData> DataToSaveNew = new List<EmployeeData>();
+        private ObservableCollection<EmpOTInfo> empInfo;
+        public ObservableCollection<EmpOTInfo> EmpInfoCollection
+        {
+            get { return empInfo; }
+            set { this.empInfo = value; }
+        }
 
         public QuantityForm(List<EmployeeData> models,string Ser,string Mode)
         {
             InitializeComponent();
             conn = DependencyService.Get<Isqlite>().GetConnection();
             conn.CreateTable<AuthModel>();
-         
+
+            empInfo = new ObservableCollection<EmpOTInfo>();
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = value.SingleOrDefault();
 
             var valx = (from y in conn.Table<EmpUtilityModel>() select y.CompanyId).ToList();
             CompanyId = valx.SingleOrDefault();
 
-            DataToSave = models;
+            //DataToSave = models;
+            DataToSaveNew = models;
             Service = Ser;
             SelectionMode = Mode;
 
@@ -52,6 +64,8 @@ namespace EssentialUIKit.Views
                 return false;
             });
             callFuncn();
+            QntyEntry.Text = "1";
+            Qnty = "1";
         }
         private void CheckConnection()
         {
@@ -203,11 +217,12 @@ namespace EssentialUIKit.Views
                 if (result != null)
                 {
                     string datax = result.Text;
-                    string empsystemId = datax.Split('#')[0].ToString();
+                    /*string empsystemId = datax.Split('#')[0].ToString();
                     string EmpCode = datax.Split('#')[1].ToString();
                     string Name = datax.Split('#')[2].ToString();
                     EmpID = empsystemId;
-                    NameEntry.Text = Name;
+                    NameEntry.Text = Name;*/
+                    LoadData(datax);
                 }
                 else
                 {
@@ -240,18 +255,85 @@ namespace EssentialUIKit.Views
             }
         }
 
+
+        async void LoadData(string datax)
+        {
+            try
+            {
+                sub.IsVisible = true;
+                dataGrid.IsVisible = true;
+
+                string empsystemId = datax.Split('#')[0].ToString();
+                string EmpCode = datax.Split('#')[1].ToString();
+                string Name = datax.Split('#')[2].ToString();
+                EmpID = empsystemId;
+
+
+                string Url = BaseLink + "/api/DetentionAPI/GetActiveEmployee?EmpSysId=" + empsystemId;
+                var dataxz = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Default2>>();
+                if (dataxz.Count > 0)
+                {
+                    var x = dataxz.ToArray();
+                    if (x[0].Value == "Active")
+                    {
+                        empInfo.Add(new EmpOTInfo(EmpCode, Name));
+                        dataGrid.ItemsSource = EmpInfoCollection;
+                        var Ip = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
+                        if (Ip != null)
+                        {
+                            Ip.ToString();
+                        }
+
+
+                        if (0 == 0)
+                        {
+
+                            var ad = new EmployeeData();
+                            ad.Date = string.Concat(DataToSaveNew.Select(xn => xn.Date));
+                            ad.Time = string.Concat(DataToSaveNew.Select(xn => xn.Time));
+                            ad.AddedDate = string.Concat(DataToSaveNew.Select(xn => xn.AddedDate));
+                            ad.AddedBy = string.Concat(DataToSaveNew.Select(xn => xn.AddedBy));
+                            ad.AddedFromIP = "192.0.0.2";
+                            ad.EmployeeServiceCategoryId = string.Concat(DataToSaveNew.Select(xn => xn.EmployeeServiceCategoryId));
+                            ad.EmployeeId = empsystemId;
+                            ad.Particulars = PrtVal;
+                            ad.Chargeable = chrg;
+                            ad.IsProcessed = "0";
+                            ad.From = "0";
+                            ad.To = "0";
+                            ad.Quantity = Qnty.ToString();
+                            ad.Amount = "0";
+                            DataToSave.Add(ad);
+                           
+                        }
+
+                    }
+                    else
+                    {
+                        Device.BeginInvokeOnMainThread(() =>
+                        {
+                            DisplayAlert("Success", EmpCode + " " + Name + " this employee is Separated", "ok");
+                        });
+                    }
+
+
+                    //GetUpdatedAvailQty();
+                }
+            }
+
+            catch (Exception)
+            {
+
+            }
+
+        }
+
+
         private async void BtnClick(object sender, EventArgs e)
         {
             if (EmpID != null && Qnty != null && chrg != null)
             {
-                DataToSave[0].EmployeeId = EmpID;
-                DataToSave[0].Particulars = PrtVal;
-                DataToSave[0].Chargeable = chrg;
-                DataToSave[0].IsProcessed = "0";
-                DataToSave[0].From = "0";
-                DataToSave[0].To = "0";
-                DataToSave[0].Quantity = Qnty.ToString();
-                DataToSave[0].Amount = "0";
+                
 
                 if (chrg.Equals("false") && PrtVal.Equals(""))
                 {
@@ -269,7 +351,7 @@ namespace EssentialUIKit.Views
                         var current = Connectivity.NetworkAccess;
                         if (current == NetworkAccess.Internet)
                         {
-
+                            
                             string url = BaseLink + "/api/EmployeeData/Create";
                             var client = new HttpClient();
                             client.BaseAddress = new Uri(url);
@@ -282,20 +364,26 @@ namespace EssentialUIKit.Views
                             var MasterId = JsonConvert.DeserializeObject(result);
                             if (MasterId.ToString().Contains("ED"))
                             {
+                                var y = DataToSave.Count();
                                 Device.BeginInvokeOnMainThread(() =>
                                 {
-                                    DisplayAlert("Alert", "Saved Successfully...", "Ok");
+                                    DisplayAlert("Alert", "Saved " + y.ToString() + " Records Successfully !!", "OK");
+
                                 });
-                                sub.IsVisible = true;
-                                await Navigation.PushAsync(new QuantityForm(DataToSave,Service,SelectionMode));
+                                sub.IsVisible = false;
+                                DataToSave.Clear();
+                                empInfo.Clear();
+                                await Navigation.PushAsync(new QuantityForm(DataToSaveNew, Service,SelectionMode));
                             }
                             else
                             {
-                                await DisplayAlert("Alert", "Something Wrong has Happened", "Ok");
+                                sub.IsVisible = true;
+                                await DisplayAlert("Alert",MasterId.ToString(), "Ok");
                             }
                         }
                         else
                         {
+                            sub.IsVisible = true;
                             Device.BeginInvokeOnMainThread(() =>
                             {
                                 DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
@@ -304,6 +392,7 @@ namespace EssentialUIKit.Views
                     }
                     catch (Exception ex)
                     {
+                        sub.IsVisible = true;
                         await DisplayAlert("Alert", ex.Message, "Ok");
                        
                     }
@@ -312,6 +401,7 @@ namespace EssentialUIKit.Views
 
             else
             {
+                sub.IsVisible = true;
                 Device.BeginInvokeOnMainThread(() =>
                 {
                     DisplayAlert("Alert", "You have to choose required fields!", "OK");

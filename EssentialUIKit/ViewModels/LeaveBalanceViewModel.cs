@@ -58,6 +58,7 @@ namespace EssentialUIKit.ViewModels
                                 AppliedLeave = "Applied : " + Convert.ToDecimal(emp.AppliedLeave).ToString("F2"),
                                 CurrentYearAllocation = "Allocation : " + Convert.ToDecimal(emp.CurrentYearAllocation).ToString("F2"),
                                 ClosingBalance= "Closing : "+ Convert.ToDecimal(emp.ClosingBalance).ToString("F2"),
+                                LeaveDays = "LeaveDaysAllowed : " + Convert.ToDecimal(emp.LeaveDays).ToString("F2"),
                                 BackgroundGradientStart = "#d54381",
                                 BackgroundGradientEnd = "#7644ad",
                                 CardTypeIcon = "Visa.png"

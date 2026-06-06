@@ -244,6 +244,7 @@
 
                         <autocomplete:SfAutoComplete x:Name="AssignedPicker" IsVisible="false"
                                     Style="{StaticResource ComboBoxStyle}"
+                                                      SuggestionMode="Contains"
                                      Watermark="Choose"                                     
                                      VerticalOptions="CenterAndExpand"/>
                     </border:SfBorder>

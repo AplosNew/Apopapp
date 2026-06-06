@@ -93,10 +93,13 @@
 
                     <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
                         <syncfusion:GridTextColumn HeaderText="Date" 
-                                   MappingName="Value" />
+                                   MappingName="Date" />
                         <syncfusion:GridTextColumn HeaderText="DaysStatus" 
-                                   MappingName="Name" />
-
+                                   MappingName="DayStatus" />
+                        <syncfusion:GridTextColumn HeaderText="InTime" 
+                                   MappingName="InTime" />
+                        <syncfusion:GridTextColumn HeaderText="OutTime" 
+                                   MappingName="OutTime" />
 
 
                     </syncfusion:SfDataGrid.Columns>

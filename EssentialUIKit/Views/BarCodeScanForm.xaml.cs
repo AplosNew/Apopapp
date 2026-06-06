@@ -130,10 +130,10 @@ namespace EssentialUIKit.Views
             {
                 sub.IsVisible = true;
                 dataGrid.IsVisible = true;
-                string PCode = data.Split('#')[0].ToString();
-                string Po = data.Split('#')[1].ToString();
-                string LNo = data.Split('#')[2].ToString();
-                string Refnumber = data.Split('#')[3].ToString();
+                string PCode = data.Split('#')[0].ToString().Replace(" ", "");
+                string Po = data.Split('#')[1].ToString().Replace(" ", "");
+                string LNo = data.Split('#')[2].ToString().Replace(" ", "");
+                string Refnumber = data.Split('#')[3].ToString().Replace(" ", "");
 
                 if (StrRefNo.Contains(Refnumber))
                 {
@@ -155,8 +155,8 @@ namespace EssentialUIKit.Views
                     scan.Cones = data.Split('#')[4].ToString();
                     scan.NetWeight = data.Split('#')[5].ToString();
                     scan.GWeight = data.Split('#')[6].ToString();
-                    scan.PackedBy = data.Split('#')[7].ToString();
-                    scan.Shade = data.Split('#')[8].ToString();
+                    scan.PackedBy = null;
+                    scan.Shade = data.Split('#')[7].ToString();
                     scan.AddedBy = User;
                     scan.UpdatedBy = User;
                     scan.LocMasterId = MoveLocId;

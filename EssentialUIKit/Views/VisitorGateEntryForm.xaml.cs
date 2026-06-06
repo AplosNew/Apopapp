@@ -12,6 +12,7 @@ using Newtonsoft.Json;
 using Xamarin.Essentials;
 using System.Net.Http.Headers;
 using System.Net;
+using Flurl.Http;
 
 namespace EssentialUIKit.Views
 {
@@ -20,11 +21,11 @@ namespace EssentialUIKit.Views
     {
         public SQLiteConnection conn;
         decimal breakcounter = 1;
-        string BaseLink, Userid,Remarks,Purpose, VehicleNo,_Id, CardNo="";
-        string NoOfPerson="0", MobileNo="0", Location;
+        string BaseLink, Userid, Remarks, Purpose, VehicleNo, _Id, CardNo = "";
+        string NoOfPerson = "0", MobileNo = "0", Location;
         List<VisitorModel> DataToSave = new List<VisitorModel>();
 
-        public VisitorGateEntryForm(string cat,string ty,string tmeet,string purp,string name,string _id,string desg,string dep)
+        public VisitorGateEntryForm(string cat, string ty, string tmeet, string purp, string name, string _id, string desg, string dep)
         {
             InitializeComponent();
             conn = DependencyService.Get<Isqlite>().GetConnection();
@@ -35,11 +36,11 @@ namespace EssentialUIKit.Views
                 return false;
             });
 
-            Purpose = purp;_Id = _id;
-          
+            Purpose = purp; _Id = _id;
+
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = value.SingleOrDefault();
-            
+
             var valuex = (from y in conn.Table<EmpUserInfo>() select y.UserId).ToList();
             Userid = valuex.SingleOrDefault();
 
@@ -50,7 +51,7 @@ namespace EssentialUIKit.Views
             PurpEntry.Text = Purpose;
             VisitorNameEntry.Text = name;
             VisitortypeEntry.Text = ty;
-            
+
             PurpEntry.TextChanged += Purp_Change;
             RemarksEntry.TextChanged += Remarks_Change;
             CardNoEntry.TextChanged += CardNo_Change;
@@ -58,6 +59,7 @@ namespace EssentialUIKit.Views
             MobileNoEntry.TextChanged += MobileNo_Change;
             VisitorLocEntry.TextChanged += Loc_Change;
             VehicleNoEntry.TextChanged += VehicleNo_Change;
+            
         }
 
         #region Text Fields
@@ -158,7 +160,7 @@ namespace EssentialUIKit.Views
             {
                 try
                 {
-                    if (CardNo != "" && Location!=null && MobileNo != "0" && NoOfPerson!="0" && Purpose!=null)
+                    if (CardNo != "" && Location != null && MobileNo != "0" && NoOfPerson != "0" && Purpose != null)
                     {
                         ValidateMobileNo(MobileNo);
                         if (breakcounter == 0)
@@ -221,6 +223,6 @@ namespace EssentialUIKit.Views
             }
 
         }
-      
+
     }
 }

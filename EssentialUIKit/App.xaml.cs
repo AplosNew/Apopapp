@@ -28,6 +28,7 @@ namespace EssentialUIKit
     {
         public SQLiteConnection conn;
         public static CallScannerSDK MainFunction;
+
         public App(CallScannerSDK SdkFunction=null)
         {
             MainFunction = SdkFunction;   

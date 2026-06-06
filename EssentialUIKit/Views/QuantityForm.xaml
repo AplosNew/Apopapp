@@ -6,6 +6,7 @@
     xmlns:border="clr-namespace:Syncfusion.XForms.Border;assembly=Syncfusion.Core.XForms"
     xmlns:buttons="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"
     xmlns:autocomplete="clr-namespace:Syncfusion.SfAutoComplete.XForms;assembly=Syncfusion.SfAutoComplete.XForms"
+     xmlns:syncfusion="clr-namespace:Syncfusion.SfDataGrid.XForms;assembly=Syncfusion.SfDataGrid.XForms" 
     xmlns:controls="clr-namespace:EssentialUIKit.Controls"
     xmlns:converter="clr-namespace:EssentialUIKit.Converters"
     xmlns:Model="clr-namespace:EssentialUIKit.Models"
@@ -35,7 +36,7 @@
                 <ImageButton WidthRequest="40" Grid.Row="0"
                 BackgroundColor="WhiteSmoke" Clicked="HomeScreenClick" HorizontalOptions="End" Source="logout.png"/>
 
-
+                    
                     <!--Qty -->
                     <Label Grid.Row="0"
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -57,8 +58,8 @@
 
 
                 </Grid>
-              
-               
+                <StackLayout Orientation="Vertical">
+
                 <!--UOM-->
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -84,13 +85,13 @@
                         Margin="0,24,0,4"
                         HeightRequest="18"
                         FontSize="12"
-                        Text="Chargeable *"
+                        Text="Chargeable *" IsVisible="false"
                         TextColor="{DynamicResource Gray-800}" />
 
                 <border:SfBorder BorderColor="{Binding Source={x:Reference checkBox}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
-                                 Style="{StaticResource BusinessFormBorderStyle}">
+                                 Style="{StaticResource BusinessFormBorderStyle}" IsVisible="false">
 
-                    <buttons:SfCheckBox x:Name="checkBox" Text="Whether Chargeable or Not ?" IsChecked="True"
+                    <buttons:SfCheckBox x:Name="checkBox" Text="Whether Chargeable or Not ?" IsChecked="True" IsVisible="false"
                     StateChanged="CheckBox_StateChanged"/>
 
                 </border:SfBorder>
@@ -101,14 +102,14 @@
                         Margin="0,24,0,4"
                         HeightRequest="18"
                         FontSize="12"
-                        Text="Particulars "
+                        Text="Particulars " IsVisible="false"
                         TextColor="{DynamicResource Gray-800}" />
 
                 <border:SfBorder BorderColor="{Binding Source={x:Reference ParticularsEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
-                                 Style="{StaticResource BusinessFormBorderStyle}">
+                                 Style="{StaticResource BusinessFormBorderStyle}" IsVisible="false">
                     <controls:BorderlessEntry
                             x:Name="ParticularsEntry"
-                            Placeholder="Enter Particulars" Keyboard="Text"
+                            Placeholder="Enter Particulars" Keyboard="Text" IsVisible="false"
                             Style="{StaticResource EntryTextBoxStyle}"
                             Text="{Binding Particulars}"/>
 
@@ -147,16 +148,16 @@
                         Margin="0,24,0,4"
                         HeightRequest="18"
                         FontSize="12"
-                        Text="EmpName *"
+                        Text="EmpName *" IsVisible="false"
                         TextColor="{DynamicResource Gray-800}" />
 
                 <border:SfBorder BorderColor="{Binding Source={x:Reference NameEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
-                                 Style="{StaticResource BusinessFormBorderStyle}">
+                                 Style="{StaticResource BusinessFormBorderStyle}" IsVisible="false">
                     <controls:BorderlessEntry
                             x:Name="NameEntry"
                             Keyboard="Text" 
                             Style="{StaticResource EntryTextBoxStyle}"
-                            Text="{Binding Name}" IsReadOnly="True"/>
+                            Text="{Binding Name}" IsReadOnly="True" IsVisible="false"/>
 
                 </border:SfBorder>
 
@@ -169,6 +170,25 @@
                         Text="SUBMIT" 
                         Clicked="BtnClick"
                         WidthRequest="200"/>
+
+
+                <syncfusion:SfDataGrid Margin="0,24,0,50" ColumnSizer="Star" x:Name="dataGrid" IsVisible="false"  HeightRequest="600"
+                                      AutoGenerateColumns="False" ScrollingMode="PixelLine" >
+
+                    <syncfusion:SfDataGrid.GridStyle>
+                        <syncfusion:DefaultStyle AlternatingRowColor="Gray"/>
+                    </syncfusion:SfDataGrid.GridStyle>
+
+                    <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
+                        <syncfusion:GridTextColumn HeaderText="EmployeeCode" 
+                                   MappingName="EmpCode" />
+                        <syncfusion:GridTextColumn HeaderText="EmployeeName" 
+                                   MappingName="Name" />
+
+                    </syncfusion:SfDataGrid.Columns>
+
+                </syncfusion:SfDataGrid>
+                </StackLayout>
 
             </StackLayout>
         </ScrollView>

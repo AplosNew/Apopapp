@@ -1,6 +1,9 @@
 ﻿using System;
+using System.Linq;
+using EssentialUIKit.Models;
 using EssentialUIKit.Models.History;
 using Plugin.Connectivity;
+using SQLite;
 using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
 
@@ -9,15 +12,21 @@ namespace EssentialUIKit.Views
     [XamlCompilation(XamlCompilationOptions.Compile)]
     public partial class ScanningChoosePage : ContentPage
     {
+        public SQLiteConnection conn;
+        string GroupId;
         public ScanningChoosePage()
         {
-            InitializeComponent(); 
+            InitializeComponent();
+            conn = DependencyService.Get<Isqlite>().GetConnection();
             var seconds = TimeSpan.FromSeconds(1);
             Device.StartTimer(seconds, () =>
             {
                 CheckConnection();
                 return false;
             });
+
+            var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
+            GroupId = value.SingleOrDefault();
         }
 
         private void CheckConnection()
@@ -52,6 +61,10 @@ namespace EssentialUIKit.Views
                 if (b == "Sales Return")
                 {
                     await Navigation.PushAsync(new SalesReturnMain());
+                }
+                if (b == "Scan Raw Data")
+                {
+                    await Navigation.PushAsync(new PacketScan());
                 }
             }
             catch(Exception)

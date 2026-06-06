@@ -28,7 +28,7 @@
                         HorizontalOptions="StartAndExpand"
                         Margin="0,5,0,0"  Grid.Row="0"
                         Style="{StaticResource BlackButtonStyle}"
-                        Text="Creation" 
+                        Text="Pending" 
                         x:Name="creations"
                         TextColor="LightGreen"
                         Clicked="Creation_Clicked"
@@ -38,7 +38,7 @@
                         HorizontalOptions="EndAndExpand"
                         Margin="0,5,0,0" Grid.Row="0"
                         Style="{StaticResource BlackButtonStyle}"
-                        Text="Status"
+                        Text="Older"
                         x:Name="status"
                         Clicked="Status_Clicked"
                         WidthRequest="120"/>
@@ -54,7 +54,7 @@
                     </syncfusion:SfDataGrid.GridStyle>
 
                     <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
-                        <syncfusion:GridTextColumn HeaderText="FromDate" 
+                        <syncfusion:GridTextColumn HeaderText="FromDate"
                                    MappingName="FromDate" />
                         <syncfusion:GridTextColumn HeaderText="ToDate" 
                                    MappingName="ToDate" />

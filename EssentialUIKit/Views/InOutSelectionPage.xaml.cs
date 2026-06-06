@@ -55,5 +55,14 @@ namespace EssentialUIKit.Views
 
             }
         }
+        protected override bool OnBackButtonPressed()
+        {
+            Device.BeginInvokeOnMainThread(async () =>
+            {
+                await Navigation.PushAsync(new AppDeciderForm());
+
+            });
+            return true;
+        }
     }
 }

@@ -23,10 +23,10 @@ namespace EssentialUIKit.Views
     public partial class VehicleInOutEntry : ContentPage
     {
         public SQLiteConnection conn;
-        string BaseLink, produrl, Userid, sysadmin, ProcessName, shiftname, EntityName, Date, Name, ToDate, ResponsiblePersonId, PurposeId, Remarks, Passengers, PersonalOfficial;
-        string MasterId, VehicleInoutId, OutRead;
+        string BaseLink, produrl, fromdatetext, todatetext, Userid, sysadmin, ProcessName, shiftname, EntityName, Date, Name, ToDate, ResponsiblePersonId, PurposeId, Remarks, Passengers, PersonalOfficial;
+        string MasterId, VehicleInoutId, OutRead,Date2;
         List<VehicleInout> DataToSave = new List<VehicleInout>();
-        public VehicleInOutEntry(string VehicleAllocationId, string FromDate, string ToDate, string FromTime, string ToTime, string VehicleNumber, string DriverName, string VIOId)
+        public VehicleInOutEntry(string VehicleAllocationId, string FromDate, string ToDate, string FromTime, string ToTime, string VehicleNumber, string DriverName, string VIOId,string AppliedId)
         {
             InitializeComponent();
 
@@ -49,9 +49,11 @@ namespace EssentialUIKit.Views
 
             Date = DateTime.Now.ToString("yyyy-MM-dd");
             OutTimeEntry.Time = DateTime.Now.TimeOfDay;
-
+            Date2 = DateTime.Now.ToString("dd-MMM-yyyy");
             PlantLbl.Text = "Plant:- " + Pname;
             VehicleInoutId = VIOId;
+
+            CallOutData(AppliedId);
 
             if (VehicleInoutId != null)
             {
@@ -60,10 +62,11 @@ namespace EssentialUIKit.Views
                 outreadingtext.Text = "In Reading";
                 VehicleInoutId = VIOId;
             }
-
+            
             if (VehicleAllocationId != null)
             {
-
+                fromdatetext = FromDate;
+                todatetext = ToDate;
                 fromtimeset.IsVisible = true;
                 FromTimeEntry.IsVisible = false;
                 totimeset.IsVisible = true;
@@ -94,6 +97,27 @@ namespace EssentialUIKit.Views
             else
                 return;
         }
+
+        async void CallOutData(string MasterId)
+        {
+            try
+            {
+                HttpClient client = new HttpClient();
+                string Url = BaseLink + "/api/DetentionAPI/GetVehicleCreationDetail?MasterId=" + MasterId;
+                var result = await client.GetStringAsync(Url);
+                var ResultList = JsonConvert.DeserializeObject<List<Vehiclecreationdetails>>(result);
+                Creationlist.ItemsSource = ResultList;
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
+
+       
 
         void Remarks_Change(object sender, TextChangedEventArgs e)
         {
@@ -163,51 +187,64 @@ namespace EssentialUIKit.Views
 
             var current = Connectivity.NetworkAccess;
 
-            if (current == NetworkAccess.Internet)
+            if (fromdatetext == Date2 || todatetext == Date2)
             {
-                try
-                {
-                    if (outreading != null)
-                    {
-                        LoadData();
-                        string urlx = BaseLink + "/api/DetentionAPI/PostVehicleInOutEntry?VInOutId=" + VehicleInoutId;
-                        var clientx = new HttpClient();
-                        clientx.BaseAddress = new Uri(urlx);
-                        clientx.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
 
-                        StringContent contentx = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
-                        HttpResponseMessage responsex = await clientx.PostAsync(urlx, contentx);
-                        var resultx = await responsex.Content.ReadAsStringAsync();
-                        var Md = JsonConvert.DeserializeObject(resultx);
-                        if (Convert.ToInt32(Md) > 0)
+                if (current == NetworkAccess.Internet)
+                {
+                    try
+                    {
+                        if (outreading != null)
                         {
-                            DataToSave.Clear();
+                            LoadData();
+                            string urlx = BaseLink + "/api/DetentionAPI/PostVehicleInOutEntry?VInOutId=" + VehicleInoutId;
+                            var clientx = new HttpClient();
+                            clientx.BaseAddress = new Uri(urlx);
+                            clientx.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
+
+                            StringContent contentx = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
+                            HttpResponseMessage responsex = await clientx.PostAsync(urlx, contentx);
+                            var resultx = await responsex.Content.ReadAsStringAsync();
+                            var Md = JsonConvert.DeserializeObject(resultx);
+                            if (Convert.ToInt32(Md) > 0)
+                            {
+                                DataToSave.Clear();
+                                Device.BeginInvokeOnMainThread(() =>
+                                {
+                                    DisplayAlert("Alert", "Submit Successfully !!", "OK");
+                                });
+                                await Navigation.PushAsync(new VehicleInOut());
+                                save.IsEnabled = false;
+                            }
+                        }
+                        else
+                        {
                             Device.BeginInvokeOnMainThread(() =>
                             {
-                                DisplayAlert("Alert", "Submit Successfully !!", "OK");
+                                DisplayAlert("Alert", "You have to choose required fields", "OK");
+                                save.IsEnabled = true;
                             });
-                            await Navigation.PushAsync(new VehicleInOut());
-                            save.IsEnabled = false;
+
                         }
                     }
-                    else
+                    catch (Exception ex)
                     {
                         Device.BeginInvokeOnMainThread(() =>
                         {
-                            DisplayAlert("Alert", "You have to choose required fields", "OK");
+                            DisplayAlert("Alert", ex.Message, "OK");
                             save.IsEnabled = true;
                         });
-
                     }
                 }
-                catch (Exception ex)
+            }
+            else
+            {
+                Device.BeginInvokeOnMainThread(() =>
                 {
-                    Device.BeginInvokeOnMainThread(() =>
-                    {
-                        DisplayAlert("Alert", ex.Message, "OK");
-                        save.IsEnabled = true;
-                    });
-                }
+                    DisplayAlert("Alert", "Date is Not Match", "OK");
+                    save.IsEnabled = true;
+                });
+
             }
         }
     }

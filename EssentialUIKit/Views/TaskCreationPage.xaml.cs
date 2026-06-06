@@ -211,10 +211,10 @@ namespace EssentialUIKit.Views
         async void CallAssignedTo()
         {
             try {
-                string url = BaseLink + "/api/MyTask/GetEmp?EmpId=" + EmpId;
-                var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
+                string url = BaseLink + "/api/DetentionAPI/GetTaskEmployee";
+                var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Default2>>();
                 AssignedPicker.DataSource = data;
-                AssignedPicker.DisplayMemberPath = "EmployeeName";
+                AssignedPicker.DisplayMemberPath = "Name";
                 AssignedPicker.Margin = new Thickness(8, 3, 0, -3);
                 AssignedPicker.SelectionChanged += Assigned_select;
                 AssignedPicker.HeightRequest = 40;
@@ -233,11 +233,10 @@ namespace EssentialUIKit.Views
 
         private void Assigned_select(object sender, Syncfusion.SfAutoComplete.XForms.SelectionChangedEventArgs e)
         {
-            var selected = (MyClass)AssignedPicker.SelectedItem;
-            var Id = selected.Id;
+            var selected = (Default2)AssignedPicker.SelectedItem;
+            var Id = selected.Value;
             AssignedId = Id;
-            Name = selected.EmployeeName;
-            DispFunc(Name);
+            DispFunc(AssignedId);
         }
 
         async void DispFunc(string Name)

@@ -42,7 +42,7 @@
 
 
                     <DatePicker x:Name="ProductionDateEntry" 
-                                 Format="yyyy-MMM-dd" FontSize="16"  
+                                 Format="yyyy-MMM-dd" FontSize="16"  IsEnabled="False"
                                  Date="{Binding Source={x:Static sys:DateTime.Now}}" 
                                DateSelected="DateEntry_DateSelected" />
 

@@ -107,7 +107,7 @@ namespace EssentialUIKit.Views
                 VehicleCreations row = (VehicleCreations)Creationlist.SelectedItem;
                 if (row != null)
                 {
-                    await Navigation.PushAsync(new VehicleCreation(row.Id , row.FromDate , row.ToDate , row.FromTime , row.ToTime,row.PersonalOfficial,row.Name,row.NumberOfPassengers,row.PurposeId, row.Purpose,row.EmployeeName,row.ResponsiblePersonCode,row.Remarks));
+                    await Navigation.PushAsync(new VehicleCreation(row.Id , row.FromDate , row.ToDate , row.FromTime , row.ToTime,row.PersonalOfficial,row.Name,row.NumberOfPassengers,row.PurposeId, row.Purpose,row.EmployeeName,row.ResponsiblePersonCode,row.Remarks,row.SelectedApprovePerson,row.PurposeResponsibleId));
                 }
                 else
                 {
@@ -125,7 +125,7 @@ namespace EssentialUIKit.Views
 
         private async void ImageButton_Clicked(object sender, EventArgs e)
         {
-            await Navigation.PushAsync(new VehicleCreation(null,null,null,null,null,null,null,null,null,null,null,null,null));
+            await Navigation.PushAsync(new VehicleCreation(null,null,null,null,null,null,null,null,null,null,null,null,null,null,null));
         }
 
         private void Status_Clicked(object sender, EventArgs e)

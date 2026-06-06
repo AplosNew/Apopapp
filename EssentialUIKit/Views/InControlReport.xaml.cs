@@ -33,10 +33,18 @@ namespace EssentialUIKit.Views
     {
         public SQLiteConnection conn;
         string PlantId, ProcessId, EntityId, ShiftId, productionLevel, UserInfo, EmpId, time, ip, ResponsiblePerson, ResponsiblePersonID;
-        string BaseLink, produrl, Userid, sysadmin, ProcessName, EntityName, Date,GroupId, Location , Status;
+        string BaseLink, produrl, Userid, sysadmin, ProcessName, EntityName, Date, GroupId, Location, Status;
+        int totalin = 0, totaldeplo = 0;
         List<ProcessService> DataToSave = new List<ProcessService>();
         List<ProcessServiceTest> DataToSaveTest = new List<ProcessServiceTest>();
-        public InControlReport(string date, string shiftid,string groupid, string locations,string entityid , string status)
+        List<AttendanceReportsecond> Attdns = new List<AttendanceReportsecond>();
+        List<AttendanceReport> Budgetwise = new List<AttendanceReport>();
+        List<Filter> filter1 = new List<Filter>();
+        List<Filter2> filter2 = new List<Filter2>();
+        StringCollection StrDifferencecolor = new StringCollection();
+        StringCollection Strloteinststus = new StringCollection();
+        StringCollection StrBudget = new StringCollection();
+        public InControlReport(string date, string shiftid, string groupid, string locations, string entityid, string status)
         {
             InitializeComponent();
             conn = DependencyService.Get<Isqlite>().GetConnection();
@@ -48,7 +56,7 @@ namespace EssentialUIKit.Views
             var ID = (from y in conn.Table<EmpUtilityModel>() select y.PlantId).ToList();
             PlantId = ID.SingleOrDefault();
 
-           // Date = DateTime.Now.ToString("yyyy-MM-dd");
+            // Date = DateTime.Now.ToString("yyyy-MM-dd");
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = value.SingleOrDefault();
 
@@ -78,8 +86,10 @@ namespace EssentialUIKit.Views
                 CheckConnection();
                 return false;
             });
-
-            this.dataGrid.QueryCellStyle += DataGrid_QueryCellStyle;
+            CallBudgetcode();
+            dataGrid3.SelectionChanged += DataGrid_selectedChange;
+            //this.dataGrid.QueryCellStyle += DataGrid_QueryCellStyle;
+            // this.dataGrid3.QueryCellStyle += DataGrid3_QueryCellStyle;
         }
         private void CheckConnection()
         {
@@ -95,45 +105,25 @@ namespace EssentialUIKit.Views
                 return;
         }
 
-        private async void Instatus(object sender, EventArgs e)
+        async void CallBudgetcode()
         {
-            instatus.BackgroundColor = Color.LightGreen;
-            weeklyoff.BackgroundColor = Color.White;
-            inmissing.BackgroundColor = Color.White;
-            var current = Connectivity.NetworkAccess;
 
+            var current = Connectivity.NetworkAccess;
             if (current == NetworkAccess.Internet)
-            {
+             {
                 if (Date != null && GroupId != null)
                 {
                     try
                     {
                         HttpClient client = new HttpClient();
-                        if (Status == "TBS")
-                        {
-                            string Url = BaseLink + "/api/DetentionAPI/GetAttdnreport?date=" + Date + "&shiftid=" + ShiftId + "&groupid=" + GroupId + "&inmis=IN" + "&locations=" + Location + "&entityid=" + EntityId + "&tbs=TBS&longabsent=";
-                            var result = await client.GetStringAsync(Url);
-                            var ResultList = JsonConvert.DeserializeObject<List<AttendanceReport>>(result);
-                            dataGrid.ItemsSource = ResultList;
-                            dataGrid.IsVisible = true;
-                        }
-                        else if (Status == "LONG ABSENTEEISM")
-                        {
-                            string Url = BaseLink + "/api/DetentionAPI/GetAttdnreport?date=" + Date + "&shiftid=" + ShiftId + "&groupid=" + GroupId + "&inmis=IN" + "&locations=" + Location + "&entityid=" + EntityId + "&tbs=&longabsent=LongAbsent";
-                            var result = await client.GetStringAsync(Url);
-                            var ResultList = JsonConvert.DeserializeObject<List<AttendanceReport>>(result);
-                            dataGrid.ItemsSource = ResultList;
-                            dataGrid.IsVisible = true;
-                        }
-                        else
-                        {
-                            string Url = BaseLink + "/api/DetentionAPI/GetAttdnreport?date=" + Date + "&shiftid=" + ShiftId + "&groupid=" + GroupId + "&inmis=IN" + "&locations=" + Location + "&entityid=" + EntityId + "&tbs=&longabsent=";
-                            var result = await client.GetStringAsync(Url);
-                            var ResultList = JsonConvert.DeserializeObject<List<AttendanceReport>>(result);
-                            dataGrid.ItemsSource = ResultList;
-                            dataGrid.IsVisible = true;
-                        }
-                       
+
+                        string Url = BaseLink + "/api/DetentionAPI/GetAttdnreport?date=" + Date + "&shiftid=" + ShiftId + "&groupid=" + GroupId + "&inmis=Bugcode" + "&locations=" + Location + "&entityid=" + EntityId + "&tbs=&longabsent=&Budgetcodeid=";
+                        var result = await client.GetStringAsync(Url);
+                        var ResultList = JsonConvert.DeserializeObject<List<AttendanceReport>>(result);
+                        dataGrid3.ItemsSource = ResultList;
+                        dataGrid3.IsVisible = true;
+
+                        
                     }
                     catch (Exception ex)
                     {
@@ -151,7 +141,7 @@ namespace EssentialUIKit.Views
                     });
                 }
             }
-            else
+             else
             {
                 Device.BeginInvokeOnMainThread(() =>
                 {
@@ -161,170 +151,1176 @@ namespace EssentialUIKit.Views
             }
         }
 
-        private async void Inmissing(object sender, EventArgs e)
+        private async void DataGrid_selectedChange(object sender, Syncfusion.SfDataGrid.XForms.GridSelectionChangedEventArgs e)
         {
-            inmissing.BackgroundColor = Color.LightGreen;
-            instatus.BackgroundColor = Color.White;
-            weeklyoff.BackgroundColor = Color.White;
-            var current = Connectivity.NetworkAccess;
-
-            if (current == NetworkAccess.Internet)
+            var PCode = e.AddedItems[0];
+            try
             {
-                if (Date != null && GroupId != null)
-                {
-                    try
-                    {
-                        HttpClient client = new HttpClient();
 
-                        if (Status == "TBS")
-                        {
-                            string Url = BaseLink + "/api/DetentionAPI/GetAttdnreport?date=" + Date + "&shiftid=" + ShiftId + "&groupid=" + GroupId + "&inmis=IM" + "&locations=" + Location + "&entityid=" + EntityId + "&tbs=TBS&longabsent=";
-                            var result = await client.GetStringAsync(Url);
-                            var ResultList = JsonConvert.DeserializeObject<List<AttendanceReport>>(result);
-                            dataGrid.ItemsSource = ResultList;
-                            dataGrid.IsVisible = true;
-                        }
-                        else if (Status == "LONG ABSENTEEISM")
-                        {
-                            string Url = BaseLink + "/api/DetentionAPI/GetAttdnreport?date=" + Date + "&shiftid=" + ShiftId + "&groupid=" + GroupId + "&inmis=IM" + "&locations=" + Location + "&entityid=" + EntityId + "&tbs=&longabsent=LongAbsent";
-                            var result = await client.GetStringAsync(Url);
-                            var ResultList = JsonConvert.DeserializeObject<List<AttendanceReport>>(result);
-                            dataGrid.ItemsSource = ResultList;
-                            dataGrid.IsVisible = true;
-                        }
-                        else
-                        {
-                            string Url = BaseLink + "/api/DetentionAPI/GetAttdnreport?date=" + Date + "&shiftid=" + ShiftId + "&groupid=" + GroupId + "&inmis=IM" + "&locations=" + Location + "&entityid=" + EntityId + "&tbs=&longabsent=";
-                            var result = await client.GetStringAsync(Url);
-                            var ResultList = JsonConvert.DeserializeObject<List<AttendanceReport>>(result);
-                            dataGrid.ItemsSource = ResultList;
-                            dataGrid.IsVisible = true;
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        Device.BeginInvokeOnMainThread(() =>
-                        {
-                            DisplayAlert("Alert", ex.Message, "OK");
-                        });
-                    }
+                AttendanceReport row = (AttendanceReport)dataGrid3.SelectedItem;
+                if (row != null)
+                {
+                    await Navigation.PushAsync(new InControlReportNew(Date, ShiftId, GroupId, Location, EntityId, row.BudgetCode, row.ManpowerBudgetId, Status));
                 }
                 else
                 {
-                    Device.BeginInvokeOnMainThread(() =>
-                    {
-                        DisplayAlert("Alert", "You have to choose required fields", "OK");
-                    });
+
                 }
             }
-            else
+            catch (Exception ex)
             {
                 Device.BeginInvokeOnMainThread(() =>
                 {
-                    DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
-
+                    DisplayAlert("Alert", ex.Message, "OK");
                 });
             }
         }
 
-        private async void Weekoff(object sender, EventArgs e)
-        {
-            weeklyoff.BackgroundColor = Color.LightGreen;
-            inmissing.BackgroundColor = Color.White;
-            instatus.BackgroundColor = Color.White;
-            var current = Connectivity.NetworkAccess;
-
-            if (current == NetworkAccess.Internet)
-            {
-                if (Date != null && GroupId != null)
-                {
-                    try
-                    {
-                        HttpClient client = new HttpClient();
-                        if (Status == "TBS")
-                        {
-                            string Url = BaseLink + "/api/DetentionAPI/GetAttdnreport?date=" + Date + "&shiftid=" + ShiftId + "&groupid=" + GroupId + "&inmis=W" + "&locations=" + Location + "&entityid=" + EntityId + "&tbs=TBS&longabsent=";
-                            var result = await client.GetStringAsync(Url);
-                            var ResultList = JsonConvert.DeserializeObject<List<AttendanceReport>>(result);
-                            dataGrid.ItemsSource = ResultList;
-                            dataGrid.IsVisible = true;
-                        }
-                        else if (Status == "LONG ABSENTEEISM")
-                        {
-                            string Url = BaseLink + "/api/DetentionAPI/GetAttdnreport?date=" + Date + "&shiftid=" + ShiftId + "&groupid=" + GroupId + "&inmis=W" + "&locations=" + Location + "&entityid=" + EntityId + "&tbs=&longabsent=LongAbsent";
-                            var result = await client.GetStringAsync(Url);
-                            var ResultList = JsonConvert.DeserializeObject<List<AttendanceReport>>(result);
-                            dataGrid.ItemsSource = ResultList;
-                            dataGrid.IsVisible = true;
-                        }
-                        else
-                        {
-                            string Url = BaseLink + "/api/DetentionAPI/GetAttdnreport?date=" + Date + "&shiftid=" + ShiftId + "&groupid=" + GroupId + "&inmis=W" + "&locations=" + Location + "&entityid=" + EntityId + "&tbs=&longabsent=";
-                            var result = await client.GetStringAsync(Url);
-                            var ResultList = JsonConvert.DeserializeObject<List<AttendanceReport>>(result);
-                            dataGrid.ItemsSource = ResultList;
-                            dataGrid.IsVisible = true;
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        Device.BeginInvokeOnMainThread(() =>
-                        {
-                            DisplayAlert("Alert", ex.Message, "OK");
-                        });
-                    }
-                }
-                else
-                {
-                    Device.BeginInvokeOnMainThread(() =>
-                    {
-                        DisplayAlert("Alert", "You have to choose required fields", "OK");
-                    });
-                }
-            }
-            else
-            {
-                Device.BeginInvokeOnMainThread(() =>
-                {
-                    DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
-
-                });
-            }
-        }
         #region comment
 
-      
 
-        private void DataGrid_QueryCellStyle(object sender, QueryCellStyleEventArgs e)
-        {
-            /* if (e.CellValue.ToString() == "-1" || e.CellValue.ToString() == "-2" || e.CellValue.ToString() == "-3" || e.CellValue.ToString() == "-4" || e.CellValue.ToString() == "-5"
-                 || e.CellValue.ToString() == "-6" || e.CellValue.ToString() == "-7" || e.CellValue.ToString() == "-8" || e.CellValue.ToString() == "-9" || e.CellValue.ToString() == "-10"
-                 || e.CellValue.ToString() == "-11" || e.CellValue.ToString() == "-12" || e.CellValue.ToString() == "-13" || e.CellValue.ToString() == "-14" || e.CellValue.ToString() == "-15"
-                 || e.CellValue.ToString() == "-16" || e.CellValue.ToString() == "-17" || e.CellValue.ToString() == "-18" || e.CellValue.ToString() == "-19" || e.CellValue.ToString() == "-20"
-                 || e.CellValue.ToString() == "-21" || e.CellValue.ToString() == "-22" || e.CellValue.ToString() == "-23" || e.CellValue.ToString() == "-24" || e.CellValue.ToString() == "-25"
-                 || e.CellValue.ToString() == "-26" || e.CellValue.ToString() == "-27" || e.CellValue.ToString() == "-28" || e.CellValue.ToString() == "-29" || e.CellValue.ToString() == "-30" 
-                 || e.CellValue.ToString() == "-31" || e.CellValue.ToString() == "-32" || e.CellValue.ToString() == "-33" || e.CellValue.ToString() == "-34" || e.CellValue.ToString() == "-35" 
-                 || e.CellValue.ToString() == "-36" || e.CellValue.ToString() == "-37" || e.CellValue.ToString() == "-38" || e.CellValue.ToString() == "-39" || e.CellValue.ToString() == "-40")
+        /* private async void Instatus(object sender, EventArgs e)
+         {
+             dataGrid2.IsVisible = false;
+             dataGrid3.IsVisible = false;
+             instatus.TextColor = Color.LightGreen;
+             budget.TextColor = Color.White;
+             latein.TextColor = Color.White;
+             weeklyoff.TextColor = Color.White;
+             inmissing.TextColor = Color.White;
+             var current = Connectivity.NetworkAccess;
+
+             if (current == NetworkAccess.Internet)
              {
-                 e.Style.BackgroundColor = Color.Red;
-                 e.Style.ForegroundColor = Color.Black;
+                 if (Date != null && GroupId != null)
+                 {
+                     try
+                     {
+                         HttpClient client = new HttpClient();
+                         if (Status == "TBS")
+                         {
+                             string Url = BaseLink + "/api/DetentionAPI/GetAttdnreport?date=" + Date + "&shiftid=" + ShiftId + "&groupid=" + GroupId + "&inmis=IN" + "&locations=" + Location + "&entityid=" + EntityId + "&tbs=TBS&longabsent=";
+                             var result = await client.GetStringAsync(Url);
+                             var ResultList = JsonConvert.DeserializeObject<List<AttendanceReport>>(result);
+                             dataGrid.ItemsSource = ResultList;
+                             dataGrid.IsVisible = true;
+
+                             *//*if (ResultList != null)
+                             {
+                                 var x = ResultList.ToArray();
+                                 for (int i = 0; i < x.Count(); i++)
+                                 {
+                                     var list = new AttendanceReportsecond();
+                                     list.SrNo = x[i].SrNo;
+                                     list.LeaveCode = x[i].LeaveCode;
+                                     list.SystemID = x[i].SystemID;
+                                     list.EMPCode = x[i].EMPCode;
+                                     list.EmployeeName = x[i].EmployeeName;
+                                     list.Section = x[i].Section;
+                                     list.SubSection = x[i].SubSection;
+                                     list.Designation = x[i].Designation;
+                                     list.Category = x[i].Category;
+                                     list.Activity = x[i].Activity;
+                                     list.InStatus = x[i].InStatus;
+                                     list.InTime = x[i].InTime;
+                                     list.InVerificationTime = x[i].InVerificationTime;
+                                     list.BudgetCode = x[i].BudgetCode;
+                                     list.Shift = x[i].Shift;
+                                     list.ShiftId = x[i].ShiftId;
+                                     list.MobileNo = x[i].MobileNo;
+                                     list.WeeklyStatus = x[i].WeeklyStatus;
+                                     list.Residence = x[i].Residence;
+                                     list.Transport = x[i].Transport;
+                                     list.ManpowerBudgetId = x[i].ManpowerBudgetId;
+                                     list.UserGroup = x[i].UserGroup;
+                                     list.GroupId = x[i].GroupId;
+                                     list.Location = x[i].Location;
+                                     list.CurrentStatus = x[i].CurrentStatus;
+                                     list.Deployment = x[i].Deployment;
+                                     list.ToDayIN = x[i].ToDayIN;
+                                     list.Diffenence = x[i].Diffenence;
+                                     list.RawDayStatus = x[i].RawDayStatus;
+                                     list.EntityId = x[i].EntityId;
+                                     list.EntityName = x[i].EntityName;
+                                     list.DifferenceColor = x[i].DifferenceColor;
+                                     list.LateInTime = x[i].LateInTime;
+                                     list.LateInStatus = x[i].LateInStatus;
+                                     Attdns.Add(list);
+                                     if (StrDifferencecolor.Contains(x[i].DifferenceColor))
+                                     {
+
+                                     }
+                                     else
+                                     {
+                                         StrDifferencecolor.Add(x[i].DifferenceColor);
+                                         var fd1 = new Filter();
+                                         fd1.DifferenceColor = x[i].DifferenceColor;
+                                         filter1.Add(fd1);
+                                     }
+
+                                 }
+                             }
+                             FilterPicker.DataSource = filter1;
+                             FilterPicker.SelectionChanged += Filter_item_select;*//*
+                         }
+                         else if (Status == "LONG ABSENTEEISM")
+                         {
+                             string Url = BaseLink + "/api/DetentionAPI/GetAttdnreport?date=" + Date + "&shiftid=" + ShiftId + "&groupid=" + GroupId + "&inmis=IN" + "&locations=" + Location + "&entityid=" + EntityId + "&tbs=&longabsent=LongAbsent";
+                             var result = await client.GetStringAsync(Url);
+                             var ResultList = JsonConvert.DeserializeObject<List<AttendanceReport>>(result);
+                             dataGrid.ItemsSource = ResultList;
+                             dataGrid.IsVisible = true;
+                             *//*if (ResultList != null)
+                             {
+                                 var x = ResultList.ToArray();
+                                 for (int i = 0; i < x.Count(); i++)
+                                 {
+                                     var list = new AttendanceReportsecond();
+                                     list.SrNo = x[i].SrNo;
+                                     list.LeaveCode = x[i].LeaveCode;
+                                     list.SystemID = x[i].SystemID;
+                                     list.EMPCode = x[i].EMPCode;
+                                     list.EmployeeName = x[i].EmployeeName;
+                                     list.Section = x[i].Section;
+                                     list.SubSection = x[i].SubSection;
+                                     list.Designation = x[i].Designation;
+                                     list.Category = x[i].Category;
+                                     list.Activity = x[i].Activity;
+                                     list.InStatus = x[i].InStatus;
+                                     list.InTime = x[i].InTime;
+                                     list.InVerificationTime = x[i].InVerificationTime;
+                                     list.BudgetCode = x[i].BudgetCode;
+                                     list.Shift = x[i].Shift;
+                                     list.ShiftId = x[i].ShiftId;
+                                     list.MobileNo = x[i].MobileNo;
+                                     list.WeeklyStatus = x[i].WeeklyStatus;
+                                     list.Residence = x[i].Residence;
+                                     list.Transport = x[i].Transport;
+                                     list.ManpowerBudgetId = x[i].ManpowerBudgetId;
+                                     list.UserGroup = x[i].UserGroup;
+                                     list.GroupId = x[i].GroupId;
+                                     list.Location = x[i].Location;
+                                     list.CurrentStatus = x[i].CurrentStatus;
+                                     list.Deployment = x[i].Deployment;
+                                     list.ToDayIN = x[i].ToDayIN;
+                                     list.Diffenence = x[i].Diffenence;
+                                     list.RawDayStatus = x[i].RawDayStatus;
+                                     list.EntityId = x[i].EntityId;
+                                     list.EntityName = x[i].EntityName;
+                                     list.DifferenceColor = x[i].DifferenceColor;
+                                     list.LateInTime = x[i].LateInTime;
+                                     list.LateInStatus = x[i].LateInStatus;
+                                     Attdns.Add(list);
+                                     if (StrDifferencecolor.Contains(x[i].DifferenceColor))
+                                     {
+
+                                     }
+                                     else
+                                     {
+                                         StrDifferencecolor.Add(x[i].DifferenceColor);
+                                         var fd1 = new Filter();
+                                         fd1.DifferenceColor = x[i].DifferenceColor;
+                                         filter1.Add(fd1);
+                                     }
+
+                                 }
+                             }
+                             FilterPicker.DataSource = filter1;
+                             FilterPicker.SelectionChanged += Filter_item_select;*//*
+                         }
+                         else
+                         {
+                             string Url = BaseLink + "/api/DetentionAPI/GetAttdnreport?date=" + Date + "&shiftid=" + ShiftId + "&groupid=" + GroupId + "&inmis=IN" + "&locations=" + Location + "&entityid=" + EntityId + "&tbs=&longabsent=";
+                             var result = await client.GetStringAsync(Url);
+                             var ResultList = JsonConvert.DeserializeObject<List<AttendanceReport>>(result);
+                             dataGrid.ItemsSource = ResultList;
+                             dataGrid.IsVisible = true;
+
+                            *//* if (ResultList != null)
+                             {
+                                 var x = ResultList.ToArray();
+                                 for (int i = 0; i < x.Count(); i++)
+                                 {
+                                     var list = new AttendanceReportsecond();
+                                     list.SrNo = x[i].SrNo;
+                                     list.LeaveCode = x[i].LeaveCode;
+                                     list.SystemID = x[i].SystemID;
+                                     list.EMPCode = x[i].EMPCode;
+                                     list.EmployeeName = x[i].EmployeeName;
+                                     list.Section = x[i].Section;
+                                     list.SubSection = x[i].SubSection;
+                                     list.Designation = x[i].Designation;
+                                     list.Category = x[i].Category;
+                                     list.Activity = x[i].Activity;
+                                     list.InStatus = x[i].InStatus;
+                                     list.InTime = x[i].InTime;
+                                     list.InVerificationTime = x[i].InVerificationTime;
+                                     list.BudgetCode = x[i].BudgetCode;
+                                     list.Shift = x[i].Shift;
+                                     list.ShiftId = x[i].ShiftId;
+                                     list.MobileNo = x[i].MobileNo;
+                                     list.WeeklyStatus = x[i].WeeklyStatus;
+                                     list.Residence = x[i].Residence;
+                                     list.Transport = x[i].Transport;
+                                     list.ManpowerBudgetId = x[i].ManpowerBudgetId;
+                                     list.UserGroup = x[i].UserGroup;
+                                     list.GroupId = x[i].GroupId;
+                                     list.Location = x[i].Location;
+                                     list.CurrentStatus = x[i].CurrentStatus;
+                                     list.Deployment = x[i].Deployment;
+                                     list.ToDayIN = x[i].ToDayIN;
+                                     list.Diffenence = x[i].Diffenence;
+                                     list.RawDayStatus = x[i].RawDayStatus;
+                                     list.EntityId = x[i].EntityId;
+                                     list.EntityName = x[i].EntityName;
+                                     list.DifferenceColor = x[i].DifferenceColor;
+                                     list.LateInTime = x[i].LateInTime;
+                                     list.LateInStatus = x[i].LateInStatus;
+                                     Attdns.Add(list);
+                                     if (StrDifferencecolor.Contains(x[i].DifferenceColor))
+                                     {
+
+                                     }
+                                     else
+                                     {
+                                         StrDifferencecolor.Add(x[i].DifferenceColor);
+                                         var fd1 = new Filter();
+                                         fd1.DifferenceColor = x[i].DifferenceColor;
+                                         filter1.Add(fd1);
+                                     }
+
+                                 }
+                             }
+                             FilterPicker.DataSource = filter1;
+                             FilterPicker.SelectionChanged += Filter_item_select;*//*
+                         }
+
+                     }
+                     catch (Exception ex)
+                     {
+                         Device.BeginInvokeOnMainThread(() =>
+                         {
+                             DisplayAlert("Alert", ex.Message, "OK");
+                         });
+                     }
+                 }
+                 else
+                 {
+                     Device.BeginInvokeOnMainThread(() =>
+                     {
+                         DisplayAlert("Alert", "You have to choose required fields", "OK");
+                     });
+                 }
              }
-
-             if (e.CellValue.ToString()  == "0")
+             else
              {
-                 e.Style.BackgroundColor = Color.Green;
-                 e.Style.ForegroundColor = Color.Black;
-             }*/
-          
-            if (e.ColumnIndex == 1)
+                 Device.BeginInvokeOnMainThread(() =>
+                 {
+                     DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
+
+                 });
+             }
+         }
+
+         private async void Inmissing(object sender, EventArgs e)
+         {
+             dataGrid2.IsVisible = false;
+             dataGrid3.IsVisible = false;
+             inmissing.TextColor = Color.LightGreen;
+             budget.TextColor = Color.White;
+             latein.TextColor = Color.White;
+             instatus.TextColor = Color.White;
+             weeklyoff.TextColor = Color.White;
+             var current = Connectivity.NetworkAccess;
+
+             if (current == NetworkAccess.Internet)
+             {
+                 if (Date != null && GroupId != null)
+                 {
+                     try
+                     {
+                         HttpClient client = new HttpClient();
+
+                         if (Status == "TBS")
+                         {
+                             string Url = BaseLink + "/api/DetentionAPI/GetAttdnreport?date=" + Date + "&shiftid=" + ShiftId + "&groupid=" + GroupId + "&inmis=IM" + "&locations=" + Location + "&entityid=" + EntityId + "&tbs=TBS&longabsent=";
+                             var result = await client.GetStringAsync(Url);
+                             var ResultList = JsonConvert.DeserializeObject<List<AttendanceReport>>(result);
+                             dataGrid.ItemsSource = ResultList;
+                             dataGrid.IsVisible = true;
+
+                             *//*if (ResultList != null)
+                             {
+                                 var x = ResultList.ToArray();
+                                 for (int i = 0; i < x.Count(); i++)
+                                 {
+                                     var list = new AttendanceReportsecond();
+                                     list.SrNo = x[i].SrNo;
+                                     list.LeaveCode = x[i].LeaveCode;
+                                     list.SystemID = x[i].SystemID;
+                                     list.EMPCode = x[i].EMPCode;
+                                     list.EmployeeName = x[i].EmployeeName;
+                                     list.Section = x[i].Section;
+                                     list.SubSection = x[i].SubSection;
+                                     list.Designation = x[i].Designation;
+                                     list.Category = x[i].Category;
+                                     list.Activity = x[i].Activity;
+                                     list.InStatus = x[i].InStatus;
+                                     list.InTime = x[i].InTime;
+                                     list.InVerificationTime = x[i].InVerificationTime;
+                                     list.BudgetCode = x[i].BudgetCode;
+                                     list.Shift = x[i].Shift;
+                                     list.ShiftId = x[i].ShiftId;
+                                     list.MobileNo = x[i].MobileNo;
+                                     list.WeeklyStatus = x[i].WeeklyStatus;
+                                     list.Residence = x[i].Residence;
+                                     list.Transport = x[i].Transport;
+                                     list.ManpowerBudgetId = x[i].ManpowerBudgetId;
+                                     list.UserGroup = x[i].UserGroup;
+                                     list.GroupId = x[i].GroupId;
+                                     list.Location = x[i].Location;
+                                     list.CurrentStatus = x[i].CurrentStatus;
+                                     list.Deployment = x[i].Deployment;
+                                     list.ToDayIN = x[i].ToDayIN;
+                                     list.Diffenence = x[i].Diffenence;
+                                     list.RawDayStatus = x[i].RawDayStatus;
+                                     list.EntityId = x[i].EntityId;
+                                     list.EntityName = x[i].EntityName;
+                                     list.DifferenceColor = x[i].DifferenceColor;
+                                     list.LateInTime = x[i].LateInTime;
+                                     list.LateInStatus = x[i].LateInStatus;
+                                     Attdns.Add(list);
+                                     if (StrDifferencecolor.Contains(x[i].DifferenceColor))
+                                     {
+
+                                     }
+                                     else
+                                     {
+                                         StrDifferencecolor.Add(x[i].DifferenceColor);
+                                         var fd1 = new Filter();
+                                         fd1.DifferenceColor = x[i].DifferenceColor;
+                                         filter1.Add(fd1);
+                                     }
+
+                                 }
+                             }
+                             FilterPicker.DataSource = filter1;
+                             FilterPicker.SelectionChanged += Filter_item_select;*//*
+                         }
+                         else if (Status == "LONG ABSENTEEISM")
+                         {
+                             string Url = BaseLink + "/api/DetentionAPI/GetAttdnreport?date=" + Date + "&shiftid=" + ShiftId + "&groupid=" + GroupId + "&inmis=IM" + "&locations=" + Location + "&entityid=" + EntityId + "&tbs=&longabsent=LongAbsent";
+                             var result = await client.GetStringAsync(Url);
+                             var ResultList = JsonConvert.DeserializeObject<List<AttendanceReport>>(result);
+                             dataGrid.ItemsSource = ResultList;
+                             dataGrid.IsVisible = true;
+
+                            *//* if (ResultList != null)
+                             {
+                                 var x = ResultList.ToArray();
+                                 for (int i = 0; i < x.Count(); i++)
+                                 {
+                                     var list = new AttendanceReportsecond();
+                                     list.SrNo = x[i].SrNo;
+                                     list.LeaveCode = x[i].LeaveCode;
+                                     list.SystemID = x[i].SystemID;
+                                     list.EMPCode = x[i].EMPCode;
+                                     list.EmployeeName = x[i].EmployeeName;
+                                     list.Section = x[i].Section;
+                                     list.SubSection = x[i].SubSection;
+                                     list.Designation = x[i].Designation;
+                                     list.Category = x[i].Category;
+                                     list.Activity = x[i].Activity;
+                                     list.InStatus = x[i].InStatus;
+                                     list.InTime = x[i].InTime;
+                                     list.InVerificationTime = x[i].InVerificationTime;
+                                     list.BudgetCode = x[i].BudgetCode;
+                                     list.Shift = x[i].Shift;
+                                     list.ShiftId = x[i].ShiftId;
+                                     list.MobileNo = x[i].MobileNo;
+                                     list.WeeklyStatus = x[i].WeeklyStatus;
+                                     list.Residence = x[i].Residence;
+                                     list.Transport = x[i].Transport;
+                                     list.ManpowerBudgetId = x[i].ManpowerBudgetId;
+                                     list.UserGroup = x[i].UserGroup;
+                                     list.GroupId = x[i].GroupId;
+                                     list.Location = x[i].Location;
+                                     list.CurrentStatus = x[i].CurrentStatus;
+                                     list.Deployment = x[i].Deployment;
+                                     list.ToDayIN = x[i].ToDayIN;
+                                     list.Diffenence = x[i].Diffenence;
+                                     list.RawDayStatus = x[i].RawDayStatus;
+                                     list.EntityId = x[i].EntityId;
+                                     list.EntityName = x[i].EntityName;
+                                     list.DifferenceColor = x[i].DifferenceColor;
+                                     list.LateInTime = x[i].LateInTime;
+                                     list.LateInStatus = x[i].LateInStatus;
+                                     Attdns.Add(list);
+                                     if (StrDifferencecolor.Contains(x[i].DifferenceColor))
+                                     {
+
+                                     }
+                                     else
+                                     {
+                                         StrDifferencecolor.Add(x[i].DifferenceColor);
+                                         var fd1 = new Filter();
+                                         fd1.DifferenceColor = x[i].DifferenceColor;
+                                         filter1.Add(fd1);
+                                     }
+
+                                 }
+                             }
+                             FilterPicker.DataSource = filter1;
+                             FilterPicker.SelectionChanged += Filter_item_select;*//*
+                         }
+                         else
+                         {
+                             string Url = BaseLink + "/api/DetentionAPI/GetAttdnreport?date=" + Date + "&shiftid=" + ShiftId + "&groupid=" + GroupId + "&inmis=IM" + "&locations=" + Location + "&entityid=" + EntityId + "&tbs=&longabsent=";
+                             var result = await client.GetStringAsync(Url);
+                             var ResultList = JsonConvert.DeserializeObject<List<AttendanceReport>>(result);
+                             dataGrid.ItemsSource = ResultList;
+                             dataGrid.IsVisible = true;
+
+                            *//* if (ResultList != null)
+                             {
+                                 var x = ResultList.ToArray();
+                                 for (int i = 0; i < x.Count(); i++)
+                                 {
+                                     var list = new AttendanceReportsecond();
+                                     list.SrNo = x[i].SrNo;
+                                     list.LeaveCode = x[i].LeaveCode;
+                                     list.SystemID = x[i].SystemID;
+                                     list.EMPCode = x[i].EMPCode;
+                                     list.EmployeeName = x[i].EmployeeName;
+                                     list.Section = x[i].Section;
+                                     list.SubSection = x[i].SubSection;
+                                     list.Designation = x[i].Designation;
+                                     list.Category = x[i].Category;
+                                     list.Activity = x[i].Activity;
+                                     list.InStatus = x[i].InStatus;
+                                     list.InTime = x[i].InTime;
+                                     list.InVerificationTime = x[i].InVerificationTime;
+                                     list.BudgetCode = x[i].BudgetCode;
+                                     list.Shift = x[i].Shift;
+                                     list.ShiftId = x[i].ShiftId;
+                                     list.MobileNo = x[i].MobileNo;
+                                     list.WeeklyStatus = x[i].WeeklyStatus;
+                                     list.Residence = x[i].Residence;
+                                     list.Transport = x[i].Transport;
+                                     list.ManpowerBudgetId = x[i].ManpowerBudgetId;
+                                     list.UserGroup = x[i].UserGroup;
+                                     list.GroupId = x[i].GroupId;
+                                     list.Location = x[i].Location;
+                                     list.CurrentStatus = x[i].CurrentStatus;
+                                     list.Deployment = x[i].Deployment;
+                                     list.ToDayIN = x[i].ToDayIN;
+                                     list.Diffenence = x[i].Diffenence;
+                                     list.RawDayStatus = x[i].RawDayStatus;
+                                     list.EntityId = x[i].EntityId;
+                                     list.EntityName = x[i].EntityName;
+                                     list.DifferenceColor = x[i].DifferenceColor;
+                                     list.LateInTime = x[i].LateInTime;
+                                     list.LateInStatus = x[i].LateInStatus;
+                                     Attdns.Add(list);
+                                     if (StrDifferencecolor.Contains(x[i].DifferenceColor))
+                                     {
+
+                                     }
+                                     else
+                                     {
+                                         StrDifferencecolor.Add(x[i].DifferenceColor);
+                                         var fd1 = new Filter();
+                                         fd1.DifferenceColor = x[i].DifferenceColor;
+                                         filter1.Add(fd1);
+                                     }
+
+                                 }
+                             }
+                             FilterPicker.DataSource = filter1;
+                             FilterPicker.SelectionChanged += Filter_item_select;*//*
+                         }
+                     }
+                     catch (Exception ex)
+                     {
+                         Device.BeginInvokeOnMainThread(() =>
+                         {
+                             DisplayAlert("Alert", ex.Message, "OK");
+                         });
+                     }
+                 }
+                 else
+                 {
+                     Device.BeginInvokeOnMainThread(() =>
+                     {
+                         DisplayAlert("Alert", "You have to choose required fields", "OK");
+                     });
+                 }
+             }
+             else
+             {
+                 Device.BeginInvokeOnMainThread(() =>
+                 {
+                     DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
+
+                 });
+             }
+         }
+
+         private async void Weekoff(object sender, EventArgs e)
+         {
+             dataGrid2.IsVisible = false;
+             dataGrid3.IsVisible = false;
+             weeklyoff.TextColor = Color.LightGreen;
+             budget.TextColor = Color.White;
+             latein.TextColor = Color.White;
+             inmissing.TextColor = Color.White;
+             instatus.TextColor = Color.White;
+             var current = Connectivity.NetworkAccess;
+
+             if (current == NetworkAccess.Internet)
+             {
+                 if (Date != null && GroupId != null)
+                 {
+                     try
+                     {
+                         HttpClient client = new HttpClient();
+                         if (Status == "TBS")
+                         {
+                             string Url = BaseLink + "/api/DetentionAPI/GetAttdnreport?date=" + Date + "&shiftid=" + ShiftId + "&groupid=" + GroupId + "&inmis=W" + "&locations=" + Location + "&entityid=" + EntityId + "&tbs=TBS&longabsent=";
+                             var result = await client.GetStringAsync(Url);
+                             var ResultList = JsonConvert.DeserializeObject<List<AttendanceReport>>(result);
+                             dataGrid.ItemsSource = ResultList;
+                             dataGrid.IsVisible = true;
+
+                             *//*if (ResultList != null)
+                             {
+                                 var x = ResultList.ToArray();
+                                 for (int i = 0; i < x.Count(); i++)
+                                 {
+                                     var list = new AttendanceReportsecond();
+                                     list.SrNo = x[i].SrNo;
+                                     list.LeaveCode = x[i].LeaveCode;
+                                     list.SystemID = x[i].SystemID;
+                                     list.EMPCode = x[i].EMPCode;
+                                     list.EmployeeName = x[i].EmployeeName;
+                                     list.Section = x[i].Section;
+                                     list.SubSection = x[i].SubSection;
+                                     list.Designation = x[i].Designation;
+                                     list.Category = x[i].Category;
+                                     list.Activity = x[i].Activity;
+                                     list.InStatus = x[i].InStatus;
+                                     list.InTime = x[i].InTime;
+                                     list.InVerificationTime = x[i].InVerificationTime;
+                                     list.BudgetCode = x[i].BudgetCode;
+                                     list.Shift = x[i].Shift;
+                                     list.ShiftId = x[i].ShiftId;
+                                     list.MobileNo = x[i].MobileNo;
+                                     list.WeeklyStatus = x[i].WeeklyStatus;
+                                     list.Residence = x[i].Residence;
+                                     list.Transport = x[i].Transport;
+                                     list.ManpowerBudgetId = x[i].ManpowerBudgetId;
+                                     list.UserGroup = x[i].UserGroup;
+                                     list.GroupId = x[i].GroupId;
+                                     list.Location = x[i].Location;
+                                     list.CurrentStatus = x[i].CurrentStatus;
+                                     list.Deployment = x[i].Deployment;
+                                     list.ToDayIN = x[i].ToDayIN;
+                                     list.Diffenence = x[i].Diffenence;
+                                     list.RawDayStatus = x[i].RawDayStatus;
+                                     list.EntityId = x[i].EntityId;
+                                     list.EntityName = x[i].EntityName;
+                                     list.DifferenceColor = x[i].DifferenceColor;
+                                     list.LateInTime = x[i].LateInTime;
+                                     list.LateInStatus = x[i].LateInStatus;
+                                     Attdns.Add(list);
+                                     if (StrDifferencecolor.Contains(x[i].DifferenceColor))
+                                     {
+
+                                     }
+                                     else
+                                     {
+                                         StrDifferencecolor.Add(x[i].DifferenceColor);
+                                         var fd1 = new Filter();
+                                         fd1.DifferenceColor = x[i].DifferenceColor;
+                                         filter1.Add(fd1);
+                                     }
+
+                                 }
+                             }
+                             FilterPicker.DataSource = filter1;
+                             FilterPicker.SelectionChanged += Filter_item_select;*//*
+                         }
+                         else if (Status == "LONG ABSENTEEISM")
+                         {
+                             string Url = BaseLink + "/api/DetentionAPI/GetAttdnreport?date=" + Date + "&shiftid=" + ShiftId + "&groupid=" + GroupId + "&inmis=W" + "&locations=" + Location + "&entityid=" + EntityId + "&tbs=&longabsent=LongAbsent";
+                             var result = await client.GetStringAsync(Url);
+                             var ResultList = JsonConvert.DeserializeObject<List<AttendanceReport>>(result);
+                             dataGrid.ItemsSource = ResultList;
+                             dataGrid.IsVisible = true;
+
+                            *//* if (ResultList != null)
+                             {
+                                 var x = ResultList.ToArray();
+                                 for (int i = 0; i < x.Count(); i++)
+                                 {
+                                     var list = new AttendanceReportsecond();
+                                     list.SrNo = x[i].SrNo;
+                                     list.LeaveCode = x[i].LeaveCode;
+                                     list.SystemID = x[i].SystemID;
+                                     list.EMPCode = x[i].EMPCode;
+                                     list.EmployeeName = x[i].EmployeeName;
+                                     list.Section = x[i].Section;
+                                     list.SubSection = x[i].SubSection;
+                                     list.Designation = x[i].Designation;
+                                     list.Category = x[i].Category;
+                                     list.Activity = x[i].Activity;
+                                     list.InStatus = x[i].InStatus;
+                                     list.InTime = x[i].InTime;
+                                     list.InVerificationTime = x[i].InVerificationTime;
+                                     list.BudgetCode = x[i].BudgetCode;
+                                     list.Shift = x[i].Shift;
+                                     list.ShiftId = x[i].ShiftId;
+                                     list.MobileNo = x[i].MobileNo;
+                                     list.WeeklyStatus = x[i].WeeklyStatus;
+                                     list.Residence = x[i].Residence;
+                                     list.Transport = x[i].Transport;
+                                     list.ManpowerBudgetId = x[i].ManpowerBudgetId;
+                                     list.UserGroup = x[i].UserGroup;
+                                     list.GroupId = x[i].GroupId;
+                                     list.Location = x[i].Location;
+                                     list.CurrentStatus = x[i].CurrentStatus;
+                                     list.Deployment = x[i].Deployment;
+                                     list.ToDayIN = x[i].ToDayIN;
+                                     list.Diffenence = x[i].Diffenence;
+                                     list.RawDayStatus = x[i].RawDayStatus;
+                                     list.EntityId = x[i].EntityId;
+                                     list.EntityName = x[i].EntityName;
+                                     list.DifferenceColor = x[i].DifferenceColor;
+                                     list.LateInTime = x[i].LateInTime;
+                                     list.LateInStatus = x[i].LateInStatus;
+                                     Attdns.Add(list);
+                                     if (StrDifferencecolor.Contains(x[i].DifferenceColor))
+                                     {
+
+                                     }
+                                     else
+                                     {
+                                         StrDifferencecolor.Add(x[i].DifferenceColor);
+                                         var fd1 = new Filter();
+                                         fd1.DifferenceColor = x[i].DifferenceColor;
+                                         filter1.Add(fd1);
+                                     }
+
+                                 }
+                             }
+                             FilterPicker.DataSource = filter1;
+                             FilterPicker.SelectionChanged += Filter_item_select;*//*
+                         }
+                         else
+                         {
+                             string Url = BaseLink + "/api/DetentionAPI/GetAttdnreport?date=" + Date + "&shiftid=" + ShiftId + "&groupid=" + GroupId + "&inmis=W" + "&locations=" + Location + "&entityid=" + EntityId + "&tbs=&longabsent=";
+                             var result = await client.GetStringAsync(Url);
+                             var ResultList = JsonConvert.DeserializeObject<List<AttendanceReport>>(result);
+                             dataGrid.ItemsSource = ResultList;
+                             dataGrid.IsVisible = true;
+
+                             *//*if (ResultList != null)
+                             {
+                                 var x = ResultList.ToArray();
+                                 for (int i = 0; i < x.Count(); i++)
+                                 {
+                                     var list = new AttendanceReportsecond();
+                                     list.SrNo = x[i].SrNo;
+                                     list.LeaveCode = x[i].LeaveCode;
+                                     list.SystemID = x[i].SystemID;
+                                     list.EMPCode = x[i].EMPCode;
+                                     list.EmployeeName = x[i].EmployeeName;
+                                     list.Section = x[i].Section;
+                                     list.SubSection = x[i].SubSection;
+                                     list.Designation = x[i].Designation;
+                                     list.Category = x[i].Category;
+                                     list.Activity = x[i].Activity;
+                                     list.InStatus = x[i].InStatus;
+                                     list.InTime = x[i].InTime;
+                                     list.InVerificationTime = x[i].InVerificationTime;
+                                     list.BudgetCode = x[i].BudgetCode;
+                                     list.Shift = x[i].Shift;
+                                     list.ShiftId = x[i].ShiftId;
+                                     list.MobileNo = x[i].MobileNo;
+                                     list.WeeklyStatus = x[i].WeeklyStatus;
+                                     list.Residence = x[i].Residence;
+                                     list.Transport = x[i].Transport;
+                                     list.ManpowerBudgetId = x[i].ManpowerBudgetId;
+                                     list.UserGroup = x[i].UserGroup;
+                                     list.GroupId = x[i].GroupId;
+                                     list.Location = x[i].Location;
+                                     list.CurrentStatus = x[i].CurrentStatus;
+                                     list.Deployment = x[i].Deployment;
+                                     list.ToDayIN = x[i].ToDayIN;
+                                     list.Diffenence = x[i].Diffenence;
+                                     list.RawDayStatus = x[i].RawDayStatus;
+                                     list.EntityId = x[i].EntityId;
+                                     list.EntityName = x[i].EntityName;
+                                     list.DifferenceColor = x[i].DifferenceColor;
+                                     list.LateInTime = x[i].LateInTime;
+                                     list.LateInStatus = x[i].LateInStatus;
+                                     Attdns.Add(list);
+                                     if (StrDifferencecolor.Contains(x[i].DifferenceColor))
+                                     {
+
+                                     }
+                                     else
+                                     {
+                                         StrDifferencecolor.Add(x[i].DifferenceColor);
+                                         var fd1 = new Filter();
+                                         fd1.DifferenceColor = x[i].DifferenceColor;
+                                         filter1.Add(fd1);
+                                     }
+
+                                 }
+                             }
+                             FilterPicker.DataSource = filter1;
+                             FilterPicker.SelectionChanged += Filter_item_select;*//*
+                         }
+                     }
+                     catch (Exception ex)
+                     {
+                         Device.BeginInvokeOnMainThread(() =>
+                         {
+                             DisplayAlert("Alert", ex.Message, "OK");
+                         });
+                     }
+                 }
+                 else
+                 {
+                     Device.BeginInvokeOnMainThread(() =>
+                     {
+                         DisplayAlert("Alert", "You have to choose required fields", "OK");
+                     });
+                 }
+             }
+             else
+             {
+                 Device.BeginInvokeOnMainThread(() =>
+                 {
+                     DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
+
+                 });
+             }
+         }
+
+         *//*private void Filter_item_select(object sender, Syncfusion.XForms.ComboBox.SelectionChangedEventArgs e)
+         {
+             var selected = (Filter)FilterPicker.SelectedItem;
+             dataGrid.ItemsSource = FilterItem2(selected.DifferenceColor);
+         }*//*
+         IEnumerable<AttendanceReportsecond> FilterItem2(string filter = null)
+         {
+
+             if (string.IsNullOrEmpty(filter))
+                 return Attdns;
+             return Attdns.Where(p => p.DifferenceColor.StartsWith(filter));
+         }
+
+         private async void Late_in(object sender, EventArgs e)
+         {
+             dataGrid.IsVisible = false;
+             dataGrid3.IsVisible = false;
+             latein.TextColor = Color.LightGreen;
+             budget.TextColor = Color.White;
+             weeklyoff.TextColor = Color.White;
+             inmissing.TextColor = Color.White;
+             instatus.TextColor = Color.White;
+             var current = Connectivity.NetworkAccess;
+
+             if (current == NetworkAccess.Internet)
+             {
+                 if (Date != null && GroupId != null)
+                 {
+                     try
+                     {
+                         HttpClient client = new HttpClient();
+                         if (Status == "TBS")
+                         {
+                             string Url = BaseLink + "/api/DetentionAPI/GetAttdnreport?date=" + Date + "&shiftid=" + ShiftId + "&groupid=" + GroupId + "&inmis=LateIn" + "&locations=" + Location + "&entityid=" + EntityId + "&tbs=TBS&longabsent=";
+                             var result = await client.GetStringAsync(Url);
+                             var ResultList = JsonConvert.DeserializeObject<List<AttendanceReport>>(result);
+                             dataGrid2.ItemsSource = ResultList;
+                             dataGrid2.IsVisible = true;
+
+                             *//*if (ResultList != null)
+                             {
+                                 var x = ResultList.ToArray();
+                                 for (int i = 0; i < x.Count(); i++)
+                                 {
+                                     var list = new AttendanceReportsecond();
+                                     list.SrNo = x[i].SrNo;
+                                     list.LeaveCode = x[i].LeaveCode;
+                                     list.SystemID = x[i].SystemID;
+                                     list.EMPCode = x[i].EMPCode;
+                                     list.EmployeeName = x[i].EmployeeName;
+                                     list.Section = x[i].Section;
+                                     list.SubSection = x[i].SubSection;
+                                     list.Designation = x[i].Designation;
+                                     list.Category = x[i].Category;
+                                     list.Activity = x[i].Activity;
+                                     list.InStatus = x[i].InStatus;
+                                     list.InTime = x[i].InTime;
+                                     list.InVerificationTime = x[i].InVerificationTime;
+                                     list.BudgetCode = x[i].BudgetCode;
+                                     list.Shift = x[i].Shift;
+                                     list.ShiftId = x[i].ShiftId;
+                                     list.MobileNo = x[i].MobileNo;
+                                     list.WeeklyStatus = x[i].WeeklyStatus;
+                                     list.Residence = x[i].Residence;
+                                     list.Transport = x[i].Transport;
+                                     list.ManpowerBudgetId = x[i].ManpowerBudgetId;
+                                     list.UserGroup = x[i].UserGroup;
+                                     list.GroupId = x[i].GroupId;
+                                     list.Location = x[i].Location;
+                                     list.CurrentStatus = x[i].CurrentStatus;
+                                     list.Deployment = x[i].Deployment;
+                                     list.ToDayIN = x[i].ToDayIN;
+                                     list.Diffenence = x[i].Diffenence;
+                                     list.RawDayStatus = x[i].RawDayStatus;
+                                     list.EntityId = x[i].EntityId;
+                                     list.EntityName = x[i].EntityName;
+                                     list.DifferenceColor = x[i].DifferenceColor;
+                                     list.LateInTime = x[i].LateInTime;
+                                     list.LateInStatus = x[i].LateInStatus;
+                                     Attdns.Add(list);
+                                     if (Strloteinststus.Contains(x[i].LateInStatus))
+                                     {
+
+                                     }
+                                     else
+                                     {
+                                         StrDifferencecolor.Add(x[i].LateInStatus);
+                                         var fd1 = new Filter2();
+                                         fd1.LateInStatus = x[i].LateInStatus;
+                                         filter2.Add(fd1);
+                                     }
+
+                                 }
+                             }
+                             FilterPicker.DataSource = filter2;
+                             FilterPicker.SelectionChanged += Filter1_item_select;*//*
+                         }
+                         else if (Status == "LONG ABSENTEEISM")
+                         {
+                             string Url = BaseLink + "/api/DetentionAPI/GetAttdnreport?date=" + Date + "&shiftid=" + ShiftId + "&groupid=" + GroupId + "&inmis=LateIn" + "&locations=" + Location + "&entityid=" + EntityId + "&tbs=&longabsent=LongAbsent";
+                             var result = await client.GetStringAsync(Url);
+                             var ResultList = JsonConvert.DeserializeObject<List<AttendanceReport>>(result);
+                             dataGrid2.ItemsSource = ResultList;
+                             dataGrid2.IsVisible = true;
+
+                             *//*if (ResultList != null)
+                             {
+                                 var x = ResultList.ToArray();
+                                 for (int i = 0; i < x.Count(); i++)
+                                 {
+                                     var list = new AttendanceReportsecond();
+                                     list.SrNo = x[i].SrNo;
+                                     list.LeaveCode = x[i].LeaveCode;
+                                     list.SystemID = x[i].SystemID;
+                                     list.EMPCode = x[i].EMPCode;
+                                     list.EmployeeName = x[i].EmployeeName;
+                                     list.Section = x[i].Section;
+                                     list.SubSection = x[i].SubSection;
+                                     list.Designation = x[i].Designation;
+                                     list.Category = x[i].Category;
+                                     list.Activity = x[i].Activity;
+                                     list.InStatus = x[i].InStatus;
+                                     list.InTime = x[i].InTime;
+                                     list.InVerificationTime = x[i].InVerificationTime;
+                                     list.BudgetCode = x[i].BudgetCode;
+                                     list.Shift = x[i].Shift;
+                                     list.ShiftId = x[i].ShiftId;
+                                     list.MobileNo = x[i].MobileNo;
+                                     list.WeeklyStatus = x[i].WeeklyStatus;
+                                     list.Residence = x[i].Residence;
+                                     list.Transport = x[i].Transport;
+                                     list.ManpowerBudgetId = x[i].ManpowerBudgetId;
+                                     list.UserGroup = x[i].UserGroup;
+                                     list.GroupId = x[i].GroupId;
+                                     list.Location = x[i].Location;
+                                     list.CurrentStatus = x[i].CurrentStatus;
+                                     list.Deployment = x[i].Deployment;
+                                     list.ToDayIN = x[i].ToDayIN;
+                                     list.Diffenence = x[i].Diffenence;
+                                     list.RawDayStatus = x[i].RawDayStatus;
+                                     list.EntityId = x[i].EntityId;
+                                     list.EntityName = x[i].EntityName;
+                                     list.DifferenceColor = x[i].DifferenceColor;
+                                     list.LateInTime = x[i].LateInTime;
+                                     list.LateInStatus = x[i].LateInStatus;
+                                     Attdns.Add(list);
+                                     if (Strloteinststus.Contains(x[i].LateInStatus))
+                                     {
+
+                                     }
+                                     else
+                                     {
+                                         StrDifferencecolor.Add(x[i].LateInStatus);
+                                         var fd1 = new Filter2();
+                                         fd1.LateInStatus = x[i].LateInStatus;
+                                         filter2.Add(fd1);
+                                     }
+
+                                 }
+                             }
+                             FilterPicker.DataSource = filter2;
+                             FilterPicker.SelectionChanged += Filter1_item_select;*//*
+                         }
+                         else
+                         {
+                             string Url = BaseLink + "/api/DetentionAPI/GetAttdnreport?date=" + Date + "&shiftid=" + ShiftId + "&groupid=" + GroupId + "&inmis=LateIn" + "&locations=" + Location + "&entityid=" + EntityId + "&tbs=&longabsent=";
+                             var result = await client.GetStringAsync(Url);
+                             var ResultList = JsonConvert.DeserializeObject<List<AttendanceReport>>(result);
+                             dataGrid2.ItemsSource = ResultList;
+                             dataGrid2.IsVisible = true;
+
+                             *//*if (ResultList != null)
+                             {
+                                 var x = ResultList.ToArray();
+                                 for (int i = 0; i < x.Count(); i++)
+                                 {
+                                     var list = new AttendanceReportsecond();
+                                     list.SrNo = x[i].SrNo;
+                                     list.LeaveCode = x[i].LeaveCode;
+                                     list.SystemID = x[i].SystemID;
+                                     list.EMPCode = x[i].EMPCode;
+                                     list.EmployeeName = x[i].EmployeeName;
+                                     list.Section = x[i].Section;
+                                     list.SubSection = x[i].SubSection;
+                                     list.Designation = x[i].Designation;
+                                     list.Category = x[i].Category;
+                                     list.Activity = x[i].Activity;
+                                     list.InStatus = x[i].InStatus;
+                                     list.InTime = x[i].InTime;
+                                     list.InVerificationTime = x[i].InVerificationTime;
+                                     list.BudgetCode = x[i].BudgetCode;
+                                     list.Shift = x[i].Shift;
+                                     list.ShiftId = x[i].ShiftId;
+                                     list.MobileNo = x[i].MobileNo;
+                                     list.WeeklyStatus = x[i].WeeklyStatus;
+                                     list.Residence = x[i].Residence;
+                                     list.Transport = x[i].Transport;
+                                     list.ManpowerBudgetId = x[i].ManpowerBudgetId;
+                                     list.UserGroup = x[i].UserGroup;
+                                     list.GroupId = x[i].GroupId;
+                                     list.Location = x[i].Location;
+                                     list.CurrentStatus = x[i].CurrentStatus;
+                                     list.Deployment = x[i].Deployment;
+                                     list.ToDayIN = x[i].ToDayIN;
+                                     list.Diffenence = x[i].Diffenence;
+                                     list.RawDayStatus = x[i].RawDayStatus;
+                                     list.EntityId = x[i].EntityId;
+                                     list.EntityName = x[i].EntityName;
+                                     list.DifferenceColor = x[i].DifferenceColor;
+                                     list.LateInTime = x[i].LateInTime;
+                                     list.LateInStatus = x[i].LateInStatus;
+                                     Attdns.Add(list);
+                                     if (Strloteinststus.Contains(x[i].LateInStatus))
+                                     {
+
+                                     }
+                                     else
+                                     {
+                                         StrDifferencecolor.Add(x[i].LateInStatus);
+                                         var fd1 = new Filter2();
+                                         fd1.LateInStatus = x[i].LateInStatus;
+                                         filter2.Add(fd1);
+                                     }
+
+                                 }
+                             }
+                             FilterPicker.DataSource = filter2;
+                             FilterPicker.SelectionChanged += Filter1_item_select;*//*
+                         }
+                     }
+                     catch (Exception ex)
+                     {
+                         Device.BeginInvokeOnMainThread(() =>
+                         {
+                             DisplayAlert("Alert", ex.Message, "OK");
+                         });
+                     }
+                 }
+                 else
+                 {
+                     Device.BeginInvokeOnMainThread(() =>
+                     {
+                         DisplayAlert("Alert", "You have to choose required fields", "OK");
+                     });
+                 }
+             }
+             else
+             {
+                 Device.BeginInvokeOnMainThread(() =>
+                 {
+                     DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
+
+                 });
+             }
+         }
+
+         private async void Budget_Code(object sender, EventArgs e)
+         {
+             dataGrid.IsVisible = false;
+             dataGrid2.IsVisible = false;
+             budget.TextColor = Color.LightGreen;
+             latein.TextColor = Color.White;
+             weeklyoff.TextColor = Color.White;
+             inmissing.TextColor = Color.White;
+             instatus.TextColor = Color.White;
+             var current = Connectivity.NetworkAccess;
+
+             if (current == NetworkAccess.Internet)
+             {
+                 if (Date != null && GroupId != null)
+                 {
+                     try
+                     {
+                         HttpClient client = new HttpClient();
+
+                         string Url = BaseLink + "/api/DetentionAPI/GetAttdnreport?date=" + Date + "&shiftid=" + ShiftId + "&groupid=" + GroupId + "&inmis=Bugcode" + "&locations=" + Location + "&entityid=" + EntityId + "&tbs=&longabsent=";
+                         var result = await client.GetStringAsync(Url);
+                         var ResultList = JsonConvert.DeserializeObject<List<AttendanceReport>>(result);
+                         dataGrid3.ItemsSource = ResultList;
+                         dataGrid3.IsVisible = true;
+
+                         if (ResultList != null)
+                         {
+
+                            // dataGrid3.IsVisible = true;
+                            // dataGrid3.ItemsSource = ResultList;
+
+                             *//*var x = ResultList.ToArray();
+                             for (int i = 0; i < x.Count(); i++)
+                             {
+                                 if (StrBudget.Contains(x[i].BudgetCode))
+                                 {
+
+                                 }
+                                 else
+                                 {
+                                     StrBudget.Add(x[i].BudgetCode);
+                                     var list = new AttendanceReport();
+                                     list.Section = x[i].Section;
+                                     list.SubSection = x[i].SubSection;
+                                     list.Designation = x[i].Designation;
+                                     list.Activity = x[i].Activity;
+                                     list.BudgetCode = x[i].BudgetCode;
+                                     list.Deployment = x[i].Deployment;
+                                     list.ToDayIN = x[i].ToDayIN;
+                                     list.Diffenence = x[i].Diffenence;
+                                     list.DifferenceColor = x[i].DifferenceColor;
+                                     totalin = totalin + Convert.ToInt32(x[i].ToDayIN);
+                                     totaldeplo = totaldeplo + Convert.ToInt32(x[i].Deployment);
+                                     Budgetwise.Add(list);
+                                     dataGrid3.IsVisible = true;
+                                     dataGrid3.ItemsSource = Budgetwise;
+                                 }
+
+                             }
+
+                             TotalDetail.IsVisible = true;
+                             TotalDetail.Text = "Total In :- " + totalin.ToString() + "\n" + "Total Deploment :- " + totaldeplo.ToString();*//*
+                         }
+
+
+                     }
+                     catch (Exception ex)
+                     {
+                         Device.BeginInvokeOnMainThread(() =>
+                         {
+                             DisplayAlert("Alert", ex.Message, "OK");
+                         });
+                     }
+                 }
+                 else
+                 {
+                     Device.BeginInvokeOnMainThread(() =>
+                     {
+                         DisplayAlert("Alert", "You have to choose required fields", "OK");
+                     });
+                 }
+             }
+             else
+             {
+                 Device.BeginInvokeOnMainThread(() =>
+                 {
+                     DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
+
+                 });
+             }
+         }*/
+
+        /*private void Filter1_item_select(object sender, Syncfusion.XForms.ComboBox.SelectionChangedEventArgs e)
+        {
+            var selected = (Filter2)FilterPicker.SelectedItem;
+            dataGrid2.ItemsSource = FilterItem3(selected.LateInStatus);
+        }*/
+        /*IEnumerable<AttendanceReportsecond> FilterItem3(string filter = null)
+        {
+
+            if (string.IsNullOrEmpty(filter))
+                return Attdns;
+            return Attdns.Where(p => p.LateInStatus.StartsWith(filter));
+        }*/
+        #region comment
+
+        /* private void DataGrid_QueryCellStyle(object sender, QueryCellStyleEventArgs e)
+         {
+             if (FilterPicker.SelectedItem == null)
+             {
+                 if (e.CellValue.ToString() == "Ok")
+                 {
+                     e.Style.BackgroundColor = Color.LightGreen;
+                     e.Style.ForegroundColor = Color.Black;
+                 }
+                 if (e.CellValue.ToString() == "Short")
+                 {
+                     e.Style.BackgroundColor = Color.OrangeRed;
+                     e.Style.ForegroundColor = Color.Black;
+                 }
+                 if (e.CellValue.ToString() == "Access")
+                 {
+                     e.Style.BackgroundColor = Color.Yellow;
+                     e.Style.ForegroundColor = Color.Black;
+                 }
+                 e.Handled = true;
+             }
+             else
+             {
+
+             }
+         }*/
+
+        /*private void DataGrid3_QueryCellStyle(object sender, QueryCellStyleEventArgs e)
+        {
+            if (e.CellValue.ToString() == "Ok")
+            {
+                e.Style.BackgroundColor = Color.LightGreen;
+                e.Style.ForegroundColor = Color.Black;
+            }
+            if (e.CellValue.ToString() == "Short")
+            {
+                e.Style.BackgroundColor = Color.OrangeRed;
+                e.Style.ForegroundColor = Color.Black;
+            }
+            if (e.CellValue.ToString() == "Access")
             {
                 e.Style.BackgroundColor = Color.Yellow;
                 e.Style.ForegroundColor = Color.Black;
             }
             e.Handled = true;
-        }
+
+        }*/
 
         #endregion comment
 
+        #endregion comment
     }
 }

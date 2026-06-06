@@ -38,7 +38,7 @@
                                  Style="{StaticResource BusinessFormBorderStyle}">
 
 
-                    <DatePicker x:Name="ProductionDateEntry" 
+                    <DatePicker x:Name="ProductionDateEntry"
                                  Format="yyyy-MMM-dd" FontSize="16"  
                                  Date="{Binding Source={x:Static sys:DateTime.Now}}" />
 
@@ -60,6 +60,7 @@
 
                     <autocomplete:SfAutoComplete x:Name="group"
                                                  SuggestionMode="Contains"
+                                                         ShowSuggestionsOnFocus="True"
                                     Style="{StaticResource ComboBoxStyle}"
                                      Watermark="Search Group Name"                                     
                                      VerticalOptions="CenterAndExpand"/>

@@ -111,7 +111,7 @@ namespace EssentialUIKit.Views
                 VehicleOutin row = (VehicleOutin)Startlist.SelectedItem;
                 if (row != null)
                 {
-                    await Navigation.PushAsync(new VehicleInOutEntry(row.VehicleAllocationId,row.FromDate,row.ToDate,row.FromTime,row.ToTime,row.VehicleNumber,row.DriverName,null));
+                    await Navigation.PushAsync(new VehicleInOutEntry(row.VehicleAllocationId,row.FromDate,row.ToDate,row.FromTime,row.ToTime,row.VehicleNumber,row.DriverName,null,row.AppliedId));
                 }
                 else
                 {
@@ -136,7 +136,7 @@ namespace EssentialUIKit.Views
                 VehicleOutin row = (VehicleOutin)Endlist.SelectedItem;
                 if (row != null)
                 {
-                    await Navigation.PushAsync(new VehicleInOutEntry(row.VehicleAllocationId, row.FromDate, row.ToDate, row.FromTime, row.ToTime, row.VehicleNumber, row.DriverName,row.VIOId));
+                    await Navigation.PushAsync(new VehicleInOutEntry(row.VehicleAllocationId, row.FromDate, row.ToDate, row.FromTime, row.ToTime, row.VehicleNumber, row.DriverName,row.VIOId,row.AppliedId));
                 }
                 else
                 {

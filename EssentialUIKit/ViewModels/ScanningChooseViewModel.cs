@@ -25,6 +25,10 @@ namespace EssentialUIKit.ViewModels
                 new Transactions
                 {
                      CustomerName = "Sales Return",
+                },
+                new Transactions
+                {
+                     CustomerName = "Scan Raw Data",
                 }
             };
 

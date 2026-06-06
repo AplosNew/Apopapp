@@ -108,7 +108,7 @@
                         WidthRequest="120"/>
                 </Grid>
 
-                <syncfusion:SfDataGrid Margin="0,10,0,0" ColumnSizer="Auto" x:Name="dataGrid" IsVisible="false" 
+                <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Star" x:Name="dataGrid" IsVisible="false" 
                                       AutoGenerateColumns="False" ScrollingMode="Pixel" >
 
                     <syncfusion:SfDataGrid.GridStyle>
@@ -116,22 +116,13 @@
                     </syncfusion:SfDataGrid.GridStyle>
 
                     <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
-                        <syncfusion:GridTextColumn HeaderText="ProductCode" 
-                                   MappingName="Field1" />
+                        <syncfusion:GridTextColumn HeaderText="Product  Code" 
+                                   MappingName="ProductCode" />
                         <syncfusion:GridTextColumn HeaderText="PO" 
-                                   MappingName="Field2" />
-                        <syncfusion:GridTextColumn HeaderText="LOT" 
-                                   MappingName="Field3" />
-                        <syncfusion:GridTextColumn HeaderText="REF.NO" 
-                                   MappingName="Field4" />
-                        <syncfusion:GridTextColumn HeaderText="CONES" 
-                                   MappingName="Field5" />
-                        <syncfusion:GridTextColumn HeaderText="NET WEIGHT" 
-                                   MappingName="Field6" />
-                        <syncfusion:GridTextColumn HeaderText="G. WEIGHT" 
-                                   MappingName="Field7" />
-                        <syncfusion:GridTextColumn HeaderText="PACKED BY" 
-                                   MappingName="Field8" />
+                                   MappingName="PO" />
+                        <syncfusion:GridTextColumn HeaderText="LotNo." MappingName="LOTNO" />
+                        <syncfusion:GridTextColumn HeaderText="RefNo."
+                                   MappingName="RefNo" />
                     </syncfusion:SfDataGrid.Columns>
 
                 </syncfusion:SfDataGrid>

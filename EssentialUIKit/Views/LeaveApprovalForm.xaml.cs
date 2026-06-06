@@ -56,6 +56,7 @@ namespace EssentialUIKit.Views
                 return false;
             });
             EmpTypeFunction();
+           // dataGrid.SelectionChanging += DataGrid_selectedChange;
         }
 
         private void CheckConnection()
@@ -219,12 +220,61 @@ namespace EssentialUIKit.Views
             }
         }
 
-      
+      /*  private async void DataGrid_selectedChange(object sender, Syncfusion.SfDataGrid.XForms.GridSelectionChangingEventArgs e)
+        {
+            var PCode = e.AddedItems[0];
+            try
+            {
+
+                DataGridLeaveApproval row = (DataGridLeaveApproval)dataGrid.SelectedItem;
+                if (row != null)
+                {
+                    string url = BaseLink + "/api/DetentionAPI/GetCheckAttdnLock?Date=" + row.FromDate;
+                    var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Default2>>();
+                    if (data.Count > 0)
+                    {
+                        var y = data.ToArray();
+
+                        for (int j = 0; j < y.Count(); j++)
+                        {
+                            if (y[j].Name == "True")
+                            {
+                                Device.BeginInvokeOnMainThread(() =>
+                                {
+                                    DisplayAlert("Alert", "The Attdance Is Lock", "OK");
+                                });
+                                dataGrid.ClearSelection();
+                            }
+                            else
+                            {
+                                continue;
+                            }
+                        }
+                    }
+                    else
+                    {
+                       
+                    }
+                }
+                else
+                {
+
+                }
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }*/
+
         #endregion
 
         #region Saving Functions 
 
-         private async void ApproveBtn_Clicked(object sender, EventArgs e)
+        private async void ApproveBtn_Clicked(object sender, EventArgs e)
         {
             var current = Connectivity.NetworkAccess;
 

@@ -47,7 +47,7 @@ namespace EssentialUIKit.Views
             var IDy = (from y in conn.Table<EmpUtilityModel>() select y.PlantName).ToList();
             PlntId = IDy.SingleOrDefault();
             PlantLbl.Text = PlntId;
-
+            CallAssignedTo();
 
             this.dataGrid1.QueryCellStyle += DataGrid_QueryCellStyle;
         }
@@ -66,7 +66,41 @@ namespace EssentialUIKit.Views
                 return;
         }
 
-        
+        async void CallAssignedTo()
+        {
+            try
+            {
+                string url = BaseLink + "/api/DetentionAPI/GetEmployeeInColumn";
+                var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Default2>>();
+                ResponsiblePicker.DataSource = data;
+                ResponsiblePicker.DisplayMemberPath = "Name";
+                ResponsiblePicker.Margin = new Thickness(8, 3, 0, -3);
+                ResponsiblePicker.SelectionChanged += Assigned_select;
+                ResponsiblePicker.HeightRequest = 40;
+                ResponsiblePicker.TextSize = 16;
+                ResponsiblePicker.ShowBorder = true;
+                ResponsiblePicker.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
+
+        private void Assigned_select(object sender, Syncfusion.SfAutoComplete.XForms.SelectionChangedEventArgs e)
+        {
+            var selected = (Default2)ResponsiblePicker.SelectedItem;
+            var Id = selected.Value;
+            var name = selected.Name;
+            // CallEmpinformation(EmpCode);
+            CallEmpinfo(Id);
+            CallSavendaysAttendance(Id);
+        }
+
         private async void Scan_Clicked(object sender, EventArgs e)
         {
             try
@@ -127,6 +161,30 @@ namespace EssentialUIKit.Views
 
         }
 
+        async void CallEmpinfo(string EmpsysId)
+        {
+            string url = BaseLink + "/api/DetentionAPI/GetEmployeeSystem";
+            try
+            {
+                var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Default3>>();
+                if (data != null)
+                {
+                    var x = data.ToArray();
+                    for (int i = 0; i < x.Count(); i++)
+                    {
+                        if(x[i].SystemId == EmpsysId)
+                        {
+                            CallEmpinformation(x[i].Value);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                await Application.Current.MainPage.DisplayAlert("Alert", ex.Message, "ok");
+            }
+        }
+
         async void CallEmpinformation(string EmpCode)
         {
             var current = Connectivity.NetworkAccess;
@@ -172,7 +230,7 @@ namespace EssentialUIKit.Views
                     HttpClient client = new HttpClient();
                     string Url = BaseLink + "/api/DetentionAPI/GetSevenDaysAttendanceDefault?Empcode=" + EmpCode;
                     var result = await client.GetStringAsync(Url);
-                    var ResultList = JsonConvert.DeserializeObject<List<Default2>>(result);
+                    var ResultList = JsonConvert.DeserializeObject<List<SevenDaysAttdn>>(result);
                     dataGrid1.ItemsSource = ResultList;
                     dataGrid1.IsVisible = true;
                 }

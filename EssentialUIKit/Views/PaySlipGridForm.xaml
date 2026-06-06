@@ -27,7 +27,7 @@
         <ScrollView>
             <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
 
-                <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Auto" x:Name="dataGrid3" IsVisible="false" 
+                <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Star" x:Name="dataGrid3" IsVisible="false" 
                                  AutoGenerateColumns="False" ScrollingMode="Pixel" >
 
                     <syncfusion:SfDataGrid.GridStyle>
@@ -39,12 +39,33 @@
                         <syncfusion:GridTextColumn HeaderText="Profile" 
                                    MappingName="Info" />
                         <syncfusion:GridTextColumn HeaderText="Value" 
-                              ColumnSizer="Star"   MappingName="Value" />
+                               MappingName="Value" />
                         <syncfusion:GridTextColumn HeaderText="Total Pay" 
                                    MappingName="Salary" />
                         <syncfusion:GridTextColumn HeaderText="Value" 
                                    MappingName="Val" />
                         
+                    </syncfusion:SfDataGrid.Columns>
+
+                </syncfusion:SfDataGrid>
+
+                <Label x:Name="Label5" IsVisible="false" Text="- - - - - - - - - - - - - - - - - - - - - -" FontSize="25"/>
+
+                <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Star" x:Name="Empinfodetail" 
+                                       IsVisible="false" 
+                                 AutoGenerateColumns="False" ScrollingMode="Pixel" >
+
+                    <syncfusion:SfDataGrid.GridStyle>
+                        <syncfusion:DefaultStyle AlternatingRowColor="LightBlue"/>
+                    </syncfusion:SfDataGrid.GridStyle>
+
+                    <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
+
+                        <syncfusion:GridTextColumn HeaderText="Name" 
+                                   MappingName="Name" />
+                        <syncfusion:GridTextColumn HeaderText="Value" 
+                                   MappingName="Value" />
+
                     </syncfusion:SfDataGrid.Columns>
 
                 </syncfusion:SfDataGrid>

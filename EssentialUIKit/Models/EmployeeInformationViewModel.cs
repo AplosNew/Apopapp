@@ -8,6 +8,7 @@ namespace EssentialUIKit.Models
     {
         public string SystemId { get; set; }
         public string LegalDesignationId { get; set; }
+        public string LegalDesignation { get; set; }
         public string prevdesgnId { get; set; }
         public string EmploymentType { get; set; }
         public string Department { get; set; }
@@ -23,6 +24,8 @@ namespace EssentialUIKit.Models
         public string BudgetCode { get; set; }
         public string BudgetId { get; set; }
         public string SubSectionId { get; set; }
+        public string SubSection { get; set; }
+        public string Section { get; set; }
         public string DivisionId { get; set; }
         public string prevbudgetCode { get; set; }
         public string SubDivisionId { get; set; }
@@ -34,6 +37,8 @@ namespace EssentialUIKit.Models
         public DateTime? DateUpdated { get; set; }
         public string DesignationSystemID { get; set; }
         public string DesignationId { get; set; }
+        public string Line { get; set; }
+        public string ShiftDefination { get; set; }
 
     }
 

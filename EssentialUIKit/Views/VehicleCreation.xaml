@@ -45,7 +45,6 @@
                                  Format="yyyy-MMM-dd" FontSize="16"
                                 DateSelected="DateEntry_DateSelected" />
 
-
                 </border:SfBorder>
 
                 <!-- Date -->
@@ -261,25 +260,45 @@
                         </combobox:SfComboBox.DropDownButtonSettings>
                     </combobox:SfComboBox>
                 </border:SfBorder>
-                <!-- Responsible-->
+
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
                         Margin="0,24,0,4"
+                        HeightRequest="18"
                         FontSize="12"
-                        Text="Responsible Person ID *"
+                        Text=" Approved By *"
                         TextColor="{DynamicResource Gray-800}" />
-                <border:SfBorder
-                                     HorizontalOptions="FillAndExpand"
-                        BorderColor="{Binding Source={x:Reference IDPicker}, Path=IsFocused,
-                    Converter={StaticResource ColorConverter}, ConverterParameter=3}"
-                        Style="{StaticResource BusinessFormBorderStyle}">
 
-                    <autocomplete:SfAutoComplete x:Name="IDPicker" 
-                                    Style="{StaticResource ComboBoxStyle}"
-                                     Watermark="Choose Id"                                     
-                                     VerticalOptions="CenterAndExpand"/>
+                <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference PurposePicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                    <combobox:SfComboBox
+                                x:Name="ApprovePicker"
+                                SelectedValue="{Binding Entity, Mode=TwoWay}"
+                                Style="{StaticResource ComboBoxStyle}"
+                                Watermark="Choose Approve By"
+                                VerticalOptions="CenterAndExpand">
+                        <combobox:SfComboBox.ComboBoxSource>
+
+                        </combobox:SfComboBox.ComboBoxSource>
+                        <combobox:SfComboBox.DropDownButtonSettings>
+                            <combobox:DropDownButtonSettings>
+                                <combobox:DropDownButtonSettings.View>
+                                    <Label
+                                                    FontFamily="{StaticResource FontIcons}"
+                                                    FontSize="25"
+                                                    HorizontalTextAlignment="Center"
+                                                    Text="{StaticResource DropDownButtonIcon}"
+                                                    TextColor="{DynamicResource Gray-600}"
+                                                    VerticalTextAlignment="Center" />
+                                </combobox:DropDownButtonSettings.View>
+                            </combobox:DropDownButtonSettings>
+                        </combobox:SfComboBox.DropDownButtonSettings>
+                    </combobox:SfComboBox>
                 </border:SfBorder>
 
+                <!-- Responsible-->
+               
 
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -294,8 +313,9 @@
                         Style="{StaticResource BusinessFormBorderStyle}">
 
                     <autocomplete:SfAutoComplete x:Name="EmployeePicker"
+                                                 SuggestionMode="Contains"
                                     Style="{StaticResource ComboBoxStyle}"
-                                     Watermark="Choose Employee"                                     
+                                     Watermark="Choose Employee"    
                                      VerticalOptions="CenterAndExpand"/>
                 </border:SfBorder>
                 <!-- remark -->

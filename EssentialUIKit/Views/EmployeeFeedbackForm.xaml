@@ -8,10 +8,12 @@
     xmlns:combobox="clr-namespace:Syncfusion.XForms.ComboBox;assembly=Syncfusion.SfComboBox.XForms"
     xmlns:autocomplete="clr-namespace:Syncfusion.SfAutoComplete.XForms;assembly=Syncfusion.SfAutoComplete.XForms"
     xmlns:controls="clr-namespace:EssentialUIKit.Controls"
+     xmlns:syncfusion="clr-namespace:Syncfusion.SfDataGrid.XForms;assembly=Syncfusion.SfDataGrid.XForms" 
     xmlns:converter="clr-namespace:EssentialUIKit.Converters"
     xmlns:ListCollection="clr-namespace:System.Collections.Generic;assembly=netstandard"
     xmlns:Model="clr-namespace:EssentialUIKit.Models"
     xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    xmlns:sfpopup="clr-namespace:Syncfusion.XForms.PopupLayout;assembly=Syncfusion.SfPopupLayout.XForms"
     BackgroundColor="{DynamicResource Gray-100}"
     NavigationPage.HasNavigationBar="True">
 
@@ -33,7 +35,288 @@
         <ScrollView>
             <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
 
-                <Label
+
+                <Grid>
+                    <!-- Date -->
+                    <Label Grid.Row="0"
+                  FontFamily="{StaticResource Montserrat-Medium}"
+                  Margin="0,10,0,4" HorizontalOptions="StartAndExpand"
+                  HeightRequest="18"
+                  FontSize="12"
+                  Text="WorkDate *"
+                  TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder Grid.Row="0" BorderColor="{Binding Source={x:Reference DateEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"  HorizontalOptions="EndAndExpand"
+                          WidthRequest="200"
+                               Style="{StaticResource BusinessFormBorderStyle}">
+
+
+                        <DatePicker x:Name="DateEntry"  WidthRequest="200"
+                           Format="yyyy-MMM-dd" FontSize="16"  
+                         DateSelected="DateEntry_DateSelected" />
+
+
+                    </border:SfBorder>
+
+
+                    <!-- Entity -->
+                    <Label
+FontFamily="{StaticResource Montserrat-Medium}"
+Margin="0,10,0,4" Grid.Row="1"
+HeightRequest="18"  HorizontalOptions="StartAndExpand"
+FontSize="12"
+Text="Category *"
+TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder
+BorderColor="{Binding Source={x:Reference CategoryPicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" HorizontalOptions="EndAndExpand" WidthRequest="200" Grid.Row="1"
+Style="{StaticResource BusinessFormBorderStyle}">
+                        <combobox:SfComboBox
+        x:Name="CategoryPicker"
+        SelectedValue="{Binding Entity, Mode=TwoWay}"
+        Style="{StaticResource ComboBoxStyle}"
+        Watermark="Choose Category"
+                             SelectionChanged = "Category_select"
+        VerticalOptions="CenterAndExpand">
+                            <combobox:SfComboBox.ComboBoxSource>
+                                <ListCollection:List x:TypeArguments="x:String">
+                                    <x:String>Associate</x:String>
+                                    <x:String>Staff</x:String>
+                                    <x:String>SubStaff</x:String>
+                                </ListCollection:List>
+                            </combobox:SfComboBox.ComboBoxSource>
+                            <combobox:SfComboBox.DropDownButtonSettings>
+                                <combobox:DropDownButtonSettings>
+                                    <combobox:DropDownButtonSettings.View>
+                                        <Label
+                            FontFamily="{StaticResource FontIcons}"
+                            FontSize="25"
+                            HorizontalTextAlignment="Center"
+                            Text="{StaticResource DropDownButtonIcon}"
+                            TextColor="{DynamicResource Gray-600}"
+                            VerticalTextAlignment="Center" />
+                                    </combobox:DropDownButtonSettings.View>
+                                </combobox:DropDownButtonSettings>
+                            </combobox:SfComboBox.DropDownButtonSettings>
+                        </combobox:SfComboBox>
+                    </border:SfBorder>
+
+
+                    <Label
+    FontFamily="{StaticResource Montserrat-Medium}"
+    Margin="0,10,0,4"
+    FontSize="12" HorizontalOptions="StartAndExpand"
+    Text="Supervisor*"  Grid.Row="2"
+    TextColor="{DynamicResource Gray-800}" />
+                    <border:SfBorder Grid.Row="2" x:Name="bd3" HorizontalOptions="EndAndExpand" WidthRequest="200"
+    BorderColor="{Binding Source={x:Reference EmployeePicker}, Path=IsFocused, 
+Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+    Style="{StaticResource BusinessFormBorderStyle}">
+
+                        <autocomplete:SfAutoComplete x:Name="EmployeePicker"
+                             SuggestionMode="Contains"
+                Style="{StaticResource ComboBoxStyle}"
+                 Watermark="Choose Employee"    
+                 VerticalOptions="CenterAndExpand"/>
+                    </border:SfBorder>
+
+                    <Label
+FontFamily="{StaticResource Montserrat-Medium}"
+Margin="0,10,0,4"
+HeightRequest="18" x:Name="shftlbl"
+FontSize="12" HorizontalOptions="StartAndExpand"
+Text="Shift *" Grid.Row="3"
+TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder  x:Name="shftbd" Grid.Row="3"
+BorderColor="{Binding Source={x:Reference ShiftPicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" HorizontalOptions="EndAndExpand" WidthRequest="200"
+Style="{StaticResource BusinessFormBorderStyle}">
+                        <combobox:SfComboBox
+        x:Name="ShiftPicker"
+        SelectedValue="{Binding Shift, Mode=TwoWay}"
+        Style="{StaticResource ComboBoxStyle}"
+        Watermark="Choose Shift" 
+        VerticalOptions="EndAndExpand">
+                            <combobox:SfComboBox.ComboBoxSource>
+
+                            </combobox:SfComboBox.ComboBoxSource>
+                            <combobox:SfComboBox.DropDownButtonSettings>
+                                <combobox:DropDownButtonSettings>
+                                    <combobox:DropDownButtonSettings.View>
+                                        <Label
+                            FontFamily="{StaticResource FontIcons}"
+                            FontSize="25"
+                            HorizontalTextAlignment="Center"
+                            Text="{StaticResource DropDownButtonIcon}"
+                            TextColor="{DynamicResource Gray-600}"
+                            VerticalTextAlignment="Center" />
+                                    </combobox:DropDownButtonSettings.View>
+                                </combobox:DropDownButtonSettings>
+                            </combobox:SfComboBox.DropDownButtonSettings>
+                        </combobox:SfComboBox>
+                    </border:SfBorder>
+
+                    <!-- Entity -->
+                    <Label
+                  FontFamily="{StaticResource Montserrat-Medium}"
+                  Margin="0,10,0,4" Grid.Row="4"
+                  HeightRequest="18"  HorizontalOptions="StartAndExpand"
+                  FontSize="12"
+                  Text="Entity *"
+                  TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder
+                  BorderColor="{Binding Source={x:Reference EntityPicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" HorizontalOptions="EndAndExpand" WidthRequest="200" Grid.Row="4"
+                  Style="{StaticResource BusinessFormBorderStyle}">
+                        <combobox:SfComboBox
+                          x:Name="EntityPicker"
+                          SelectedValue="{Binding Entity, Mode=TwoWay}"
+                          Style="{StaticResource ComboBoxStyle}"
+                          Watermark="Choose Entity"
+                          VerticalOptions="CenterAndExpand">
+                            <combobox:SfComboBox.ComboBoxSource>
+
+                            </combobox:SfComboBox.ComboBoxSource>
+                            <combobox:SfComboBox.DropDownButtonSettings>
+                                <combobox:DropDownButtonSettings>
+                                    <combobox:DropDownButtonSettings.View>
+                                        <Label
+                                              FontFamily="{StaticResource FontIcons}"
+                                              FontSize="25"
+                                              HorizontalTextAlignment="Center"
+                                              Text="{StaticResource DropDownButtonIcon}"
+                                              TextColor="{DynamicResource Gray-600}"
+                                              VerticalTextAlignment="Center" />
+                                    </combobox:DropDownButtonSettings.View>
+                                </combobox:DropDownButtonSettings>
+                            </combobox:SfComboBox.DropDownButtonSettings>
+                        </combobox:SfComboBox>
+                    </border:SfBorder>
+
+                    
+                    <Label
+    FontFamily="{StaticResource Montserrat-Medium}"
+    Margin="0,24,0,4"
+    FontSize="12"
+    Text="Line No*" Grid.Row="5" 
+        HorizontalOptions="StartAndExpand"
+    TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder
+ BorderColor="{Binding Source={x:Reference LinePicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" HorizontalOptions="EndAndExpand" WidthRequest="200" Grid.Row="5"
+ Style="{StaticResource BusinessFormBorderStyle}">
+                        <combobox:SfComboBox
+         x:Name="LinePicker"
+         SelectedValue="{Binding Entity, Mode=TwoWay}"
+         Style="{StaticResource ComboBoxStyle}"
+         Watermark="Choose Line"
+         VerticalOptions="CenterAndExpand">
+                            <combobox:SfComboBox.ComboBoxSource>
+
+                            </combobox:SfComboBox.ComboBoxSource>
+                            <combobox:SfComboBox.DropDownButtonSettings>
+                                <combobox:DropDownButtonSettings>
+                                    <combobox:DropDownButtonSettings.View>
+                                        <Label
+                             FontFamily="{StaticResource FontIcons}"
+                             FontSize="25"
+                             HorizontalTextAlignment="Center"
+                             Text="{StaticResource DropDownButtonIcon}"
+                             TextColor="{DynamicResource Gray-600}"
+                             VerticalTextAlignment="Center" />
+                                    </combobox:DropDownButtonSettings.View>
+                                </combobox:DropDownButtonSettings>
+                            </combobox:SfComboBox.DropDownButtonSettings>
+                        </combobox:SfComboBox>
+                    </border:SfBorder>
+
+
+
+
+                </Grid>
+
+
+
+                <syncfusion:SfDataGrid
+    x:Name="dataGrid"
+    Margin="0,24,0,0"
+    AutoGenerateColumns="False"
+    AllowEditing="True"
+    NavigationMode="Cell"
+    EditTapAction="OnTap"
+    ColumnSizer="Star"
+    IsVisible="False">
+
+                    <syncfusion:SfDataGrid.Columns>
+
+                        <syncfusion:GridTextColumn
+MappingName="Systemid"
+HeaderText="Systemid"
+                            IsHidden="True"
+AllowEditing="False"/>
+
+                        <syncfusion:GridTextColumn
+            MappingName="Employeecode"
+            HeaderText="Employee Code"
+            AllowEditing="False"/>
+
+                        <syncfusion:GridTextColumn
+            MappingName="EmployeeName"
+            HeaderText="Employee Name"
+            AllowEditing="False"/>
+
+                        <syncfusion:GridTextColumn
+            MappingName="PhoneNo"
+            HeaderText="Phone No"
+            AllowEditing="False"/>
+
+                        <!-- Reason Dropdown -->
+                        <syncfusion:GridComboBoxColumn
+            MappingName="Reason"
+            HeaderText="Reason"
+                            AllowEditing="false"/>
+
+                        <!-- Remarks -->
+                        <syncfusion:GridTextColumn
+            MappingName="Remarks"
+            HeaderText="Remarks"
+            AllowEditing="false"/>
+
+                    </syncfusion:SfDataGrid.Columns>
+
+                </syncfusion:SfDataGrid>
+
+                <!-- POPUP -->
+
+                <sfpopup:SfPopupLayout
+                    x:Name="popupLayout"  >
+
+                    <sfpopup:SfPopupLayout.PopupView>
+
+                        <sfpopup:PopupView
+                            ShowHeader="True"
+                            HeaderTitle="Employee Feedback"
+                            AnimationMode="Zoom"
+                            HeightRequest="350"
+                            WidthRequest="350"/>
+
+                    </sfpopup:SfPopupLayout.PopupView>
+
+                </sfpopup:SfPopupLayout>
+
+                <!-- Submit Button -->
+              <!--  <buttons:SfButton
+                    HorizontalOptions="Center"
+                    Margin="0,24,0,500"
+                    Style="{StaticResource SfButtonStyle}"
+                    Text="SUBMIT"  Clicked="Button_Clicked"
+                    WidthRequest="200"/>  -->
+
+
+             
+
+
+                <!--  <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
                         Margin="0,24,0,4"
                         HeightRequest="18"
@@ -52,8 +335,7 @@
                                   />
                 </border:SfBorder>
                 
-                <!--Emp Code-->
-                <Label
+               <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
                         Margin="0,24,0,4"
                         HeightRequest="18"
@@ -70,7 +352,6 @@
 
                 </border:SfBorder>
 
-                <!--EmpName -->
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
                         Margin="0,24,0,4"
@@ -89,7 +370,6 @@
 
                 </border:SfBorder>
 
-                <!--Mobile No-->
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
                         Margin="0,24,0,4"
@@ -107,7 +387,6 @@
 
                 </border:SfBorder>
 
-                <!--Action-->
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
                         Margin="0,24,0,4"
@@ -149,7 +428,6 @@
                     </combobox:SfComboBox>
                 </border:SfBorder>
 
-                <!-- Reason  -->
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
                         Margin="0,24,0,4"
@@ -185,7 +463,6 @@
                     </combobox:SfComboBox>
                 </border:SfBorder>
 
-                <!--Remarks -->
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
                         Margin="0,24,0,4"
@@ -202,16 +479,15 @@
                             Style="{StaticResource EntryTextBoxStyle}"
                             Text="{Binding Remarks}"/>
 
-                </border:SfBorder>
+                </border:SfBorder> 
 
-                <!-- Submit Button -->
                 <buttons:SfButton
                         HorizontalOptions="Center"
                         Margin="0,24,0,0"
                         Style="{StaticResource SfButtonStyle}"
                         Text="SUBMIT" 
                         Clicked="SfButton_Clicked"
-                        WidthRequest="200"/>
+                        WidthRequest="200"/> -->
 
             </StackLayout>
         </ScrollView>
@@ -219,10 +495,10 @@
     <NavigationPage.TitleView>
 
         <Label
-                            FontFamily="{StaticResource Montserrat-Bold}"
-                            FontSize="16"
-                            Style="{StaticResource HeaderLabelStyle}"
-                            x:Name="Lbl" HorizontalOptions="Start"/>
+                         FontFamily="{StaticResource Montserrat-Bold}"
+                         FontSize="16" Text="In Verification"
+                         Style="{StaticResource HeaderLabelStyle}"
+                         x:Name="PlantLbl" HorizontalOptions="Start"/>
 
     </NavigationPage.TitleView>
 </ContentPage>

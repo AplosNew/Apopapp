@@ -1,0 +1,119 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="EssentialUIKit.Views.TransportOutVerification"
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:ListCollection="clr-namespace:System.Collections.Generic;assembly=netstandard"
+    xmlns:border="clr-namespace:Syncfusion.XForms.Border;assembly=Syncfusion.Core.XForms"
+    xmlns:buttons="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"
+    xmlns:combobox="clr-namespace:Syncfusion.XForms.ComboBox;assembly=Syncfusion.SfComboBox.XForms"
+    xmlns:autocomplete="clr-namespace:Syncfusion.SfAutoComplete.XForms;assembly=Syncfusion.SfAutoComplete.XForms"
+    xmlns:syncfusion="clr-namespace:Syncfusion.SfDataGrid.XForms;assembly=Syncfusion.SfDataGrid.XForms" 
+    xmlns:controls="clr-namespace:EssentialUIKit.Controls"
+    xmlns:converter="clr-namespace:EssentialUIKit.Converters"
+    xmlns:model="clr-namespace:EssentialUIKit.Models"
+    BackgroundColor="{DynamicResource Gray-100}"
+    NavigationPage.HasNavigationBar="True">
+
+    <ContentPage.BindingContext>
+        <model:AttdnManualData />
+    </ContentPage.BindingContext>
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converter:BooleanToColorConverter x:Key="ColorConverter" />
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
+                <Grid>
+                    <!-- Date -->
+                    <Label Grid.Row="0"
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,10,0,4" HorizontalOptions="StartAndExpand"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="WorkDate *"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder Grid.Row="0" BorderColor="{Binding Source={x:Reference DateEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"  HorizontalOptions="EndAndExpand"
+                                WidthRequest="200"
+                                     Style="{StaticResource BusinessFormBorderStyle}">
+
+
+                        <DatePicker x:Name="DateEntry"  WidthRequest="200"
+                                 Format="yyyy-MMM-dd" FontSize="16"  
+                               DateSelected="DateEntry_DateSelected" />
+
+
+                    </border:SfBorder>
+
+              
+                    <buttons:SfButton Grid.Row="1"
+                        HorizontalOptions="StartAndExpand"
+                        Margin="0,10,0,0" 
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="Camera" 
+                        Clicked="Scan_Clicked"
+                        WidthRequest="120"/>
+
+                    <buttons:SfButton Grid.Row="1"
+                        HorizontalOptions="EndAndExpand"
+                        Margin="0,10,0,0"  
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="Scanner" 
+                        Clicked="Scanner_Clicked"
+                        WidthRequest="120"/>
+
+                    <!-- Submit Button -->
+                    <buttons:SfButton   Grid.Row="2"
+                        HorizontalOptions="Center" IsVisible="false"
+                        Margin="0,10,0,0" x:Name="sub"
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="SUBMIT" Clicked="Button_Click" 
+                        WidthRequest="200"/>
+
+                </Grid>
+
+               
+
+                <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Star" x:Name="dataGrid" IsVisible="false"  HeightRequest="600"
+                                      AutoGenerateColumns="False" ScrollingMode="PixelLine" >
+
+                    <syncfusion:SfDataGrid.GridStyle>
+                        <syncfusion:DefaultStyle AlternatingRowColor="Gray"/>
+                    </syncfusion:SfDataGrid.GridStyle>
+
+                    <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
+                        <syncfusion:GridTextColumn HeaderText="EmployeeCode" 
+                                   MappingName="EmpCode" />
+                        <syncfusion:GridTextColumn HeaderText="EmployeeName" 
+                                   MappingName="Name" />
+
+
+
+                    </syncfusion:SfDataGrid.Columns>
+
+                </syncfusion:SfDataGrid>
+
+             
+
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+   
+    <NavigationPage.TitleView>
+
+        <Label
+                            FontFamily="{StaticResource Montserrat-Bold}"
+                            FontSize="16" Text="Bus Out Verification"
+                            Style="{StaticResource HeaderLabelStyle}"
+                            x:Name="PlantLbl" HorizontalOptions="Start"/>
+
+    </NavigationPage.TitleView>
+</ContentPage>

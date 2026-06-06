@@ -33,6 +33,21 @@ namespace EssentialUIKit.Models
 
     }
 
+    public class AplosUser
+    {
+
+        [PrimaryKey, AutoIncrement]
+        public Int64 Id { get; set; }
+
+        public string AplosId { get; set; }
+
+        public string EmpSystemId { get; set; }
+        public string EmpCode { get; set; }
+
+        public string IsSysAdmin { get; set; }
+
+    }
+
     public class DailyAttndUserInfo
     {
 

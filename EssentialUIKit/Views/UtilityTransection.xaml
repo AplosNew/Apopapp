@@ -1,0 +1,241 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EssentialUIKit.Views.UtilityTransection"
+              xmlns:ListCollection="clr-namespace:System.Collections.Generic;assembly=netstandard"
+    xmlns:border="clr-namespace:Syncfusion.XForms.Border;assembly=Syncfusion.Core.XForms"
+    xmlns:buttons="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"
+    xmlns:combobox="clr-namespace:Syncfusion.XForms.ComboBox;assembly=Syncfusion.SfComboBox.XForms"
+    xmlns:autocomplete="clr-namespace:Syncfusion.SfAutoComplete.XForms;assembly=Syncfusion.SfAutoComplete.XForms"
+    xmlns:syncfusion="clr-namespace:Syncfusion.SfDataGrid.XForms;assembly=Syncfusion.SfDataGrid.XForms" 
+    xmlns:controls="clr-namespace:EssentialUIKit.Controls"
+    xmlns:converter="clr-namespace:EssentialUIKit.Converters"
+    xmlns:model="clr-namespace:EssentialUIKit.Models"
+    BackgroundColor="{DynamicResource Gray-100}"
+    NavigationPage.HasNavigationBar="True">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converter:BooleanToColorConverter x:Key="ColorConverter" />
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
+                <Frame CornerRadius="5"  
+       OutlineColor="Gray" BackgroundColor="White"
+       Padding="10" Margin="0,0,0,20" >
+                    <StackLayout Orientation="Vertical">
+                        <!--Utility Master-->
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,14,0,4"
+                        FontSize="16"
+                        Text="Utility Transection" HorizontalOptions="CenterAndExpand"
+                        TextColor="{DynamicResource Gray-800}" />
+                        <Grid>
+                            <buttons:SfButton
+                        HorizontalOptions="FillAndExpand"  Grid.Column="0"
+                        Margin="0,10,0,0" WidthRequest="50"
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="Scan" Clicked="Scan_Clicked"
+                        />
+
+                            <border:SfBorder Grid.Column="1" 
+                                                 HorizontalOptions="FillAndExpand"
+                        BorderColor="{Binding Source={x:Reference UtilityMasters}, Path=IsFocused,
+                    Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+
+                                <autocomplete:SfAutoComplete x:Name="UtilityMasters"
+                                                 SuggestionMode="Contains"
+                                                             ShowSuggestionsOnFocus="True"
+                                                             MaximumDropDownHeight="250"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="UtilityMaster"                                     
+                                     VerticalOptions="CenterAndExpand"/>
+                            </border:SfBorder>
+
+
+                        </Grid>
+                        <Grid>
+                            <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,14,0,4" Grid.Column="0" 
+                        FontSize="16"
+                        Text="Date"
+                        TextColor="{DynamicResource Gray-800}" />
+                            <border:SfBorder BorderColor="{Binding Source={x:Reference DateEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}" Grid.Column="1" >
+
+                                <DatePicker x:Name="DateEntry" 
+                                 Format="dd-MMM-yyyy" FontSize="16" IsEnabled="False" />
+                            </border:SfBorder>
+                        </Grid>
+
+                        <Grid>
+                            <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,14,0,4" Grid.Column="0" 
+                        FontSize="16"
+                        Text="Last Reading"
+                        TextColor="{DynamicResource Gray-800}" />
+                            <border:SfBorder BorderColor="{Binding Source={x:Reference LastReadingEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}" Grid.Column="1">
+                                <controls:BorderlessEntry
+                            x:Name="LastReadingEntry" IsEnabled="False"
+                            Placeholder="Last Reading" Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+
+                            </border:SfBorder>
+                        </Grid>
+
+                       
+
+                        <Grid>
+                            <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,14,0,4" Grid.Column="0" 
+                        FontSize="16"
+                        Text="Last Reading DateTime"
+                        TextColor="{DynamicResource Gray-800}" />
+                            <border:SfBorder BorderColor="{Binding Source={x:Reference LastReadingDateTimeEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}" Grid.Column="1">
+                                <controls:BorderlessEntry
+                            x:Name="LastReadingDateTimeEntry"  IsEnabled="False"
+                            Placeholder="DateTime" FontSize="14"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+
+                            </border:SfBorder>
+                        </Grid>
+
+                        <Grid>
+                            <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,14,0,4" Grid.Column="0" 
+                        FontSize="16"
+                        Text="Multiply Factor"
+                        TextColor="{DynamicResource Gray-800}" />
+                            <border:SfBorder BorderColor="{Binding Source={x:Reference MultiplyFactorEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}" Grid.Column="1">
+                                <controls:BorderlessEntry
+                            x:Name="MultiplyFactorEntry"  IsEnabled="False"
+                            Placeholder="Multiply Factor" 
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+
+                            </border:SfBorder>
+                        </Grid>
+
+                        <Grid>
+                            <Label 
+                                    FontFamily="{StaticResource Montserrat-Medium}"
+                                    Margin="0,14,0,4" Grid.Column="0" 
+                                     FontSize="16">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="Reading" TextColor="{DynamicResource Gray-800}"/>
+                                        <Span Text="*" TextColor="Red"/>
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                            <!--   <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,14,0,4" Grid.Column="0" 
+                        FontSize="16"
+                        Text="Reading*"
+                        TextColor="{DynamicResource Gray-800}" /> -->
+                            <border:SfBorder BorderColor="{Binding Source={x:Reference ReadingEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}" Grid.Column="1">
+                                <controls:BorderlessEntry
+                            x:Name="ReadingEntry" 
+                            Placeholder="Reading" Keyboard="Numeric"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+
+                            </border:SfBorder>
+                        </Grid>
+
+                        <Grid>
+                            <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,14,0,4" Grid.Column="0" 
+                        FontSize="16"
+                        Text="Quantity"
+                        TextColor="{DynamicResource Gray-800}" />
+                            <border:SfBorder BorderColor="{Binding Source={x:Reference QuantityEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}" Grid.Column="1">
+                                <controls:BorderlessEntry
+                            x:Name="QuantityEntry"  IsEnabled="False"
+                            Placeholder="Quantity"  Keyboard="Numeric"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+
+                            </border:SfBorder>
+                        </Grid>
+
+                        <Grid>
+                            <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,14,0,4" Grid.Column="0" 
+                        FontSize="16"
+                        Text="Calculate Value"
+                        TextColor="{DynamicResource Gray-800}" />
+                            <border:SfBorder BorderColor="{Binding Source={x:Reference CalculateValueEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}" Grid.Column="1">
+                                <controls:BorderlessEntry
+                            x:Name="CalculateValueEntry"  IsEnabled="False"
+                            Placeholder="Calculate Value"  Keyboard="Numeric"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+
+                            </border:SfBorder>
+                        </Grid>
+
+                        <Grid>
+                            <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,14,0,4" Grid.Column="0" 
+                        FontSize="16"
+                        Text="Remarks"
+                        TextColor="{DynamicResource Gray-800}" />
+                            <border:SfBorder BorderColor="{Binding Source={x:Reference RemarksEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}" Grid.Column="1">
+                                <controls:BorderlessEntry
+                            x:Name="RemarksEntry" 
+                            Placeholder="Enter Remarks"  Keyboard="Text"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+
+                            </border:SfBorder>
+                        </Grid>
+                    </StackLayout>
+
+                </Frame>
+                
+                <!-- Submit Button -->
+                <buttons:SfButton
+                        HorizontalOptions="Center"
+                        Margin="0,24,0,0"
+                        x:Name="submit"
+                        Style="{StaticResource SfButtonStyle}"
+                        Text="SUBMIT"   Clicked="Submit_clicked"
+                        WidthRequest="200"/>
+
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+    <NavigationPage.TitleView>
+
+        <Label
+                            FontFamily="{StaticResource Montserrat-Bold}"
+                            FontSize="16" Text="In Verification"
+                            Style="{StaticResource HeaderLabelStyle}"
+                            x:Name="PlantLbl" HorizontalOptions="Start"/>
+
+    </NavigationPage.TitleView>
+</ContentPage>

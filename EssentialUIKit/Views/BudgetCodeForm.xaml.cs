@@ -11,9 +11,11 @@ using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
+using System.Text.RegularExpressions;
 using Xamarin.Essentials;
 using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
+using ZXing.Mobile;
 
 namespace EssentialUIKit.Views
 {
@@ -21,7 +23,7 @@ namespace EssentialUIKit.Views
     public partial class BudgetCodeForm : ContentPage
     {
         string BaseLink, GpId, EmpCode, CId, Date, PlntId, Desgn, Dep, Name, BCode, NewBcode, EmpType;
-        string PrevDesgId, PrevLegalId, NewDesg, Posn, DepId, NewDep, PrevBudgetId, NewBudgetId, EmpId;
+        string PrevDesgId, PrevLegalId, NewDesg, Posn, DepId, NewDep, PrevBudgetId, NewBudgetId, EmpId , EmpSysId;
         string SubDivisionId, SubSectionId, PosnId, DivisionId, SectionId, UnitId, DesgnSysId, DesgGpId, Remarks;
         string EmpGpId, LineId;
         // List<Updatebudgetcode> DataToSave = new List<Updatebudgetcode>();
@@ -50,6 +52,9 @@ namespace EssentialUIKit.Views
             var IDz = (from y in conn.Table<EmpUtilityModel>() select y.PlantName).ToList();
             Lbl.Text = IDz.SingleOrDefault();
 
+            var valuex = (from y in conn.Table<EmpUserInfo>() select y.UserId).ToList();
+            EmpSysId = valuex.SingleOrDefault();
+
             save.Text = "SAVE";
             Date = DateTime.Now.ToString("yyyy-MM-dd");
             DateEntry.Date = DateTime.Now;
@@ -57,12 +62,75 @@ namespace EssentialUIKit.Views
             DateEntry.MaximumDate = DateTime.Now.AddDays(5);
             RemarksEntry.TextChanged += Remarks_Change;
             callEmpCode();
+            callBudgetCodeButton();
+        }
+
+        async void callBudgetCodeButton()
+        {
+            string url11 = BaseLink + "/api/DetentionAPI/getmyappicon?userid=" + EmpSysId + "&Iconid=" + 40;
+            var data11 = await url11.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Authentication>>();
+            foreach (var item in data11)
+            {
+                if (item.Active == true)
+                {
+                    permanent.IsVisible = true;
+                }
+            }
         }
 
         private void DateEntry_DateSelected(object sender, DateChangedEventArgs e)
         {
             Date = e.OldDate.ToString("yyyy-MM-dd");
             Date = e.NewDate.ToString("yyyy-MM-dd");
+        }
+
+        private async void Scan_Clicked(object sender, EventArgs e)
+        {
+            try
+            {
+                var options = new MobileBarcodeScanningOptions();
+                options.PossibleFormats = new List<ZXing.BarcodeFormat>() {
+                ZXing.BarcodeFormat.QR_CODE
+               };
+                options.TryInverted = false;
+                options.DisableAutofocus = false;
+                options.AutoRotate = false;
+
+                var scanner = new MobileBarcodeScanner();
+
+                scanner.TopText = "Hold the camera up to the barcode\nAbout 6 inches away";
+                scanner.BottomText = "Wait for the barcode to automatically scan!";
+
+                scanner.AutoFocus();
+
+                //This will start scanning
+                ZXing.Result result = await scanner.Scan(options);
+
+                //Show the result returned.              
+                if (result != null)
+                {
+                    string datax = result.Text;
+                    string empsystemId = datax.Split('#')[0].ToString();
+                    string EmpCode = datax.Split('#')[1].ToString();
+                    string Name = datax.Split('#')[2].ToString();
+                    EmployeePicker.Text = EmpCode;
+                    calldata(EmpCode);
+                    callUpdateBudgetCodeonSameDate(empsystemId, Date);
+
+                }
+                else
+                {
+                    await DisplayAlert("", "No Barcode !!", "Ok");
+                }
+
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
         }
         async void callEmpCode()
         {
@@ -150,6 +218,10 @@ namespace EssentialUIKit.Views
                         PrevBudgetId = emp.BudgetCodeId;
                         EmpType = emp.EmploymentType;
                         EmpGpId = emp.EmployeeGroupSystemID;
+                        SecPicker.Text = emp.Section;
+                        SubSecPicker.Text = emp.SubSection;
+                        ShiftPicker.Text = emp.Shift;
+                        LinePicker.Text = emp.Line;
                     }
                     if (Desgn != null)
                     {
@@ -167,6 +239,7 @@ namespace EssentialUIKit.Views
                     {
                         BudgetEntry.Text = BCode;
                     }
+                    
                     newcode.IsVisible = true;
                     bd1.IsVisible = true;
                     lbl1.IsVisible = true;
@@ -240,6 +313,10 @@ namespace EssentialUIKit.Views
                         UnitId = emp.UnitId;
                         DesgnSysId = emp.DesignationId;
                         LineId = emp.LineId;
+                        NewSecPicker.Text = emp.Section;
+                        NewSubSecPicker.Text = emp.SubSection;
+                        NewShiftPicker.Text = emp.ShiftDefination;
+                        NewLinePicker.Text = emp.Line;
                     }
                     if (NewDesg != null)
                     {
@@ -399,8 +476,8 @@ namespace EssentialUIKit.Views
             try
             {
 
-                var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                string UserId = IDy.SingleOrDefault();
+                var valuex = (from y in conn.Table<UserInfo>() select y.UserId).ToList();
+                string UserId = valuex.SingleOrDefault();
                 var emp = new TempBudgetCode();
                 emp.AddedBy = UserId;
                 emp.EmpSystemId = EmpId;
@@ -425,8 +502,8 @@ namespace EssentialUIKit.Views
             try
             {
 
-                var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                string UserId = IDy.SingleOrDefault();
+                var valuex = (from y in conn.Table<UserInfo>() select y.UserId).ToList();
+                string UserId = valuex.SingleOrDefault();
                 var emp = new TempBudgetCode();
                 emp.UpdatedBy = UserId;
                 emp.EmpSystemId = EmpId;
@@ -666,6 +743,59 @@ namespace EssentialUIKit.Views
                 Device.BeginInvokeOnMainThread(() =>
                 {
                     DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
+                });
+            }
+        }
+
+        private void temporarily_Clicked(object sender, EventArgs e)
+        {
+            temporarily.TextColor = Color.LightGreen;
+            permanent.TextColor = Color.White;
+            Parsave.IsVisible = false;
+            save.IsVisible = true;
+        }
+
+        private void permanent_Clicked(object sender, EventArgs e)
+        {
+            permanent.TextColor = Color.LightGreen;
+            temporarily.TextColor = Color.White;
+            save.IsVisible = false;
+            Parsave.IsVisible = true;
+        }
+
+        private async void ParSfButton_Clicked(object sender, EventArgs e)
+        {
+            LoadDataUpdated();
+            try
+            {
+                //  string url = BaseLink + "/api/EmpUtility/UpdateBudgetCode?Empsystemid=" + EmpId;
+                // string url = BaseLink + "/api/EmpUtility/PostBudgetCodeChange";
+                string url = BaseLink + "/api/DetentionAPI/PostUpdateParmenentBudgetCodeChange?EmpsysId=" + EmpId;
+                var client = new HttpClient();
+                client.BaseAddress = new Uri(url);
+                client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=");
+                StringContent content = new StringContent(JsonConvert.SerializeObject(DataToSave), Encoding.UTF8, "application/json");
+                HttpResponseMessage response = await client.PostAsync(url, content);
+                var result = await response.Content.ReadAsStringAsync();
+                var MasterId = JsonConvert.DeserializeObject(result);
+
+                if (Regex.IsMatch(MasterId.ToString(), @"^[0-9]+$")
+)
+                {
+                    DataToSave.Clear();
+                    Device.BeginInvokeOnMainThread(() =>
+                    {
+                        DisplayAlert("BudgetCode Parmanent Updated", "BudgetCode Is Parmanently Update Successfully!!", "OK");
+
+                    });
+                     await Navigation.PushAsync(new EmpUtilityHomePage());
+                }
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
                 });
             }
         }

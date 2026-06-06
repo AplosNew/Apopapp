@@ -498,6 +498,10 @@ namespace EssentialUIKit.Views
 
                             if (MasterId != null)
                             {
+                                Device.BeginInvokeOnMainThread(() =>
+                                {
+                                    DisplayAlert("Alert", MasterId.ToString(), "OK");
+                                });
                                 await Navigation.PushAsync(new ProductionDetailsForm());
                             }
 

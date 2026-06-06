@@ -1,0 +1,153 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EssentialUIKit.Views.GatePass"
+              xmlns:border="clr-namespace:Syncfusion.XForms.Border;assembly=Syncfusion.Core.XForms"
+    xmlns:buttons="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"
+    xmlns:combobox="clr-namespace:Syncfusion.XForms.ComboBox;assembly=Syncfusion.SfComboBox.XForms"
+    xmlns:converter="clr-namespace:EssentialUIKit.Converters"
+    xmlns:viewModel="clr-namespace:EssentialUIKit.ViewModels"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:controls="clr-namespace:EssentialUIKit.Controls" 
+             xmlns:autocomplete="clr-namespace:Syncfusion.SfAutoComplete.XForms;assembly=Syncfusion.SfAutoComplete.XForms"
+             xmlns:syncfusion="clr-namespace:Syncfusion.SfDataGrid.XForms;assembly=Syncfusion.SfDataGrid.XForms"
+             BackgroundColor="{DynamicResource Gray-100}"
+    NavigationPage.HasNavigationBar="True"
+             NavigationPage.HasBackButton="False">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converter:BooleanToColorConverter x:Key="ColorConverter" />
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
+                <Grid>
+                    <buttons:SfButton
+                        HorizontalOptions="StartAndExpand"
+                        Margin="0,5,0,0"  Grid.Row="0"
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="Checking" 
+                        x:Name="checking"
+                        TextColor="LightGreen"
+                        Clicked="Checking_Clicked"
+                        WidthRequest="120"/>
+
+                    <buttons:SfButton
+                        HorizontalOptions="EndAndExpand"
+                        Margin="0,5,0,0" Grid.Row="0"
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="Approving"
+                        x:Name="approving"
+                        Clicked="Approving_Clicked"
+                        WidthRequest="120"/>
+                </Grid>
+
+                <StackLayout x:Name="approvalperson" Margin="0,20,0,0" >
+                <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference ApprovePicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                    <combobox:SfComboBox
+                                x:Name="ApprovePicker"
+                                SelectedValue="{Binding Entity, Mode=TwoWay}"
+                                Style="{StaticResource ComboBoxStyle}"
+                                Watermark="Choose Approval Person"
+                                VerticalOptions="CenterAndExpand">
+                        <combobox:SfComboBox.ComboBoxSource>
+
+                        </combobox:SfComboBox.ComboBoxSource>
+                        <combobox:SfComboBox.DropDownButtonSettings>
+                            <combobox:DropDownButtonSettings>
+                                <combobox:DropDownButtonSettings.View>
+                                    <Label
+                                                    FontFamily="{StaticResource FontIcons}"
+                                                    FontSize="25"
+                                                    HorizontalTextAlignment="Center"
+                                                    Text="{StaticResource DropDownButtonIcon}"
+                                                    TextColor="{DynamicResource Gray-600}"
+                                                    VerticalTextAlignment="Center" />
+                                </combobox:DropDownButtonSettings.View>
+                            </combobox:DropDownButtonSettings>
+                        </combobox:SfComboBox.DropDownButtonSettings>
+                    </combobox:SfComboBox>
+                </border:SfBorder>
+                </StackLayout>
+
+                <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Auto" x:Name="Chekinglist" IsVisible="true" 
+                                 AutoGenerateColumns="False" SelectionUnit="Row" ScrollingMode="Pixel" SelectionMode="Single">
+
+                    <syncfusion:SfDataGrid.GridStyle>
+                        <syncfusion:DataGridStyle AlternatingRowColor="White"/>
+                    </syncfusion:SfDataGrid.GridStyle>
+
+                    <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
+                        <syncfusion:GridTextColumn HeaderText="ByWhom" 
+                                   MappingName="ByWhom" />
+                        <syncfusion:GridTextColumn HeaderText="VechileNo"  
+                                   MappingName="VechileNo" />
+                        <syncfusion:GridTextColumn HeaderText="MobileNo" MappingName="MobileNo"  />
+                        <syncfusion:GridTextColumn HeaderText="SecurityInCharge" 
+                                   MappingName="SecurityInCharge" />
+
+                    </syncfusion:SfDataGrid.Columns>
+
+                </syncfusion:SfDataGrid>
+
+
+                <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Auto" x:Name="Approvinglist" IsVisible="false" 
+                                 AutoGenerateColumns="False" SelectionUnit="Row" ScrollingMode="Pixel" SelectionMode="Single" >
+
+                    <syncfusion:SfDataGrid.GridStyle>
+                        <syncfusion:DataGridStyle AlternatingRowColor="White"/>
+                    </syncfusion:SfDataGrid.GridStyle>
+
+                    <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
+                        <syncfusion:GridTextColumn HeaderText="ByWhom" 
+                                   MappingName="ByWhom" />
+                        <syncfusion:GridTextColumn HeaderText="VechileNo" 
+                                   MappingName="VechileNo" />
+                        <syncfusion:GridTextColumn HeaderText="MobileNo" MappingName="MobileNo"  />
+                        <syncfusion:GridTextColumn HeaderText="SecurityInCharge" 
+                                   MappingName="SecurityInCharge" />
+                        
+                    </syncfusion:SfDataGrid.Columns>
+
+                </syncfusion:SfDataGrid>
+
+                <Grid>
+                    <!-- Submit Button -->
+                    <buttons:SfButton Grid.Row="0"
+                        HorizontalOptions="CenterAndExpand" x:Name="ApproveBtn"
+                        Margin="0,24,0,0"  Clicked="ApproveBtn_Clicked"
+                                      Text="Check"
+                        Style="{StaticResource BlackButtonStyle}"                      
+                        WidthRequest="150"/>
+
+                  <!--  <buttons:SfButton Grid.Row="0"
+                        HorizontalOptions="End" x:Name="RejectBtn"
+                        Margin="0,24,0,0" IsVisible="false"
+                        Clicked="RejectBtn_Clicked"
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="Reject"                          
+                        WidthRequest="150"/> -->
+                </Grid>
+            </StackLayout>
+            
+        </ScrollView>
+        
+    </ContentPage.Content>
+    <NavigationPage.TitleView>
+
+        <Label
+                            FontFamily="{StaticResource Montserrat-Bold}"
+                            FontSize="16"
+                            Style="{StaticResource HeaderLabelStyle}"
+                            x:Name="PlantLbl" HorizontalOptions="Start"/>
+
+    </NavigationPage.TitleView>
+
+</ContentPage>

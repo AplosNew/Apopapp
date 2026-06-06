@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EssentialUIKit.Views.VehicleApprove"
+              xmlns:converter="clr-namespace:EssentialUIKit.Converters"
+    xmlns:buttons="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"   
+    xmlns:model="clr-namespace:EssentialUIKit.Models"
+    xmlns:syncfusion="clr-namespace:Syncfusion.SfDataGrid.XForms;assembly=Syncfusion.SfDataGrid.XForms" 
+    BackgroundColor="{DynamicResource Gray-100}"
+    NavigationPage.HasNavigationBar="True">
+    
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converter:BooleanToColorConverter x:Key="ColorConverter" />
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
+
+               
+                
+                <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Star" x:Name="dataGrid"
+                                 AutoGenerateColumns="False" SelectionUnit="Row" ScrollingMode="Pixel" SelectionMode="Single">
+
+                    <syncfusion:SfDataGrid.GridStyle>
+                        <syncfusion:DataGridStyle AlternatingRowColor="White"/>
+                    </syncfusion:SfDataGrid.GridStyle>
+
+
+                    <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
+                        <syncfusion:GridTextColumn ColumnSizer="Auto" HeaderText="RequisitionBy"   MappingName="RequisitionBy" />
+                        <syncfusion:GridTextColumn ColumnSizer="Auto" HeaderText="From Date" MappingName="FromDate" />
+                        <syncfusion:GridTextColumn ColumnSizer="Auto" HeaderText="To Date"  MappingName="ToDate" />
+                        <syncfusion:GridTextColumn ColumnSizer="Auto" HeaderText="FromLocation"   MappingName="FromLocation" />
+                        <syncfusion:GridTextColumn ColumnSizer="Auto" HeaderText="ToLocation"   MappingName="ToLocation" />
+                        <syncfusion:GridTextColumn ColumnSizer="Auto" HeaderText="Purpose"   MappingName="Purpose" />
+                        <syncfusion:GridTextColumn ColumnSizer="Auto" HeaderText="Department"   MappingName="Department" />
+
+                    </syncfusion:SfDataGrid.Columns>
+
+                </syncfusion:SfDataGrid>
+
+
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+
+    <NavigationPage.TitleView>
+
+        <Label
+                            FontFamily="{StaticResource Montserrat-Bold}"
+                            FontSize="16"
+                            Style="{StaticResource HeaderLabelStyle}"
+                            Text="Vehicle Approve" HorizontalOptions="Start"/>
+
+    </NavigationPage.TitleView>
+</ContentPage>

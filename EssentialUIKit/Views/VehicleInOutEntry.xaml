@@ -10,7 +10,7 @@
     xmlns:viewModel="clr-namespace:EssentialUIKit.ViewModels"
     xmlns:sys="clr-namespace:System;assembly=mscorlib"
              xmlns:controls="clr-namespace:EssentialUIKit.Controls"
-             xmlns:autocomplete="clr-namespace:Syncfusion.SfAutoComplete.XForms;assembly=Syncfusion.SfAutoComplete.XForms"
+             xmlns:autocomplete="clr-namespace:Syncfusion.SfAutoComplete.XForms;assembly=Syncfusion.SfAutoComplete.XForms" xmlns:syncfusion="clr-namespace:Syncfusion.SfDataGrid.XForms;assembly=Syncfusion.SfDataGrid.XForms"
              BackgroundColor="{DynamicResource Gray-100}"
     NavigationPage.HasNavigationBar="True">
     <ContentPage.Resources>
@@ -286,7 +286,27 @@
                     </combobox:SfComboBox>
                 </border:SfBorder>
 
-               
+
+                <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Auto" x:Name="Creationlist"
+                                      AutoGenerateColumns="False" ScrollingMode="Pixel">
+
+                    <syncfusion:SfDataGrid.GridStyle>
+                        <syncfusion:DefaultStyle AlternatingRowColor="LightBlue"/>
+                    </syncfusion:SfDataGrid.GridStyle>
+
+                    <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
+                        <syncfusion:GridTextColumn HeaderText="FromLocation" 
+                                   MappingName="FromLocation" />
+                        <syncfusion:GridTextColumn HeaderText="ToLocation" 
+                                   MappingName="ToLocation" />
+                        <syncfusion:GridTextColumn HeaderText="Requisition BY" MappingName="RequisitionBy" />
+                        <syncfusion:GridTextColumn HeaderText="Purpose"
+                                   MappingName="Purpose" />
+
+                    </syncfusion:SfDataGrid.Columns>
+
+                </syncfusion:SfDataGrid>
+
                 <!-- Submit Button -->
                     <buttons:SfButton
                         HorizontalOptions="Center"

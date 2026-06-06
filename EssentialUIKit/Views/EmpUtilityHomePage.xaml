@@ -29,38 +29,38 @@
 
         <StackLayout Margin="0,80,0,0">
             <cards:SfCardView  VerticalOptions="Start" CornerRadius="20" Margin="0,0,0,-50" HeightRequest="800"  >
+                <ScrollView Margin="0,0,0,100">
+                    <Grid RowSpacing="0" VerticalOptions="StartAndExpand">
+                        <Grid.BindingContext>
+                            <viewModel:EmpUtilityHomeViewModel />
+                        </Grid.BindingContext>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
 
-                <Grid RowSpacing="0" VerticalOptions="StartAndExpand">
-                    <Grid.BindingContext>
-                        <viewModel:EmpUtilityHomeViewModel />
-                    </Grid.BindingContext>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="*" />
-                    </Grid.RowDefinitions>
 
-                    
 
-                    <StackLayout Orientation="Vertical" Margin="10,20,10,50">
-                        
+                        <StackLayout Orientation="Vertical" Margin="10,20,10,50">
 
-                        <!--  To display the team member's details  -->
-                        <ScrollView  Margin="0,0,0,50">
-                            <StackLayout Orientation="Vertical">
-                            <Label
+
+                            <!--  To display the team member's details  -->
+                            <ScrollView  Margin="0,0,0,100">
+                                <StackLayout Orientation="Vertical">
+                                    <Label
                                 Margin="0,0,0,5"
                                 FontSize="19"
                                 Style="{StaticResource HeaderLabelStyle}"
                                 Text="Choose Service"
                                 TextColor="{DynamicResource Gray-Black}" />
-                            <StackLayout HorizontalOptions="CenterAndExpand" VerticalOptions="CenterAndExpand">
-                                <StackLayout Orientation="Horizontal" >
-                                        <StackLayout Orientation="Vertical" x:Name="shiftchange" Margin="20,20,20,0" IsVisible="false" >
-                                        <StackLayout.GestureRecognizers>
-                                            <TapGestureRecognizer Tapped="Shifychange" />
-                                        </StackLayout.GestureRecognizers>
-                                        <Image Source="attend.png"  Style="{StaticResource AboutUsImageStyle}"/>
-                                        <Label 
+                                    <StackLayout HorizontalOptions="CenterAndExpand" VerticalOptions="CenterAndExpand">
+                                        <StackLayout Orientation="Horizontal" >
+                                            <StackLayout Orientation="Vertical" x:Name="shiftchange" Margin="20,20,20,0" IsVisible="false" >
+                                                <StackLayout.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="Shifychange" />
+                                                </StackLayout.GestureRecognizers>
+                                                <Image Source="attend.png"  Style="{StaticResource AboutUsImageStyle}"/>
+                                                <Label 
                                                x:Name="shiftchangelabel"
                                        LineBreakMode= "WordWrap"
                                        TextColor="Black" 
@@ -69,13 +69,13 @@
                                    FontFamily="{StaticResource Montserrat-SemiBold}"
                                     HorizontalTextAlignment="Center"
                                     Style="{StaticResource DescriptionLabelStyle}"/>
-                                    </StackLayout>
-                                        <StackLayout Orientation="Vertical" x:Name="goodwork" Margin="20,20,20,0" IsVisible="false">
-                                        <StackLayout.GestureRecognizers>
-                                            <TapGestureRecognizer Tapped="Goodwork" />
-                                        </StackLayout.GestureRecognizers>
-                                        <Image Source="verify.png" Style="{StaticResource AboutUsImageStyle}"/>
-                                        <Label  
+                                            </StackLayout>
+                                            <StackLayout Orientation="Vertical" x:Name="goodwork" Margin="20,20,20,0" IsVisible="false">
+                                                <StackLayout.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="Goodwork" />
+                                                </StackLayout.GestureRecognizers>
+                                                <Image Source="verify.png" Style="{StaticResource AboutUsImageStyle}"/>
+                                                <Label  
                                        LineBreakMode="WordWrap"
                                                x:Name="goodworklabel"
                                        TextColor="Black"
@@ -83,13 +83,13 @@
                                    FontFamily="{StaticResource Montserrat-SemiBold}"
                                     HorizontalTextAlignment="Center"
                                     Style="{StaticResource DescriptionLabelStyle}"/>
-                                    </StackLayout>
-                                        <StackLayout Orientation="Vertical" x:Name="budgetcode" Margin="30,20,20,0" IsVisible="false" >
-                                        <StackLayout.GestureRecognizers>
-                                            <TapGestureRecognizer Tapped="Budgetcode" />
-                                        </StackLayout.GestureRecognizers>
-                                        <Image Source="budget.png"    Style="{StaticResource AboutUsImageStyle}"/>
-                                        <Label  
+                                            </StackLayout>
+                                            <StackLayout Orientation="Vertical" x:Name="budgetcode" Margin="30,20,20,0" IsVisible="false" >
+                                                <StackLayout.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="Budgetcode" />
+                                                </StackLayout.GestureRecognizers>
+                                                <Image Source="budget.png"    Style="{StaticResource AboutUsImageStyle}"/>
+                                                <Label  
                                        TextColor="Black"
                                                x:Name="budgetcodelabel"
                                        LineBreakMode="WordWrap"
@@ -97,16 +97,16 @@
                                    FontFamily="{StaticResource Montserrat-SemiBold}"
                                     HorizontalTextAlignment="Center"
                                     Style="{StaticResource DescriptionLabelStyle}"/>
-                                    </StackLayout>
-                                </StackLayout>
+                                            </StackLayout>
+                                        </StackLayout>
 
-                                <StackLayout Orientation="Horizontal" >
-                                        <StackLayout Orientation="Vertical" x:Name="employeeservice"  Margin="20,20,20,0" IsVisible="false" >
-                                        <StackLayout.GestureRecognizers>
-                                            <TapGestureRecognizer Tapped="Employeeservice" />
-                                        </StackLayout.GestureRecognizers>
-                                        <Image Source="billemp.png" Style="{StaticResource AboutUsImageStyle}"/>
-                                            <Label 
+                                        <StackLayout Orientation="Horizontal" >
+                                            <StackLayout Orientation="Vertical" x:Name="employeeservice"  Margin="20,20,20,0" IsVisible="false" >
+                                                <StackLayout.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="Employeeservice" />
+                                                </StackLayout.GestureRecognizers>
+                                                <Image Source="billemp.png" Style="{StaticResource AboutUsImageStyle}"/>
+                                                <Label 
                                                x:Name="employeeservicelabel"
                                        LineBreakMode="WordWrap"
                                        TextColor="Black"
@@ -114,13 +114,13 @@
                                    FontFamily="{StaticResource Montserrat-SemiBold}"
                                     HorizontalTextAlignment="Center"
                                     Style="{StaticResource DescriptionLabelStyle}"/>
-                                    </StackLayout>
-                                        <StackLayout Orientation="Vertical" x:Name="visitor" Margin="20,20,20,0" IsVisible="false">
-                                        <StackLayout.GestureRecognizers>
-                                            <TapGestureRecognizer Tapped="visitorverification" />
-                                        </StackLayout.GestureRecognizers>
-                                        <Image Source="verification.png"  Style="{StaticResource AboutUsImageStyle}"/>
-                                        <Label 
+                                            </StackLayout>
+                                            <StackLayout Orientation="Vertical" x:Name="visitor" Margin="20,20,20,0" IsVisible="false">
+                                                <StackLayout.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="visitorverification" />
+                                                </StackLayout.GestureRecognizers>
+                                                <Image Source="verification.png"  Style="{StaticResource AboutUsImageStyle}"/>
+                                                <Label 
                                        LineBreakMode="WordWrap"
                                                x:Name="visitorlabel"
                                        TextColor="Black"
@@ -128,13 +128,13 @@
                                    FontFamily="{StaticResource Montserrat-SemiBold}"
                                     HorizontalTextAlignment="Center"
                                     Style="{StaticResource DescriptionLabelStyle}"/>
-                                    </StackLayout>
-                                        <StackLayout Orientation="Vertical"  x:Name="employeefeedback" Margin="20,30,20,0" IsVisible="false">
-                                        <StackLayout.GestureRecognizers>
-                                            <TapGestureRecognizer Tapped="Employeefeedback" />
-                                        </StackLayout.GestureRecognizers>
-                                        <Image Source="feedback.png"  WidthRequest="50" HeightRequest="50"  Style="{StaticResource AboutUsImageStyle}"/>
-                                        <Label 
+                                            </StackLayout>
+                                            <StackLayout Orientation="Vertical"  x:Name="employeefeedback" Margin="20,30,20,0" IsVisible="false">
+                                                <StackLayout.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="Employeefeedback" />
+                                                </StackLayout.GestureRecognizers>
+                                                <Image Source="feedback.png"  WidthRequest="50" HeightRequest="50"  Style="{StaticResource AboutUsImageStyle}"/>
+                                                <Label 
                                        LineBreakMode="WordWrap"
                                                x:Name="employeefeedbacklabel"
                                        TextColor="Black"
@@ -142,17 +142,17 @@
                                    FontFamily="{StaticResource Montserrat-SemiBold}"
                                     HorizontalTextAlignment="Center"
                                     Style="{StaticResource DescriptionLabelStyle}"/>
-                                    </StackLayout>
-                                </StackLayout>
+                                            </StackLayout>
+                                        </StackLayout>
 
-                                <StackLayout Orientation="Horizontal">
-                                        <StackLayout Orientation="Vertical" x:Name="dailyattendance" Margin="20,20,20,0" IsVisible="false" >
-                                        <StackLayout.GestureRecognizers>
-                                            <TapGestureRecognizer Tapped="Dailyattendance" />
-                                        </StackLayout.GestureRecognizers>
-                                        <Image Source="dailyattendance.png"  WidthRequest="50" HeightRequest="50"  Style="{StaticResource AboutUsImageStyle}"/>
+                                        <StackLayout Orientation="Horizontal">
+                                            <StackLayout Orientation="Vertical" x:Name="dailyattendance" Margin="30,20,20,0" IsVisible="false" >
+                                                <StackLayout.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="Dailyattendance" />
+                                                </StackLayout.GestureRecognizers>
+                                                <Image Source="dailyattendance.png"  WidthRequest="50" HeightRequest="50"  Style="{StaticResource AboutUsImageStyle}"/>
 
-                                        <Label
+                                                <Label
                                    FontFamily="{StaticResource Montserrat-SemiBold}"
                                        HorizontalTextAlignment="Center"
                                     TextColor="Black"
@@ -161,42 +161,42 @@
                                             LineBreakMode="WordWrap"
                                     Style="{StaticResource DescriptionLabelStyle}"/>
 
-                                    </StackLayout>
-                                        <StackLayout Orientation="Vertical"  Margin="20,20,20,0" x:Name="incontrol" IsVisible="false">
-                                            <StackLayout.GestureRecognizers>
-                                                <TapGestureRecognizer Tapped="Incontrol" />
-                                            </StackLayout.GestureRecognizers>
-                                            <Image Source="att.png" WidthRequest="50" HeightRequest="50" Style="{StaticResource AboutUsImageStyle}"/>
-                                        <Label Text="Emp In Control" 
+                                            </StackLayout>
+                                            <StackLayout Orientation="Vertical"  Margin="30,20,20,0" x:Name="incontrol" IsVisible="false">
+                                                <StackLayout.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="Incontrol" />
+                                                </StackLayout.GestureRecognizers>
+                                                <Image Source="att.png" WidthRequest="50" HeightRequest="50" Style="{StaticResource AboutUsImageStyle}"/>
+                                                <Label Text="Emp In Control" 
                                                TextColor="Black"
                                        LineBreakMode="WordWrap"
                                    FontFamily="{StaticResource Montserrat-SemiBold}"
                                     HorizontalTextAlignment="Center"
                                     Style="{StaticResource DescriptionLabelStyle}"/>
-                                    </StackLayout>
+                                            </StackLayout>
 
-                                        <StackLayout Orientation="Vertical"  x:Name="checkattendance" Margin="20,30,20,0" IsVisible="false" >
-                                            <StackLayout.GestureRecognizers>
-                                                <TapGestureRecognizer Tapped="Checkattendance" />
-                                            </StackLayout.GestureRecognizers>
-                                            <Image Source="sevenattendance.png" WidthRequest="50" HeightRequest="50" Style="{StaticResource AboutUsImageStyle}"/>
-                                        <Label Text="Plant In/Out Control" 
+                                            <StackLayout Orientation="Vertical"  x:Name="checkattendance" Margin="20,30,20,0" IsVisible="false" >
+                                                <StackLayout.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="Checkattendance" />
+                                                </StackLayout.GestureRecognizers>
+                                                <Image Source="sevenattendance.png" WidthRequest="50" HeightRequest="50" Style="{StaticResource AboutUsImageStyle}"/>
+                                                <Label Text="Plant In/Out Control" 
                                    FontFamily="{StaticResource Montserrat-SemiBold}"
                                     HorizontalTextAlignment="Center"
                                                TextColor="Black"
                                        LineBreakMode="WordWrap"
                                     Style="{StaticResource DescriptionLabelStyle}"/>
-                                    </StackLayout>
-                                </StackLayout>
+                                            </StackLayout>
+                                        </StackLayout>
 
-                                    <StackLayout Orientation="Horizontal">
-                                        <StackLayout Orientation="Vertical" x:Name="checkattdn" Margin="20,20,20,0" IsVisible="false" >
-                                            <StackLayout.GestureRecognizers>
-                                                <TapGestureRecognizer Tapped="checkattdnce" />
-                                            </StackLayout.GestureRecognizers>
-                                            <Image Source="sevenattendance.png"  WidthRequest="50" HeightRequest="50"  Style="{StaticResource AboutUsImageStyle}"/>
+                                        <StackLayout Orientation="Horizontal">
+                                            <StackLayout Orientation="Vertical" x:Name="checkattdn" Margin="20,20,20,0" IsVisible="false" >
+                                                <StackLayout.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="checkattdnce" />
+                                                </StackLayout.GestureRecognizers>
+                                                <Image Source="sevenattendance.png"  WidthRequest="50" HeightRequest="50"  Style="{StaticResource AboutUsImageStyle}"/>
 
-                                            <Label
+                                                <Label
                                    FontFamily="{StaticResource Montserrat-SemiBold}"
                                        HorizontalTextAlignment="Center"
                                     TextColor="Black"
@@ -205,13 +205,13 @@
                                             LineBreakMode="WordWrap"
                                     Style="{StaticResource DescriptionLabelStyle}"/>
 
-                                        </StackLayout>
-                                        <StackLayout Orientation="Vertical" x:Name="barcodescan"  Margin="20,20,20,0"  IsVisible="false">
-                                            <StackLayout.GestureRecognizers>
-                                                <TapGestureRecognizer Tapped="scanbarcode" />
-                                            </StackLayout.GestureRecognizers>
-                                            <Image Source="barcodescan.png" WidthRequest="50" HeightRequest="50" Style="{StaticResource AboutUsImageStyle}"/>
-                                            <Label 
+                                            </StackLayout>
+                                            <StackLayout Orientation="Vertical" x:Name="barcodescan"  Margin="20,20,20,0"  IsVisible="false">
+                                                <StackLayout.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="scanbarcode" />
+                                                </StackLayout.GestureRecognizers>
+                                                <Image Source="barcodescan.png" WidthRequest="50" HeightRequest="50" Style="{StaticResource AboutUsImageStyle}"/>
+                                                <Label 
                                                TextColor="Black"
                                        LineBreakMode="WordWrap"
                                             FontSize="Small"
@@ -219,23 +219,74 @@
                                    FontFamily="{StaticResource Montserrat-SemiBold}"
                                     HorizontalTextAlignment="Center"
                                     Style="{StaticResource DescriptionLabelStyle}"/>
-                                        </StackLayout>
+                                            </StackLayout>
 
-                                        <StackLayout Orientation="Vertical"  Margin="20,30,20,0" IsVisible="false" >
-                                            <Image Source="" WidthRequest="50" HeightRequest="50" Style="{StaticResource AboutUsImageStyle}"/>
-                                            <Label 
+                                            <StackLayout Orientation="Vertical" x:Name="advance"  Margin="20,0,20,0" IsVisible="false" >
+                                                <StackLayout.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="adavncetap" />
+                                                </StackLayout.GestureRecognizers>
+                                                <Image Source="vehicleapprove.png" WidthRequest="50" HeightRequest="50" Style="{StaticResource AboutUsImageStyle}"/>
+                                                <Label 
                                    FontFamily="{StaticResource Montserrat-SemiBold}"
                                     HorizontalTextAlignment="Center"
                                                TextColor="Black"
                                        LineBreakMode="WordWrap"
+                                                Text="EMP Advance" 
                                     Style="{StaticResource DescriptionLabelStyle}"/>
+                                            </StackLayout>
                                         </StackLayout>
+
+                                        <StackLayout Orientation="Horizontal">
+                                            <StackLayout Orientation="Vertical" x:Name="busverfy" Margin="20,20,20,0" IsVisible="false" >
+                                                <StackLayout.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="BusVerfyTap" />
+                                                </StackLayout.GestureRecognizers>
+                                                <Image Source="bus.png"  WidthRequest="50" HeightRequest="50"  Style="{StaticResource AboutUsImageStyle}"/>
+
+                                                <Label
+                                   FontFamily="{StaticResource Montserrat-SemiBold}"
+                                       HorizontalTextAlignment="Center"
+                                    TextColor="Black"
+                                            FontSize="Small"
+                                                Text="Bus Verification" 
+                                            LineBreakMode="WordWrap"
+                                    Style="{StaticResource DescriptionLabelStyle}"/>
+
+                                            </StackLayout>
+                                            <StackLayout Orientation="Vertical" Margin="20,20,20,0"  IsVisible="true">
+                                                <StackLayout.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="BudgetchangeTap" />
+                                                </StackLayout.GestureRecognizers>
+                                                <Image Source="budget.png" WidthRequest="50" HeightRequest="50" Style="{StaticResource AboutUsImageStyle}"/>
+                                                <Label 
+                                               TextColor="Black"
+                                       LineBreakMode="WordWrap"
+                                            FontSize="Small"
+                                                Text="Budget Change" 
+                                   FontFamily="{StaticResource Montserrat-SemiBold}"
+                                    HorizontalTextAlignment="Center"
+                                    Style="{StaticResource DescriptionLabelStyle}"/>
+                                            </StackLayout>
+
+                                            <StackLayout Orientation="Vertical"  Margin="20,0,20,0" IsVisible="false" >
+
+                                                <Image Source="" WidthRequest="50" HeightRequest="50" Style="{StaticResource AboutUsImageStyle}"/>
+                                                <Label 
+                                   FontFamily="{StaticResource Montserrat-SemiBold}"
+                                    HorizontalTextAlignment="Center"
+                                               TextColor="Black"
+                                       LineBreakMode="WordWrap"
+                                                Text="EMP Advance" 
+                                    Style="{StaticResource DescriptionLabelStyle}"/>
+                                            </StackLayout>
+                                        </StackLayout>
+
                                     </StackLayout>
                                 </StackLayout>
-                            </StackLayout>
-                        </ScrollView>
-                    </StackLayout>
-                </Grid>
+                            </ScrollView>
+                        </StackLayout>
+                    </Grid>
+                </ScrollView>
             </cards:SfCardView>
         </StackLayout>
     </StackLayout>

@@ -112,7 +112,7 @@
             </ListView:SfListView>
             <!--  Add Card button command  -->
             <buttons:SfButton x:Name="addCardButton" Style="{StaticResource MagentaButtonStyle}" 
-                              Text="Apply Attendance" 
+                              Text="Apply Attendance" IsVisible="false"
                               Clicked="button_click" 
                               Grid.Row="1"
                               HorizontalOptions="FillAndExpand" VerticalOptions="EndAndExpand" HeightRequest="40"/>

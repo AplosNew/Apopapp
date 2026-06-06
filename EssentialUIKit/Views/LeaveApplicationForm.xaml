@@ -9,7 +9,10 @@
     xmlns:controls="clr-namespace:EssentialUIKit.Controls"
     xmlns:converter="clr-namespace:EssentialUIKit.Converters"
     xmlns:viewModel="clr-namespace:EssentialUIKit.ViewModels"
-    xmlns:syncfusion="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"
+    xmlns:autocomplete="clr-namespace:Syncfusion.SfAutoComplete.XForms;assembly=Syncfusion.SfAutoComplete.XForms"
+    xmlns:syncfusion="clr-namespace:Syncfusion.SfDataGrid.XForms;assembly=Syncfusion.SfDataGrid.XForms" 
+    xmlns:syncfusionButton="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"
+    xmlns:syncfusion1="clr-namespace:Syncfusion.SfDataGrid.XForms;assembly=Syncfusion.SfDataGrid.XForms"
     BackgroundColor="{DynamicResource Gray-100}"
     NavigationPage.HasNavigationBar="True" >
 
@@ -30,6 +33,54 @@
         <ScrollView>
             <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
 
+                <StackLayout Orientation="Vertical">
+                    <buttons:SfButton
+        HorizontalOptions="FillAndExpand"
+        Margin="0,10,0,0"
+        Style="{StaticResource BlackButtonStyle}"
+        Text="Scan" 
+        Clicked="Scan_Clicked"/>
+
+                    <!--<Label
+        FontFamily="{StaticResource Montserrat-Medium}"
+        Margin="0,24,0,4"
+        FontSize="12"
+        Text="EmployeeCode/Name"
+        TextColor="{DynamicResource Gray-800}" /> -->
+                    <border:SfBorder Grid.Row="1" x:Name="bd3"
+                                 HorizontalOptions="FillAndExpand"
+        BorderColor="{Binding Source={x:Reference EmployeePicker}, Path=IsFocused,
+    Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+        Style="{StaticResource BusinessFormBorderStyle}">
+
+                        <autocomplete:SfAutoComplete x:Name="EmployeePicker"
+                                 SuggestionMode="Contains"
+                    Style="{StaticResource ComboBoxStyle}"  MaximumSuggestion="3"
+                     Watermark="Choose Employee"                                     
+                     VerticalOptions="CenterAndExpand"/>
+                    </border:SfBorder>
+                </StackLayout>
+
+                <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="Approval Person"
+                        TextColor="{DynamicResource Gray-800}" />
+                
+                <border:SfBorder BorderColor="{Binding Source={x:Reference ROName}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}"
+                            HorizontalOptions="FillAndExpand" Margin="0,10,0,4">
+                    <controls:BorderlessEntry
+                            x:Name="ROName"
+                        HorizontalOptions="FillAndExpand"
+                            Placeholder="RO Name" Keyboard="Text"
+                        IsReadOnly="True"
+                            Style="{StaticResource EntryTextBoxStyle}"
+                            Text="{Binding Remarks}"/>
+                </border:SfBorder>
+
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
                         Margin="0,24,0,4"
@@ -38,17 +89,18 @@
                         Text=""
                         TextColor="{DynamicResource Gray-900}" />
                 <!--Calender-->
-                <Label
+               <!-- <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
                         Margin="0,24,0,4"
                         HeightRequest="18"
                         FontSize="12"
                         Text="Calendar *"
                         TextColor="{DynamicResource Gray-800}" />
-
+                <Grid>
+                    
                 <border:SfBorder
                         BorderColor="{Binding Source={x:Reference CalenderPicker}, Path=IsFocused,
-                    Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                    Converter={StaticResource ColorConverter}, ConverterParameter=3}" Grid.Column="0"
                         Style="{StaticResource BusinessFormBorderStyle}">
                     <combobox:SfComboBox
                                 x:Name="CalenderPicker"
@@ -74,7 +126,33 @@
                     </combobox:SfComboBox>
                 </border:SfBorder>
 
+                    <buttons:SfButton
+                        HorizontalOptions="Center" Grid.Column="1"
+                         x:Name="Balence"
+                        Style="{StaticResource SfButtonStyle}"
+                        Text="Balance" Clicked="Balence_Clicked"
+                        WidthRequest="100"/> 
 
+                </Grid> -->
+                <StackLayout>
+                    <syncfusion:SfDataGrid Margin="0,10,0,0" ColumnSizer="Auto" x:Name="dataGrid" IsVisible="false" 
+                      AutoGenerateColumns="False" ScrollingMode="Pixel" >
+
+
+                        <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
+                            <syncfusion:GridTextColumn HeaderText="LeaveName" 
+                   MappingName="LeaveName" />
+
+                            <syncfusion:GridTextColumn HeaderText="AppliedLeave" 
+                                MappingName="AppliedLeave" />
+                            
+                            <syncfusion:GridTextColumn HeaderText="Balance" 
+                   MappingName="ClosingBalance" />
+
+                        </syncfusion:SfDataGrid.Columns>
+
+                    </syncfusion:SfDataGrid>
+                </StackLayout>
                 <!--leave-->
                 <Label
                         FontFamily="{StaticResource Montserrat-Medium}"
@@ -87,12 +165,13 @@
                 <border:SfBorder
                         BorderColor="{Binding Source={x:Reference radiobtn}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
                         Style="{StaticResource BusinessFormBorderStyle}">
-                   
-                    <syncfusion:SfRadioGroup x:Name="radiobtn" Orientation="Vertical" CheckedChanged="radiobtn_CheckedChanged">
-                        <syncfusion:SfRadioButton Text="Full Day" />
-                        <syncfusion:SfRadioButton Text="First Half Day" />
-                        <syncfusion:SfRadioButton Text="Second Half Day" />
-                    </syncfusion:SfRadioGroup>
+
+                        <syncfusionButton:SfRadioGroup x:Name="radiobtn" Orientation="Vertical" CheckedChanged="radiobtn_CheckedChanged">
+                            <syncfusionButton:SfRadioButton Text="FullDay" IsChecked="True" />
+                            <syncfusionButton:SfRadioButton Text="FirstHalfDay" />
+                            <syncfusionButton:SfRadioButton Text="SecondHalfDay" />
+                            <syncfusionButton:SfRadioButton Text="ShortDay" />
+                    </syncfusionButton:SfRadioGroup>
                 </border:SfBorder>
 
                 <!--leavetype-->
@@ -193,10 +272,12 @@
                 <!-- Submit Button -->
                 <buttons:SfButton
                         HorizontalOptions="Center"
-                        Margin="0,24,0,0" x:Name="Save"
+                        Margin="0,24,0,400" x:Name="Save"
                         Style="{StaticResource SfButtonStyle}"
                         Text="SUBMIT" Clicked="Button_Click" 
                         WidthRequest="200"/>
+                
+                
 
             </StackLayout>
         </ScrollView>

@@ -31,33 +31,49 @@
             <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
                 <Grid>
                     <!-- Date -->
-                    <Label Grid.Row="0"
+                     <Label Grid.Row="0"
                         FontFamily="{StaticResource Montserrat-Medium}"
-                        Margin="0,24,0,4"
+                        Margin="0,10,0,4" HorizontalOptions="StartAndExpand"
                         HeightRequest="18"
                         FontSize="12"
                         Text="WorkDate *"
                         TextColor="{DynamicResource Gray-800}" />
 
-                    <border:SfBorder Grid.Row="1" BorderColor="{Binding Source={x:Reference DateEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
-                                 Style="{StaticResource BusinessFormBorderStyle}">
+                    <border:SfBorder Grid.Row="0" BorderColor="{Binding Source={x:Reference DateEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"  HorizontalOptions="EndAndExpand"
+                                WidthRequest="200"
+                                     Style="{StaticResource BusinessFormBorderStyle}">
 
 
-                        <DatePicker x:Name="DateEntry" 
+                        <DatePicker x:Name="DateEntry"  WidthRequest="200"
                                  Format="yyyy-MMM-dd" FontSize="16"  
                                DateSelected="DateEntry_DateSelected" />
 
 
                     </border:SfBorder>
 
+              
+                    <buttons:SfButton Grid.Row="1"
+                        HorizontalOptions="StartAndExpand"
+                        Margin="0,10,0,0" 
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="Camera" 
+                        Clicked="Scan_Clicked"
+                        WidthRequest="120"/>
+
+                    <buttons:SfButton Grid.Row="1"
+                        HorizontalOptions="EndAndExpand"
+                        Margin="0,10,0,0"  
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="Scanner" 
+                        Clicked="Scanner_Clicked"
+                        WidthRequest="120"/>
 
                     <buttons:SfButton Grid.Row="2"
-                        HorizontalOptions="StartAndExpand"
-                        Margin="0,24,0,0" 
+                        HorizontalOptions="Center" IsVisible="false"
+                        Margin="0,24,0,0" x:Name="sub"
                         Style="{StaticResource BlackButtonStyle}"
-                        Text="Scan" 
-                        Clicked="Scan_Clicked"
-                        WidthRequest="80"/>
+                        Text="SUBMIT" Clicked="Button_Click" 
+                        WidthRequest="200"/>
 
                 </Grid>
                 
@@ -133,12 +149,7 @@
                     </border:SfBorder>
 
                     <!-- Submit Button -->
-                    <buttons:SfButton Grid.Row="2"
-                        HorizontalOptions="Center" IsVisible="false"
-                        Margin="0,24,0,0" x:Name="sub"
-                        Style="{StaticResource BlackButtonStyle}"
-                        Text="SUBMIT" Clicked="Button_Click" 
-                        WidthRequest="200"/>
+                  
                 </Grid>
                 
             </StackLayout>

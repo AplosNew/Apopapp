@@ -12,6 +12,7 @@ using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
+using Telegram.Bot.Types;
 using Xamarin.Essentials;
 using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
@@ -20,7 +21,7 @@ using ZXing.Mobile;
 namespace EssentialUIKit.Views
 {
     [XamlCompilation(XamlCompilationOptions.Compile)]
-    public partial class InVerification : ContentPage
+    public partial class InVerification : ContentPage, IBarcodeInterface
     {
         private ObservableCollection<EmpOTInfo> empInfo;
         public ObservableCollection<EmpOTInfo> EmpInfoCollection
@@ -28,7 +29,9 @@ namespace EssentialUIKit.Views
             get { return empInfo; }
             set { this.empInfo = value; }
         }
-        string Date, BaseLink,OT, Api = "/api/ManualAttndFromApp/", UserId, GpId, CId, PlntId,Bcode;
+        string Date, BaseLink,OT, Api = "/api/ManualAttndFromApp/", UserId, GpId, CId, PlntId,Bcode , SupervisorId, Lineno, ShiftId, EntityId, UserInfo , UserIdNew;
+        string PlantId, ProcessId, CompanyId;
+        string  produrl, Userid, sysadmin, ProcessName, shiftname, EntityName, WkCenterId;
         string BudgetId, NewDep, NewDesg;
         decimal apd = 1;
         public SQLiteConnection conn;
@@ -49,17 +52,98 @@ namespace EssentialUIKit.Views
 
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = value.SingleOrDefault();
-            var valuex = (from y in conn.Table<EmpUserInfo>() select y.UserId).ToList();
-            UserId = valuex.SingleOrDefault();
+
+            var valuex = (from y in conn.Table<UserInfo>() select y.UserId).ToList();
+            Userid = valuex.SingleOrDefault();
+            var valuexYY = (from y in conn.Table<EmpUserInfo>() select y.UserId).ToList();
+            UserIdNew = valuexYY.SingleOrDefault();
+
             var ID = (from y in conn.Table<AuthModel>() select y.GroupId).ToList();
             GpId = ID.SingleOrDefault();
             var IDx = (from y in conn.Table<EmpUtilityModel>() select y.CompanyId).ToList();
             CId = IDx.SingleOrDefault();
+            var IDxy = (from y in conn.Table<ButtonHiderCounter>() select y.PlantId).ToList();
+            PlantId = IDxy.SingleOrDefault();
+
             var IDy = (from y in conn.Table<EmpUtilityModel>() select y.PlantId).ToList();
             PlntId = IDy.SingleOrDefault();
-                      
+
+            var valuey = (from y in conn.Table<UserInfo>() select y.IsSysAdmin).ToList();
+            sysadmin = valuey.SingleOrDefault();
+
+            var valuez = (from y in conn.Table<ButtonHiderCounter>() select y.PlantName).ToList();
+            string Pname = valuez.SingleOrDefault();
+
+            PlantLbl.Text = "Plant:- " + Pname;
+            produrl = "/api/ProductionSummary/";
+
             Function();
-         
+            CallAssignedTo();
+            Callshift();
+            remarks.TextChanged += Remarks_Change;
+            CallUserInfo();
+        }
+
+        private void CheckConnection()
+        {
+            if (!CrossConnectivity.Current.IsConnected)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
+                });
+
+            }
+            else
+                return;
+        }
+
+        async void CallUserInfo()
+        {
+            try
+            {
+                string Url = BaseLink + "/api/EmpUtility/GetUserId?UserId=" + Userid;
+                var data = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
+                if (data.Count() > 0)
+                {
+                    var x = data.ToArray();
+                    var y = x[0].Value;
+                    UserInfo = y;
+                    CallEntity(UserInfo);
+                }
+            }
+            catch (Exception e)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", e.Message, "OK");
+                });
+            }
+        }
+
+        async void CallEntity(string user)
+        {
+            try
+            {
+                string Url = BaseLink + produrl + "GetEntity?PlantId=" + PlantId + "&&userId=" + user + "&&IsSysAdmin=" + sysadmin;
+                var data = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
+                EntityPicker.DataSource = data;
+                EntityPicker.DisplayMemberPath = "UserName";
+                EntityPicker.SelectionChanged += Entity_item_select;
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
+
+        private void Entity_item_select(object sender, Syncfusion.XForms.ComboBox.SelectionChangedEventArgs e)
+        {
+            var selected = (MyClass)EntityPicker.SelectedItem;
+            EntityId = selected.Id;
         }
 
         async void Function()
@@ -90,24 +174,77 @@ namespace EssentialUIKit.Views
             }
         }
 
+        async void CallAssignedTo()
+        {
+            try
+            {
+                string url = BaseLink + "/api/DetentionAPI/GetEmployeeInColumn";
+                var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Default2>>();
+                EmployeePicker.DataSource = data;
+                EmployeePicker.DisplayMemberPath = "Name";
+                EmployeePicker.Margin = new Thickness(8, 3, 0, -3);
+                EmployeePicker.SelectionChanged += Assigned_select;
+                EmployeePicker.HeightRequest = 40;
+                EmployeePicker.TextSize = 16;
+                EmployeePicker.ShowBorder = true;
+                EmployeePicker.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
+
+        private void Assigned_select(object sender, Syncfusion.SfAutoComplete.XForms.SelectionChangedEventArgs e)
+        {
+            var selected = (Default2)EmployeePicker.SelectedItem;
+            var Id = selected.Value;
+            var name = selected.Name;
+            SupervisorId = Id;
+        }
+
+        async void Callshift()
+        {
+            try
+            {
+                string Url = BaseLink + "/api/EmpUtility/GetShiftTimings?PlantId=" + PlntId;
+                var data = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
+                ShiftPicker.DataSource = data;
+                ShiftPicker.DisplayMemberPath = "Text";
+                ShiftPicker.SelectionChanged += Shift_item_select;
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+
+        }
+
+        private void Shift_item_select(object sender, Syncfusion.XForms.ComboBox.SelectionChangedEventArgs e)
+        {
+            var selected = (MyClass)ShiftPicker.SelectedItem;
+            ShiftId = selected.Value;
+        } 
+
         void OT_Change(object sender, TextChangedEventArgs e)
         {
             string oldText = e.OldTextValue;
             string newText = e.NewTextValue;
             OT = newText;
         }
-        private void CheckConnection()
-        {
-            if (!CrossConnectivity.Current.IsConnected)
-            {
-                Device.BeginInvokeOnMainThread(() =>
-                {
-                    DisplayAlert("Alert", "You need an active internet connection! Please try again after connecting to the internet.", "OK");
-                });
+        
 
-            }
-            else
-                return;
+        void Remarks_Change(object sender, TextChangedEventArgs e)
+        {
+            var newText = e.NewTextValue;
+            Lineno = newText;
         }
 
         private void DateEntry_DateSelected(object sender, DateChangedEventArgs e)
@@ -127,6 +264,25 @@ namespace EssentialUIKit.Views
             else
             {
                 apd = 1;
+            }
+        }
+
+        private void Scanner_Clicked(object sender, EventArgs e)
+        {
+            try
+            {
+                if (App.MainFunction != null)
+                {
+                    App.MainFunction.Invoke((IBarcodeInterface)this);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
             }
         }
 
@@ -247,7 +403,7 @@ namespace EssentialUIKit.Views
             }
         }
         
-        void LoadData(string datax)
+        async void LoadData(string datax)
         {
             try
             {
@@ -259,35 +415,65 @@ namespace EssentialUIKit.Views
                 string EmpCode = datax.Split('#')[1].ToString();
                 string Name = datax.Split('#')[2].ToString();
 
-                empInfo.Add(new EmpOTInfo(EmpCode, Name));
-                dataGrid.ItemsSource = EmpInfoCollection;
-                var Ip = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
-                if (Ip != null)
+                string Url = BaseLink + "/api/DetentionAPI/GetActiveEmployee?EmpSysId=" + empsystemId;
+                var dataxz = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Default2>>();
+                if (dataxz.Count > 0)
                 {
-                    Ip.ToString();
+                    var x = dataxz.ToArray();
+                    if(x[0].Value == "Active")
+                    {
+                        empInfo.Add(new EmpOTInfo(EmpCode, Name));
+                        dataGrid.ItemsSource = EmpInfoCollection;
+                        var Ip = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
+                        if (Ip != null)
+                        {
+                            Ip.ToString();
+                        }
+
+
+                        if (apd == 0)
+                        {
+                            var ad = new PhysicalVerifyModel();
+                            ad.AddedBy = UserIdNew;
+                            ad.InOutParam = "In";
+                            ad.EmpSystemId = empsystemId;
+                            ad.AddedFromIP = Ip.ToString();
+                            ad.WorkDate = Date;
+                            ad.Lineno = Lineno;
+                            ad.ShiftId = ShiftId;
+                            ad.SupervisorId = SupervisorId;
+                            ad.EntityId = EntityId;
+                            DataToSave.Add(ad);
+                        }
+                        else
+                        {
+                            var adx = new AttendanceProcessNewProcess();
+                            adx.AddedBy = UserIdNew;
+                            adx.WorkDate = Date;
+                            adx.InOutParam = "In";
+                            adx.AddedFromIP = Ip.ToString();
+                            adx.PlantID = PlntId;
+                            adx.EmpSystemID = empsystemId;
+                            adx.Lineno = Lineno;
+                            adx.ShiftId = ShiftId;
+                            adx.SupervisorId = SupervisorId;
+                            adx.EntityId = EntityId;
+                            data.Add(adx);
+                        }
+                    }
+                    else
+                    {
+                        Device.BeginInvokeOnMainThread(() =>
+                        {
+                            DisplayAlert("Success", EmpCode + " " + Name + " this employee is Separated","ok");
+                        });
+                    }
+                    
+                    
+                    //GetUpdatedAvailQty();
                 }
 
-                if (apd == 0)
-                {
-                    var ad = new PhysicalVerifyModel();
-                    ad.AddedBy = UserId;
-                    ad.InOutParam = "In";
-                    ad.EmpSystemId = empsystemId;
-                    ad.AddedFromIP = Ip.ToString();
-                    ad.WorkDate = Date;
-                    DataToSave.Add(ad);
-                }
-                else
-                {
-                    var adx = new AttendanceProcessNewProcess();
-                    adx.AddedBy = UserId;
-                    adx.WorkDate = Date;
-                    adx.InOutParam = "In";
-                    adx.AddedFromIP = Ip.ToString();
-                    adx.PlantID = PlntId;
-                    adx.EmpSystemID = empsystemId;
-                    data.Add(adx);
-                }
+                
             }catch(Exception)
             {
 
@@ -351,7 +537,7 @@ namespace EssentialUIKit.Views
                                 });
                                 DataToSave.Clear();
                                 empInfo.Clear();
-                                await Navigation.PushAsync(new EmpUtilityHomePage());
+                                await Navigation.PushAsync(new InVerification());
 
                             }
                             else
@@ -387,7 +573,7 @@ namespace EssentialUIKit.Views
                                 });
                                 data.Clear();
                                 empInfo.Clear();
-                                await Navigation.PushAsync(new EmpUtilityHomePage());
+                                await Navigation.PushAsync(new InVerification());
 
                             }
                             else
@@ -419,6 +605,20 @@ namespace EssentialUIKit.Views
                 }
             }
         }
-       
+
+        protected override bool OnBackButtonPressed()
+        {
+            Device.BeginInvokeOnMainThread(async () =>
+            {
+                await Navigation.PushAsync(new InOutSelectionPage());
+
+            });
+            return true;
+        }
+
+        public void ReadBarcodeFunc(string Param)
+        {
+            LoadData(Param);
+        }
     }
 } 

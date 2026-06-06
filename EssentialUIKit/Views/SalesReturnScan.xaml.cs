@@ -179,10 +179,10 @@ namespace EssentialUIKit.Views
 
                     string data = result.Text;
                     data2 = result.Text;
-                    string PCode = data.Split('#')[0].ToString();
-                    string Pox = data.Split('#')[1].ToString();
-                    string LNo = data.Split('#')[2].ToString();
-                    string Refnumber = data.Split('#')[3].ToString();
+                    string PCode = data.Split('#')[0].ToString().Replace(" ", "");
+                    string Pox = data.Split('#')[1].ToString().Replace(" ", "");
+                    string LNo = data.Split('#')[2].ToString().Replace(" ", "");
+                    string Refnumber = data.Split('#')[3].ToString().Replace(" ", "");
                     Netweight2 = data.Split('#')[5].ToString();
                    // LoadRefno(Refnumber, data);
                     LoadData(data);
@@ -247,13 +247,13 @@ namespace EssentialUIKit.Views
         {
             sub.IsVisible = true;
             dataGrid.IsVisible = true;
-            string PCode = data.Split('#')[0].ToString();
-            string Pox = data.Split('#')[1].ToString();
-            string LNo = data.Split('#')[2].ToString();
-            string Refnumber = data.Split('#')[3].ToString();
-            string Netweight = data.Split('#')[5].ToString();
-            string GroundWeight = data.Split('#')[6].ToString();
-            string PacketBy = data.Split('#')[7].ToString();
+            string PCode = data.Split('#')[0].ToString().Replace(" ", "");
+            string Pox = data.Split('#')[1].ToString().Replace(" ", "");
+            string LNo = data.Split('#')[2].ToString().Replace(" ", "");
+            string Refnumber = data.Split('#')[3].ToString().Replace(" ", "");
+            string Netweight = data.Split('#')[5].ToString().Replace(" ", "");
+            string GroundWeight = data.Split('#')[6].ToString().Replace(" ", "");
+            string PacketBy = null;
             if (StrRefNo.Contains(Refnumber))
             {
                 var scan = new ItemScanChildSalesReturn();
@@ -283,7 +283,7 @@ namespace EssentialUIKit.Views
                         scan.RefNo = Refnumber;
                         scan.NetWeight = data.Split('#')[5].ToString();
                         scan.GWeight = data.Split('#')[6].ToString();
-                        scan.PackedBy = data.Split('#')[7].ToString();
+                        scan.PackedBy = null;
                         scan.UpdatedBy = User;
                         scan.PackingId = PackingId;
                         scan.ReturnNetWeight = Netweight;

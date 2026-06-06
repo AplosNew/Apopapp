@@ -26,7 +26,7 @@ namespace EssentialUIKit.Views
     {
         public SQLiteConnection conn;
         int Count = 0;
-        string BaseLink, produrl, Userid, sysadmin, ProcessName, shiftname, EntityName, Date, ResponsiblePersonId, PurposeId , LocationId, ToLocationId , Remarks , MasterId;
+        string BaseLink, Passengers, Userid, sysadmin, ProcessName, shiftname, EntityName, Date, ResponsiblePersonId, PurposeId , LocationId, ToLocationId , Remarks , MasterId;
         string LocationId1 , ToLocationId1 , LocationId2 , ToLocationId2 , LocationId3, ToLocationId3, LocationId4, ToLocationId4, LocationId5, ToLocationId5, LocationId6, ToLocationId6,
             LocationId7, ToLocationId7, LocationId8, ToLocationId8, LocationId9, ToLocationId9, LocationId10, ToLocationId10, LocationId11, ToLocationId11, LocationId12, ToLocationId12,
             LocationId13, ToLocationId13, LocationId14, ToLocationId14, LocationId15, ToLocationId15, LocationId16, ToLocationId16, LocationId17, ToLocationId17, LocationId18, ToLocationId18,
@@ -36,7 +36,7 @@ namespace EssentialUIKit.Views
             Remarks15, Remarks16, Remarks17, Remarks18, Remarks19, Remarks20, Remarks21, Remarks22, Remarks23, Remarks24, Remarks25;
 
         List<VehicleChild> DataToSave = new List<VehicleChild>();
-        public Vehicle(string VehicleRequisitionId)
+        public Vehicle(string VehicleRequisitionId , string passenger)
         {
             InitializeComponent();
 
@@ -54,6 +54,7 @@ namespace EssentialUIKit.Views
             var value = (from y in conn.Table<AuthModel>() select y.BaseLink).ToList();
             BaseLink = value.SingleOrDefault();
             MasterId = VehicleRequisitionId;
+            Passengers = passenger;
 
             PlantLbl.Text = "Plant:- " + Pname;
             CallLocation("");
@@ -1227,14 +1228,14 @@ namespace EssentialUIKit.Views
                 {
                     var IpAddress = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
                     string ip = IpAddress.ToString();
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new VehicleChild();
                     scan.VehicleMovementRequisitionId = MasterId;
                     scan.FromLocationId = LocationId;
                     scan.ToLocationId = ToLocationId;
                     scan.Remarks = Remarks;
-                    if(withoutpassenger.IsChecked == true)
+                    if(Passengers == "0")
                     {
                         scan.WithoutPassenger = "true";
                     }
@@ -1263,14 +1264,14 @@ namespace EssentialUIKit.Views
                 {
                     var IpAddress = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
                     string ip = IpAddress.ToString();
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new VehicleChild();
                     scan.VehicleMovementRequisitionId = MasterId;
                     scan.FromLocationId = LocationId1;
                     scan.ToLocationId = ToLocationId1;
                     scan.Remarks = Remarks1;
-                    if (withoutpassenger1.IsChecked == true)
+                    if (Passengers == "0")
                     {
                         scan.WithoutPassenger = "true";
                     }
@@ -1299,14 +1300,14 @@ namespace EssentialUIKit.Views
                 {
                     var IpAddress = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
                     string ip = IpAddress.ToString();
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new VehicleChild();
                     scan.VehicleMovementRequisitionId = MasterId;
                     scan.FromLocationId = LocationId2;
                     scan.ToLocationId = ToLocationId2;
                     scan.Remarks = Remarks2;
-                    if (withoutpassenger2.IsChecked == true)
+                    if (Passengers == "0")
                     {
                         scan.WithoutPassenger = "true";
                     }
@@ -1335,14 +1336,14 @@ namespace EssentialUIKit.Views
                 {
                     var IpAddress = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
                     string ip = IpAddress.ToString();
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new VehicleChild();
                     scan.VehicleMovementRequisitionId = MasterId;
                     scan.FromLocationId = LocationId3;
                     scan.ToLocationId = ToLocationId3;
                     scan.Remarks = Remarks3;
-                    if (withoutpassenger3.IsChecked == true)
+                    if (Passengers == "0")
                     {
                         scan.WithoutPassenger = "true";
                     }
@@ -1371,14 +1372,14 @@ namespace EssentialUIKit.Views
                 {
                     var IpAddress = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
                     string ip = IpAddress.ToString();
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new VehicleChild();
                     scan.VehicleMovementRequisitionId = MasterId;
                     scan.FromLocationId = LocationId4;
                     scan.ToLocationId = ToLocationId4;
                     scan.Remarks = Remarks4;
-                    if (withoutpassenger4.IsChecked == true)
+                    if (Passengers == "0")
                     {
                         scan.WithoutPassenger = "true";
                     }
@@ -1407,14 +1408,14 @@ namespace EssentialUIKit.Views
                 {
                     var IpAddress = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
                     string ip = IpAddress.ToString();
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new VehicleChild();
                     scan.VehicleMovementRequisitionId = MasterId;
                     scan.FromLocationId = LocationId5;
                     scan.ToLocationId = ToLocationId5;
                     scan.Remarks = Remarks5;
-                    if (withoutpassenger5.IsChecked == true)
+                    if (Passengers == "0")
                     {
                         scan.WithoutPassenger = "true";
                     }
@@ -1443,14 +1444,14 @@ namespace EssentialUIKit.Views
                 {
                     var IpAddress = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
                     string ip = IpAddress.ToString();
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new VehicleChild();
                     scan.VehicleMovementRequisitionId = MasterId;
                     scan.FromLocationId = LocationId6;
                     scan.ToLocationId = ToLocationId6;
                     scan.Remarks = Remarks6;
-                    if (withoutpassenger6.IsChecked == true)
+                    if (Passengers == "0")
                     {
                         scan.WithoutPassenger = "true";
                     }
@@ -1479,14 +1480,14 @@ namespace EssentialUIKit.Views
                 {
                     var IpAddress = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
                     string ip = IpAddress.ToString();
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new VehicleChild();
                     scan.VehicleMovementRequisitionId = MasterId;
                     scan.FromLocationId = LocationId7;
                     scan.ToLocationId = ToLocationId7;
                     scan.Remarks = Remarks7;
-                    if (withoutpassenger7.IsChecked == true)
+                    if (Passengers == "0")
                     {
                         scan.WithoutPassenger = "true";
                     }
@@ -1515,14 +1516,14 @@ namespace EssentialUIKit.Views
                 {
                     var IpAddress = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
                     string ip = IpAddress.ToString();
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new VehicleChild();
                     scan.VehicleMovementRequisitionId = MasterId;
                     scan.FromLocationId = LocationId8;
                     scan.ToLocationId = ToLocationId8;
                     scan.Remarks = Remarks8;
-                    if (withoutpassenger8.IsChecked == true)
+                    if (Passengers == "0")
                     {
                         scan.WithoutPassenger = "true";
                     }
@@ -1551,14 +1552,14 @@ namespace EssentialUIKit.Views
                 {
                     var IpAddress = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
                     string ip = IpAddress.ToString();
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new VehicleChild();
                     scan.VehicleMovementRequisitionId = MasterId;
                     scan.FromLocationId = LocationId9;
                     scan.ToLocationId = ToLocationId9;
                     scan.Remarks = Remarks9;
-                    if (withoutpassenger9.IsChecked == true)
+                    if (Passengers == "0")
                     {
                         scan.WithoutPassenger = "true";
                     }
@@ -1588,14 +1589,14 @@ namespace EssentialUIKit.Views
                 {
                     var IpAddress = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
                     string ip = IpAddress.ToString();
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new VehicleChild();
                     scan.VehicleMovementRequisitionId = MasterId;
                     scan.FromLocationId = LocationId10;
                     scan.ToLocationId = ToLocationId10;
                     scan.Remarks = Remarks10;
-                    if (withoutpassenger10.IsChecked == true)
+                    if (Passengers == "0")
                     {
                         scan.WithoutPassenger = "true";
                     }
@@ -1625,14 +1626,14 @@ namespace EssentialUIKit.Views
                 {
                     var IpAddress = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
                     string ip = IpAddress.ToString();
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new VehicleChild();
                     scan.VehicleMovementRequisitionId = MasterId;
                     scan.FromLocationId = LocationId11;
                     scan.ToLocationId = ToLocationId11;
                     scan.Remarks = Remarks11;
-                    if (withoutpassenger11.IsChecked == true)
+                    if (Passengers == "0")
                     {
                         scan.WithoutPassenger = "true";
                     }
@@ -1661,14 +1662,14 @@ namespace EssentialUIKit.Views
                 {
                     var IpAddress = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
                     string ip = IpAddress.ToString();
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new VehicleChild();
                     scan.VehicleMovementRequisitionId = MasterId;
                     scan.FromLocationId = LocationId12;
                     scan.ToLocationId = ToLocationId12;
                     scan.Remarks = Remarks12;
-                    if (withoutpassenger12.IsChecked == true)
+                    if (Passengers == "0")
                     {
                         scan.WithoutPassenger = "true";
                     }
@@ -1697,14 +1698,14 @@ namespace EssentialUIKit.Views
                 {
                     var IpAddress = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
                     string ip = IpAddress.ToString();
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new VehicleChild();
                     scan.VehicleMovementRequisitionId = MasterId;
                     scan.FromLocationId = LocationId13;
                     scan.ToLocationId = ToLocationId13;
                     scan.Remarks = Remarks13;
-                    if (withoutpassenger13.IsChecked == true)
+                    if (Passengers == "0")
                     {
                         scan.WithoutPassenger = "true";
                     }
@@ -1733,14 +1734,14 @@ namespace EssentialUIKit.Views
                 {
                     var IpAddress = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
                     string ip = IpAddress.ToString();
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new VehicleChild();
                     scan.VehicleMovementRequisitionId = MasterId;
                     scan.FromLocationId = LocationId14;
                     scan.ToLocationId = ToLocationId14;
                     scan.Remarks = Remarks14;
-                    if (withoutpassenger14.IsChecked == true)
+                    if (Passengers == "0")
                     {
                         scan.WithoutPassenger = "true";
                     }
@@ -1769,14 +1770,14 @@ namespace EssentialUIKit.Views
                 {
                     var IpAddress = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
                     string ip = IpAddress.ToString();
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new VehicleChild();
                     scan.VehicleMovementRequisitionId = MasterId;
                     scan.FromLocationId = LocationId5;
                     scan.ToLocationId = ToLocationId5;
                     scan.Remarks = Remarks5;
-                    if (withoutpassenger5.IsChecked == true)
+                    if (Passengers == "0")
                     {
                         scan.WithoutPassenger = "true";
                     }
@@ -1805,14 +1806,14 @@ namespace EssentialUIKit.Views
                 {
                     var IpAddress = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
                     string ip = IpAddress.ToString();
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new VehicleChild();
                     scan.VehicleMovementRequisitionId = MasterId;
                     scan.FromLocationId = LocationId16;
                     scan.ToLocationId = ToLocationId16;
                     scan.Remarks = Remarks16;
-                    if (withoutpassenger16.IsChecked == true)
+                    if (Passengers == "0")
                     {
                         scan.WithoutPassenger = "true";
                     }
@@ -1841,14 +1842,14 @@ namespace EssentialUIKit.Views
                 {
                     var IpAddress = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
                     string ip = IpAddress.ToString();
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new VehicleChild();
                     scan.VehicleMovementRequisitionId = MasterId;
                     scan.FromLocationId = LocationId17;
                     scan.ToLocationId = ToLocationId17;
                     scan.Remarks = Remarks17;
-                    if (withoutpassenger17.IsChecked == true)
+                    if (Passengers == "0")
                     {
                         scan.WithoutPassenger = "true";
                     }
@@ -1877,14 +1878,14 @@ namespace EssentialUIKit.Views
                 {
                     var IpAddress = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
                     string ip = IpAddress.ToString();
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new VehicleChild();
                     scan.VehicleMovementRequisitionId = MasterId;
                     scan.FromLocationId = LocationId18;
                     scan.ToLocationId = ToLocationId18;
                     scan.Remarks = Remarks18;
-                    if (withoutpassenger18.IsChecked == true)
+                    if (Passengers == "0")
                     {
                         scan.WithoutPassenger = "true";
                     }
@@ -1913,14 +1914,14 @@ namespace EssentialUIKit.Views
                 {
                     var IpAddress = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
                     string ip = IpAddress.ToString();
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new VehicleChild();
                     scan.VehicleMovementRequisitionId = MasterId;
                     scan.FromLocationId = LocationId19;
                     scan.ToLocationId = ToLocationId19;
                     scan.Remarks = Remarks19;
-                    if (withoutpassenger19.IsChecked == true)
+                    if (Passengers == "0")
                     {
                         scan.WithoutPassenger = "true";
                     }
@@ -1950,14 +1951,14 @@ namespace EssentialUIKit.Views
                 {
                     var IpAddress = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
                     string ip = IpAddress.ToString();
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new VehicleChild();
                     scan.VehicleMovementRequisitionId = MasterId;
                     scan.FromLocationId = LocationId20;
                     scan.ToLocationId = ToLocationId20;
                     scan.Remarks = Remarks20;
-                    if (withoutpassenger20.IsChecked == true)
+                    if (Passengers == "0")
                     {
                         scan.WithoutPassenger = "true";
                     }
@@ -1986,14 +1987,14 @@ namespace EssentialUIKit.Views
                 {
                     var IpAddress = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
                     string ip = IpAddress.ToString();
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new VehicleChild();
                     scan.VehicleMovementRequisitionId = MasterId;
                     scan.FromLocationId = LocationId21;
                     scan.ToLocationId = ToLocationId21;
                     scan.Remarks = Remarks21;
-                    if (withoutpassenger21.IsChecked == true)
+                    if (Passengers == "0")
                     {
                         scan.WithoutPassenger = "true";
                     }
@@ -2022,14 +2023,14 @@ namespace EssentialUIKit.Views
                 {
                     var IpAddress = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
                     string ip = IpAddress.ToString();
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new VehicleChild();
                     scan.VehicleMovementRequisitionId = MasterId;
                     scan.FromLocationId = LocationId22;
                     scan.ToLocationId = ToLocationId22;
                     scan.Remarks = Remarks22;
-                    if (withoutpassenger22.IsChecked == true)
+                    if (Passengers == "0")
                     {
                         scan.WithoutPassenger = "true";
                     }
@@ -2058,14 +2059,14 @@ namespace EssentialUIKit.Views
                 {
                     var IpAddress = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
                     string ip = IpAddress.ToString();
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new VehicleChild();
                     scan.VehicleMovementRequisitionId = MasterId;
                     scan.FromLocationId = LocationId23;
                     scan.ToLocationId = ToLocationId23;
                     scan.Remarks = Remarks23;
-                    if (withoutpassenger23.IsChecked == true)
+                    if (Passengers == "0")
                     {
                         scan.WithoutPassenger = "true";
                     }
@@ -2094,14 +2095,14 @@ namespace EssentialUIKit.Views
                 {
                     var IpAddress = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
                     string ip = IpAddress.ToString();
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new VehicleChild();
                     scan.VehicleMovementRequisitionId = MasterId;
                     scan.FromLocationId = LocationId24;
                     scan.ToLocationId = ToLocationId24;
                     scan.Remarks = Remarks24;
-                    if (withoutpassenger24.IsChecked == true)
+                    if (Passengers == "0")
                     {
                         scan.WithoutPassenger = "true";
                     }
@@ -2130,14 +2131,14 @@ namespace EssentialUIKit.Views
                 {
                     var IpAddress = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
                     string ip = IpAddress.ToString();
-                    var IDy = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
-                    string UserId = IDy.SingleOrDefault();
+                    var valuex = (from y in conn.Table<MyAppUserInfo>() select y.UserId).ToList();
+                    string UserId = valuex.SingleOrDefault();
                     var scan = new VehicleChild();
                     scan.VehicleMovementRequisitionId = MasterId;
                     scan.FromLocationId = LocationId25;
                     scan.ToLocationId = ToLocationId25;
                     scan.Remarks = Remarks25;
-                    if (withoutpassenger25.IsChecked == true)
+                    if (Passengers == "0")
                     {
                         scan.WithoutPassenger = "true";
                     }
@@ -2231,96 +2232,145 @@ namespace EssentialUIKit.Views
             if(Count == 1)
             {
                 view2.IsVisible = true;
-                view3.IsVisible = true;
                 Fview2.IsVisible = true;
-                Fview3.IsVisible = true;
             }
 
             if (Count == 2)
             {
-                view4.IsVisible = true;
-                view5.IsVisible = true;
-                Fview4.IsVisible = true;
-                Fview5.IsVisible = true;
+                view3.IsVisible = true;
+                Fview3.IsVisible = true;
             }
 
             if (Count == 3)
             {
-                view6.IsVisible = true;
-                view7.IsVisible = true;
-                Fview6.IsVisible = true;
-                Fview7.IsVisible = true;
+                view4.IsVisible = true;
+                Fview4.IsVisible = true;
             }
 
             if (Count == 4)
             {
-                view8.IsVisible = true;
-                view9.IsVisible = true;
-                Fview8.IsVisible = true;
-                Fview9.IsVisible = true;
+                view5.IsVisible = true;
+                Fview5.IsVisible = true;
             }
 
             if (Count == 5)
             {
-                view10.IsVisible = true;
-                view11.IsVisible = true;
-                Fview10.IsVisible = true;
-                Fview11.IsVisible = true;
+                view6.IsVisible = true;
+                Fview6.IsVisible = true;
             }
 
             if (Count == 6)
             {
-                view12.IsVisible = true;
-                view13.IsVisible = true;
-                Fview12.IsVisible = true;
-                Fview13.IsVisible = true;
+                view7.IsVisible = true;
+                Fview7.IsVisible = true;
             }
 
             if (Count == 7)
             {
-                view14.IsVisible = true;
-                view15.IsVisible = true;
-                Fview14.IsVisible = true;
-                Fview15.IsVisible = true;
+                view8.IsVisible = true;
+                Fview8.IsVisible = true;
             }
 
             if (Count == 8)
             {
-                view16.IsVisible = true;
-                view17.IsVisible = true;
-                Fview16.IsVisible = true;
-                Fview17.IsVisible = true;
+                view9.IsVisible = true;
+                Fview9.IsVisible = true;
             }
 
             if (Count == 9)
             {
-                view18.IsVisible = true;
-                view19.IsVisible = true;
-                Fview18.IsVisible = true;
-                Fview19.IsVisible = true;
+                view10.IsVisible = true;
+                Fview10.IsVisible = true;
             }
 
             if (Count == 10)
             {
-                view20.IsVisible = true;
-                view21.IsVisible = true;
-                Fview20.IsVisible = true;
-                Fview21.IsVisible = true;
+                view11.IsVisible = true;
+                Fview11.IsVisible = true;
             }
 
             if (Count == 11)
             {
-                view22.IsVisible = true;
-                view23.IsVisible = true;
-                Fview22.IsVisible = true;
-                Fview23.IsVisible = true;
+                view12.IsVisible = true;
+                Fview12.IsVisible = true;
             }
 
             if (Count == 12)
             {
+                view13.IsVisible = true;
+                Fview13.IsVisible = true;
+            }
+
+
+            if (Count == 13)
+            {
+                view14.IsVisible = true;
+                Fview14.IsVisible = true;
+            }
+
+            if (Count == 14)
+            {
+                view15.IsVisible = true;
+                Fview15.IsVisible = true;
+            }
+
+            if (Count == 15)
+            {
+                view16.IsVisible = true;
+                Fview16.IsVisible = true;
+            }
+
+            if (Count == 16)
+            {
+                view17.IsVisible = true;
+                Fview17.IsVisible = true;
+            }
+
+            if (Count == 17)
+            {
+                view18.IsVisible = true;
+                Fview18.IsVisible = true;
+            }
+
+            if (Count == 18)
+            {
+                view19.IsVisible = true;
+                Fview19.IsVisible = true;
+            }
+
+            if (Count == 19)
+            {
+                view20.IsVisible = true;
+                Fview20.IsVisible = true;
+            }
+
+            if (Count == 20)
+            {
+                view21.IsVisible = true;
+                Fview21.IsVisible = true;
+            }
+
+            if (Count == 21)
+            {
+                view22.IsVisible = true;
+                Fview22.IsVisible = true;
+            }
+
+            if (Count == 22)
+            {
+                view23.IsVisible = true;
+                Fview23.IsVisible = true;
+            }
+
+            if (Count == 23)
+            {
                 view24.IsVisible = true;
-                view25.IsVisible = true;
                 Fview24.IsVisible = true;
+            }
+
+            if (Count == 24)
+            {
+                view25.IsVisible = true;
                 Fview25.IsVisible = true;
             }
 

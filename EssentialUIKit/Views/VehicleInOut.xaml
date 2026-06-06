@@ -56,6 +56,11 @@
                     </syncfusion:SfDataGrid.GridStyle>
 
                     <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
+                        <syncfusion:GridTextColumn HeaderText="By Whom" MappingName="RequisitionBy" />
+                        <syncfusion:GridTextColumn HeaderText="FromLocation" 
+                                   MappingName="FromLocation" />
+                        <syncfusion:GridTextColumn HeaderText="ToLocation" 
+                                   MappingName="ToLocation" />
                         <syncfusion:GridTextColumn HeaderText="FromDate" 
                                    MappingName="FromDate" />
                         <syncfusion:GridTextColumn HeaderText="ToDate" 
@@ -84,6 +89,11 @@
                     </syncfusion:SfDataGrid.GridStyle>
 
                     <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
+                        <syncfusion:GridTextColumn HeaderText="By Whom" MappingName="RequisitionBy" />
+                        <syncfusion:GridTextColumn HeaderText="FromLocation" 
+                                   MappingName="FromLocation" />
+                        <syncfusion:GridTextColumn HeaderText="ToLocation" 
+                                   MappingName="ToLocation" />
                         <syncfusion:GridTextColumn HeaderText="FromDate" 
                                    MappingName="FromDate" />
                         <syncfusion:GridTextColumn HeaderText="ToDate" 

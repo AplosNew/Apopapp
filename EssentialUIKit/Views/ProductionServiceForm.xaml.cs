@@ -67,10 +67,36 @@ namespace EssentialUIKit.Views
                 CheckConnection();
                 return false;
             });
+            CallDate();
             CallUserInfo();
-            Callshift();
             CallAssignedTo();
             CallIDSelect();
+        }
+
+        async void CallDate()
+        {
+            try
+            {
+                string Url = BaseLink + "/api/DetentionAPI/GetDateFilter?Time=" + DateTime.Now.ToString("HH");
+                var data = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Default2>>();
+                foreach (var item in data)
+                {
+                    if (item.Value != null)
+                    {
+                        int dat = Convert.ToInt32(item.Value);
+                        ProductionDateEntry.Date = DateTime.Now.AddDays(dat);
+                        Date = DateTime.Now.AddDays(dat).ToString("yyyy-MMM-dd");
+                    }
+                   
+                }
+            }
+            catch (Exception e)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", e.Message, "OK");
+                });
+            }
         }
 
         async void CallUserInfo()
@@ -197,14 +223,14 @@ namespace EssentialUIKit.Views
             }
         }
 
-        async void Callshift()
+        async void Callshift(string ProcessIds)
         {
             try
             {
-                string Url = BaseLink + produrl + "GetShiftGroupCbo?plantId=" + PlantId;
-                var data = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<MyClass>>();
+                string Url = BaseLink + "/api/DetentionAPI/GetShifByProcess?ProcessId=" + ProcessIds;
+                var data = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Default2>>();
                 ShiftPicker.DataSource = data;
-                ShiftPicker.DisplayMemberPath = "Text";
+                ShiftPicker.DisplayMemberPath = "Name";
                 ShiftPicker.SelectionChanged += Shift_item_select;
             }
             catch (Exception ex)
@@ -251,13 +277,15 @@ namespace EssentialUIKit.Views
             ProcessName = selected.Text;
             productionLevel = selected.ProductionBookingLevel;
 
+            Callshift(ProcessId);
+
         }
 
         private void Shift_item_select(object sender, Syncfusion.XForms.ComboBox.SelectionChangedEventArgs e)
         {
-            var selected = (MyClass)ShiftPicker.SelectedItem;
+            var selected = (Default2)ShiftPicker.SelectedItem;
             ShiftId = selected.Value;
-            shiftname = selected.Text;
+            shiftname = selected.Name;
 
         }
 
@@ -297,11 +325,11 @@ namespace EssentialUIKit.Views
             DataToSaveTest.Add(scan);
         }
 
-        
-        [Obsolete]
+
         private async void Button_Click(object sender, EventArgs e)
         {
             var current = Connectivity.NetworkAccess;
+            /*await Navigation.PushAsync(new SalesReturn(null, Userid, ProcessId, EntityId));*/
 
             if (current == NetworkAccess.Internet)
             {

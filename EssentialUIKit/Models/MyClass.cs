@@ -79,6 +79,9 @@ namespace EssentialUIKit.Models
         public string NoOfTasks { get; set; }
         public string In { get; set; }
         public string Out { get; set; }
+        public string Section { get; set; }
+        public string SubSection { get; set; }
+        public string Line { get; set; }
     }
     public class TestClass
     {
@@ -120,6 +123,11 @@ namespace EssentialUIKit.Models
         public bool IsOTComfirm { get; set; } = false;
         public bool IsOTEntitled { get; set; } = false;
         public string InOutParam { get; set; }
+        public string ShiftId { get; set; }
+        public string Lineno { get; set; }
+        public string SupervisorId { get; set; }
+        public string EntityId { get; set; }
+
     }
 
     public class WasteTransactionModel
@@ -189,6 +197,93 @@ namespace EssentialUIKit.Models
         public string SystemId { get; set; } = "";
     }
 
+    public class AddInfoList
+    {
+        public string Id { get; set; }
+        public string Flag { get; set; }
+        public string UserName { get; set; }
+        public string CharecterType { get; set; }
+        public string Value { get; set; }
+        public string Remarks { get; set; }
+        public string SalesId { get; set; }
+        public string AdditionalInfoId { get; set; }
+        public string AddedBy { get; set; }
+        public string AddedDate { get; set; }
+        public string AddedFromIP { get; set; }
+        public string UpdatedBy { get; set; }
+        public string UpdatedDate { get; set; }
+        public string UpdatedFromIP { get; set; }
+        public string LineItemId { get; set; }
+        public string InventoryReceiveId { get; set; }
+        public string PartyId { get; set; }
+        public string SalesOrderId { get; set; }
+        public string CharType { get; set; }
+        public string datepic { get; set; }
+        public string Mandatory { get; set; }
+    }
 
+    public class SalesAddinfo
+    {
+        public string Id { get; set; }
+        public string SalesId { get; set; }
+        public string AdditionalInfoId { get; set; }
+        public string Value { get; set; }
+        public string Remarks { get; set; }
+        public string AddedBy { get; set; }
+        public string AddedDate { get; set; }
+        public string AddedFromIP { get; set; }
+        public string UpdatedBy { get; set; }
+        public string UpdatedDate { get; set; }
+        public string UpdatedFromIP { get; set; }
+        public string LineItemId { get; set; }
+        public string InventoryReceiveId { get; set; }
+        public string PartyId { get; set; }
+        public string SalesOrderId { get; set; }
+
+    }
+    public class EmployeeInfo
+    {
+        public string SystemID { get; set; } = "";
+        public string GroupID { get; set; } = "";
+        public string CompanyID { get; set; } = "";
+        public string PlantID { get; set; } = "";
+        public string EmployeeCode { get; set; } = "";
+        public string CardNumber { get; set; } = "";
+        public string EmployeeName { get; set; } = "";
+        public string EmpType { get; set; } = "";
+        public string EmploymentType { get; set; } = "";
+        public string DOB { get; set; } = "";
+        public string DOJ { get; set; } = "";
+        public string DOS { get; set; } = "";
+        public string EmployeeStatus { get; set; } = "";
+        public string NationalID { get; set; } = "";
+        public string CitizenID { get; set; } = "";
+        public string PresentAddress { get; set; } = "";
+        public string ParmanentAddress { get; set; } = "";
+        public string PlantName { get; set; } = "";
+        public string DivisionName { get; set; } = "";
+        public string DepartmentName { get; set; } = "";
+        public string SectionName { get; set; } = "";
+
+        public int MinYear { get; set; } = 0;
+        public int MinMonth { get; set; } = 0;
+
+        public string SubSectionName { get; set; } = "";
+        public string DesignationGroupName { get; set; } = "";
+        public string DesignationName { get; set; } = "";
+        public string JobLocation { get; set; } = "";
+        public object EmpImage { get; set; } = null;
+        public string ImageLocation { get; set; } = "";
+        public string ImgType { get; set; } = "";
+    }
+
+    public class SevenDaysAttdn
+    {
+        public string Date { get; set; }
+        public string DayStatus { get; set; }
+        public string InTime { get; set; }
+        public string OutTime { get; set; }
+
+    }
 
 }

@@ -45,6 +45,7 @@ namespace EssentialUIKit.Views
                 // My App
                 conn.CreateTable<MyAppUserInfo>();
                 conn.CreateTable<UserInfo>();
+                conn.CreateTable<AplosUser>();
                 // Aplos
                 conn.CreateTable<EmpUtilityModel>();
                 conn.CreateTable<EmpUserInfo>();
@@ -487,6 +488,7 @@ namespace EssentialUIKit.Views
                     var xy = (from y in conn.Table<EmpUserInfo>() select y.Id).ToList();
                     if (xy.Count() == 0)
                     {
+                        CallAplosUser(UID2);
                         User.UserId = UID2;
                         User.Password = Pwd2;
                         User.IsSysAdmin = IsSysadmin;
@@ -495,6 +497,7 @@ namespace EssentialUIKit.Views
                     }
                     else
                     {
+                        CallAplosUser(UID2);
                         var id = xy.SingleOrDefault();
                         User.UserId = UID2;
                         User.Password = Pwd2;
@@ -506,6 +509,7 @@ namespace EssentialUIKit.Views
 
                     if (x == 1)
                     {
+                        
                         string HiEmoji = new Emoji(0x1F917).ToString();
                         Device.BeginInvokeOnMainThread(async () =>
                         {
@@ -537,6 +541,44 @@ namespace EssentialUIKit.Views
             #endregion Aplos
         }
 
+        async void CallAplosUser(string UserId)
+        {
+            string url = BaseLink + "/api/DetentionAPI/GetEmployeeUserId?UserId=" + UserId;
+            try
+            {
+                var data = await url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Default2>>();
+                if (data != null)
+                {
+                    var x = data.ToArray();
+                    for (int i = 0; i < x.Count(); i++)
+                    {
+                        AplosUser User = new AplosUser();
+                        int z = 0;
+                        var xy = (from y in conn.Table<AplosUser>() select y.Id).ToList();
+                        if (xy.Count() == 0)
+                        {
+                            User.AplosId = UID2;
+                            User.EmpSystemId = x[i].Value;
+                            User.EmpCode = x[i].Name;
+                            z = conn.Insert(User);
+                        }
+                        else
+                        {
+                            var id = xy.SingleOrDefault();
+                            User.AplosId = UID2;
+                            User.EmpSystemId = x[i].Value;
+                            User.EmpCode = x[i].Name;
+                            User.Id = id;
+                            z = conn.Update(User);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                await Application.Current.MainPage.DisplayAlert("Alert", ex.Message, "ok");
+            }
+        }
 
         protected override bool OnBackButtonPressed()
         {

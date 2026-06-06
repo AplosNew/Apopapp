@@ -1,68 +1,119 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentView xmlns="http://xamarin.com/schemas/2014/forms"
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:control="clr-namespace:EssentialUIKit.Controls"
              xmlns:border="clr-namespace:Syncfusion.XForms.Border;assembly=Syncfusion.Core.XForms"
-             xmlns:converter="clr-namespace:EssentialUIKit.Converters"
-             x:Class="EssentialUIKit.Views.LoginEmailEntry">
+             xmlns:converter="clr-namespace:EssentialUIKit.Converters" xmlns:syncfusion="clr-namespace:Syncfusion.SfDataGrid.XForms;assembly=Syncfusion.SfDataGrid.XForms" xmlns:buttons="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"
+             x:Class="EssentialUIKit.Views.LoginEmailEntry"
+    xmlns:combobox="clr-namespace:Syncfusion.XForms.ComboBox;assembly=Syncfusion.SfComboBox.XForms"
+    xmlns:viewModel="clr-namespace:EssentialUIKit.ViewModels"
+                xmlns:ListCollection="clr-namespace:System.Collections.Generic;assembly=netstandard"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:controls="clr-namespace:EssentialUIKit.Controls"
+             xmlns:autocomplete="clr-namespace:Syncfusion.SfAutoComplete.XForms;assembly=Syncfusion.SfAutoComplete.XForms"
+             BackgroundColor="{DynamicResource Gray-100}"
+    NavigationPage.HasNavigationBar="True">
 
-    <ContentView.Resources>
+    <ContentPage.Resources>
         <ResourceDictionary>
-            <!--<converter:StringToBooleanConverter x:Key="StringToBooleanConverter" />
-            <converter:ErrorValidationColorConverter x:Key="ErrorValidationColorConverter" PageVariantParameter="1" />-->
+            <converter:BooleanToColorConverter x:Key="ColorConverter" />
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="Styles.xaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
-    </ContentView.Resources>
+    </ContentPage.Resources>
 
-    <ContentView.Content>
-        <StackLayout>
-            <border:SfBorder
-                BackgroundColor="{DynamicResource Gray-White}" CornerRadius="4"
-                BorderColor="{Binding Path=IsFocused, Source={x:Reference UserIdEntry}, ConverterParameter={x:Reference UserIdEntry}}"
-                Style="{StaticResource SfBorderStyle}">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
 
-                    <control:BorderlessEntry
-                        x:Name="UserIdEntry"
-                        Placeholder="UserId"
-                        PlaceholderColor="{DynamicResource Gray-700}"
-                        Style="{StaticResource EntryStyle}"
-                        Keyboard="Text"
-                        Text="{Binding UserId}"
-                        TextColor="{DynamicResource Gray-900}" />
+                <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Auto" x:Name="PartyWise" IsVisible="true"   HeightRequest="600"
+                                 AutoGenerateColumns="False" SelectionUnit="Row" ScrollingMode="Pixel" SelectionMode="Single"
+                                       NavigationMode="Cell">
 
-                    <!--  Login entry label -->
+                    <syncfusion:SfDataGrid.GridStyle>
+                        <syncfusion:DataGridStyle AlternatingRowColor="White"/>
+                    </syncfusion:SfDataGrid.GridStyle>
 
-                    <!--<Label
-                        Margin="15,0"
-                        FontFamily="{StaticResource FontIcons}"
-                        FontSize="18"
+                    <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
+                        <syncfusion:GridTextColumn HeaderText="PartyGroup" 
+                                   MappingName="PartyGroup" />
+                        <syncfusion:GridTextColumn HeaderText="PartyCategory"  
+                                   MappingName="PartyCategory" />
+                        <syncfusion:GridTextColumn HeaderText="PartyResPer" MappingName="ResponsiblePerson"  />
+                        <syncfusion:GridTextColumn HeaderText="PartyName" 
+                                   MappingName="PartyName" />
+                        <syncfusion:GridTextColumn HeaderText="NoOfInvoice" MappingName="NoOfInvoice"  />
+                        <syncfusion:GridTextColumn HeaderText="TatalAmount" MappingName="GrossSales"  />
+                        <syncfusion:GridTextColumn HeaderText="Receipts Amount" MappingName="Receipts"  />
+                        <syncfusion:GridTextColumn HeaderText="Advance" MappingName="BooksAdvance"  />
+                        <syncfusion:GridTextColumn HeaderText="DebitNote" MappingName="DebitNote"  />
+                        <syncfusion:GridTextColumn HeaderText="CreditNote" MappingName="CreditNote"  />
+                        <syncfusion:GridTextColumn HeaderText="Balance" MappingName="Balance"  />
+                        <syncfusion:GridTextColumn HeaderText="OverDueMoreThan30" MappingName="OverDueMoreThan30"  />
+                        <syncfusion:GridTextColumn HeaderText="OverDueMoreThan15" MappingName="OverDueMoreThan15"  />
+                        <syncfusion:GridTextColumn HeaderText="OverDueLessThan15" MappingName="OverDueLessThan15"  />
+                        <syncfusion:GridTextColumn HeaderText="IsVendor" MappingName="IsVendor"  />
+                    </syncfusion:SfDataGrid.Columns>
+
+                </syncfusion:SfDataGrid>
+
+                <StackLayout x:Name="Invoicewise" IsVisible="false">
+                    <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Auto" x:Name="InvoiceWises" HeightRequest="600"
+                                 AutoGenerateColumns="False" SelectionUnit="Row" ScrollingMode="Pixel" SelectionMode="Single"
+                                       NavigationMode="Cell">
+
+                        <syncfusion:SfDataGrid.GridStyle>
+                            <syncfusion:DataGridStyle AlternatingRowColor="White"/>
+                        </syncfusion:SfDataGrid.GridStyle>
+
+                        <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
+                            <syncfusion:GridTextColumn HeaderText="InvoiceNo" 
+                                   MappingName="INVS" />
+                            <syncfusion:GridTextColumn HeaderText="InvoiceDate"  
+                                   MappingName="DocDate" />
+                            <syncfusion:GridTextColumn HeaderText="DueDate" MappingName="ActualDueDate"  />
+                            <syncfusion:GridTextColumn HeaderText="DueDays" 
+                                   MappingName="Days" />
+                            <syncfusion:GridTextColumn HeaderText="PartyName" MappingName="PartyName"  />
+                            <syncfusion:GridTextColumn HeaderText="InvoiceAmount" MappingName="BooksGrossSales"  />
+                            <syncfusion:GridTextColumn HeaderText="Balence Amount" MappingName="TrnBalance"  />
+                            <syncfusion:GridTextColumn HeaderText="CustomerType" MappingName="CustomerType"  />
+                            <syncfusion:GridTextColumn HeaderText="PartyResper" MappingName="Resp"  />
+                            <syncfusion:GridTextColumn HeaderText="Remarks" MappingName="AddRemarks"  />
+                        </syncfusion:SfDataGrid.Columns>
+
+                    </syncfusion:SfDataGrid>
+                    <Grid>
+                        <buttons:SfButton
+                        HorizontalOptions="StartAndExpand"
+                        Margin="10,14,10,0" Grid.Row="0"
+                        Text="Add Remarks"
+                        Style="{StaticResource SfButtonStyle}"
+                    Clicked="Add_Remarks"
+                        WidthRequest="150"/>
+
+                        <buttons:SfButton
                         HorizontalOptions="EndAndExpand"
-                        HorizontalTextAlignment="End"
-                        IsVisible="{Binding Path=IsVisible, Source={x:Reference ValidationLabel}}"
-                        Text="&#xe707;"
-                        TextColor="{DynamicResource Red}"
-                        VerticalOptions="Center" />-->
+                        Margin="10,14,10,0" Grid.Row="0"
+                            x:Name="back"
+                        Text="Back"
+                        Style="{StaticResource SfButtonStyle}"
+                    Clicked="back_Clicked"
+                            
+                        WidthRequest="150"/>
+                    </Grid>
+                </StackLayout>
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+    <NavigationPage.TitleView>
 
-                </Grid>
-            </border:SfBorder>
 
-            <!--  Login validation label -->
-            <!--<Label
-                x:Name="ValidationLabel"
-                Margin="15,-5,0,0"
-                FontSize="12"
-                IsVisible="{Binding Path=IsFocused, Source={x:Reference EmailEntry}, Converter={StaticResource StringToBooleanConverter}, ConverterParameter={x:Reference EmailEntry}}"
-                Text="Please enter the valid e-mail"
-                TextColor="{DynamicResource Red}"
-                VerticalOptions="FillAndExpand" />-->
+        <Label
+                            FontFamily="{StaticResource Montserrat-Bold}"
+                            FontSize="16"
+                            Style="{StaticResource HeaderLabelStyle}"
+                            x:Name="PlantLbl" HorizontalOptions="Start"/>
 
-        </StackLayout>
-    </ContentView.Content>
-</ContentView>
+    </NavigationPage.TitleView>
+</ContentPage>

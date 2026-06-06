@@ -142,6 +142,84 @@ namespace EssentialUIKit.Models
 
     }
 
+
+    public class SalesAdditionalinfo
+    {
+        private string Id;
+        private string SalesId;
+        private string AdditionalInfoId;
+        private string Remarks;
+        private string Value;
+        private string LineItemId;
+        private string InventoryReceiveId;
+        private string PartyId;
+        private string SalesOrderId;
+
+        public string ID
+        {
+            get { return Id; }
+            set { this.Id = value; }
+        }
+
+        public string SalesID
+        {
+            get { return SalesId; }
+            set { this.SalesId = value; }
+        }
+
+        public string AdditionalInfoID
+        {
+            get { return AdditionalInfoId; }
+            set { this.AdditionalInfoId = value; }
+        }
+
+        public string RemarkS
+        {
+            get { return this.Remarks; }
+            set { this.Remarks = value; }
+        }
+
+        public string ValuE
+        {
+            get { return this.Value; }
+            set { this.Value = value; }
+        }
+        public string LineItemID
+        {
+            get { return this.LineItemId; }
+            set { this.LineItemId = value; }
+        }
+        public string InventoryReceiveID
+        {
+            get { return this.InventoryReceiveId; }
+            set { this.InventoryReceiveId = value; }
+        }
+        public string PartyID
+        {
+            get { return this.PartyId; }
+            set { this.PartyId = value; }
+        }
+        public string SalesOrderID
+        {
+            get { return this.SalesOrderId; }
+            set { this.SalesOrderId = value; }
+        }
+
+        public SalesAdditionalinfo(string Id, string SalesId, string AdditionalInfoId, string Value, string Remarks, string LineItemId, string InventoryReceiveId, string PartyId, string SalesOrderId)
+        {
+            this.ID = Id;
+            this.SalesID = SalesId;
+            this.AdditionalInfoID = AdditionalInfoId;
+            this.ValuE = Value;
+            this.RemarkS = Remarks;
+            this.LineItemID = LineItemId;
+            this.InventoryReceiveID = InventoryReceiveId;
+            this.PartyID = PartyId;
+            this.SalesOrderID = SalesOrderId;
+
+        }
+
+    }
     #endregion Aman Sales Return
 
     public class ScanInfo
@@ -186,6 +264,76 @@ namespace EssentialUIKit.Models
          
     }
 
+
+    public class BarcodeInfo
+    {
+        private int count;
+        private string code;
+        private string po;
+        private string lot;
+        private string stylecode;
+        private string size;
+        private string price;
+        private string mmyy;
+
+        public int Count
+        {
+            get { return count; }
+            set { this.count = value; }
+        }
+
+        public string Code
+        {
+            get { return code; }
+            set { this.code = value; }
+        }
+
+        public string PO
+        {
+            get { return po; }
+            set { this.po = value; }
+        }
+
+        public string LOTNO
+        {
+            get { return lot; }
+            set { this.lot = value; }
+        }
+
+        public string StyleCode
+        {
+            get { return this.stylecode; }
+            set { this.stylecode = value; }
+        }
+        public string Size
+        {
+            get { return this.size; }
+            set { this.size = value; }
+        }
+        public string Price
+        {
+            get { return this.price; }
+            set { this.price = value; }
+        }
+        public string MMYY
+        {
+            get { return this.mmyy; }
+            set { this.mmyy = value; }
+        }
+        public BarcodeInfo(int count, string code, string po, string lot, string stylecode, string size, string price , string mmyy)
+        {
+            this.Count = count;
+            this.Code = code;
+            this.PO = po;
+            this.LOTNO = lot;
+            this.StyleCode = stylecode;
+            this.Size = size;
+            this.Price = price;
+            this.MMYY = mmyy;
+
+        }
+
+    }
 
     // Barcode scan
     public class Barcode
@@ -299,6 +447,59 @@ namespace EssentialUIKit.Models
         public string UpdatedDate { get; set; }
     }
 
+    public class PacketScanData
+    {
+        public string Id { get; set; }
+        public string Code { get; set; }
+        public string StyleCode { get; set; }
+        public string Size { get; set; }
+        public string Color { get; set; }
+        public string LotNo { get; set; }
+        public string PO { get; set; }
+        public string MMYY { get; set; }
+        public string Price { get; set; }
+        public string AddedBy { get; set; }
+        public string AddedDate { get; set; }
+        public string UpdatedBy { get; set; }
+        public string UpdatedDate { get; set; }
+    }
+
+
+    public class EmpOTHour
+    {
+        private string empcode;
+
+        public string EmpCode
+        {
+            get { return empcode; }
+            set { this.empcode = value; }
+        }
+
+        private string name;
+
+        public string Name
+        {
+            get { return name; }
+            set { this.name = value; }
+        }
+
+        private string othour;
+
+        public string OTHour
+        {
+            get { return othour; }
+            set { this.othour = value; }
+        }
+
+
+        public EmpOTHour(string empcode, string name, string othour)
+        {
+            this.EmpCode = empcode;
+            this.Name = name;
+            this.OTHour = othour;
+        }
+    }
+
     public class EmpOTInfo
     {
         private string empcode;
@@ -317,12 +518,13 @@ namespace EssentialUIKit.Models
             set { this.name = value; }
         }
 
-
-        public EmpOTInfo(string empcode,string name)
+        
+        public EmpOTInfo(string empcode,string name )
         {
             this.EmpCode = empcode;
             this.Name = name;
         }
+
 
 
         public class ProcessService

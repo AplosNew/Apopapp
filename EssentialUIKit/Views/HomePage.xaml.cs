@@ -238,6 +238,10 @@ namespace EssentialUIKit.Views
         {
             await Navigation.PushAsync(new VehicleInOut());
         }
+        private async void addinfo(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new AddInfo());
+        }
         #endregion naviagtion
 
 

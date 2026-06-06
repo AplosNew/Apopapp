@@ -53,6 +53,7 @@ namespace EssentialUIKit.Views
             VisitorNameEntry.TextChanged += Visitor_Name_Change;
             VisitorTypePicker.SelectionChanged += Type_select;
             VisitorCategoryPicker.SelectionChanged += Category_select;
+            CallEmpInfo();
             Function();            
         }
 
@@ -102,6 +103,35 @@ namespace EssentialUIKit.Views
             }
         }
 
+        async void CallEmpInfo()
+        {
+            var valuex = (from y in conn.Table<AplosUser>() select y.EmpSystemId).ToList();
+            string EmpsysId = valuex.SingleOrDefault();
+            try
+            {
+                string Url = BaseLink + "/api/DetentionAPI/getEmployeedetails?EmployeeSysId=" + EmpsysId;
+                var data = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<EmployeeInfo>>();
+                if (data != null)
+                {
+                    var z = data.ToArray();
+                    for (int i = 0; i < z.Count(); i++)
+                    {
+                        if (z[i].EmployeeCode != null)
+                        {
+                            EmployeePicker.Text = z[i].EmployeeName;
+                            EmpCode = z[i].EmployeeCode;
+                            ToMeet = EmpsysId;
+                        }
+                    }
+                }
+
+
+            }
+            catch (Exception)
+            {
+
+            }
+        }
 
         #region Text Fields
         void Purp_Change(object sender, TextChangedEventArgs e)

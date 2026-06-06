@@ -1,0 +1,404 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EssentialUIKit.Views.QualityMain"
+              xmlns:border="clr-namespace:Syncfusion.XForms.Border;assembly=Syncfusion.Core.XForms"
+    xmlns:buttons="clr-namespace:Syncfusion.XForms.Buttons;assembly=Syncfusion.Buttons.XForms"
+    xmlns:combobox="clr-namespace:Syncfusion.XForms.ComboBox;assembly=Syncfusion.SfComboBox.XForms"
+    xmlns:converter="clr-namespace:EssentialUIKit.Converters"
+    xmlns:viewModel="clr-namespace:EssentialUIKit.ViewModels"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:autocomplete="clr-namespace:Syncfusion.SfAutoComplete.XForms;assembly=Syncfusion.SfAutoComplete.XForms"
+             xmlns:syncfusion="clr-namespace:Syncfusion.SfDataGrid.XForms;assembly=Syncfusion.SfDataGrid.XForms"
+             BackgroundColor="{DynamicResource Gray-100}"
+    NavigationPage.HasNavigationBar="True"
+             NavigationPage.HasBackButton="False">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converter:BooleanToColorConverter x:Key="ColorConverter" />
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
+
+                <Grid>
+                    <buttons:SfButton
+                        HorizontalOptions="StartAndExpand"
+                        Margin="0,5,0,0"  Grid.Row="0"
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="General Issue" 
+                        x:Name="creations"
+                        TextColor="LightGreen"
+                        Clicked="Creation_Clicked"
+                        WidthRequest="120"/>
+
+                    <buttons:SfButton
+                        HorizontalOptions="EndAndExpand"
+                        Margin="0,5,0,0" Grid.Row="0"
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="PO Issue"
+                        x:Name="status"
+                        Clicked="Status_Clicked"
+                        WidthRequest="120"/>
+                </Grid>
+
+                <StackLayout Orientation="Vertical" x:Name="responsibleper">
+                    <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Responsible Person"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder Grid.Row="0"
+                                                 HorizontalOptions="FillAndExpand"
+                        BorderColor="{Binding Source={x:Reference EmployeePicker}, Path=IsFocused,
+                    Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+
+                        <autocomplete:SfAutoComplete x:Name="EmployeePicker"
+                                                 SuggestionMode="Contains"
+                                                     ShowSuggestionsOnFocus="True"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Choose Employee"  
+                                     VerticalOptions="CenterAndExpand"/>
+                    </border:SfBorder>
+                    <buttons:SfButton
+                        HorizontalOptions="Center"
+                        Margin="10,14,10,0"
+                        x:Name="next1"
+                        Text="Next"
+                        Style="{StaticResource SfButtonStyle}"
+                    Clicked="Next1_clicked"
+                        WidthRequest="120"/>
+                </StackLayout>
+                
+                <StackLayout x:Name="GeneralIssueFilter" IsVisible="false">
+
+                   
+                  
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Entity"
+                        TextColor="{DynamicResource Gray-800}" />
+                        
+                        <border:SfBorder Grid.Row="0"
+                                                 HorizontalOptions="FillAndExpand"
+                        BorderColor="{Binding Source={x:Reference EntityPicker}, Path=IsFocused,
+                    Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+
+                            <autocomplete:SfAutoComplete x:Name="EntityPicker"
+                                                 SuggestionMode="Contains"
+                                                         ShowSuggestionsOnFocus="True"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Choose Entity"  
+                                     VerticalOptions="CenterAndExpand"/>
+                        </border:SfBorder>
+
+                    <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Process"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder Grid.Row="0"
+                                                 HorizontalOptions="FillAndExpand"
+                        BorderColor="{Binding Source={x:Reference ProcessPicker}, Path=IsFocused,
+                    Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+
+                        <autocomplete:SfAutoComplete x:Name="ProcessPicker"
+                                                 SuggestionMode="Contains"
+                                                     ShowSuggestionsOnFocus="True"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Choose Process"  
+                                     VerticalOptions="CenterAndExpand"/>
+                    </border:SfBorder>
+
+                    <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Issue"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder Grid.Row="0"
+                                                 HorizontalOptions="FillAndExpand"
+                        BorderColor="{Binding Source={x:Reference IssuePicker}, Path=IsFocused,
+                    Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+
+                        <autocomplete:SfAutoComplete x:Name="IssuePicker"
+                                                 SuggestionMode="Contains"
+                                                     ShowSuggestionsOnFocus="True"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Choose Issue"  
+                                     VerticalOptions="CenterAndExpand"/>
+                    </border:SfBorder>
+
+                   
+
+                    <buttons:SfButton
+                        HorizontalOptions="Center"
+                        Margin="10,14,10,0"
+                        x:Name="submit"
+                        Text="Show"
+                        Style="{StaticResource SfButtonStyle}"
+                    Clicked="Submit_clicked"
+                        WidthRequest="120"/>
+
+                </StackLayout>
+
+                <StackLayout x:Name="podate" IsVisible="false">
+                    <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Responsible Person"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder Grid.Row="0"
+                                                 HorizontalOptions="FillAndExpand"
+                        BorderColor="{Binding Source={x:Reference PIEmployeePicker}, Path=IsFocused,
+                    Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+
+                        <autocomplete:SfAutoComplete x:Name="PIEmployeePicker"
+                                                 SuggestionMode="Contains"
+                                                     ShowSuggestionsOnFocus="True"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Choose Employee"  
+                                     VerticalOptions="CenterAndExpand"/>
+                    </border:SfBorder>
+                    <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        HeightRequest="18"
+                        FontSize="12"
+                        Text="Date" 
+                        TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder BorderColor="{Binding Source={x:Reference DateEntry}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
+                                 Style="{StaticResource BusinessFormBorderStyle}">
+
+
+                        <DatePicker x:Name="DateEntry" 
+                                 Format="yyyy-MMM-dd" FontSize="16" 
+                                    DateSelected="DateEntry_DateSelected"
+                                 Date="{Binding Source={x:Static sys:DateTime.Now}}" />
+                    </border:SfBorder>
+                    
+                    <buttons:SfButton
+                        HorizontalOptions="Center"
+                        Margin="10,14,10,0"
+                        x:Name="next"
+                        Text="Next"
+                        Style="{StaticResource SfButtonStyle}"
+                    Clicked="Next_clicked"
+                        WidthRequest="120"/>
+                </StackLayout>
+                
+                <StackLayout x:Name="POIssueFilter" IsVisible="false">
+
+                   <!-- <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Employee"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder Grid.Row="0"
+                                                 HorizontalOptions="FillAndExpand"
+                        BorderColor="{Binding Source={x:Reference POEmployeePicker}, Path=IsFocused,
+                    Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+
+                        <autocomplete:SfAutoComplete x:Name="POEmployeePicker"
+                                                 SuggestionMode="Contains"
+                                                     ShowSuggestionsOnFocus="True"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Choose Employee"  
+                                     VerticalOptions="CenterAndExpand"/>
+                    </border:SfBorder> -->
+                   
+                        <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="PO"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder Grid.Row="0"
+                                                 HorizontalOptions="FillAndExpand"
+                        BorderColor="{Binding Source={x:Reference POPicker}, Path=IsFocused,
+                    Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+
+                        <autocomplete:SfAutoComplete x:Name="POPicker"
+                                                 SuggestionMode="Contains"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Choose PO"  
+                                     VerticalOptions="CenterAndExpand"/>
+                    </border:SfBorder>
+
+                    <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Entity"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder Grid.Row="0"
+                                                 HorizontalOptions="FillAndExpand"
+                        BorderColor="{Binding Source={x:Reference POEntityPicker}, Path=IsFocused,
+                    Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+
+                        <autocomplete:SfAutoComplete x:Name="POEntityPicker"
+                                                 SuggestionMode="Contains"
+                                                         ShowSuggestionsOnFocus="True"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Choose Entity"  
+                                     VerticalOptions="CenterAndExpand"/>
+                    </border:SfBorder>
+
+                    <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Process"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder Grid.Row="0"
+                                                 HorizontalOptions="FillAndExpand"
+                        BorderColor="{Binding Source={x:Reference POProcessPicker}, Path=IsFocused,
+                    Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+
+                        <autocomplete:SfAutoComplete x:Name="POProcessPicker"
+                                                 SuggestionMode="Contains"
+                                                     ShowSuggestionsOnFocus="True"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Choose Process"  
+                                     VerticalOptions="CenterAndExpand"/>
+                    </border:SfBorder>
+
+                    <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="12"
+                        Text="Issue"
+                        TextColor="{DynamicResource Gray-800}" />
+
+                    <border:SfBorder Grid.Row="0"
+                                                 HorizontalOptions="FillAndExpand"
+                        BorderColor="{Binding Source={x:Reference POIssuePicker}, Path=IsFocused,
+                    Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+
+                        <autocomplete:SfAutoComplete x:Name="POIssuePicker"
+                                                 SuggestionMode="Contains"
+                                                     ShowSuggestionsOnFocus="True"
+                                    Style="{StaticResource ComboBoxStyle}"
+                                     Watermark="Choose Issue"  
+                                     VerticalOptions="CenterAndExpand"/>
+                    </border:SfBorder>
+
+
+
+                    <buttons:SfButton
+                        HorizontalOptions="Center"
+                        Margin="10,14,10,0"
+                        x:Name="submit2"
+                        Text="Show"
+                        Style="{StaticResource SfButtonStyle}"
+                    Clicked="POSubmit_clicked"
+                        WidthRequest="120"/>
+
+                </StackLayout>
+
+                <StackLayout IsVisible="false" x:Name="view">
+
+              
+                <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Auto" x:Name="Creationlist" IsVisible="true" 
+                                      AutoGenerateColumns="False" ScrollingMode="Pixel" HeightRequest="600"
+                                       SelectionMode="Single"
+                                       NavigationMode="Cell">
+
+                    <syncfusion:SfDataGrid.GridStyle>
+                        <syncfusion:DefaultStyle AlternatingRowColor="LightBlue"/>
+                    </syncfusion:SfDataGrid.GridStyle>
+
+                    <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
+                        <syncfusion:GridTextColumn HeaderText="Due Date" 
+                                   MappingName="QualityIssueDate" />
+                            <syncfusion:GridTextColumn HeaderText="Due Time" 
+                                   MappingName="QualityIssueTime" />
+                            <syncfusion:GridTextColumn HeaderText="Entity" 
+                                   MappingName="Entity" />
+                            <syncfusion:GridTextColumn HeaderText="Process" MappingName="Process" />
+
+                            <syncfusion:GridTextColumn HeaderText="QGIssue"
+                                   MappingName="QGIssue" />
+
+                            <syncfusion:GridTextColumn HeaderText="Alloted Empoloyee"
+                                   MappingName="QGIEmployee" />
+                    </syncfusion:SfDataGrid.Columns>
+
+                </syncfusion:SfDataGrid>
+
+
+                <syncfusion:SfDataGrid Margin="0,24,0,0" ColumnSizer="Auto" x:Name="Statuslist" IsVisible="false" 
+                                      AutoGenerateColumns="False" ScrollingMode="Pixel" SelectionMode="Single" HeightRequest="600"
+                                       NavigationMode="Cell">
+
+                    <syncfusion:SfDataGrid.GridStyle>
+                        <syncfusion:DefaultStyle AlternatingRowColor="LightBlue"/>
+                    </syncfusion:SfDataGrid.GridStyle>
+
+                    <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
+                        <syncfusion:GridTextColumn HeaderText="PO No" 
+                                   MappingName="POId" />
+                        <syncfusion:GridTextColumn HeaderText="DependentOn" 
+                                   MappingName="DependentOn" />
+                            <syncfusion:GridTextColumn HeaderText="Date" MappingName="Date" />
+                        <syncfusion:GridTextColumn HeaderText="Legdays"
+                                   MappingName="Legdays" />
+
+                        <syncfusion:GridTextColumn HeaderText="QualityPlanDate" 
+                                   MappingName="QualityPlanDate" />
+                        <syncfusion:GridTextColumn HeaderText="Entity" 
+                                   MappingName="Entity" />
+                        <syncfusion:GridTextColumn HeaderText="Process" MappingName="Process" />
+                            <syncfusion:GridTextColumn HeaderText="QPIssue" MappingName="QPIssue" />
+                            <syncfusion:GridTextColumn HeaderText="Alloted Employee"
+                                   MappingName="QPEmployee" />
+                            <syncfusion:GridTextColumn HeaderText="RepeatEntry" MappingName="RepeatEntry" />
+                            <syncfusion:GridTextColumn HeaderText="Customer" MappingName="Customer" />
+                            <syncfusion:GridTextColumn HeaderText="LotNumber" MappingName="LotNumber" />
+                        <syncfusion:GridTextColumn HeaderText="Remarks" MappingName="Remarks" />
+                        <syncfusion:GridTextColumn HeaderText="POStatus" MappingName="POStatus" />
+                    </syncfusion:SfDataGrid.Columns>
+
+                </syncfusion:SfDataGrid>
+                </StackLayout>
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+    <NavigationPage.TitleView>
+      
+            
+            <ImageButton Source="refresh.png" x:Name="refresh" 
+                          BackgroundColor="White" HorizontalOptions="End" HeightRequest="40" WidthRequest="30" Clicked="ImageButton_Clicked"/>
+     
+    </NavigationPage.TitleView>
+</ContentPage>

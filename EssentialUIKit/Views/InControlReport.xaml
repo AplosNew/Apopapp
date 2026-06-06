@@ -24,66 +24,112 @@
 
     <ContentPage.Content>
         <ScrollView>
-            <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,24">
+            <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Padding="16,12">
 
                 <StackLayout Orientation="Vertical">
-                    <Label  Margin="0" FontFamily="{StaticResource Montserrat-Medium}" FontSize="20" 
-                            HorizontalOptions="CenterAndExpand"  TextColor="Black"
-                            LineHeight="1.25"  Text="Please Choose"  VerticalOptions="CenterAndExpand" VerticalTextAlignment="Center" >
-                    </Label>
-                    <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Margin="10,0,10,0" >
-                       
-                        <border:SfBorder Margin='0,0,10,0' BorderColor="{Binding Source={x:Reference inmissing}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
-                                 Style="{StaticResource BusinessFormBorderStyle}" x:Name="inmissing">
-                            <Label Margin="5"  FontFamily="{StaticResource Montserrat-Medium}" FontSize="20"  Padding="5" 
-                            HorizontalOptions="FillAndExpand"  TextColor="{DynamicResource Gray-700}" FontAttributes="Bold"
-                            LineHeight="1.25"  Text="In Missing"  VerticalOptions="CenterAndExpand" VerticalTextAlignment="Center">
-                                <Label.GestureRecognizers>
-                                    <TapGestureRecognizer Tapped="Inmissing"/>
-                                </Label.GestureRecognizers>
+                  <!--  <border:SfBorder
+                        BorderColor="{Binding Source={x:Reference FilterPicker}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}"
+                        Style="{StaticResource BusinessFormBorderStyle}">
+                        <combobox:SfComboBox
+                                x:Name="FilterPicker"
+                                SelectedValue="{Binding Shift, Mode=TwoWay}"
+                                Style="{StaticResource ComboBoxStyle}"
+                                Watermark="Filter"
+                                VerticalOptions="CenterAndExpand">
+                            <combobox:SfComboBox.ComboBoxSource>
 
-                            </Label>
-                        </border:SfBorder>
-                        <border:SfBorder Margin='0,0,10,0'  BorderColor="{Binding Source={x:Reference weeklyoff}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
-                                 Style="{StaticResource BusinessFormBorderStyle}" x:Name="weeklyoff">
-                            <Label Margin="5" FontFamily="{StaticResource Montserrat-Medium}" FontSize="20"  Padding="5"
-                            HorizontalOptions="FillAndExpand"  TextColor="{DynamicResource Gray-700}" FontAttributes="Bold"
-                            LineHeight="1.25"  Text="Weekly Off"  VerticalOptions="CenterAndExpand" VerticalTextAlignment="Center">
-                                <Label.GestureRecognizers>
-                                    <TapGestureRecognizer Tapped="Weekoff"/>
-                                </Label.GestureRecognizers>
+                            </combobox:SfComboBox.ComboBoxSource>
+                            <combobox:SfComboBox.DropDownButtonSettings>
+                                <combobox:DropDownButtonSettings>
+                                    <combobox:DropDownButtonSettings.View>
+                                        <Label
+                                                    FontFamily="{StaticResource FontIcons}"
+                                                    FontSize="25"
+                                                    HorizontalTextAlignment="Center"
+                                                    Text="{StaticResource DropDownButtonIcon}"
+                                                    TextColor="{DynamicResource Gray-600}"
+                                                    VerticalTextAlignment="Center" />
+                                    </combobox:DropDownButtonSettings.View>
+                                </combobox:DropDownButtonSettings>
+                            </combobox:SfComboBox.DropDownButtonSettings>
+                        </combobox:SfComboBox>
+                    </border:SfBorder> -->
+                   
 
-                            </Label>
-                        </border:SfBorder>
-                        <border:SfBorder BorderColor="{Binding Source={x:Reference instatus}, Path=IsFocused, Converter={StaticResource ColorConverter}, ConverterParameter=3}" 
-                                 Style="{StaticResource BusinessFormBorderStyle}" x:Name="instatus">
-                            <Label Margin="7" FontFamily="{StaticResource Montserrat-Medium}" FontSize="20" 
-                            HorizontalOptions="FillAndExpand"  TextColor="{DynamicResource Gray-700}"
-                            LineHeight="1.25"  Text="In"  VerticalOptions="CenterAndExpand" VerticalTextAlignment="Center" >
-                                <Label.GestureRecognizers>
-                                    <TapGestureRecognizer Tapped="Instatus"/>
-                                </Label.GestureRecognizers>
-                            </Label>
-                        </border:SfBorder>
-                    </StackLayout>
+                  <!--  <Grid>
+                      
+                        <buttons:SfButton
+                        HorizontalOptions="StartAndExpand"
+                        Margin="0,24,0,0"  Grid.Row="0"
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="In Missing" 
+                            x:Name="inmissing"
+                        Clicked="Inmissing"
+                        WidthRequest="120"/>
 
+                        <buttons:SfButton
+                        HorizontalOptions="CenterAndExpand"
+                        Margin="0,24,0,0" Grid.Row="0"
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="Weekly Off" 
+                            x:Name="weeklyoff"
+                        Clicked="Weekoff"
+                        WidthRequest="120"/>
 
-                    <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Margin="0,5,0,0">
+                        <buttons:SfButton
+                        HorizontalOptions="EndAndExpand"
+                        Margin="0,24,0,0" Grid.Row="0"
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="In" 
+                            x:Name="instatus"
+                        Clicked="Instatus"
+                        WidthRequest="120"/>
 
-                        <syncfusion:SfDataGrid ColumnSizer="Auto" x:Name="dataGrid" IsVisible="false"
-                             AutoGenerateColumns="False" ScrollingMode="Pixel" HeightRequest="450">
+                        <buttons:SfButton
+                        HorizontalOptions="StartAndExpand"
+                        Margin="0,24,0,0" Grid.Row="1"
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="LateIn" 
+                            x:Name="latein"
+                        Clicked="Late_in"
+                        WidthRequest="120"/>
 
-                         <!--   <syncfusion:SfDataGrid.GridStyle>
-                                <syncfusion:DefaultStyle AlternatingRowColor="LightBlue"/>
-                            </syncfusion:SfDataGrid.GridStyle> -->
+                        <buttons:SfButton
+                        HorizontalOptions="CenterAndExpand"
+                        Margin="0,24,0,0" Grid.Row="1"
+                        Style="{StaticResource BlackButtonStyle}"
+                        Text="Budget" 
+                            x:Name="budget"
+                        Clicked="Budget_Code"
+                        WidthRequest="120"/>
+                    </Grid> -->
+
+                  <StackLayout BackgroundColor="{DynamicResource Gray-100}" Spacing="0" Margin="0,5,0,0">
+
+                     <!--   <syncfusion:SfDataGrid ColumnSizer="Auto" x:Name="dataGrid" IsVisible="false"
+                             AutoGenerateColumns="False" ScrollingMode="Pixel" HeightRequest="600">
+
+                         
 
                             <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
                                 
                                 <syncfusion:GridTextColumn HeaderText="Sr.No" 
-                                   MappingName="SrNo" />
+                                   MappingName="SrNo" /> 
                                 
+                                <syncfusion:GridTextColumn HeaderText="BudgetCode" 
+                                   MappingName="BudgetCode" />
+
+                                <syncfusion:GridTextColumn HeaderText="Deployment" 
+                                   MappingName="Deployment" />
+
+                                <syncfusion:GridTextColumn HeaderText="ToDayIN" 
+                                   MappingName="ToDayIN" />
+
                                 <syncfusion:GridTextColumn HeaderText="Diffenence" 
                                    MappingName="Diffenence" />
+
+                                <syncfusion:GridTextColumn HeaderText="Status" 
+                                   MappingName="DifferenceColor" />
 
                                 <syncfusion:GridTextColumn HeaderText="EMPCode" 
                                    MappingName="EMPCode" />
@@ -96,6 +142,9 @@
                                 
                                 <syncfusion:GridTextColumn HeaderText="InVerificationTime" 
                                    MappingName="InVerificationTime" />
+
+                                <syncfusion:GridTextColumn HeaderText="Shift" 
+                                   MappingName="Shift" />
 
                                 <syncfusion:GridTextColumn HeaderText="LeaveCode" 
                                    MappingName="LeaveCode" />
@@ -130,6 +179,20 @@
                                 <syncfusion:GridTextColumn HeaderText="CurrentStatus" 
                                    MappingName="CurrentStatus" />
 
+                            </syncfusion:SfDataGrid.Columns>
+
+                        </syncfusion:SfDataGrid>
+
+                        <syncfusion:SfDataGrid ColumnSizer="Auto" x:Name="dataGrid2" IsVisible="false"
+                             AutoGenerateColumns="False" ScrollingMode="Pixel" HeightRequest="600">
+
+                        
+
+                            <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
+
+                                <syncfusion:GridTextColumn HeaderText="Sr.No" 
+                                   MappingName="SrNo" />
+
                                 <syncfusion:GridTextColumn HeaderText="BudgetCode" 
                                    MappingName="BudgetCode" />
 
@@ -138,6 +201,126 @@
 
                                 <syncfusion:GridTextColumn HeaderText="ToDayIN" 
                                    MappingName="ToDayIN" />
+
+                                <syncfusion:GridTextColumn HeaderText="Diffenence" 
+                                   MappingName="Diffenence" />
+
+                                <syncfusion:GridTextColumn HeaderText="Time Diff" 
+                                   MappingName="LateInTime" />
+
+                                <syncfusion:GridTextColumn HeaderText="Status" 
+                                   MappingName="LateInStatus" />
+
+                               
+
+                                <syncfusion:GridTextColumn HeaderText="EMPCode" 
+                                   MappingName="EMPCode" />
+
+                                <syncfusion:GridTextColumn HeaderText="EmployeeName" 
+                                MappingName="EmployeeName" />
+
+                                <syncfusion:GridTextColumn HeaderText="InTime" 
+                                   MappingName="InTime" />
+
+                                <syncfusion:GridTextColumn HeaderText="InVerificationTime" 
+                                   MappingName="InVerificationTime" />
+
+                                <syncfusion:GridTextColumn HeaderText="Shift" 
+                                   MappingName="Shift" />
+                                
+                                <syncfusion:GridTextColumn HeaderText="LeaveCode" 
+                                   MappingName="LeaveCode" />
+
+                                <syncfusion:GridTextColumn HeaderText="WeeklyStatus" 
+                                   MappingName="WeeklyStatus" />
+
+                                <syncfusion:GridTextColumn HeaderText="Designation" 
+                                   MappingName="Designation" />
+
+                                <syncfusion:GridTextColumn HeaderText="Activity" 
+                                   MappingName="Activity" />
+
+                                <syncfusion:GridTextColumn HeaderText="SubSection" 
+                                   MappingName="SubSection" />
+
+                                <syncfusion:GridTextColumn HeaderText="Section" 
+                                   MappingName="Section" />
+
+                                <syncfusion:GridTextColumn HeaderText="MobileNo" 
+                                   MappingName="MobileNo" />
+
+                                <syncfusion:GridTextColumn HeaderText="Residence" 
+                                   MappingName="Residence" />
+
+                                <syncfusion:GridTextColumn HeaderText="Location" 
+                                   MappingName="Location" />
+
+                                <syncfusion:GridTextColumn HeaderText="Transport" 
+                                   MappingName="Transport" />
+
+                                <syncfusion:GridTextColumn HeaderText="CurrentStatus" 
+                                   MappingName="CurrentStatus" />
+
+
+                            </syncfusion:SfDataGrid.Columns>
+
+                        </syncfusion:SfDataGrid>  -->
+
+
+                      <!--  <Label
+                        FontFamily="{StaticResource Montserrat-Medium}"
+                        Margin="0,24,0,4"
+                        FontSize="16"
+                        x:Name="TotalDetail" IsVisible="false"
+                        Text=""
+                        TextColor="{DynamicResource Gray-800}" /> -->
+ 
+                        <syncfusion:SfDataGrid ColumnSizer="Auto" x:Name="dataGrid3" IsVisible="true"
+                                               HeightRequest="600" 
+                                               AutoGenerateColumns="False" SelectionUnit="Row" ScrollingMode="Pixel" SelectionMode="Single">
+
+                            <!--   <syncfusion:SfDataGrid.GridStyle>
+                                <syncfusion:DefaultStyle AlternatingRowColor="LightBlue"/>
+                            </syncfusion:SfDataGrid.GridStyle> -->
+
+                            <syncfusion:SfDataGrid.Columns x:TypeArguments="syncfusion:Columns">
+
+                               
+                                
+                                <syncfusion:GridTextColumn HeaderText="BudgetCode" 
+                                   MappingName="BudgetCode" />
+
+                                <syncfusion:GridTextColumn HeaderText="Deployment" 
+                                   MappingName="Deployment" />
+
+                                <syncfusion:GridTextColumn HeaderText="ToDayIN" 
+                                   MappingName="ToDayIN" />
+
+                                <syncfusion:GridTextColumn HeaderText="Diffenence" 
+                                   MappingName="Diffenence" />
+
+
+                                <syncfusion:GridTextColumn HeaderText="DeploymentStatus" 
+                                   MappingName="DifferenceColor" />
+
+                                <syncfusion:GridTextColumn HeaderText="Sanction" 
+                                                        MappingName="Sanction" />
+                                
+                                <syncfusion:GridTextColumn HeaderText="OnRoll" 
+                                                        MappingName="Onroll" />
+
+                                
+                                <syncfusion:GridTextColumn HeaderText="Designation" 
+                                   MappingName="Designation" />
+
+                                <syncfusion:GridTextColumn HeaderText="Activity" 
+                                   MappingName="Activity" />
+
+                                <syncfusion:GridTextColumn HeaderText="SubSection" 
+                                   MappingName="SubSection" />
+
+                                <syncfusion:GridTextColumn HeaderText="Section" 
+                                   MappingName="Section" />
 
                                
                             </syncfusion:SfDataGrid.Columns>

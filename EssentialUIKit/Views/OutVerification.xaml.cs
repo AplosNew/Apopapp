@@ -19,7 +19,7 @@ using ZXing.Mobile;
 namespace EssentialUIKit.Views
 {
     [XamlCompilation(XamlCompilationOptions.Compile)]
-    public partial class OutVerification : ContentPage
+    public partial class OutVerification : ContentPage, IBarcodeInterface
     {
         private ObservableCollection<EmpOTInfo> empInfo;
         public ObservableCollection<EmpOTInfo> EmpInfoCollection
@@ -124,6 +124,26 @@ namespace EssentialUIKit.Views
             }
         }
 
+
+        private void Scanner_Clicked(object sender, EventArgs e)
+        {
+            try
+            {
+                if (App.MainFunction != null)
+                {
+                    App.MainFunction.Invoke((IBarcodeInterface)this);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    DisplayAlert("Alert", ex.Message, "OK");
+                });
+            }
+        }
+
         private async void Scan_Clicked(object sender, EventArgs e)
         {
             try
@@ -167,7 +187,7 @@ namespace EssentialUIKit.Views
             }
         }
       
-        void LoadData(string datax)
+        async void LoadData(string datax)
         {
             sub.IsVisible = true;
             dataGrid.IsVisible = true;
@@ -176,35 +196,54 @@ namespace EssentialUIKit.Views
             string empsystemId = datax.Split('#')[0].ToString();
             string EmpCode = datax.Split('#')[1].ToString();
             string Name = datax.Split('#')[2].ToString();
-          
-            empInfo.Add(new EmpOTInfo(EmpCode,Name));
-            dataGrid.ItemsSource = EmpInfoCollection;
-            var Ip = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
-            if (Ip != null)
-            {
-                Ip.ToString();
-            }
 
-            if (apd == 0)
+            string Url = BaseLink + "/api/DetentionAPI/GetActiveEmployee?EmpSysId=" + empsystemId;
+            var dataxz = await Url.WithHeader("Authorization", "Basic Mzg0MDA2NTk4NzFiODg5NDM1OTQ1M2YxNDViMmZjZDM6MWI3NDc5Njg1OWYxM2QxOWM2MDM1MzUzYTY3OGRmMDY=").GetJsonAsync<List<Default2>>();
+            if (dataxz.Count > 0)
             {
-                var ad = new PhysicalVerifyModel();
-                ad.AddedBy = UserId;
-                ad.InOutParam = "Out";                
-                ad.EmpSystemId = empsystemId;
-                ad.AddedFromIP = Ip.ToString();
-                ad.WorkDate = Date;
-                DataToSave.Add(ad);
-            }
-            else
-            {
-                var adx = new AttendanceProcessNewProcess();
-                adx.AddedBy = UserId;
-                adx.WorkDate = Date;                
-                adx.InOutParam = "Out";
-                adx.PlantID = PlntId;
-                adx.AddedFromIP = Ip.ToString();
-                adx.EmpSystemID = empsystemId;
-                data.Add(adx);
+                var x = dataxz.ToArray();
+                if (x[0].Value == "Active")
+                {
+                    empInfo.Add(new EmpOTInfo(EmpCode, Name));
+                    dataGrid.ItemsSource = EmpInfoCollection;
+                    var Ip = Dns.GetHostAddresses(Dns.GetHostName()).FirstOrDefault();
+                    if (Ip != null)
+                    {
+                        Ip.ToString();
+                    }
+
+                    if (apd == 0)
+                    {
+                        var ad = new PhysicalVerifyModel();
+                        ad.AddedBy = UserId;
+                        ad.InOutParam = "Out";
+                        ad.EmpSystemId = empsystemId;
+                        ad.AddedFromIP = Ip.ToString();
+                        ad.WorkDate = Date;
+                        DataToSave.Add(ad);
+                    }
+                    else
+                    {
+                        var adx = new AttendanceProcessNewProcess();
+                        adx.AddedBy = UserId;
+                        adx.WorkDate = Date;
+                        adx.InOutParam = "Out";
+                        adx.PlantID = PlntId;
+                        adx.AddedFromIP = Ip.ToString();
+                        adx.EmpSystemID = empsystemId;
+                        data.Add(adx);
+                    }
+                }
+                else
+                {
+                    Device.BeginInvokeOnMainThread(() =>
+                    {
+                        DisplayAlert("Success", EmpCode + " " + Name + " this employee is Separated", "ok");
+                    });
+                }
+
+
+                //GetUpdatedAvailQty();
             }
 
 
@@ -333,6 +372,10 @@ namespace EssentialUIKit.Views
                 }
             }
         }
-       
+        public void ReadBarcodeFunc(string Param)
+        {
+            LoadData(Param);
+        }
+
     }
 } 

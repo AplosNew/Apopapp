@@ -100,6 +100,18 @@
                                             <Label Text="0" HorizontalOptions="Center" VerticalOptions="EndAndExpand" 
                                                TextColor="{DynamicResource Gray-700}" FontSize="Small" x:Name="gatepass" LineBreakMode="TailTruncation"/>
                                         </StackLayout>
+
+                                        <StackLayout Orientation="Horizontal">
+                                            <StackLayout.GestureRecognizers>
+                                                <TapGestureRecognizer
+                                                    Tapped="Invremarkstap"/>
+                                            </StackLayout.GestureRecognizers>
+                                            <Label Text="INV Remarks:" HorizontalOptions="Center" VerticalOptions="EndAndExpand" 
+                                               TextColor="Black" FontSize="Small" x:Name="invtext" LineBreakMode="TailTruncation" />
+                                            <Label Text="0" HorizontalOptions="Center" VerticalOptions="EndAndExpand" 
+                                               TextColor="{DynamicResource Gray-700}" FontSize="Small" x:Name="invoiceremarks" LineBreakMode="TailTruncation"/>
+                                        </StackLayout>
+                                        
                                     </StackLayout>
                                 </StackLayout>
                                 <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Margin="0,0,0,10">
@@ -115,32 +127,65 @@
                         <StackLayout Margin="0,0,0,50">
                             <Label Text="Choose Service" HorizontalOptions="Center" VerticalOptions="CenterAndExpand" 
                                                TextColor="{DynamicResource Gray-700}" FontSize="Body"/>
-                            <StackLayout Orientation="Horizontal" HorizontalOptions="CenterAndExpand"  Margin="10,0,20,10">
-                                <StackLayout Orientation="Vertical" Padding="15" x:Name="myappicon" >
-                                    <StackLayout.GestureRecognizers>
-                                        <TapGestureRecognizer
+                            <ScrollView>
+                                <StackLayout Orientation="Vertical">
+                                    <StackLayout Orientation="Horizontal" HorizontalOptions="CenterAndExpand"  Margin="10,0,20,10">
+                                        <StackLayout Orientation="Vertical" Padding="15" x:Name="myappicon" >
+                                            <StackLayout.GestureRecognizers>
+                                                <TapGestureRecognizer
                                                     Tapped="Myapptap"/>
-                                    </StackLayout.GestureRecognizers>
-                                    <Image Aspect="AspectFill" Source="myappicon.jpg" WidthRequest="80" HeightRequest="80"/>
-                                    <Label Text="My App" HorizontalOptions="Center"  VerticalOptions="EndAndExpand" TextColor="Black" FontSize="Small"/>
-                                </StackLayout>
-                                <StackLayout Orientation="Vertical"  x:Name="utilitytab" Padding="15"  IsVisible="false">
-                                    <StackLayout.GestureRecognizers>
-                                        <TapGestureRecognizer
+                                            </StackLayout.GestureRecognizers>
+                                            <Image Aspect="AspectFill" Source="myappicon.jpg" WidthRequest="80" HeightRequest="80"/>
+                                            <Label Text="My App" HorizontalOptions="Center"  VerticalOptions="EndAndExpand" TextColor="Black" FontSize="Small"/>
+                                        </StackLayout>
+                                        <StackLayout Orientation="Vertical"  x:Name="utilitytab" Padding="15"  IsVisible="false">
+                                            <StackLayout.GestureRecognizers>
+                                                <TapGestureRecognizer
                                                     Tapped="utilitytap"/>
-                                    </StackLayout.GestureRecognizers>
-                                    <Image Aspect="AspectFill" Source="utilityicon.png" WidthRequest="80" HeightRequest="80"/>
-                                    <Label Text="HRMS" HorizontalOptions="Center"   TextColor="Black" FontSize="Small"/>
-                                </StackLayout>
-                                <StackLayout Orientation="Vertical" x:Name="operationtab" Padding="15" IsVisible="false">
-                                    <StackLayout.GestureRecognizers>
-                                        <TapGestureRecognizer
+                                            </StackLayout.GestureRecognizers>
+                                            <Image Aspect="AspectFill" Source="utilityicon.png" WidthRequest="80" HeightRequest="80"/>
+                                            <Label Text="HRMS" HorizontalOptions="Center"   TextColor="Black" FontSize="Small"/>
+                                        </StackLayout>
+                                        <StackLayout Orientation="Vertical" x:Name="operationtab" Padding="15" IsVisible="false">
+                                            <StackLayout.GestureRecognizers>
+                                                <TapGestureRecognizer
                                                 Tapped="operationtap"/>
-                                    </StackLayout.GestureRecognizers>
-                                    <Image Aspect="AspectFill" Source="operationicon.png" WidthRequest="80" HeightRequest="80"/>
-                                    <Label Text="Operations" HorizontalOptions="Center" TextColor="Black" FontSize="Small"/>
+                                            </StackLayout.GestureRecognizers>
+                                            <Image Aspect="AspectFill" Source="operationicon.png" WidthRequest="80" HeightRequest="80"/>
+                                            <Label Text="Operations" HorizontalOptions="Center" TextColor="Black" FontSize="Small"/>
+                                        </StackLayout>
+                                        
+                                    </StackLayout>
+
+                                    <StackLayout Orientation="Horizontal" HorizontalOptions="StartAndExpand"  Margin="20,0,20,10">
+
+                                        <StackLayout Orientation="Vertical" x:Name="transectiontab" Padding="15" IsVisible="false">
+                                            <StackLayout.GestureRecognizers>
+                                                <TapGestureRecognizer
+                                                Tapped="transectiontap"/>
+                                            </StackLayout.GestureRecognizers>
+                                            <Image Aspect="AspectFill" Source="transection.png" WidthRequest="80" HeightRequest="80"/>
+                                            <Label Text="Transaction" HorizontalOptions="Center" TextColor="Black" FontSize="Small"/>
+                                        </StackLayout>
+                                        <StackLayout Orientation="Vertical" x:Name="checkingtab" Padding="15" IsVisible="false">
+                                            <StackLayout.GestureRecognizers>
+                                                <TapGestureRecognizer
+                                                Tapped="checkingtap"/>
+                                            </StackLayout.GestureRecognizers>
+                                            <Image Aspect="AspectFill" Source="checkapprove.png" WidthRequest="80" HeightRequest="80"/>
+                                            <Label Text="Check/Approve" HorizontalOptions="Center" TextColor="Black" FontSize="Small"/>
+                                        </StackLayout>
+                                        <StackLayout Orientation="Vertical" x:Name="stitchtab" Padding="15" IsVisible="false">
+                                            <StackLayout.GestureRecognizers>
+                                                <TapGestureRecognizer
+                                                 Tapped="stitchtap"/>
+                                            </StackLayout.GestureRecognizers>
+                                            <Image Aspect="AspectFill" Source="checkapprove.png" WidthRequest="80" HeightRequest="80"/>
+                                            <Label Text="StitchMaster" HorizontalOptions="Center" TextColor="Black" FontSize="Small"/>
+                                        </StackLayout>
+                                    </StackLayout>
                                 </StackLayout>
-                            </StackLayout>
+                            </ScrollView>
                         </StackLayout>
                     </ScrollView>
                 </StackLayout>
